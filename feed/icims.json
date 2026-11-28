@@ -1,6 +1,6 @@
 {
   "shard_id": "icims",
-  "updated_at": "2026-11-28T16:26:22Z",
+  "updated_at": "2026-11-28T21:24:08Z",
   "count": 4,
   "postings": {
     "21a65535d7f89eae": {
@@ -52,7 +52,7 @@
       "ats": "icims",
       "posted_at": null,
       "first_seen_at": "2026-10-21T04:32:28Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-28T21:24:08Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -86,7 +86,7 @@
       "ats": "icims",
       "posted_at": null,
       "first_seen_at": "2026-10-28T19:47:07Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-28T21:24:08Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -100,8 +100,8 @@
       },
       "description_ref": {
         "sha256": "255a3395286269ebd7d2f3dde716ed7c10fbfa1c2a9eca0b669315d43f5219d3",
-        "pack": "details/25-4b47c9e72bc6f2fee9279ee7ab18bfb4c1a1b62985704fd4cba11683d25136d5.json",
-        "pack_sha256": "4b47c9e72bc6f2fee9279ee7ab18bfb4c1a1b62985704fd4cba11683d25136d5",
+        "pack": "details/25-349da44776d60415c1484aec4cdde5097fd02010ee0ddf4f99f0aa3a09924b99.json",
+        "pack_sha256": "349da44776d60415c1484aec4cdde5097fd02010ee0ddf4f99f0aa3a09924b99",
         "status": "available"
       }
     },
@@ -120,7 +120,7 @@
       "ats": "icims",
       "posted_at": null,
       "first_seen_at": "2026-10-19T20:06:44Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-28T21:24:08Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -134,8 +134,8 @@
       },
       "description_ref": {
         "sha256": "8216a514d7d77ce106058ec7842f36e3c756c61592b16040db7fe39e5fffc5b1",
-        "pack": "details/82-486256d945e3e1db1b4a72354c66ff778bf3c860947181e8a4f2add80e86d2a3.json",
-        "pack_sha256": "486256d945e3e1db1b4a72354c66ff778bf3c860947181e8a4f2add80e86d2a3",
+        "pack": "details/82-dc5b38679dad047efb7f820540bf41343d12a48ee0489dcd186dbab8e7545228.json",
+        "pack_sha256": "dc5b38679dad047efb7f820540bf41343d12a48ee0489dcd186dbab8e7545228",
         "status": "stale"
       }
     }

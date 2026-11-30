@@ -1,6 +1,6 @@
 {
   "shard_id": "eightfold",
-  "updated_at": "2026-11-30T13:29:24Z",
+  "updated_at": "2026-11-30T23:35:57Z",
   "count": 60,
   "postings": {
     "03d5059d470094da": {
@@ -18,19 +18,9 @@
       "ats": "eightfold",
       "posted_at": "2026-11-09T00:00:00+00:00",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
-      "department": "Engineering",
-      "source_metadata": {
-        "provenance": [
-          {
-            "source": "eightfold",
-            "source_job_id": "790319427586",
-            "url": "https://explore.jobs.netflix.net/careers/job/790319427586",
-            "discovered_at": "2026-11-24T06:51:27Z"
-          }
-        ]
-      }
+      "department": "Engineering"
     },
     "054e22247f6d8f6f": {
       "id": "054e22247f6d8f6f",
@@ -48,9 +38,10 @@
       "ats": "eightfold",
       "posted_at": "2026-11-11T18:38:09+00:00",
       "first_seen_at": "2026-09-03T05:53:16Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Applied Sciences",
+      "description_status": "unavailable",
       "merged_from": [
         "02e29aa2be6adbac"
       ],
@@ -68,7 +59,7 @@
             "source": "simplify",
             "source_job_id": "549cf0cc-9150-4b08-9120-b87fc4510590",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393556986140",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -82,9 +73,8 @@
         "sha256": "41ce882e0eaafd84dfe556d77f982108fbd49d894d5933b7f2c88679c2b622dd",
         "pack": "details/41-d078ea6006107a9790162b810253ed914dabeb478b0838bd35359f411378ec04.json",
         "pack_sha256": "d078ea6006107a9790162b810253ed914dabeb478b0838bd35359f411378ec04",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "stale"
+      }
     },
     "07088dd0e117a0f7": {
       "id": "07088dd0e117a0f7",
@@ -102,7 +92,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-06T22:58:21+00:00",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -146,7 +136,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-23T23:04:15+00:00",
       "first_seen_at": "2026-10-15T12:40:18Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -167,7 +157,7 @@
             "source": "simplify",
             "source_job_id": "2f809092-b7fc-460f-a4e3-0bb90bdac60b",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557027387",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -179,8 +169,8 @@
       },
       "description_ref": {
         "sha256": "a7ae42c0d39fac977bdfbf32f167aed7ed0bba532470d7f568b3d1cb0f585eca",
-        "pack": "details/a7-697e037394f6e6c33e1ac6154c0ebda1e301bff95b5e7c0096f662db76206bee.json",
-        "pack_sha256": "697e037394f6e6c33e1ac6154c0ebda1e301bff95b5e7c0096f662db76206bee",
+        "pack": "details/a7-5b666e25b888fe4932807f55fa756058eb3478477ab8c1c6c4feacec2384b02b.json",
+        "pack_sha256": "5b666e25b888fe4932807f55fa756058eb3478477ab8c1c6c4feacec2384b02b",
         "status": "stale"
       }
     },
@@ -199,7 +189,7 @@
       "ats": "eightfold",
       "posted_at": "2026-09-30T21:33:15+00:00",
       "first_seen_at": "2026-10-01T02:28:02Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -220,7 +210,7 @@
             "source": "simplify",
             "source_job_id": "d7ab1759-a0d7-497e-a48c-0a4d84524626",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557021663",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -232,8 +222,8 @@
       },
       "description_ref": {
         "sha256": "bb3fca729e9be519f3125b504dae0ad6735c1bc2f103d4fd96dbfd119ab323ca",
-        "pack": "details/bb-95298315db391063fe3a21118e5fa12152b3ac9ee79ee1a522e8db807c1a25b5.json",
-        "pack_sha256": "95298315db391063fe3a21118e5fa12152b3ac9ee79ee1a522e8db807c1a25b5",
+        "pack": "details/bb-f286087b72510ab7daa1a5d68db0b2bff3b91c9ffa8a7b6539f9f20ccb884777.json",
+        "pack_sha256": "f286087b72510ab7daa1a5d68db0b2bff3b91c9ffa8a7b6539f9f20ccb884777",
         "status": "stale"
       }
     },
@@ -279,8 +269,8 @@
       },
       "description_ref": {
         "sha256": "cfe7d782dae1d9e567c1508b197eb4b48d3f258b9353fda8ccd0a87a1f867d96",
-        "pack": "details/cf-86945578233ab60a6f5ab3445c51d4ebcc97dda8b0a6982f41a3edfc8b0b08a8.json",
-        "pack_sha256": "86945578233ab60a6f5ab3445c51d4ebcc97dda8b0a6982f41a3edfc8b0b08a8",
+        "pack": "details/cf-281288e467323264dce852cc5bb2c24561f6fd46c015119a446e22ecd1a09f18.json",
+        "pack_sha256": "281288e467323264dce852cc5bb2c24561f6fd46c015119a446e22ecd1a09f18",
         "status": null
       },
       "description_status": "unavailable"
@@ -306,7 +296,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-17T21:26:55+00:00",
       "first_seen_at": "2026-11-18T00:00:23Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -327,7 +317,7 @@
             "source": "simplify",
             "source_job_id": "b0a65ac1-33c7-4ae4-a6e5-f8891c8b8bb2",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557075074",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -359,9 +349,10 @@
       "ats": "eightfold",
       "posted_at": "2026-10-19T21:51:36+00:00",
       "first_seen_at": "2026-10-19T23:44:05Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
+      "description_status": "unavailable",
       "merged_from": [
         "546bbf25c61814a6"
       ],
@@ -380,7 +371,7 @@
             "source": "simplify",
             "source_job_id": "9a83a82e-0789-4e56-8944-40f3428f8630",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557043740",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -394,9 +385,8 @@
         "sha256": "4625fe4f6ba9e009d8af6ed8025a6b9982313f789416557ed6d083d4ebaa9eba",
         "pack": "details/46-e8c7d8783187fc9c9114497f77b80ae708c996d7ef7ebdfa4c848ee1a061af7a.json",
         "pack_sha256": "e8c7d8783187fc9c9114497f77b80ae708c996d7ef7ebdfa4c848ee1a061af7a",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "stale"
+      }
     },
     "1f69fa2002d3b717": {
       "id": "1f69fa2002d3b717",
@@ -413,7 +403,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-25T01:01:22+00:00",
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -435,7 +425,7 @@
             "source": "simplify",
             "source_job_id": "e5e856c3-4982-40e5-92e4-b5dae10efbab",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557079448",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -473,7 +463,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-02T15:15:44+00:00",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Business Program Management",
       "description_status": "unavailable",
@@ -496,8 +486,8 @@
       },
       "description_ref": {
         "sha256": "3c97133424db22e80f02c8cc03492a4c1c9b2259ab6a68a81cffe15cbab20bdb",
-        "pack": "details/3c-c81d16b91d62491d3cb9b5bdf5b10cf14941fc3aad30bcbbed993f720f88f51f.json",
-        "pack_sha256": "c81d16b91d62491d3cb9b5bdf5b10cf14941fc3aad30bcbbed993f720f88f51f",
+        "pack": "details/3c-5962a118214c0519b8e4666662829c91ab19e92d4ba6ce3ef7de2488e345531b.json",
+        "pack_sha256": "5962a118214c0519b8e4666662829c91ab19e92d4ba6ce3ef7de2488e345531b",
         "status": "stale"
       }
     },
@@ -516,7 +506,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-19T21:50:14+00:00",
       "first_seen_at": "2026-10-24T10:36:21Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -537,7 +527,7 @@
             "source": "simplify",
             "source_job_id": "a6a45fbf-b6a2-4f6b-8387-744c60b29d18",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557043754",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -549,8 +539,8 @@
       },
       "description_ref": {
         "sha256": "2b2ace799db2646d09e8d491a3f69c1905de206d3d5a0a5fa0eda0def22de637",
-        "pack": "details/2b-2aec3d14fcbd6103ce97ba062953cbc569dfa2e4cb2534a446a49ec597477327.json",
-        "pack_sha256": "2aec3d14fcbd6103ce97ba062953cbc569dfa2e4cb2534a446a49ec597477327",
+        "pack": "details/2b-23b5f2d45ff75e836c25d9ee8b9ce13b40f0fba94f243063443f455a8edae160.json",
+        "pack_sha256": "23b5f2d45ff75e836c25d9ee8b9ce13b40f0fba94f243063443f455a8edae160",
         "status": "stale"
       }
     },
@@ -569,7 +559,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-29T13:09:01+00:00",
       "first_seen_at": "2026-10-30T01:16:42Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Applied Sciences",
       "description_status": "unavailable",
@@ -590,7 +580,7 @@
             "source": "simplify",
             "source_job_id": "1f1a4ec9-6b11-40b4-9bcd-f8fd1b305d61",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557050154",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -602,8 +592,8 @@
       },
       "description_ref": {
         "sha256": "a37dbaff74578151bfe089f453b61550386b494972504c83eca7b25a2a7618b1",
-        "pack": "details/a3-008ac43ab0a8030f7c4b8430c662cd0be39d581a8908faadfa89488593e7aca0.json",
-        "pack_sha256": "008ac43ab0a8030f7c4b8430c662cd0be39d581a8908faadfa89488593e7aca0",
+        "pack": "details/a3-2065547ea52cd454c7e689bf9d75f464a01e89cd4561551556808b54aeb480e8.json",
+        "pack_sha256": "2065547ea52cd454c7e689bf9d75f464a01e89cd4561551556808b54aeb480e8",
         "status": "stale"
       }
     },
@@ -622,9 +612,10 @@
       "ats": "eightfold",
       "posted_at": "2026-11-20T21:16:55+00:00",
       "first_seen_at": "2026-11-21T00:41:26Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
+      "description_status": "unavailable",
       "merged_from": [
         "9d82f62a87659101"
       ],
@@ -642,7 +633,7 @@
             "source": "simplify",
             "source_job_id": "64a27bb1-56d9-4534-a69b-3c743cf72633",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557076525",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -656,9 +647,8 @@
         "sha256": "3620574b166c4d759bd8dbb7bdd94efe19df69f48660a0e029c9cfe02123d559",
         "pack": "details/36-90be01c01fa0b5b5b6abc1495e0ec853484bb11717b1f3c0219b53581cea6caf.json",
         "pack_sha256": "90be01c01fa0b5b5b6abc1495e0ec853484bb11717b1f3c0219b53581cea6caf",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "stale"
+      }
     },
     "3be4682508e0ba1c": {
       "id": "3be4682508e0ba1c",
@@ -675,7 +665,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-03T19:07:53+00:00",
       "first_seen_at": "2026-11-04T02:35:39Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Software Engineering",
       "description_status": "unavailable",
@@ -697,7 +687,7 @@
             "source": "simplify",
             "source_job_id": "6ad57247-699c-41de-9362-2395f80865d4",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557037859",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -729,7 +719,7 @@
       "ats": "eightfold",
       "posted_at": "2026-09-11T18:39:32+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Software Engineering",
       "description_status": "unavailable",
@@ -751,7 +741,7 @@
             "source": "simplify",
             "source_job_id": "b1f436d0-d239-4a06-ac5f-7643c6643563",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393556983223",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -763,8 +753,8 @@
       },
       "description_ref": {
         "sha256": "8a94f06a748f4bb77dd156d8885d6a67949ef403100010f5530c13d163ad5f59",
-        "pack": "details/8a-f0fd668dfbe520fcf4e78bbe00778ead59cf252afaf6a432a24ff1ef9dc05aae.json",
-        "pack_sha256": "f0fd668dfbe520fcf4e78bbe00778ead59cf252afaf6a432a24ff1ef9dc05aae",
+        "pack": "details/8a-d8ec32d48f5c30b530a2240dbad6d0b670f6b75b87dd8fa4c2c9b6623984f461.json",
+        "pack_sha256": "d8ec32d48f5c30b530a2240dbad6d0b670f6b75b87dd8fa4c2c9b6623984f461",
         "status": "stale"
       }
     },
@@ -784,7 +774,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-16T17:35:35+00:00",
       "first_seen_at": "2026-10-17T00:13:18Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -805,7 +795,7 @@
             "source": "simplify",
             "source_job_id": "5771f38d-2069-4503-b8b4-3e17a6228ede",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557042145",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -838,7 +828,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-19T20:28:09+00:00",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -859,7 +849,7 @@
             "source": "simplify",
             "source_job_id": "ecdc0b9f-9d54-4907-b060-93493d0650bd",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557076142",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -871,8 +861,8 @@
       },
       "description_ref": {
         "sha256": "35155796a04b7b20a74aaeb5c3cb31f969e57ce9ed628f381befdf87e781b8d2",
-        "pack": "details/35-c62cd0614ece32489c7906839254a8addfa942f1d00e5900f257d0e26da9019a.json",
-        "pack_sha256": "c62cd0614ece32489c7906839254a8addfa942f1d00e5900f257d0e26da9019a",
+        "pack": "details/35-631475955b5dc100ea09ebcf9198dcc646c180ace0b7ed409f873e91ba1ed829.json",
+        "pack_sha256": "631475955b5dc100ea09ebcf9198dcc646c180ace0b7ed409f873e91ba1ed829",
         "status": "stale"
       }
     },
@@ -892,7 +882,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-22T20:38:37+00:00",
       "first_seen_at": "2026-10-22T22:38:35Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -913,7 +903,7 @@
             "source": "simplify",
             "source_job_id": "6fd97bab-5b56-4ecc-bdb4-b88b61b70ede",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557045445",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -925,8 +915,8 @@
       },
       "description_ref": {
         "sha256": "8f468575b1d98bdf7163c441f34382b74460de27b7c1a2ecfb1dc816008ea7cc",
-        "pack": "details/8f-fbd6b2b33773afe1d993ce614246d00eb8687237058c1a80d9c0fa1bd953f80f.json",
-        "pack_sha256": "fbd6b2b33773afe1d993ce614246d00eb8687237058c1a80d9c0fa1bd953f80f",
+        "pack": "details/8f-3fa752082525a462ca10c52b3e15cc37a40b254e6850520e9fb202f15b98ef9c.json",
+        "pack_sha256": "3fa752082525a462ca10c52b3e15cc37a40b254e6850520e9fb202f15b98ef9c",
         "status": "stale"
       }
     },
@@ -945,9 +935,10 @@
       "ats": "eightfold",
       "posted_at": "2026-11-20T23:27:12+00:00",
       "first_seen_at": "2026-11-21T07:43:47Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
+      "description_status": "unavailable",
       "merged_from": [
         "33b1c94fdc8b0e37"
       ],
@@ -965,7 +956,7 @@
             "source": "simplify",
             "source_job_id": "16db2d2f-ebe2-4ccb-8526-7d28df513068",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557077583",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -979,9 +970,8 @@
         "sha256": "3121834c338cabcd6e9f0785f3338b04b02b76207b1b9456cb9b1383809a981a",
         "pack": "details/31-c81b8b0bff6489fbf34db58d0642ed74e618ecab89343a8fdd362482f5e57c43.json",
         "pack_sha256": "c81b8b0bff6489fbf34db58d0642ed74e618ecab89343a8fdd362482f5e57c43",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "stale"
+      }
     },
     "57ab9974bd02d0e8": {
       "id": "57ab9974bd02d0e8",
@@ -999,7 +989,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-30T21:40:04+00:00",
       "first_seen_at": "2026-10-30T23:07:35Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -1021,7 +1011,7 @@
             "source": "simplify",
             "source_job_id": "65c35c20-efcf-4c73-8b69-84bf4f90577b",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557051409",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1060,9 +1050,11 @@
       "ats": "eightfold",
       "posted_at": "2026-11-20T19:58:54+00:00",
       "first_seen_at": "2026-11-21T00:41:26Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
+      "description_status": "unavailable",
+      "description_version": 5,
       "merged_from": [
         "4b911034f70644e5"
       ],
@@ -1088,15 +1080,20 @@
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557076215",
             "discovered_at": "2026-11-21T00:41:26Z"
           }
-        ]
+        ],
+        "description_acquisition": {
+          "method": "json_ld",
+          "completeness": "available",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://apply.careers.microsoft.com/careers/job/1970393557076215"
+        }
       },
       "description_ref": {
         "sha256": "0d2fb665c0e2230eff5ee24b79828d1a91d25a82989dee9a9014f9a429688f66",
-        "pack": "details/0d-a3581e5988fdb2ef858a5c644e62b34fd24731f4d8105cd19026e396427adff8.json",
-        "pack_sha256": "a3581e5988fdb2ef858a5c644e62b34fd24731f4d8105cd19026e396427adff8",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "pack": "details/0d-4726193953175d565075211ce81d27276eac2c756df1ec25b851ccb89bb6a8c7.json",
+        "pack_sha256": "4726193953175d565075211ce81d27276eac2c756df1ec25b851ccb89bb6a8c7",
+        "status": "available"
+      }
     },
     "5fd71a4ceba9168c": {
       "id": "5fd71a4ceba9168c",
@@ -1113,7 +1110,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-09T17:49:00+00:00",
       "first_seen_at": "2026-10-10T00:53:51Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -1134,7 +1131,7 @@
             "source": "simplify",
             "source_job_id": "2388f5c0-f4ed-4f97-a130-7d2b82020b8f",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557037649",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1146,8 +1143,8 @@
       },
       "description_ref": {
         "sha256": "c9f000bc5efa7e9ad6ca1baa8873a2277fba07d8cdefc9a1e509ee6722f77ea4",
-        "pack": "details/c9-e81cecfa296764c11a411cdcfe45b5daea18c834b8f7bdbceb30687feda0435b.json",
-        "pack_sha256": "e81cecfa296764c11a411cdcfe45b5daea18c834b8f7bdbceb30687feda0435b",
+        "pack": "details/c9-ff8f3e98f607291698f15d9601f35d95335d49700f8b6a68b34a066182721fb9.json",
+        "pack_sha256": "ff8f3e98f607291698f15d9601f35d95335d49700f8b6a68b34a066182721fb9",
         "status": "stale"
       }
     },
@@ -1166,7 +1163,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-28T15:23:31+00:00",
       "first_seen_at": "2026-10-28T23:38:15Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -1187,7 +1184,7 @@
             "source": "simplify",
             "source_job_id": "b2d678a2-878e-4693-b3c8-b8bdd80450aa",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557049981",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1220,7 +1217,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-18T21:30:16+00:00",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -1263,7 +1260,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-25T23:02:09+00:00",
       "first_seen_at": "2026-11-26T04:02:10Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -1285,7 +1282,7 @@
             "source": "simplify",
             "source_job_id": "18d68763-3c47-4ab5-b01f-6be06b7897f9",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557097217",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1323,7 +1320,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-18T22:37:50+00:00",
       "first_seen_at": "2026-11-19T04:04:51Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -1344,7 +1341,7 @@
             "source": "simplify",
             "source_job_id": "eb52e15d-a3e3-4233-8b3c-d5b48aac5b3b",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557075527",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1376,7 +1373,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-13T00:00:00+00:00",
       "first_seen_at": "2026-10-13T22:47:07Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Engineering",
       "merged_from": [
@@ -1397,13 +1394,7 @@
             "source": "simplify",
             "source_job_id": "fa621e40-4b60-4912-8246-670d0d5554a6",
             "url": "https://explore.jobs.netflix.net/careers/job/790318904468",
-            "discovered_at": "2026-11-30T13:29:24Z"
-          },
-          {
-            "source": "eightfold",
-            "source_job_id": "790318904468",
-            "url": "https://explore.jobs.netflix.net/careers/job/790318904468",
-            "discovered_at": "2026-10-13T22:47:07Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           }
         ]
       }
@@ -1423,7 +1414,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-02T19:16:30+00:00",
       "first_seen_at": "2026-11-03T01:49:10Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -1441,7 +1432,7 @@
             "source": "simplify",
             "source_job_id": "5cbbef3c-c5a1-47a0-9772-22bb958a3000",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557052982",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1473,7 +1464,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-29T13:10:43+00:00",
       "first_seen_at": "2026-10-30T01:16:42Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Applied Sciences",
       "description_status": "unavailable",
@@ -1495,7 +1486,7 @@
             "source": "simplify",
             "source_job_id": "174d8f03-3985-4a53-9676-969637ea6ea3",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557050150",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1527,7 +1518,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-15T23:47:03+00:00",
       "first_seen_at": "2026-10-16T06:13:39Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -1548,7 +1539,7 @@
             "source": "simplify",
             "source_job_id": "07e0bf88-e6fa-4fba-b37a-bcd7c39532ea",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557041731",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1560,8 +1551,8 @@
       },
       "description_ref": {
         "sha256": "82323355327657c4564107560bc24caa0b68fe7c2afa3323c9c4cc4c9bd6fd67",
-        "pack": "details/82-a6ddf7709d0b1eea9730f2b7199fdf764d5ae65726905628e8118f306c3fe7fb.json",
-        "pack_sha256": "a6ddf7709d0b1eea9730f2b7199fdf764d5ae65726905628e8118f306c3fe7fb",
+        "pack": "details/82-3e2f1ab593317bf3d2b2819d1aeff24879cade1cce07a37689182f58e0c976cb.json",
+        "pack_sha256": "3e2f1ab593317bf3d2b2819d1aeff24879cade1cce07a37689182f58e0c976cb",
         "status": "stale"
       }
     },
@@ -1580,7 +1571,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-02T21:00:03+00:00",
       "first_seen_at": "2026-11-03T01:49:10Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -1601,7 +1592,7 @@
             "source": "simplify",
             "source_job_id": "846c4e5a-933d-4167-b1ad-a14e3c158e99",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557053024",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1633,7 +1624,7 @@
       "ats": "eightfold",
       "posted_at": "2026-09-11T18:38:27+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Software Engineering",
       "description_status": "unavailable",
@@ -1655,7 +1646,7 @@
             "source": "simplify",
             "source_job_id": "ebc7d1a1-b5b8-4837-b209-d99b4aa18795",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393556983221",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1667,8 +1658,8 @@
       },
       "description_ref": {
         "sha256": "8a94f06a748f4bb77dd156d8885d6a67949ef403100010f5530c13d163ad5f59",
-        "pack": "details/8a-f0fd668dfbe520fcf4e78bbe00778ead59cf252afaf6a432a24ff1ef9dc05aae.json",
-        "pack_sha256": "f0fd668dfbe520fcf4e78bbe00778ead59cf252afaf6a432a24ff1ef9dc05aae",
+        "pack": "details/8a-d8ec32d48f5c30b530a2240dbad6d0b670f6b75b87dd8fa4c2c9b6623984f461.json",
+        "pack_sha256": "d8ec32d48f5c30b530a2240dbad6d0b670f6b75b87dd8fa4c2c9b6623984f461",
         "status": "stale"
       }
     },
@@ -1687,7 +1678,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-19T18:40:38+00:00",
       "first_seen_at": "2026-10-20T13:01:42Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Data Science",
       "description_status": "unavailable",
@@ -1708,7 +1699,7 @@
             "source": "simplify",
             "source_job_id": "cac4012f-81b7-43f8-a2fd-c655e91ac0b8",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557040991",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1740,7 +1731,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-16T17:49:48+00:00",
       "first_seen_at": "2026-10-13T22:47:07Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -1761,7 +1752,7 @@
             "source": "simplify",
             "source_job_id": "aa14d682-dee4-485b-afd9-989398c047be",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557040344",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1773,8 +1764,8 @@
       },
       "description_ref": {
         "sha256": "fd58af3471b73be428e801fbbc71f35ff02d985db4c3a1a2aa62ba26a8246a37",
-        "pack": "details/fd-50db29600b9ff7b0a3992120abc44f786c87c149a58dfb24f4f443bc0d4139cd.json",
-        "pack_sha256": "50db29600b9ff7b0a3992120abc44f786c87c149a58dfb24f4f443bc0d4139cd",
+        "pack": "details/fd-68600aa38325a0afd6e6a9a433243936d12cfdeb1a597eea5e265f7b658cab4d.json",
+        "pack_sha256": "68600aa38325a0afd6e6a9a433243936d12cfdeb1a597eea5e265f7b658cab4d",
         "status": "stale"
       }
     },
@@ -1793,7 +1784,7 @@
       "ats": "eightfold",
       "posted_at": "2026-04-24T00:00:00+00:00",
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Engineering",
       "merged_from": [
@@ -1813,13 +1804,7 @@
             "source": "simplify",
             "source_job_id": "7248f7be-bf62-4a1b-a01b-3e4f27918644",
             "url": "https://explore.jobs.netflix.net/careers/job/790315673635",
-            "discovered_at": "2026-11-30T13:29:24Z"
-          },
-          {
-            "source": "eightfold",
-            "source_job_id": "790315673635",
-            "url": "https://explore.jobs.netflix.net/careers/job/790315673635",
-            "discovered_at": "2026-08-31T00:00:06Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           }
         ]
       }
@@ -1839,7 +1824,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-18T17:34:07+00:00",
       "first_seen_at": "2026-11-19T04:04:51Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -1860,7 +1845,7 @@
             "source": "simplify",
             "source_job_id": "ba01acfc-f330-48b0-a332-bdd38db24456",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557075136",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1892,7 +1877,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-13T21:47:16+00:00",
       "first_seen_at": "2026-11-14T03:36:49Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -1913,7 +1898,7 @@
             "source": "simplify",
             "source_job_id": "6b73a3bf-eeb9-4318-84af-2f7f53519b89",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557073455",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1945,7 +1930,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-18T22:21:51+00:00",
       "first_seen_at": "2026-11-19T04:04:51Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -1967,7 +1952,7 @@
             "source": "simplify",
             "source_job_id": "d16f4e61-d921-404b-a8b6-2ab3cdad885e",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557075490",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -1999,7 +1984,7 @@
       "ats": "eightfold",
       "posted_at": "2026-09-25T22:50:51+00:00",
       "first_seen_at": "2026-10-04T18:03:14Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2020,7 +2005,7 @@
             "source": "simplify",
             "source_job_id": "63fae893-cd8b-4a05-b724-2e6878fb2308",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557008574",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2052,7 +2037,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-08T16:58:41+00:00",
       "first_seen_at": "2026-10-09T02:26:46Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2073,7 +2058,7 @@
             "source": "simplify",
             "source_job_id": "73991760-c68e-4b47-874e-ec12e4f7e356",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557027326",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2085,8 +2070,8 @@
       },
       "description_ref": {
         "sha256": "06c4d25e1b04bd68b6431899a09aa13299c7aa7f93ae28ece93d4b8393bc4213",
-        "pack": "details/06-f71db79efca9cd92ad9d4395e80f4256b6b47042dc6d9f0401858504ef0f3ed9.json",
-        "pack_sha256": "f71db79efca9cd92ad9d4395e80f4256b6b47042dc6d9f0401858504ef0f3ed9",
+        "pack": "details/06-93e28bffaa4e9859cf6d2b1ccc7e15597a6da53bac42572da5e9977f3b39781c.json",
+        "pack_sha256": "93e28bffaa4e9859cf6d2b1ccc7e15597a6da53bac42572da5e9977f3b39781c",
         "status": "stale"
       }
     },
@@ -2105,7 +2090,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-13T20:33:43+00:00",
       "first_seen_at": "2026-11-14T03:36:49Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2126,7 +2111,7 @@
             "source": "simplify",
             "source_job_id": "c68b88e0-4d45-43f7-b99f-cf02ddad18c3",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557073416",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2158,7 +2143,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-12T22:00:52+00:00",
       "first_seen_at": "2026-10-13T03:29:27Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2179,7 +2164,7 @@
             "source": "simplify",
             "source_job_id": "3bd2d84e-91bd-4fff-98d3-0336ba44f6d0",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557039243",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2211,7 +2196,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-14T21:12:11+00:00",
       "first_seen_at": "2026-10-14T23:46:50Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2232,7 +2217,7 @@
             "source": "simplify",
             "source_job_id": "92c6c447-d7fb-4cd9-9aa9-9cfbf26ab161",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557041012",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2264,7 +2249,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-08T17:55:25+00:00",
       "first_seen_at": "2026-10-09T02:26:46Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2285,7 +2270,7 @@
             "source": "simplify",
             "source_job_id": "b217e2af-9105-4579-b5e6-4e5e7a8bd904",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557027378",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2317,7 +2302,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-17T23:22:30+00:00",
       "first_seen_at": "2026-11-18T07:08:01Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2339,7 +2324,7 @@
             "source": "simplify",
             "source_job_id": "9a47f7a1-f214-444d-99aa-90af3e2efe5c",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557075140",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2371,7 +2356,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-17T19:28:34+00:00",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Security Research",
       "description_status": "unavailable",
@@ -2414,7 +2399,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-25T00:42:21+00:00",
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2436,7 +2421,7 @@
             "source": "simplify",
             "source_job_id": "a25c6fcf-1b2b-4b7f-be99-31a8e0e14608",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557079445",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2475,7 +2460,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-16T17:34:19+00:00",
       "first_seen_at": "2026-10-17T00:13:18Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2496,7 +2481,7 @@
             "source": "simplify",
             "source_job_id": "f33e2c12-8c3e-48b4-9cb5-8e6a6b1a22ff",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557042156",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2528,7 +2513,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-13T18:58:36+00:00",
       "first_seen_at": "2026-10-13T22:47:07Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2549,7 +2534,7 @@
             "source": "simplify",
             "source_job_id": "88c5a395-c548-42ca-a91a-698827c2c32c",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557040333",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2561,8 +2546,8 @@
       },
       "description_ref": {
         "sha256": "262d56270431d31b23eb7bd1791b9445ec8d95de405571b64c38d5524c675366",
-        "pack": "details/26-d1a77da550183753b6582f004719094c2cbbf9d31fdb2d63624104f64d0a1dd1.json",
-        "pack_sha256": "d1a77da550183753b6582f004719094c2cbbf9d31fdb2d63624104f64d0a1dd1",
+        "pack": "details/26-5e9d03a9007b89bd6819aef6fa51b446f31db71c34f6a49d15237c208cb236c6.json",
+        "pack_sha256": "5e9d03a9007b89bd6819aef6fa51b446f31db71c34f6a49d15237c208cb236c6",
         "status": "stale"
       }
     },
@@ -2581,7 +2566,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-28T17:28:00+00:00",
       "first_seen_at": "2026-10-28T23:38:15Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2599,7 +2584,7 @@
             "source": "simplify",
             "source_job_id": "cc95f424-ceae-43ca-95ba-0cc276090f2a",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557050039",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2611,8 +2596,8 @@
       },
       "description_ref": {
         "sha256": "b24ba8ef4669b78df7a5204264a0271ac8831cb4d998d84b13f92c72d90d5a41",
-        "pack": "details/b2-66aca55728a12b8bd3240097b07b5f1db6ac7abd9b41e3fd0279cb70ac0f1d2d.json",
-        "pack_sha256": "66aca55728a12b8bd3240097b07b5f1db6ac7abd9b41e3fd0279cb70ac0f1d2d",
+        "pack": "details/b2-4c8c50b4c359236579c5d2d5b3208ed5f5de992cfbbfb3985ccb60381cd95ba0.json",
+        "pack_sha256": "4c8c50b4c359236579c5d2d5b3208ed5f5de992cfbbfb3985ccb60381cd95ba0",
         "status": "stale"
       }
     },
@@ -2631,7 +2616,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-24T23:23:39+00:00",
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2653,7 +2638,7 @@
             "source": "simplify",
             "source_job_id": "8b4b2bce-20ad-45a0-bf4e-a27a396c5f72",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557079428",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2691,7 +2676,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-19T18:52:03+00:00",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2712,7 +2697,7 @@
             "source": "simplify",
             "source_job_id": "a25956ba-3ed6-4f4c-86b1-999dbee31f1e",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557076095",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2744,7 +2729,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-09T21:15:49+00:00",
       "first_seen_at": "2026-11-10T02:45:19Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2765,7 +2750,7 @@
             "source": "simplify",
             "source_job_id": "cdd157c9-0e3a-4484-8da7-4b22e771dd2b",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557070079",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2797,7 +2782,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-05T00:20:59+00:00",
       "first_seen_at": "2026-11-05T03:39:19Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2818,7 +2803,7 @@
             "source": "simplify",
             "source_job_id": "769407b8-2e91-43e9-ab04-5f4eab5bf5e3",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557054069",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2830,8 +2815,8 @@
       },
       "description_ref": {
         "sha256": "d2a0fcf900bc649bde18d97ac24ce49ac8f1905a5786ad38cc86e585a1b5a934",
-        "pack": "details/d2-57b8c9a4ef0c4b3e9d0b9ae872489bd75086cd341b74a54f147f048a264867bb.json",
-        "pack_sha256": "57b8c9a4ef0c4b3e9d0b9ae872489bd75086cd341b74a54f147f048a264867bb",
+        "pack": "details/d2-0fb358a9bb60c5f8444e3922e7b5fd51a4774f4a632b142c60e0aa0cf9e7e10b.json",
+        "pack_sha256": "0fb358a9bb60c5f8444e3922e7b5fd51a4774f4a632b142c60e0aa0cf9e7e10b",
         "status": "stale"
       }
     },
@@ -2850,7 +2835,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-23T18:05:57+00:00",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2894,7 +2879,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-13T23:45:04+00:00",
       "first_seen_at": "2026-10-14T06:34:59Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -2915,7 +2900,7 @@
             "source": "simplify",
             "source_job_id": "a1c55b73-73c9-45c2-955d-be598673876c",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557040502",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -2927,8 +2912,8 @@
       },
       "description_ref": {
         "sha256": "b349136dcd597ec82d857c4abbe2417351a93503b526a5e8706cee11230e4844",
-        "pack": "details/b3-6260078dc1063401d89b468a56068aa672cba8466036bb4445aa656f5793c286.json",
-        "pack_sha256": "6260078dc1063401d89b468a56068aa672cba8466036bb4445aa656f5793c286",
+        "pack": "details/b3-4b5e1d1b7f03f886f3db89eff5af4593ddedb780ae4d06651d8eb2396298582b.json",
+        "pack_sha256": "4b5e1d1b7f03f886f3db89eff5af4593ddedb780ae4d06651d8eb2396298582b",
         "status": "stale"
       }
     },
@@ -2948,7 +2933,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-19T22:54:35+00:00",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "merged_from": [
@@ -2968,7 +2953,7 @@
             "source": "simplify",
             "source_job_id": "b4dd516e-0f31-4c31-a6e3-d5560a9ea552",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557076159",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -3001,7 +2986,7 @@
       "ats": "eightfold",
       "posted_at": "2026-10-01T20:55:14+00:00",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -3044,7 +3029,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-02T20:13:48+00:00",
       "first_seen_at": "2026-11-03T01:49:10Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Research Sciences",
       "description_status": "unavailable",
@@ -3065,7 +3050,7 @@
             "source": "simplify",
             "source_job_id": "d0d38c94-eddc-4343-a7da-74408530f7d4",
             "url": "https://apply.careers.microsoft.com/careers/job/1970393557053016",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           },
           {
             "source": "eightfold",
@@ -3077,8 +3062,8 @@
       },
       "description_ref": {
         "sha256": "0484d2e7d3d2e260f10157a4b03e9cbd33b66dcbdfe5cf0c49dfb725909cfb17",
-        "pack": "details/04-79704ec748f189450c3e94f4c98c5713510f3d4c72eaa370a5ace379566a4a2e.json",
-        "pack_sha256": "79704ec748f189450c3e94f4c98c5713510f3d4c72eaa370a5ace379566a4a2e",
+        "pack": "details/04-66629d0b88db5ec0e3d052c0df7f17bd11dd5ac7fa411c0977b6873845bb43ce.json",
+        "pack_sha256": "66629d0b88db5ec0e3d052c0df7f17bd11dd5ac7fa411c0977b6873845bb43ce",
         "status": "stale"
       }
     },
@@ -3097,7 +3082,7 @@
       "ats": "eightfold",
       "posted_at": "2026-11-17T07:25:09+00:00",
       "first_seen_at": "2026-09-30T01:54:10Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "department": "Electrical Engineering",
       "description_status": "unavailable",

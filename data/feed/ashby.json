@@ -1,7 +1,7 @@
 {
   "shard_id": "ashby",
-  "updated_at": "2026-11-30T13:29:24Z",
-  "count": 184,
+  "updated_at": "2026-11-30T23:35:57Z",
+  "count": 188,
   "postings": {
     "00b56a6508ecb0d0": {
       "id": "00b56a6508ecb0d0",
@@ -18,7 +18,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-25T23:03:11.566+00:00",
       "first_seen_at": "2026-10-26T00:36:06Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -35,8 +35,8 @@
       },
       "description_ref": {
         "sha256": "4bce1c6565738611e90abc1b0f441befed80077a128f4168706e983d07600d62",
-        "pack": "details/4b-3f26733155d9d6135ac0334dc3a7daf566b864fa9d8e7e7692f72463a2b73045.json",
-        "pack_sha256": "3f26733155d9d6135ac0334dc3a7daf566b864fa9d8e7e7692f72463a2b73045",
+        "pack": "details/4b-03e94d95a60add90c053249f9078f663b0cdbbe1b40dc4bc8d7850bea42095a1.json",
+        "pack_sha256": "03e94d95a60add90c053249f9078f663b0cdbbe1b40dc4bc8d7850bea42095a1",
         "status": "available"
       }
     },
@@ -107,12 +107,17 @@
           "board": "reliable-robotics",
           "job_id": "b5068379-a36c-4b10-ab38-1c0282f24a69",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "c6c77193987421e93d1e84cf8df75eb111d0ac94ae927e58cec84486fafb92fd",
-        "pack": "details/c6-955044dd1243036dd783b99376a5b2ce7dbdbf3bbb2f6e0eccaa4bd0357d4b98.json",
-        "pack_sha256": "955044dd1243036dd783b99376a5b2ce7dbdbf3bbb2f6e0eccaa4bd0357d4b98",
+        "pack": "details/c6-cac47dc4d4d4296c6c6726459c260752385c5c5f10aa70864c5e8b4fc59276b0.json",
+        "pack_sha256": "cac47dc4d4d4296c6c6726459c260752385c5c5f10aa70864c5e8b4fc59276b0",
         "status": "available"
       }
     },
@@ -144,6 +149,11 @@
           "board": "crusoe",
           "job_id": "c73e5d49-fcc0-4a27-97aa-020183b9002c",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -168,7 +178,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-09T19:46:54.426+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships & Co-Ops",
@@ -218,6 +228,11 @@
           "board": "regent",
           "job_id": "8c76e568-34ce-49d0-ade8-fcc6bdf656cf",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -242,7 +257,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-03T23:28:02.086+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -331,6 +346,11 @@
           "board": "reliable-robotics",
           "job_id": "4aa17839-d94c-478f-9ce9-9974df00314b",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -356,7 +376,7 @@
       "ats": "ashby",
       "posted_at": "2026-08-14T19:07:13.459+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Early Career",
@@ -373,8 +393,8 @@
       },
       "description_ref": {
         "sha256": "91acf8d53e741c1830b76c9f33c9e6914de68bcfbb6798e0711801543c36ac61",
-        "pack": "details/91-caf7f8cbcc309d3ca7c861c6dc75348a67fb0e83ff69d2855dc09771d794f31e.json",
-        "pack_sha256": "caf7f8cbcc309d3ca7c861c6dc75348a67fb0e83ff69d2855dc09771d794f31e",
+        "pack": "details/91-ba1101ee2e2281223bcb4e4cecb039d5d560fa965e632c73fcb8cba17eb256c5.json",
+        "pack_sha256": "ba1101ee2e2281223bcb4e4cecb039d5d560fa965e632c73fcb8cba17eb256c5",
         "status": "available"
       }
     },
@@ -393,7 +413,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-15T14:21:41.748+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Deployments (Operations & Engineering)",
@@ -430,7 +450,7 @@
       "ats": "ashby",
       "posted_at": "2024-08-24T23:26:05.122+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "AI & Robotics Research",
@@ -447,8 +467,8 @@
       },
       "description_ref": {
         "sha256": "fdace68f2395fbf88502610063d402c1062142309844a2953964e51b11c892a7",
-        "pack": "details/fd-50db29600b9ff7b0a3992120abc44f786c87c149a58dfb24f4f443bc0d4139cd.json",
-        "pack_sha256": "50db29600b9ff7b0a3992120abc44f786c87c149a58dfb24f4f443bc0d4139cd",
+        "pack": "details/fd-68600aa38325a0afd6e6a9a433243936d12cfdeb1a597eea5e265f7b658cab4d.json",
+        "pack_sha256": "68600aa38325a0afd6e6a9a433243936d12cfdeb1a597eea5e265f7b658cab4d",
         "status": "available"
       }
     },
@@ -479,6 +499,11 @@
           "board": "regent",
           "job_id": "9e314bda-fce1-444b-9874-bacd332880f9",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -595,8 +620,8 @@
       },
       "description_ref": {
         "sha256": "9c5eb240028bc86a36b6345b55c501b7f91e005d0e2a818783214b4887ca2d40",
-        "pack": "details/9c-d89f88e2fbcf07b1a86f42663eff3b444d02d2c4f019cd2849880e505093376b.json",
-        "pack_sha256": "d89f88e2fbcf07b1a86f42663eff3b444d02d2c4f019cd2849880e505093376b",
+        "pack": "details/9c-1d2d48f5b82eb3867d11d48fc87160cb3758f724633fedf473964c8f00a7eca3.json",
+        "pack_sha256": "1d2d48f5b82eb3867d11d48fc87160cb3758f724633fedf473964c8f00a7eca3",
         "status": "stale"
       }
     },
@@ -615,7 +640,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-13T17:51:26.463+00:00",
       "first_seen_at": "2026-10-14T20:54:59Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -704,12 +729,93 @@
           "board": "reliable-robotics",
           "job_id": "f4324206-46a8-460d-b674-53d6e0c4423a",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "d6b1f40f9cd21ec3b26f549ba3203eef225590799d417c34da2731bb295126a4",
         "pack": "details/d6-1fb9998701fef33f49f992b08c82ee9906e69762c0013489943f118e4429f570.json",
         "pack_sha256": "1fb9998701fef33f49f992b08c82ee9906e69762c0013489943f118e4429f570",
+        "status": "available"
+      }
+    },
+    "17cfacd36cd42921": {
+      "id": "17cfacd36cd42921",
+      "company": "Snowflake",
+      "company_slug": "snowflake",
+      "title": "Sales Development Representative Intern (Summer 2027, Menlo Park)",
+      "location": "US-CA-Menlo Park",
+      "locations": [
+        "US-CA-Menlo Park"
+      ],
+      "url": "https://jobs.ashbyhq.com/snowflake/238cc719-39fe-4dc6-91b1-0f086c9736af",
+      "source": "ashby",
+      "source_job_id": "238cc719-39fe-4dc6-91b1-0f086c9736af",
+      "ats": "ashby",
+      "posted_at": "2026-11-30T21:57:56.799+00:00",
+      "first_seen_at": "2026-11-30T23:35:57Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
+      "closed_at": null,
+      "compensation": "$21 – $23 per hour",
+      "employment_type": "FullTime",
+      "department": "Sales Development",
+      "workplace_type": "onsite",
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "source_compensation": {
+          "provider": "ashby",
+          "data": {
+            "compensation": {
+              "compensationTierSummary": "$21 – $23 per hour",
+              "scrapeableCompensationSalarySummary": null,
+              "compensationTiers": [
+                {
+                  "id": "48cbf040-3515-45a2-a060-a9927ad6c048",
+                  "tierSummary": "$21 – $23 per hour",
+                  "title": null,
+                  "additionalInformation": null,
+                  "components": [
+                    {
+                      "id": "b9b1d8ef-a762-4314-95ee-19ee6bb041ff",
+                      "summary": "$21 – $23 per hour",
+                      "compensationType": "Salary",
+                      "interval": "1 HOUR",
+                      "currencyCode": "USD",
+                      "minValue": 21,
+                      "maxValue": 23
+                    }
+                  ]
+                }
+              ],
+              "summaryComponents": [
+                {
+                  "compensationType": "Salary",
+                  "interval": "1 HOUR",
+                  "currencyCode": "USD",
+                  "minValue": 21,
+                  "maxValue": 23
+                }
+              ]
+            },
+            "shouldDisplayCompensationOnJobPostings": true
+          }
+        },
+        "ats_identity": {
+          "provider": "ashby",
+          "board": "snowflake",
+          "job_id": "238cc719-39fe-4dc6-91b1-0f086c9736af",
+          "eu": "false"
+        }
+      },
+      "description_ref": {
+        "sha256": "711427fd3c82dda0ab0d385e849d7cad9e7df76f50738c28d0af8b979efa1aa9",
+        "pack": "details/71-6c10782eead6f9c8119877950877a9e1879629c4b204d112470060d676eb4939.json",
+        "pack_sha256": "6c10782eead6f9c8119877950877a9e1879629c4b204d112470060d676eb4939",
         "status": "available"
       }
     },
@@ -728,7 +834,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-18T22:54:21.651+00:00",
       "first_seen_at": "2026-09-18T23:36:06Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Growth (Marketing, Member Experience & Sales)",
@@ -765,7 +871,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-24T01:01:49.394+00:00",
       "first_seen_at": "2026-09-24T01:14:58Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$12.5K per month",
       "employment_type": "Intern",
@@ -821,8 +927,8 @@
       },
       "description_ref": {
         "sha256": "ac99516c9990c1edd64666e034d82dfcf95a5efb12aebec4a5319fb534a9b0f2",
-        "pack": "details/ac-b930747c1af41c81177b47dbcb8c42448bbd7620f68121795f2fea8a821e6a67.json",
-        "pack_sha256": "b930747c1af41c81177b47dbcb8c42448bbd7620f68121795f2fea8a821e6a67",
+        "pack": "details/ac-21afbc72d6d3447529d87c193d04bfe8fec6950d61e2efc510f1edb7e7fec3ef.json",
+        "pack_sha256": "21afbc72d6d3447529d87c193d04bfe8fec6950d61e2efc510f1edb7e7fec3ef",
         "status": "available"
       }
     },
@@ -893,12 +999,17 @@
           "board": "dedalus-labs",
           "job_id": "fab1accf-2b21-453b-869f-a08759fa605c",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "0b5fcf6aae8d9e80002d6016961be354c3b47c6c50b02493f4abaa8815c89b30",
-        "pack": "details/0b-bf6c79515949d509dc57b95ef2725c8e14cbdb982e270d896fc2b21cf61866c4.json",
-        "pack_sha256": "bf6c79515949d509dc57b95ef2725c8e14cbdb982e270d896fc2b21cf61866c4",
+        "pack": "details/0b-077ee0d1d5b62a0f5942ce6779edcbf153bf5cd9a82646297d6178dc2764bfac.json",
+        "pack_sha256": "077ee0d1d5b62a0f5942ce6779edcbf153bf5cd9a82646297d6178dc2764bfac",
         "status": "available"
       }
     },
@@ -935,8 +1046,8 @@
       },
       "description_ref": {
         "sha256": "060047965328b1747045310b276cb288e8f939e48cba3bfc4365eb97a73150f0",
-        "pack": "details/06-f71db79efca9cd92ad9d4395e80f4256b6b47042dc6d9f0401858504ef0f3ed9.json",
-        "pack_sha256": "f71db79efca9cd92ad9d4395e80f4256b6b47042dc6d9f0401858504ef0f3ed9",
+        "pack": "details/06-93e28bffaa4e9859cf6d2b1ccc7e15597a6da53bac42572da5e9977f3b39781c.json",
+        "pack_sha256": "93e28bffaa4e9859cf6d2b1ccc7e15597a6da53bac42572da5e9977f3b39781c",
         "status": "available"
       }
     },
@@ -955,7 +1066,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-09T19:53:20.602+00:00",
       "first_seen_at": "2026-11-09T20:09:29Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -1005,6 +1116,11 @@
           "board": "heliux",
           "job_id": "c71c0650-b6f7-491f-b291-6b280f58ee9c",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -1029,7 +1145,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-30T23:07:43.284+00:00",
       "first_seen_at": "2026-09-30T23:35:05Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$57 per hour",
       "employment_type": "Intern",
@@ -1105,7 +1221,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-05T00:36:06.848+00:00",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Engineering",
@@ -1143,7 +1259,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-30T21:34:59.586+00:00",
       "first_seen_at": "2026-09-30T23:35:05Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Hardware Engineering",
@@ -1232,6 +1348,11 @@
           "board": "hex",
           "job_id": "45022740-b0ca-4a54-a98b-b90f9b4a9a30",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -1271,6 +1392,11 @@
           "board": "melotech",
           "job_id": "011cb274-6822-446f-a85e-c84ab59d46a0",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -1308,12 +1434,17 @@
           "board": "regent",
           "job_id": "cad11fc1-5129-4b2a-8bb3-3880193802f3",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "3c6062861e802a2eb355adcde93e9e20b5c9f1dbc14d9914c47209ec93c52811",
-        "pack": "details/3c-c81d16b91d62491d3cb9b5bdf5b10cf14941fc3aad30bcbbed993f720f88f51f.json",
-        "pack_sha256": "c81d16b91d62491d3cb9b5bdf5b10cf14941fc3aad30bcbbed993f720f88f51f",
+        "pack": "details/3c-5962a118214c0519b8e4666662829c91ab19e92d4ba6ce3ef7de2488e345531b.json",
+        "pack_sha256": "5962a118214c0519b8e4666662829c91ab19e92d4ba6ce3ef7de2488e345531b",
         "status": "available"
       }
     },
@@ -1332,7 +1463,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-23T16:42:25.807+00:00",
       "first_seen_at": "2026-09-23T16:45:31Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Growth (Marketing, Member Experience & Sales)",
@@ -1370,7 +1501,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-30T21:34:37.852+00:00",
       "first_seen_at": "2026-09-30T23:35:05Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Hardware Engineering",
@@ -1387,8 +1518,8 @@
       },
       "description_ref": {
         "sha256": "061074a7aa4573aca33efd1d301115592f699417bdd6dbadac9fd2b1d9c35eb3",
-        "pack": "details/06-f71db79efca9cd92ad9d4395e80f4256b6b47042dc6d9f0401858504ef0f3ed9.json",
-        "pack_sha256": "f71db79efca9cd92ad9d4395e80f4256b6b47042dc6d9f0401858504ef0f3ed9",
+        "pack": "details/06-93e28bffaa4e9859cf6d2b1ccc7e15597a6da53bac42572da5e9977f3b39781c.json",
+        "pack_sha256": "93e28bffaa4e9859cf6d2b1ccc7e15597a6da53bac42572da5e9977f3b39781c",
         "status": "available"
       }
     },
@@ -1408,7 +1539,7 @@
       "ats": "ashby",
       "posted_at": "2026-05-21T21:09:03.523+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Hardware Engineering",
@@ -1425,8 +1556,8 @@
       },
       "description_ref": {
         "sha256": "d89e0ac2168014946e3094e0aa999fc67f930b3f1d0ec103e9cb6697c836fc0f",
-        "pack": "details/d8-204f791181d2a09e497f07eb3a61c8d8dde836995855c430227f1accbcf56507.json",
-        "pack_sha256": "204f791181d2a09e497f07eb3a61c8d8dde836995855c430227f1accbcf56507",
+        "pack": "details/d8-c1f96e5646dd9559b2a774eaaa619b03a98a12f3bd984e4c643729e5373f09c6.json",
+        "pack_sha256": "c1f96e5646dd9559b2a774eaaa619b03a98a12f3bd984e4c643729e5373f09c6",
         "status": "available"
       }
     },
@@ -1445,7 +1576,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-09T19:45:15.873+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships & Co-Ops",
@@ -1482,7 +1613,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-10T21:44:18.297+00:00",
       "first_seen_at": "2026-11-10T23:24:47Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -1521,7 +1652,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-06T15:56:23.780+00:00",
       "first_seen_at": "2026-11-06T20:44:53Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$60K - $70K",
       "employment_type": "FullTime",
@@ -1593,8 +1724,8 @@
       },
       "description_ref": {
         "sha256": "845c563ebff93b4bb90735cc5c0464aac31c11f3abe3647ff23a95a6c3d99595",
-        "pack": "details/84-d5da4a2408e170b2cf27a97c0dee01fe54b44be2b0c5e85b6ebe28b3842e6db4.json",
-        "pack_sha256": "d5da4a2408e170b2cf27a97c0dee01fe54b44be2b0c5e85b6ebe28b3842e6db4",
+        "pack": "details/84-f45278d98747531f6e1d23a52882560607b46ec7b3c3e79df4c27e7478a61364.json",
+        "pack_sha256": "f45278d98747531f6e1d23a52882560607b46ec7b3c3e79df4c27e7478a61364",
         "status": "available"
       }
     },
@@ -1613,7 +1744,7 @@
       "ats": "ashby",
       "posted_at": "2025-05-02T22:17:24.811+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$75K - $215K",
       "employment_type": "FullTime",
@@ -1722,7 +1853,7 @@
         "sha256": "465e3c991b40c01fca83ccb53f505c7ceca96395369ae26de1cfb9e5fb1447e9",
         "pack": "details/46-e8c7d8783187fc9c9114497f77b80ae708c996d7ef7ebdfa4c848ee1a061af7a.json",
         "pack_sha256": "e8c7d8783187fc9c9114497f77b80ae708c996d7ef7ebdfa4c848ee1a061af7a",
-        "status": "available"
+        "status": "stale"
       }
     },
     "32cf2ee3dd24d46a": {
@@ -1759,7 +1890,7 @@
         "sha256": "f2e9a0092ece4652de0326df67ea03fde041305af576f34d7ef829dc5b21f731",
         "pack": "details/f2-88f2dd5cbc293a4d58e8946a6ea68d9eb0d21ff3f9aedbda00e3a4ff280c0fd0.json",
         "pack_sha256": "88f2dd5cbc293a4d58e8946a6ea68d9eb0d21ff3f9aedbda00e3a4ff280c0fd0",
-        "status": "available"
+        "status": "stale"
       }
     },
     "338d5f88a86e8d4c": {
@@ -1777,7 +1908,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-23T14:31:51.957+00:00",
       "first_seen_at": "2026-11-23T22:51:38Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$60 per hour",
       "employment_type": "Intern",
@@ -1833,8 +1964,8 @@
       },
       "description_ref": {
         "sha256": "acea89ae591a807b2b2bf0ee17280a95cdff163cd245f08413726284f115c6cc",
-        "pack": "details/ac-b930747c1af41c81177b47dbcb8c42448bbd7620f68121795f2fea8a821e6a67.json",
-        "pack_sha256": "b930747c1af41c81177b47dbcb8c42448bbd7620f68121795f2fea8a821e6a67",
+        "pack": "details/ac-21afbc72d6d3447529d87c193d04bfe8fec6950d61e2efc510f1edb7e7fec3ef.json",
+        "pack_sha256": "21afbc72d6d3447529d87c193d04bfe8fec6950d61e2efc510f1edb7e7fec3ef",
         "status": "available"
       }
     },
@@ -1866,6 +1997,11 @@
           "board": "netic",
           "job_id": "12588fb6-77c3-41fe-b1bf-56f05e00bd8c",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -1890,7 +2026,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-06T18:41:27.009+00:00",
       "first_seen_at": "2026-11-06T20:44:53Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Early Career",
@@ -1906,8 +2042,8 @@
       },
       "description_ref": {
         "sha256": "e5772ed80a6234000d98c6b62fe8eb4b5ab541c1c4477ac2319c49d63721e412",
-        "pack": "details/e5-84848f172d53b455b2e659c2552ce26d0a185bf5e219c8c0e6c3ebe565cb0516.json",
-        "pack_sha256": "84848f172d53b455b2e659c2552ce26d0a185bf5e219c8c0e6c3ebe565cb0516",
+        "pack": "details/e5-86f9b1953ffc739cdd9a03019767fc18be88f94124e884180e0e1365680acf88.json",
+        "pack_sha256": "86f9b1953ffc739cdd9a03019767fc18be88f94124e884180e0e1365680acf88",
         "status": "available"
       }
     },
@@ -1939,12 +2075,17 @@
           "board": "regent",
           "job_id": "1da518a0-9030-48d1-a58c-15d1f88f0eaa",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "0d9767a0c1ceafb5bfdff723e7efe5d264ab7081f2017de5ac4fddcaf1c7bffd",
-        "pack": "details/0d-a3581e5988fdb2ef858a5c644e62b34fd24731f4d8105cd19026e396427adff8.json",
-        "pack_sha256": "a3581e5988fdb2ef858a5c644e62b34fd24731f4d8105cd19026e396427adff8",
+        "pack": "details/0d-4726193953175d565075211ce81d27276eac2c756df1ec25b851ccb89bb6a8c7.json",
+        "pack_sha256": "4726193953175d565075211ce81d27276eac2c756df1ec25b851ccb89bb6a8c7",
         "status": "available"
       }
     },
@@ -2052,6 +2193,11 @@
           "board": "droyd",
           "job_id": "8d46ed05-1b38-4c68-938e-f10b4c7d4694",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -2091,12 +2237,17 @@
           "board": "k-id",
           "job_id": "18619df2-45d8-4732-8815-9a340d498d48",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "261c8def22afb89b89e641f8e853c9411a80281f5edc5b3288797a47af224a43",
-        "pack": "details/26-d1a77da550183753b6582f004719094c2cbbf9d31fdb2d63624104f64d0a1dd1.json",
-        "pack_sha256": "d1a77da550183753b6582f004719094c2cbbf9d31fdb2d63624104f64d0a1dd1",
+        "pack": "details/26-5e9d03a9007b89bd6819aef6fa51b446f31db71c34f6a49d15237c208cb236c6.json",
+        "pack_sha256": "5e9d03a9007b89bd6819aef6fa51b446f31db71c34f6a49d15237c208cb236c6",
         "status": "available"
       }
     },
@@ -2115,7 +2266,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-25T02:16:01.454+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Software Engineering",
@@ -2165,6 +2316,11 @@
           "board": "droyd",
           "job_id": "d5a416f2-3d96-44d4-8b48-dc80dcea7f33",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -2202,12 +2358,17 @@
           "board": "droyd",
           "job_id": "fd533fd8-65a7-41eb-bdf0-e75f02e739e9",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "6e433679f11bcc64dd7225e9530ca22fe39fb097124cc4f82be2ff5037c6689d",
-        "pack": "details/6e-727b6a205ce6dd6332e1813d522827e3f63970d0facfc89b372df45895003c56.json",
-        "pack_sha256": "727b6a205ce6dd6332e1813d522827e3f63970d0facfc89b372df45895003c56",
+        "pack": "details/6e-e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b.json",
+        "pack_sha256": "e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b",
         "status": "available"
       }
     },
@@ -2226,7 +2387,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-24T00:55:33.807+00:00",
       "first_seen_at": "2026-09-24T01:14:58Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$12.5K per month",
       "employment_type": "Intern",
@@ -2282,8 +2443,8 @@
       },
       "description_ref": {
         "sha256": "0d779caec4597248fe9cd59b884f9c7288deeb964ecaa07449bfb86b4181443f",
-        "pack": "details/0d-a3581e5988fdb2ef858a5c644e62b34fd24731f4d8105cd19026e396427adff8.json",
-        "pack_sha256": "a3581e5988fdb2ef858a5c644e62b34fd24731f4d8105cd19026e396427adff8",
+        "pack": "details/0d-4726193953175d565075211ce81d27276eac2c756df1ec25b851ccb89bb6a8c7.json",
+        "pack_sha256": "4726193953175d565075211ce81d27276eac2c756df1ec25b851ccb89bb6a8c7",
         "status": "available"
       }
     },
@@ -2303,7 +2464,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-05T01:00:15.669+00:00",
       "first_seen_at": "2026-11-05T03:39:19Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$165K - $200K",
       "employment_type": "FullTime",
@@ -2378,7 +2539,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-04T18:58:21.127+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -2395,8 +2556,8 @@
       },
       "description_ref": {
         "sha256": "d1ec070031b78371d0b2213529f641248f1b4882557bdb1aee9f54613ba68f81",
-        "pack": "details/d1-85e4bf50b79f700035f5d1d69f04af0a659c86de31cf96481d53c09b14e0683e.json",
-        "pack_sha256": "85e4bf50b79f700035f5d1d69f04af0a659c86de31cf96481d53c09b14e0683e",
+        "pack": "details/d1-67e80972e4a9e218c1d3efa63911ba472d0c2a4c146a40b41b34b68695025fd2.json",
+        "pack_sha256": "67e80972e4a9e218c1d3efa63911ba472d0c2a4c146a40b41b34b68695025fd2",
         "status": "available"
       }
     },
@@ -2415,7 +2576,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-17T14:38:07.664+00:00",
       "first_seen_at": "2026-11-17T17:47:45Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "FullTime",
       "department": "Technology",
@@ -2432,8 +2593,8 @@
       },
       "description_ref": {
         "sha256": "69eebce377819aa1e65684a58dc74e9e165375b6d8c5c8c93f8afbc52f70b117",
-        "pack": "details/69-453675bcbf61246d747583abbb9df54a7cd27944799643521189b0e92d1a818f.json",
-        "pack_sha256": "453675bcbf61246d747583abbb9df54a7cd27944799643521189b0e92d1a818f",
+        "pack": "details/69-df7ed4c65a986a15924421b230007aa9b55ae607f3eef63ef084ebd119bfd87e.json",
+        "pack_sha256": "df7ed4c65a986a15924421b230007aa9b55ae607f3eef63ef084ebd119bfd87e",
         "status": "available"
       }
     },
@@ -2464,12 +2625,17 @@
           "board": "regent",
           "job_id": "068d624a-7ff2-4023-b98c-0de32a84a03a",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "ac955cf14e329f6f1f578327db956bcefbc786c93a8805f68ac157d6b694c551",
-        "pack": "details/ac-b930747c1af41c81177b47dbcb8c42448bbd7620f68121795f2fea8a821e6a67.json",
-        "pack_sha256": "b930747c1af41c81177b47dbcb8c42448bbd7620f68121795f2fea8a821e6a67",
+        "pack": "details/ac-21afbc72d6d3447529d87c193d04bfe8fec6950d61e2efc510f1edb7e7fec3ef.json",
+        "pack_sha256": "21afbc72d6d3447529d87c193d04bfe8fec6950d61e2efc510f1edb7e7fec3ef",
         "status": "available"
       }
     },
@@ -2489,7 +2655,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-09T19:46:42.155+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships & Co-Ops",
@@ -2506,8 +2672,8 @@
       },
       "description_ref": {
         "sha256": "884824248ba2b5993a5c76e9c01020cc437462202fb641643cb4142756289821",
-        "pack": "details/88-da23c351bb3c310795c283c04748955a2b00a3344b7cd5655c0b1804cd0a100c.json",
-        "pack_sha256": "da23c351bb3c310795c283c04748955a2b00a3344b7cd5655c0b1804cd0a100c",
+        "pack": "details/88-4d4e32d8713f72376decc67f98bcf5e1594072ac9d6839a9d73a5527e68af77f.json",
+        "pack_sha256": "4d4e32d8713f72376decc67f98bcf5e1594072ac9d6839a9d73a5527e68af77f",
         "status": "available"
       }
     },
@@ -2562,7 +2728,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-22T19:44:53.854+00:00",
       "first_seen_at": "2026-10-22T22:38:35Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -2599,7 +2765,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-14T23:42:17.989+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Supply Chain",
@@ -2688,6 +2854,11 @@
           "board": "reliable-robotics",
           "job_id": "3df94176-256f-49be-af9a-c9a8d1d1f5e4",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -2712,7 +2883,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-16T13:16:29.476+00:00",
       "first_seen_at": "2026-09-16T14:59:51Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$50 – $90 per hour",
       "employment_type": "FullTime",
@@ -2783,7 +2954,7 @@
             "source": "simplify",
             "source_job_id": "cdf19c98-c74e-4082-9b37-51fcaaae298d",
             "url": "https://jobs.ashbyhq.com/gecko-robotics/c097505b-0a28-4a33-a917-268f463641e8/application?embed=true",
-            "discovered_at": "2026-11-28T16:26:22Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           }
         ]
       },
@@ -2809,7 +2980,7 @@
       "ats": "ashby",
       "posted_at": "2026-07-23T19:33:16.660+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "FullTime",
       "department": "University Departments",
@@ -2826,8 +2997,8 @@
       },
       "description_ref": {
         "sha256": "177734f0b3211ef648c55c8434479b5800a1981c4d12b0cd31ee1ed920abbf85",
-        "pack": "details/17-c1b4376993a3ea12f651f70b96dcd10ccbafbabf147ce5fb0bced0ef90740542.json",
-        "pack_sha256": "c1b4376993a3ea12f651f70b96dcd10ccbafbabf147ce5fb0bced0ef90740542",
+        "pack": "details/17-9d81a0b3de1072e0cd8e910280cf28a816aa7005c30bae042fb4b9d81e6c6dff.json",
+        "pack_sha256": "9d81a0b3de1072e0cd8e910280cf28a816aa7005c30bae042fb4b9d81e6c6dff",
         "status": "available"
       }
     },
@@ -2898,6 +3069,11 @@
           "board": "reliable-robotics",
           "job_id": "0cd44e07-169f-4664-bf31-cded94b93deb",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -2974,6 +3150,11 @@
           "board": "reliable-robotics",
           "job_id": "5f247482-543f-4b65-8b22-7b4f3a31776c",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -3010,12 +3191,17 @@
           "board": "regent",
           "job_id": "ddde6e0f-38ba-4e95-abff-eceb8a79a4d3",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "4bcc412222cf7c26100a3ed29d1d2ffb11d9f7e7ed4f82a6d23b1e49ae6a1312",
-        "pack": "details/4b-3f26733155d9d6135ac0334dc3a7daf566b864fa9d8e7e7692f72463a2b73045.json",
-        "pack_sha256": "3f26733155d9d6135ac0334dc3a7daf566b864fa9d8e7e7692f72463a2b73045",
+        "pack": "details/4b-03e94d95a60add90c053249f9078f663b0cdbbe1b40dc4bc8d7850bea42095a1.json",
+        "pack_sha256": "03e94d95a60add90c053249f9078f663b0cdbbe1b40dc4bc8d7850bea42095a1",
         "status": "available"
       }
     },
@@ -3047,6 +3233,11 @@
           "board": "regent",
           "job_id": "13687437-26bd-4bea-88b7-93a91cfd4ec9",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -3123,12 +3314,17 @@
           "board": "reliable-robotics",
           "job_id": "f4073938-ccdb-46fb-aa65-6715981d27ee",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "6ee48cd7ef63ecec75a696ad9c69688517a4d2a422ea42b20e1774f277d855fc",
-        "pack": "details/6e-727b6a205ce6dd6332e1813d522827e3f63970d0facfc89b372df45895003c56.json",
-        "pack_sha256": "727b6a205ce6dd6332e1813d522827e3f63970d0facfc89b372df45895003c56",
+        "pack": "details/6e-e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b.json",
+        "pack_sha256": "e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b",
         "status": "available"
       }
     },
@@ -3147,7 +3343,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-10T19:08:59.709+00:00",
       "first_seen_at": "2026-11-10T23:24:47Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Early Career",
@@ -3164,8 +3360,8 @@
       },
       "description_ref": {
         "sha256": "84487426f1426070907e51b41e0741d59ec5926be496584a4f6bac9b089a4e0c",
-        "pack": "details/84-d5da4a2408e170b2cf27a97c0dee01fe54b44be2b0c5e85b6ebe28b3842e6db4.json",
-        "pack_sha256": "d5da4a2408e170b2cf27a97c0dee01fe54b44be2b0c5e85b6ebe28b3842e6db4",
+        "pack": "details/84-f45278d98747531f6e1d23a52882560607b46ec7b3c3e79df4c27e7478a61364.json",
+        "pack_sha256": "f45278d98747531f6e1d23a52882560607b46ec7b3c3e79df4c27e7478a61364",
         "status": "available"
       }
     },
@@ -3199,6 +3395,11 @@
           "board": "melotech",
           "job_id": "db940f5c-7343-4cbe-be9f-def888ef301e",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -3223,7 +3424,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-23T21:18:39.017+00:00",
       "first_seen_at": "2026-10-23T22:39:04Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -3236,17 +3437,12 @@
           "board": "skydio",
           "job_id": "d79ccbaa-2901-4303-bd90-675db7802366",
           "eu": "false"
-        },
-        "description_acquisition": {
-          "method": "ashby_api",
-          "completeness": "available",
-          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "84aa112c55312f54a2b0493456ed698825dbe8d95a4062c8641914d8d90190aa",
-        "pack": "details/84-d5da4a2408e170b2cf27a97c0dee01fe54b44be2b0c5e85b6ebe28b3842e6db4.json",
-        "pack_sha256": "d5da4a2408e170b2cf27a97c0dee01fe54b44be2b0c5e85b6ebe28b3842e6db4",
+        "pack": "details/84-f45278d98747531f6e1d23a52882560607b46ec7b3c3e79df4c27e7478a61364.json",
+        "pack_sha256": "f45278d98747531f6e1d23a52882560607b46ec7b3c3e79df4c27e7478a61364",
         "status": "available"
       }
     },
@@ -3265,7 +3461,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-16T23:16:43.287+00:00",
       "first_seen_at": "2026-09-17T04:55:52Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Accounting",
@@ -3278,17 +3474,12 @@
           "board": "base-power",
           "job_id": "1b275bc7-7ea3-49f2-a41a-209431458d36",
           "eu": "false"
-        },
-        "description_acquisition": {
-          "method": "ashby_api",
-          "completeness": "available",
-          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "e7b5568aeb92394e2663096bcb9de746caea53bb29db4c5105026318973bb3af",
-        "pack": "details/e7-2a5e679cbe2acea3e9a3db4c1b88c8ae762e36a52bc763b8a468f25865ffc43d.json",
-        "pack_sha256": "2a5e679cbe2acea3e9a3db4c1b88c8ae762e36a52bc763b8a468f25865ffc43d",
+        "pack": "details/e7-4d2df55229a80584d510f740de4fffa848ce31d77b99da5d0b8cfae6e00e8aed.json",
+        "pack_sha256": "4d2df55229a80584d510f740de4fffa848ce31d77b99da5d0b8cfae6e00e8aed",
         "status": "available"
       }
     },
@@ -3307,7 +3498,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-17T02:56:29.604+00:00",
       "first_seen_at": "2026-09-17T04:55:52Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "FullTime",
       "department": "Hardware",
@@ -3351,7 +3542,7 @@
       "ats": "ashby",
       "posted_at": "2026-05-01T20:26:46.572+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -3380,8 +3571,8 @@
       },
       "description_ref": {
         "sha256": "1868a87fc530ae39d0db2cdc3c52f63705dfe6bc3d7691ad71bdbc34ecb8d73a",
-        "pack": "details/18-fed6270a9275da9e0a905c275ab2ae142cc87eac37de3ae1d77cda44405ec4a3.json",
-        "pack_sha256": "fed6270a9275da9e0a905c275ab2ae142cc87eac37de3ae1d77cda44405ec4a3",
+        "pack": "details/18-c9161a735bf401cf55a6da700871e8fed66c185683d1a28e652c07fc0ae2f7ba.json",
+        "pack_sha256": "c9161a735bf401cf55a6da700871e8fed66c185683d1a28e652c07fc0ae2f7ba",
         "status": "available"
       }
     },
@@ -3400,7 +3591,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-04T19:01:54.953+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -3513,7 +3704,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-30T18:22:49.383+00:00",
       "first_seen_at": "2026-10-30T19:27:51Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Manufacturing (Operations & Engineering)",
@@ -3530,8 +3721,8 @@
       },
       "description_ref": {
         "sha256": "95b860f88da131de1544424129146def2abc9cd55cba95822c18bb8f7c1e2459",
-        "pack": "details/95-58e502b4d99f96cde1b4fc793dfbe807297057dfdd0081619dc515ea476c1cfe.json",
-        "pack_sha256": "58e502b4d99f96cde1b4fc793dfbe807297057dfdd0081619dc515ea476c1cfe",
+        "pack": "details/95-6c98bcf148f0a5b0e8f1339756c3df5ea98a3a066fb9583e3591d52215a3824e.json",
+        "pack_sha256": "6c98bcf148f0a5b0e8f1339756c3df5ea98a3a066fb9583e3591d52215a3824e",
         "status": "available"
       }
     },
@@ -3551,7 +3742,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-02T21:46:58.459+00:00",
       "first_seen_at": "2026-09-03T11:05:21Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Engineering, Product, Design",
@@ -3596,7 +3787,7 @@
             "source": "simplify",
             "source_job_id": "ad9376a4-7196-4ce6-a3b4-e88763b96811",
             "url": "https://jobs.ashbyhq.com/hadrian-automation/2b0423c6-947d-4226-8d23-90743bd5e63e/application?embed=true",
-            "discovered_at": "2026-11-30T13:29:24Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           }
         ]
       },
@@ -3622,7 +3813,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-16T13:16:37.228+00:00",
       "first_seen_at": "2026-09-16T14:59:51Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$40 – $80 per hour",
       "employment_type": "FullTime",
@@ -3692,14 +3883,14 @@
             "source": "simplify",
             "source_job_id": "8360c3f7-a472-4bfa-9c03-ec28915f1cef",
             "url": "https://jobs.ashbyhq.com/gecko-robotics/01138338-ff3c-4982-8ba3-5401386bf082/application?embed=true",
-            "discovered_at": "2026-11-28T16:26:22Z"
+            "discovered_at": "2026-11-30T23:35:57Z"
           }
         ]
       },
       "description_ref": {
         "sha256": "e027610d43e45a22cbaca1ca89dd0b16652c442af45b3d7b569fc8c579a2dd3b",
-        "pack": "details/e0-4d2e56df80ed9203bc2410d028ad3093527764f1284ff9e2c2dc004c3d5c3592.json",
-        "pack_sha256": "4d2e56df80ed9203bc2410d028ad3093527764f1284ff9e2c2dc004c3d5c3592",
+        "pack": "details/e0-8dfe2c80dcdf7cde6237dea1d8918affca6a499c16a4d09bd6428b3a531597c9.json",
+        "pack_sha256": "8dfe2c80dcdf7cde6237dea1d8918affca6a499c16a4d09bd6428b3a531597c9",
         "status": "available"
       }
     },
@@ -3718,7 +3909,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-13T17:31:05.947+00:00",
       "first_seen_at": "2026-11-13T18:06:47Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$8K per month",
       "employment_type": "FullTime",
@@ -3774,8 +3965,8 @@
       },
       "description_ref": {
         "sha256": "ba9f4abefb50ee6299c9e7b1ea9d0e00e158492c4dd3841681b55db4bc0aed00",
-        "pack": "details/ba-b82a06ad877a0b652292aae26da4c2d421dcf89f9e8a53737bd9dd1638a8730d.json",
-        "pack_sha256": "b82a06ad877a0b652292aae26da4c2d421dcf89f9e8a53737bd9dd1638a8730d",
+        "pack": "details/ba-ade91036e78a81aefbfd407927db8d8f5d20b06671b71714793ceb1f3e364fb9.json",
+        "pack_sha256": "ade91036e78a81aefbfd407927db8d8f5d20b06671b71714793ceb1f3e364fb9",
         "status": "available"
       }
     },
@@ -3794,7 +3985,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-20T21:28:22.031+00:00",
       "first_seen_at": "2026-10-22T00:42:07Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -3844,12 +4035,17 @@
           "board": "regent",
           "job_id": "3d52867d-d340-4f45-8b35-9533ee456db8",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "8992bb32bdbbc13c0c956b50bc13a8befc31a386e5f984e0ae13b29adc4ac516",
-        "pack": "details/89-06c99fb1307388d1233637c0ebd6e9277c8876ead848e23d6a2ac8cedd741e15.json",
-        "pack_sha256": "06c99fb1307388d1233637c0ebd6e9277c8876ead848e23d6a2ac8cedd741e15",
+        "pack": "details/89-444f4dc8c38baf125bd075c52c85fd16fcd49fd569a74eedb65db5182856b6b6.json",
+        "pack_sha256": "444f4dc8c38baf125bd075c52c85fd16fcd49fd569a74eedb65db5182856b6b6",
         "status": "available"
       }
     },
@@ -3905,7 +4101,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-24T23:02:28.168+00:00",
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$60 – $70 per hour",
       "employment_type": "FullTime",
@@ -3981,7 +4177,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-26T17:24:39.678+00:00",
       "first_seen_at": "2026-10-26T17:33:30Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "FullTime",
       "department": "Operations",
@@ -3998,8 +4194,8 @@
       },
       "description_ref": {
         "sha256": "e7a9d2b8c509a6e99c4bee4cae016f71110790bddabb4fc369a00c358b405537",
-        "pack": "details/e7-2a5e679cbe2acea3e9a3db4c1b88c8ae762e36a52bc763b8a468f25865ffc43d.json",
-        "pack_sha256": "2a5e679cbe2acea3e9a3db4c1b88c8ae762e36a52bc763b8a468f25865ffc43d",
+        "pack": "details/e7-4d2df55229a80584d510f740de4fffa848ce31d77b99da5d0b8cfae6e00e8aed.json",
+        "pack_sha256": "4d2df55229a80584d510f740de4fffa848ce31d77b99da5d0b8cfae6e00e8aed",
         "status": "available"
       }
     },
@@ -4034,8 +4230,8 @@
       },
       "description_ref": {
         "sha256": "067a914122bce69e27662f7518506f89632f1f8b7d3920f512df8e558d383562",
-        "pack": "details/06-f71db79efca9cd92ad9d4395e80f4256b6b47042dc6d9f0401858504ef0f3ed9.json",
-        "pack_sha256": "f71db79efca9cd92ad9d4395e80f4256b6b47042dc6d9f0401858504ef0f3ed9",
+        "pack": "details/06-93e28bffaa4e9859cf6d2b1ccc7e15597a6da53bac42572da5e9977f3b39781c.json",
+        "pack_sha256": "93e28bffaa4e9859cf6d2b1ccc7e15597a6da53bac42572da5e9977f3b39781c",
         "status": "available"
       }
     },
@@ -4069,6 +4265,11 @@
           "board": "melotech",
           "job_id": "1772b89d-7dff-427f-98b5-a4baf860629a",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -4145,12 +4346,17 @@
           "board": "reliable-robotics",
           "job_id": "0af72d5a-87b7-49a1-b49e-424d28758c9e",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "9ce5d8122215bbd5b6adf383b92428db46078c8826aa3536fb6e41b26de9b928",
-        "pack": "details/9c-d89f88e2fbcf07b1a86f42663eff3b444d02d2c4f019cd2849880e505093376b.json",
-        "pack_sha256": "d89f88e2fbcf07b1a86f42663eff3b444d02d2c4f019cd2849880e505093376b",
+        "pack": "details/9c-1d2d48f5b82eb3867d11d48fc87160cb3758f724633fedf473964c8f00a7eca3.json",
+        "pack_sha256": "1d2d48f5b82eb3867d11d48fc87160cb3758f724633fedf473964c8f00a7eca3",
         "status": "available"
       }
     },
@@ -4169,7 +4375,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-14T16:24:20.021+00:00",
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Software Engineering",
@@ -4186,8 +4392,8 @@
       },
       "description_ref": {
         "sha256": "3391ec3e6413b4e86a43922e72ebc1d081e8531f20817f6e0e5fe6a6fa49c4de",
-        "pack": "details/33-739416f00945d49c71f30f98d909f93fd5e694795bc4a26242887f37045130e1.json",
-        "pack_sha256": "739416f00945d49c71f30f98d909f93fd5e694795bc4a26242887f37045130e1",
+        "pack": "details/33-1a2a1949896ce97c361d775d682be5ab757876c709d3bc26c1d6acb023d80475.json",
+        "pack_sha256": "1a2a1949896ce97c361d775d682be5ab757876c709d3bc26c1d6acb023d80475",
         "status": "available"
       }
     },
@@ -4206,7 +4412,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-14T20:29:12.049+00:00",
       "first_seen_at": "2026-10-14T20:54:59Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Operations",
@@ -4228,6 +4434,43 @@
         "status": "available"
       }
     },
+    "6e9cc83a22921cfd": {
+      "id": "6e9cc83a22921cfd",
+      "company": "Persona AI",
+      "company_slug": "persona-ai",
+      "title": "Intern, Welding Applications",
+      "location": "Houston, TX",
+      "locations": [
+        "Houston, TX"
+      ],
+      "url": "https://jobs.ashbyhq.com/persona.ai/c90ced37-6823-406b-9dc3-f255075d1661",
+      "source": "ashby",
+      "source_job_id": "c90ced37-6823-406b-9dc3-f255075d1661",
+      "ats": "ashby",
+      "posted_at": "2026-11-30T16:27:12.566+00:00",
+      "first_seen_at": "2026-11-30T23:35:57Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
+      "closed_at": null,
+      "employment_type": "Intern",
+      "department": "Persona AI",
+      "workplace_type": "onsite",
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "ats_identity": {
+          "provider": "ashby",
+          "board": "persona.ai",
+          "job_id": "c90ced37-6823-406b-9dc3-f255075d1661",
+          "eu": "false"
+        }
+      },
+      "description_ref": {
+        "sha256": "b3f41d7ee56f122d4771fbcc90f1b3f4da34205812a58b294f481d29fdcd1b3a",
+        "pack": "details/b3-4b5e1d1b7f03f886f3db89eff5af4593ddedb780ae4d06651d8eb2396298582b.json",
+        "pack_sha256": "4b5e1d1b7f03f886f3db89eff5af4593ddedb780ae4d06651d8eb2396298582b",
+        "status": "available"
+      }
+    },
     "6f680d4a26bc505f": {
       "id": "6f680d4a26bc505f",
       "company": "Base Power",
@@ -4243,7 +4486,7 @@
       "ats": "ashby",
       "posted_at": "2026-06-29T23:37:41.679+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Growth (Marketing, Member Experience & Sales)",
@@ -4332,12 +4575,17 @@
           "board": "reliable-robotics",
           "job_id": "1d020651-71bb-4e47-baa6-2286dc780d96",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "6596c681509635e09d169223dd3f3241b6b9e8304d37385ef58b0161ce8c137e",
-        "pack": "details/65-b2349f0f0a27ff906d58db01469ae224aeb624359e3fcf8fa91a09ffa6c163ff.json",
-        "pack_sha256": "b2349f0f0a27ff906d58db01469ae224aeb624359e3fcf8fa91a09ffa6c163ff",
+        "pack": "details/65-d94bfbc1c3ee8b009fb7009df0e6aad141be5628353ad8085a982fff9850e083.json",
+        "pack_sha256": "d94bfbc1c3ee8b009fb7009df0e6aad141be5628353ad8085a982fff9850e083",
         "status": "available"
       }
     },
@@ -4408,6 +4656,11 @@
           "board": "reliable-robotics",
           "job_id": "131987a0-ede9-4291-9cd2-1aaadabd2a54",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -4432,7 +4685,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-20T21:15:04.664+00:00",
       "first_seen_at": "2026-10-20T21:24:59Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -4469,7 +4722,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-09T19:47:25.191+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships & Co-Ops",
@@ -4486,8 +4739,8 @@
       },
       "description_ref": {
         "sha256": "39aa840820748dc094c833e0ec8df0eccf93bb10ec514722e8c540db8afde32d",
-        "pack": "details/39-102f6e297177d6c8bebaa72c26b47cdbbac5ba0e935f285549ed0df91b5f9d0f.json",
-        "pack_sha256": "102f6e297177d6c8bebaa72c26b47cdbbac5ba0e935f285549ed0df91b5f9d0f",
+        "pack": "details/39-b2306af3a71c10d40679279f02da4589f510491ede7a9910c5fb6fd802f468db.json",
+        "pack_sha256": "b2306af3a71c10d40679279f02da4589f510491ede7a9910c5fb6fd802f468db",
         "status": "available"
       }
     },
@@ -4495,7 +4748,7 @@
       "id": "7792238c264bf1dc",
       "company": "Skydio",
       "company_slug": "skydio",
-      "title": "UX Product Design Intern - Winter 2027",
+      "title": "UX Product Design Intern",
       "location": "San Mateo, California, United States",
       "locations": [
         "San Mateo, California, United States"
@@ -4506,7 +4759,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-06T17:49:17.303+00:00",
       "first_seen_at": "2026-11-06T20:44:53Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -4523,8 +4776,8 @@
       },
       "description_ref": {
         "sha256": "6a25c80cf3f3c50b8c011b451d8671887094b4a2d4e3d031aebdf0e9622bbc49",
-        "pack": "details/6a-f6f742986edb3ce311b91406a6920c881a2a98ca5819dcf0bb4c8ef922ce0115.json",
-        "pack_sha256": "f6f742986edb3ce311b91406a6920c881a2a98ca5819dcf0bb4c8ef922ce0115",
+        "pack": "details/6a-4d74555db49ceac2ecded12cad3b9a19efacffa15171157b01509a075909cc8d.json",
+        "pack_sha256": "4d74555db49ceac2ecded12cad3b9a19efacffa15171157b01509a075909cc8d",
         "status": "available"
       }
     },
@@ -4595,12 +4848,17 @@
           "board": "reliable-robotics",
           "job_id": "1085bdf8-f023-4cf6-90ed-93a2f4f6ded8",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "16c0935d6d59c9f032b09fc96fbc3fb5b6af088ce9dd64b680efbab2d78197b8",
-        "pack": "details/16-3d9555fd5133b8b0ff68f12243876241300d277711adc51b8e941dca439a7586.json",
-        "pack_sha256": "3d9555fd5133b8b0ff68f12243876241300d277711adc51b8e941dca439a7586",
+        "pack": "details/16-58f66bfc2cb634f3374527efafc824ec3f6e813fc9021138ed8dee8fb90eb86d.json",
+        "pack_sha256": "58f66bfc2cb634f3374527efafc824ec3f6e813fc9021138ed8dee8fb90eb86d",
         "status": "available"
       }
     },
@@ -4619,7 +4877,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-15T01:44:04.643+00:00",
       "first_seen_at": "2026-09-30T19:54:13Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$12.5K per month",
       "employment_type": "Intern",
@@ -4696,7 +4954,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-02T21:47:29.454+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Engineering, Product, Design",
@@ -4762,8 +5020,8 @@
       },
       "description_ref": {
         "sha256": "0b2f54ecc871c1891f6d40132079cee7076832a7f5fb8ada2bed6d3a446884ef",
-        "pack": "details/0b-bf6c79515949d509dc57b95ef2725c8e14cbdb982e270d896fc2b21cf61866c4.json",
-        "pack_sha256": "bf6c79515949d509dc57b95ef2725c8e14cbdb982e270d896fc2b21cf61866c4",
+        "pack": "details/0b-077ee0d1d5b62a0f5942ce6779edcbf153bf5cd9a82646297d6178dc2764bfac.json",
+        "pack_sha256": "077ee0d1d5b62a0f5942ce6779edcbf153bf5cd9a82646297d6178dc2764bfac",
         "status": "available"
       }
     },
@@ -4906,12 +5164,93 @@
           "board": "dedalus-labs",
           "job_id": "6037de96-d9c7-418f-ad23-56bb327225a6",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "ashby_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "d12f71b3e32cdd7ee9e23a59d58bb5c3c2f1b9faa1335d61a1b01f9357b2172e",
-        "pack": "details/d1-85e4bf50b79f700035f5d1d69f04af0a659c86de31cf96481d53c09b14e0683e.json",
-        "pack_sha256": "85e4bf50b79f700035f5d1d69f04af0a659c86de31cf96481d53c09b14e0683e",
+        "pack": "details/d1-67e80972e4a9e218c1d3efa63911ba472d0c2a4c146a40b41b34b68695025fd2.json",
+        "pack_sha256": "67e80972e4a9e218c1d3efa63911ba472d0c2a4c146a40b41b34b68695025fd2",
+        "status": "available"
+      }
+    },
+    "80014677287678b1": {
+      "id": "80014677287678b1",
+      "company": "Snowflake",
+      "company_slug": "snowflake",
+      "title": "Sales Development Intern (Summer 2027, Denver)",
+      "location": "US-CO-Denver",
+      "locations": [
+        "US-CO-Denver"
+      ],
+      "url": "https://jobs.ashbyhq.com/snowflake/cb223c52-94cb-49b4-bb7d-bbf60200c751",
+      "source": "ashby",
+      "source_job_id": "cb223c52-94cb-49b4-bb7d-bbf60200c751",
+      "ats": "ashby",
+      "posted_at": "2026-11-30T21:54:52.608+00:00",
+      "first_seen_at": "2026-11-30T23:35:57Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
+      "closed_at": null,
+      "compensation": "$21 – $23 per hour",
+      "employment_type": "FullTime",
+      "department": "Sales Development",
+      "workplace_type": "onsite",
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "source_compensation": {
+          "provider": "ashby",
+          "data": {
+            "compensation": {
+              "compensationTierSummary": "$21 – $23 per hour",
+              "scrapeableCompensationSalarySummary": null,
+              "compensationTiers": [
+                {
+                  "id": "e2ee6e73-650c-4193-823a-22da31ee3c2e",
+                  "tierSummary": "$21 – $23 per hour",
+                  "title": null,
+                  "additionalInformation": null,
+                  "components": [
+                    {
+                      "id": "8ac0cf44-9f76-4e2d-ab6d-06d17995187a",
+                      "summary": "$21 – $23 per hour",
+                      "compensationType": "Salary",
+                      "interval": "1 HOUR",
+                      "currencyCode": "USD",
+                      "minValue": 21,
+                      "maxValue": 23
+                    }
+                  ]
+                }
+              ],
+              "summaryComponents": [
+                {
+                  "compensationType": "Salary",
+                  "interval": "1 HOUR",
+                  "currencyCode": "USD",
+                  "minValue": 21,
+                  "maxValue": 23
+                }
+              ]
+            },
+            "shouldDisplayCompensationOnJobPostings": true
+          }
+        },
+        "ats_identity": {
+          "provider": "ashby",
+          "board": "snowflake",
+          "job_id": "cb223c52-94cb-49b4-bb7d-bbf60200c751",
+          "eu": "false"
+        }
+      },
+      "description_ref": {
+        "sha256": "711427fd3c82dda0ab0d385e849d7cad9e7df76f50738c28d0af8b979efa1aa9",
+        "pack": "details/71-6c10782eead6f9c8119877950877a9e1879629c4b204d112470060d676eb4939.json",
+        "pack_sha256": "6c10782eead6f9c8119877950877a9e1879629c4b204d112470060d676eb4939",
         "status": "available"
       }
     },
@@ -4930,7 +5269,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-09T19:47:04.501+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships & Co-Ops",
@@ -4985,7 +5324,7 @@
         "sha256": "76f652eb627cd97957e43b42c0d35427d66471944529daf4a49797828380a177",
         "pack": "details/76-e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4.json",
         "pack_sha256": "e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4",
-        "status": "available"
+        "status": "stale"
       }
     },
     "8466f9dc4421dc5e": {
@@ -5003,7 +5342,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-09T19:47:36.214+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships & Co-Ops",
@@ -5059,7 +5398,7 @@
         "sha256": "fa2787be8405c0f55c12e94ba0d3fbd4c1ddf8051ff50e4eea654076b05f176d",
         "pack": "details/fa-42a0c7ae2273cfb67b68ec4327fcb4e77ae3b31dfbd20c5f3a19ade31b42f53c.json",
         "pack_sha256": "42a0c7ae2273cfb67b68ec4327fcb4e77ae3b31dfbd20c5f3a19ade31b42f53c",
-        "status": "available"
+        "status": "stale"
       }
     },
     "86ec118c7990151f": {
@@ -5134,9 +5473,9 @@
       },
       "description_ref": {
         "sha256": "a2e9f356263975a78599c3e898e121489e5eb3e720fb2eec1a05b1963c4611cf",
-        "pack": "details/a2-6426e27411599cf2d7d78000c663e8252e0a410e5f2044d6aeed9e0748d72dd9.json",
-        "pack_sha256": "6426e27411599cf2d7d78000c663e8252e0a410e5f2044d6aeed9e0748d72dd9",
-        "status": "available"
+        "pack": "details/a2-30b67e718ff027fe4a31a582f61010020270de86c79386dae068d87cb0c50378.json",
+        "pack_sha256": "30b67e718ff027fe4a31a582f61010020270de86c79386dae068d87cb0c50378",
+        "status": "stale"
       }
     },
     "89568029badb0468": {
@@ -5172,7 +5511,7 @@
         "sha256": "2254080fac35056447882c7d66811e17b9492a6538c142e342e097faa5f18879",
         "pack": "details/22-eab78931d9ac6f47bf374f2f772052e7235f3c81a9511eaa48e839e494191f2c.json",
         "pack_sha256": "eab78931d9ac6f47bf374f2f772052e7235f3c81a9511eaa48e839e494191f2c",
-        "status": "available"
+        "status": "stale"
       }
     },
     "8af369ac4a964fd2": {
@@ -5190,7 +5529,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-25T23:06:11.158+00:00",
       "first_seen_at": "2026-10-26T00:36:06Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -5227,7 +5566,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-18T15:46:19.434+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Hardware Engineering",
@@ -5244,8 +5583,8 @@
       },
       "description_ref": {
         "sha256": "662a4a844c27e9c7d7fc89d7b97711705a04eda1f952dae33e9e5ff7dad4dce0",
-        "pack": "details/66-2f06009ad7f0624c964cacf012549becc7ed5cff4f7099af516195037349cfc9.json",
-        "pack_sha256": "2f06009ad7f0624c964cacf012549becc7ed5cff4f7099af516195037349cfc9",
+        "pack": "details/66-28bc394eab9d51ae00e7b40995a6e40b245a6be63b5d0100f9fa63e2a0add1c3.json",
+        "pack_sha256": "28bc394eab9d51ae00e7b40995a6e40b245a6be63b5d0100f9fa63e2a0add1c3",
         "status": "available"
       }
     },
@@ -5264,7 +5603,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-12T17:03:31.827+00:00",
       "first_seen_at": "2026-10-12T23:01:00Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "FullTime",
       "department": "Growth (Marketing, Member Experience & Sales)",
@@ -5281,8 +5620,8 @@
       },
       "description_ref": {
         "sha256": "307a62e330f977e14b4a21340d1f8ebbf38bccbd1437bfee409f3d337811bc47",
-        "pack": "details/30-3de74ede17be542612e9793e6c7b85cc266b28e04a9983cac3fa499e389e9aea.json",
-        "pack_sha256": "3de74ede17be542612e9793e6c7b85cc266b28e04a9983cac3fa499e389e9aea",
+        "pack": "details/30-910a7b0ff5218f5054e7a9dd51920cabb3a715566186d6854f167d5a42d1eca8.json",
+        "pack_sha256": "910a7b0ff5218f5054e7a9dd51920cabb3a715566186d6854f167d5a42d1eca8",
         "status": "available"
       }
     },
@@ -5301,7 +5640,7 @@
       "ats": "ashby",
       "posted_at": "2026-06-28T02:12:52.823+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$300K - $500K",
       "employment_type": "FullTime",
@@ -5376,9 +5715,9 @@
       },
       "description_ref": {
         "sha256": "fc46c0275dbd6a9c9d04366068ef7b5cccf30f057b1ce688d51554134c2989bf",
-        "pack": "details/fc-0a4e9934ce751e3278824651df9f891fed617067abb36764a1e4e1697dc1a60a.json",
-        "pack_sha256": "0a4e9934ce751e3278824651df9f891fed617067abb36764a1e4e1697dc1a60a",
-        "status": "available"
+        "pack": "details/fc-df9c24975283d6ea9034e22c92db144ea4c54566131d824b7f4ee61482d3a47b.json",
+        "pack_sha256": "df9c24975283d6ea9034e22c92db144ea4c54566131d824b7f4ee61482d3a47b",
+        "status": "stale"
       }
     },
     "8f9d0b67f4f71bf6": {
@@ -5396,7 +5735,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-25T19:32:27.143+00:00",
       "first_seen_at": "2026-11-25T21:56:11Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$40 – $45 per hour",
       "employment_type": "FullTime",
@@ -5448,11 +5787,6 @@
           "board": "xona-space",
           "job_id": "d3549244-52e2-4894-87f9-99fc8cbe26ab",
           "eu": "false"
-        },
-        "description_acquisition": {
-          "method": "ashby_api",
-          "completeness": "available",
-          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -5495,7 +5829,7 @@
         "sha256": "ec4cda3c8e026a6d92acc887c34a7d6c594cf612aaedc58fdea4b4e951dd619b",
         "pack": "details/ec-8e08dc9596b94b5c0a429f09929bae77d9fec48eac9517753a0086f2f7410124.json",
         "pack_sha256": "8e08dc9596b94b5c0a429f09929bae77d9fec48eac9517753a0086f2f7410124",
-        "status": "available"
+        "status": "stale"
       }
     },
     "94bc659360cad214": {
@@ -5569,9 +5903,9 @@
       },
       "description_ref": {
         "sha256": "13acc1877c6d31f8eb34061e8b3ecf5ed7bb2c43260ed3ebfdfcde0e18daa485",
-        "pack": "details/13-d232f44a48af6e25828da2c65e42fbbb71c7ceaec466d66c689380699b22d450.json",
-        "pack_sha256": "d232f44a48af6e25828da2c65e42fbbb71c7ceaec466d66c689380699b22d450",
-        "status": "available"
+        "pack": "details/13-391725f4f6c25eb779935e7e6a14d19b2bbc6b375fd8e976968d98607467bf26.json",
+        "pack_sha256": "391725f4f6c25eb779935e7e6a14d19b2bbc6b375fd8e976968d98607467bf26",
+        "status": "stale"
       }
     },
     "94c8a17150a838ff": {
@@ -5664,7 +5998,7 @@
         "sha256": "70b59e01aaabb60d2fd6f9f2fcb01dd0227eadb8782cf61a49c6085af139d4a2",
         "pack": "details/70-cd7bf78dc30c5446a32412277fff0c6c0f368fbd44a225d3136097591c13e526.json",
         "pack_sha256": "cd7bf78dc30c5446a32412277fff0c6c0f368fbd44a225d3136097591c13e526",
-        "status": "available"
+        "status": "stale"
       }
     },
     "95b90463a7d6b475": {
@@ -5718,7 +6052,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-14T16:00:11.257+00:00",
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Software Engineering",
@@ -5735,8 +6069,8 @@
       },
       "description_ref": {
         "sha256": "c015f672d6a21db5c7a28f48c90cca5345e3e298f6edafffb7f27f35ea2527be",
-        "pack": "details/c0-a56c341f321abbc74245bc35636228a0db8f44f68c20d042a11191005d1fd20b.json",
-        "pack_sha256": "a56c341f321abbc74245bc35636228a0db8f44f68c20d042a11191005d1fd20b",
+        "pack": "details/c0-9958f872b28457194c590e979400c0f57d0f707bbd1f4e1f81506403f97255f6.json",
+        "pack_sha256": "9958f872b28457194c590e979400c0f57d0f707bbd1f4e1f81506403f97255f6",
         "status": "available"
       }
     },
@@ -5808,8 +6142,8 @@
       },
       "description_ref": {
         "sha256": "3c61107acbc27adb4c5b42b8fd6946edffe175de4443dca3d9f4e63ff8fbaa24",
-        "pack": "details/3c-c81d16b91d62491d3cb9b5bdf5b10cf14941fc3aad30bcbbed993f720f88f51f.json",
-        "pack_sha256": "c81d16b91d62491d3cb9b5bdf5b10cf14941fc3aad30bcbbed993f720f88f51f",
+        "pack": "details/3c-5962a118214c0519b8e4666662829c91ab19e92d4ba6ce3ef7de2488e345531b.json",
+        "pack_sha256": "5962a118214c0519b8e4666662829c91ab19e92d4ba6ce3ef7de2488e345531b",
         "status": "stale"
       }
     },
@@ -5828,7 +6162,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-18T16:27:48.837+00:00",
       "first_seen_at": "2026-10-14T20:54:59Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "FullTime",
       "department": "University Departments",
@@ -5845,8 +6179,8 @@
       },
       "description_ref": {
         "sha256": "3063230888dc8179757998cf50b49c39333a10e70eb2c48be9e745c8ace5aa2b",
-        "pack": "details/30-3de74ede17be542612e9793e6c7b85cc266b28e04a9983cac3fa499e389e9aea.json",
-        "pack_sha256": "3de74ede17be542612e9793e6c7b85cc266b28e04a9983cac3fa499e389e9aea",
+        "pack": "details/30-910a7b0ff5218f5054e7a9dd51920cabb3a715566186d6854f167d5a42d1eca8.json",
+        "pack_sha256": "910a7b0ff5218f5054e7a9dd51920cabb3a715566186d6854f167d5a42d1eca8",
         "status": "available"
       }
     },
@@ -5976,6 +6310,82 @@
         "sha256": "5c0fa4ad3eb107ee0fea0caa3a542403d5c6cee3eea489e13fc5aaba8abc5bee",
         "pack": "details/5c-2a4a6d575f3d9fb1cc76f412dff19ed8f9a54f228eec44fa139e3b10ac532892.json",
         "pack_sha256": "2a4a6d575f3d9fb1cc76f412dff19ed8f9a54f228eec44fa139e3b10ac532892",
+        "status": "stale"
+      }
+    },
+    "9ed2c790ab596be2": {
+      "id": "9ed2c790ab596be2",
+      "company": "Snowflake",
+      "company_slug": "snowflake",
+      "title": "Sales Development Representative Intern (Summer 2027, Atlanta)",
+      "location": "US-GA-Atlanta",
+      "locations": [
+        "US-GA-Atlanta"
+      ],
+      "url": "https://jobs.ashbyhq.com/snowflake/5aabf6e6-22e2-43c3-89f7-b3202e2d655b",
+      "source": "ashby",
+      "source_job_id": "5aabf6e6-22e2-43c3-89f7-b3202e2d655b",
+      "ats": "ashby",
+      "posted_at": "2026-11-30T21:57:13.623+00:00",
+      "first_seen_at": "2026-11-30T23:35:57Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
+      "closed_at": null,
+      "compensation": "$21 – $23 per hour",
+      "employment_type": "FullTime",
+      "department": "Sales Development",
+      "workplace_type": "onsite",
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "source_compensation": {
+          "provider": "ashby",
+          "data": {
+            "compensation": {
+              "compensationTierSummary": "$21 – $23 per hour",
+              "scrapeableCompensationSalarySummary": null,
+              "compensationTiers": [
+                {
+                  "id": "d9cf689b-abcf-4a1c-a158-db402a72b819",
+                  "tierSummary": "$21 – $23 per hour",
+                  "title": null,
+                  "additionalInformation": null,
+                  "components": [
+                    {
+                      "id": "b0665a4c-7517-4f0b-b5c3-bed762cb8872",
+                      "summary": "$21 – $23 per hour",
+                      "compensationType": "Salary",
+                      "interval": "1 HOUR",
+                      "currencyCode": "USD",
+                      "minValue": 21,
+                      "maxValue": 23
+                    }
+                  ]
+                }
+              ],
+              "summaryComponents": [
+                {
+                  "compensationType": "Salary",
+                  "interval": "1 HOUR",
+                  "currencyCode": "USD",
+                  "minValue": 21,
+                  "maxValue": 23
+                }
+              ]
+            },
+            "shouldDisplayCompensationOnJobPostings": true
+          }
+        },
+        "ats_identity": {
+          "provider": "ashby",
+          "board": "snowflake",
+          "job_id": "5aabf6e6-22e2-43c3-89f7-b3202e2d655b",
+          "eu": "false"
+        }
+      },
+      "description_ref": {
+        "sha256": "711427fd3c82dda0ab0d385e849d7cad9e7df76f50738c28d0af8b979efa1aa9",
+        "pack": "details/71-6c10782eead6f9c8119877950877a9e1879629c4b204d112470060d676eb4939.json",
+        "pack_sha256": "6c10782eead6f9c8119877950877a9e1879629c4b204d112470060d676eb4939",
         "status": "available"
       }
     },
@@ -5994,7 +6404,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-29T15:44:33.560+00:00",
       "first_seen_at": "2026-10-29T16:25:31Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Markets",
@@ -6011,8 +6421,8 @@
       },
       "description_ref": {
         "sha256": "b2f8f02d095d7d4a2b80bd13b811b807a3393231ccfd5e86f148a2531b437cc5",
-        "pack": "details/b2-66aca55728a12b8bd3240097b07b5f1db6ac7abd9b41e3fd0279cb70ac0f1d2d.json",
-        "pack_sha256": "66aca55728a12b8bd3240097b07b5f1db6ac7abd9b41e3fd0279cb70ac0f1d2d",
+        "pack": "details/b2-4c8c50b4c359236579c5d2d5b3208ed5f5de992cfbbfb3985ccb60381cd95ba0.json",
+        "pack_sha256": "4c8c50b4c359236579c5d2d5b3208ed5f5de992cfbbfb3985ccb60381cd95ba0",
         "status": "available"
       }
     },
@@ -6032,7 +6442,7 @@
       "ats": "ashby",
       "posted_at": "2026-07-28T22:02:03.674+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$15K per month",
       "employment_type": "FullTime",
@@ -6108,7 +6518,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-03T21:07:05.402+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$176K - $230K",
       "employment_type": "FullTime",
@@ -6200,9 +6610,9 @@
       },
       "description_ref": {
         "sha256": "0db0d99de6596bc8ca3ce20e5c070db69e66025fbc50463374799a833b07fb92",
-        "pack": "details/0d-a3581e5988fdb2ef858a5c644e62b34fd24731f4d8105cd19026e396427adff8.json",
-        "pack_sha256": "a3581e5988fdb2ef858a5c644e62b34fd24731f4d8105cd19026e396427adff8",
-        "status": "available"
+        "pack": "details/0d-4726193953175d565075211ce81d27276eac2c756df1ec25b851ccb89bb6a8c7.json",
+        "pack_sha256": "4726193953175d565075211ce81d27276eac2c756df1ec25b851ccb89bb6a8c7",
+        "status": "stale"
       }
     },
     "a3496fa8b4455f98": {
@@ -6314,7 +6724,7 @@
         "sha256": "59c6dc9b3f09f24cc8e6f96396c6c82369a4dd3023fdb3fb0a224e7b9238b7e9",
         "pack": "details/59-aa68640fca6cfcab8a3989a7f2eda89d57a55e9e253f139dd3c06f8b933de136.json",
         "pack_sha256": "aa68640fca6cfcab8a3989a7f2eda89d57a55e9e253f139dd3c06f8b933de136",
-        "status": "available"
+        "status": "stale"
       }
     },
     "a782da09afb4a515": {
@@ -6332,7 +6742,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-25T23:09:06.779+00:00",
       "first_seen_at": "2026-10-26T00:36:06Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -6388,7 +6798,7 @@
         "sha256": "b03ae5078fb6275fc71773f3f718507b5fffc94e613589ef8b3fc0f494f2ddc2",
         "pack": "details/b0-d47cbf645d3e2fb72f096b7f32124324196e73e057d6fcfb05ce38a26fbcd634.json",
         "pack_sha256": "d47cbf645d3e2fb72f096b7f32124324196e73e057d6fcfb05ce38a26fbcd634",
-        "status": "available"
+        "status": "stale"
       }
     },
     "a84d616c68513d65": {
@@ -6422,9 +6832,9 @@
       },
       "description_ref": {
         "sha256": "0bbd25fb9905a955a73a7a72c81cc755fb1066173f0d07fea688c3ddef9bd7a9",
-        "pack": "details/0b-bf6c79515949d509dc57b95ef2725c8e14cbdb982e270d896fc2b21cf61866c4.json",
-        "pack_sha256": "bf6c79515949d509dc57b95ef2725c8e14cbdb982e270d896fc2b21cf61866c4",
-        "status": "available"
+        "pack": "details/0b-077ee0d1d5b62a0f5942ce6779edcbf153bf5cd9a82646297d6178dc2764bfac.json",
+        "pack_sha256": "077ee0d1d5b62a0f5942ce6779edcbf153bf5cd9a82646297d6178dc2764bfac",
+        "status": "stale"
       }
     },
     "aaeb7c3a063dbb8c": {
@@ -6442,7 +6852,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-29T04:20:59.099+00:00",
       "first_seen_at": "2026-09-29T06:48:01Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "FullTime",
       "department": "University Recruiting",
@@ -6470,8 +6880,8 @@
       },
       "description_ref": {
         "sha256": "12e5d473f9a1cc3efafb428f5b67476487c3dd8341a13b869fe3197f50573e61",
-        "pack": "details/12-5a6f62daceffcc78d48485f0891c89ae3406473da349206a002a4b22df450d24.json",
-        "pack_sha256": "5a6f62daceffcc78d48485f0891c89ae3406473da349206a002a4b22df450d24",
+        "pack": "details/12-a134218db847d9e50a5fa8d4e059bab9c90de0697795d7b5f73f3349bb0df693.json",
+        "pack_sha256": "a134218db847d9e50a5fa8d4e059bab9c90de0697795d7b5f73f3349bb0df693",
         "status": "available"
       }
     },
@@ -6508,7 +6918,7 @@
         "sha256": "1947df189a8f29eb6e4e00c35c9c1a54bc7cf747d84c6ca4b2c7220390f5c917",
         "pack": "details/19-4eccfbb633e5728a27c3797a0020be35c5086cd0f17100b9d1ecbd5c39c443a6.json",
         "pack_sha256": "4eccfbb633e5728a27c3797a0020be35c5086cd0f17100b9d1ecbd5c39c443a6",
-        "status": "available"
+        "status": "stale"
       }
     },
     "acd0f120813ef01f": {
@@ -6526,7 +6936,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-14T17:12:07.430+00:00",
       "first_seen_at": "2026-10-14T17:30:01Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -6579,9 +6989,9 @@
       },
       "description_ref": {
         "sha256": "c8c8c0b49c5b789c5883b322a1aed971dabc5eab2e416e44aa629358014b3a2e",
-        "pack": "details/c8-de400442f4040a55d95a22f0b199881d98d9fe30ef5dbce8b2c19be9e01ed7d5.json",
-        "pack_sha256": "de400442f4040a55d95a22f0b199881d98d9fe30ef5dbce8b2c19be9e01ed7d5",
-        "status": "available"
+        "pack": "details/c8-cedb55d91f479ba3dd61f62608b7c41aad6b6a93dc0968d8a90f60adc35d4424.json",
+        "pack_sha256": "cedb55d91f479ba3dd61f62608b7c41aad6b6a93dc0968d8a90f60adc35d4424",
+        "status": "stale"
       }
     },
     "ae9fd1ccd1d366c3": {
@@ -6599,7 +7009,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-15T14:17:05.293+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Growth (Marketing, Member Experience & Sales)",
@@ -6616,8 +7026,8 @@
       },
       "description_ref": {
         "sha256": "b720007042b9b664d217e2e427b09ba48f42b9d865e803cb8d6719bac3431c41",
-        "pack": "details/b7-33ade494cc66cf8ec479bbd898fc0c2b7f817b6ca18dca654be1a45f609f7e0b.json",
-        "pack_sha256": "33ade494cc66cf8ec479bbd898fc0c2b7f817b6ca18dca654be1a45f609f7e0b",
+        "pack": "details/b7-807e0abf335b7a95c97767e067a7d21bfe9b57007ca86980fd7d320d0350b7d5.json",
+        "pack_sha256": "807e0abf335b7a95c97767e067a7d21bfe9b57007ca86980fd7d320d0350b7d5",
         "status": "available"
       }
     },
@@ -6652,8 +7062,8 @@
       },
       "description_ref": {
         "sha256": "12b927276844b63589150bbe05b651b029ce8571f128a8e4d828bc8bce3c5161",
-        "pack": "details/12-5a6f62daceffcc78d48485f0891c89ae3406473da349206a002a4b22df450d24.json",
-        "pack_sha256": "5a6f62daceffcc78d48485f0891c89ae3406473da349206a002a4b22df450d24",
+        "pack": "details/12-a134218db847d9e50a5fa8d4e059bab9c90de0697795d7b5f73f3349bb0df693.json",
+        "pack_sha256": "a134218db847d9e50a5fa8d4e059bab9c90de0697795d7b5f73f3349bb0df693",
         "status": "stale"
       }
     },
@@ -6691,7 +7101,7 @@
         "sha256": "fbd4f4fdaf8b582240b2e310e9a78244ddce77d5cf441f35888578d56451986a",
         "pack": "details/fb-c5a23a9584181c5460eb3f426631b4756731a0bb4082e406668f6420b686c0d4.json",
         "pack_sha256": "c5a23a9584181c5460eb3f426631b4756731a0bb4082e406668f6420b686c0d4",
-        "status": "available"
+        "status": "stale"
       }
     },
     "af5c9e7f6a5a4c2e": {
@@ -6709,7 +7119,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-24T00:40:15.975+00:00",
       "first_seen_at": "2026-09-24T01:14:58Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$12.5K per month",
       "employment_type": "Intern",
@@ -6765,8 +7175,8 @@
       },
       "description_ref": {
         "sha256": "b3f796876ca3bf76484d525a48ed5bc2e65661f8fb3b8263c23ac589beae56ec",
-        "pack": "details/b3-6260078dc1063401d89b468a56068aa672cba8466036bb4445aa656f5793c286.json",
-        "pack_sha256": "6260078dc1063401d89b468a56068aa672cba8466036bb4445aa656f5793c286",
+        "pack": "details/b3-4b5e1d1b7f03f886f3db89eff5af4593ddedb780ae4d06651d8eb2396298582b.json",
+        "pack_sha256": "4b5e1d1b7f03f886f3db89eff5af4593ddedb780ae4d06651d8eb2396298582b",
         "status": "available"
       }
     },
@@ -6804,7 +7214,7 @@
         "sha256": "b4bd052655b47e93c95e8a3019a3c3a2c2274276480e118845bb985fc18f5625",
         "pack": "details/b4-4761cc736b49347c303ea492c1eb963e794bcff78b3c15ecba533b8f584ef911.json",
         "pack_sha256": "4761cc736b49347c303ea492c1eb963e794bcff78b3c15ecba533b8f584ef911",
-        "status": "available"
+        "status": "stale"
       }
     },
     "b4a7948d94aff1ba": {
@@ -6822,7 +7232,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-09T20:42:45.876+00:00",
       "first_seen_at": "2026-11-10T02:45:19Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Persona AI",
@@ -6859,7 +7269,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-15T01:23:20.722+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Business Operations & Finance",
@@ -6876,8 +7286,8 @@
       },
       "description_ref": {
         "sha256": "35ec029c7bd5ae4821ccbc147130921b37cdd2c61619de0988ca76e37d576a3d",
-        "pack": "details/35-c62cd0614ece32489c7906839254a8addfa942f1d00e5900f257d0e26da9019a.json",
-        "pack_sha256": "c62cd0614ece32489c7906839254a8addfa942f1d00e5900f257d0e26da9019a",
+        "pack": "details/35-631475955b5dc100ea09ebcf9198dcc646c180ace0b7ed409f873e91ba1ed829.json",
+        "pack_sha256": "631475955b5dc100ea09ebcf9198dcc646c180ace0b7ed409f873e91ba1ed829",
         "status": "available"
       }
     },
@@ -6952,9 +7362,9 @@
       },
       "description_ref": {
         "sha256": "898eacabdc0c52b2f6fc1d0161eaefe86fbdbc032e6a5c9e0ca388cd8d2f776c",
-        "pack": "details/89-06c99fb1307388d1233637c0ebd6e9277c8876ead848e23d6a2ac8cedd741e15.json",
-        "pack_sha256": "06c99fb1307388d1233637c0ebd6e9277c8876ead848e23d6a2ac8cedd741e15",
-        "status": "available"
+        "pack": "details/89-444f4dc8c38baf125bd075c52c85fd16fcd49fd569a74eedb65db5182856b6b6.json",
+        "pack_sha256": "444f4dc8c38baf125bd075c52c85fd16fcd49fd569a74eedb65db5182856b6b6",
+        "status": "stale"
       }
     },
     "b70b90ff05cdd11b": {
@@ -6972,7 +7382,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-30T22:31:02.552+00:00",
       "first_seen_at": "2026-09-30T23:35:05Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Hardware Engineering",
@@ -6989,8 +7399,8 @@
       },
       "description_ref": {
         "sha256": "d2799de24457fabc9f371f5c36fcb9d3b4f8f87048b3d7e44b3ed9ca5c3cde92",
-        "pack": "details/d2-57b8c9a4ef0c4b3e9d0b9ae872489bd75086cd341b74a54f147f048a264867bb.json",
-        "pack_sha256": "57b8c9a4ef0c4b3e9d0b9ae872489bd75086cd341b74a54f147f048a264867bb",
+        "pack": "details/d2-0fb358a9bb60c5f8444e3922e7b5fd51a4774f4a632b142c60e0aa0cf9e7e10b.json",
+        "pack_sha256": "0fb358a9bb60c5f8444e3922e7b5fd51a4774f4a632b142c60e0aa0cf9e7e10b",
         "status": "available"
       }
     },
@@ -7009,7 +7419,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-20T20:58:33.699+00:00",
       "first_seen_at": "2026-10-20T21:24:59Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -7026,8 +7436,8 @@
       },
       "description_ref": {
         "sha256": "cd32f07f8a1e9f447ede526a09ef6a8f6047144e5f7941bfeccb92a681136d33",
-        "pack": "details/cd-b979d24966f029615a14536907fefca9081f1a32704bce8cf7b837c5e9af90e5.json",
-        "pack_sha256": "b979d24966f029615a14536907fefca9081f1a32704bce8cf7b837c5e9af90e5",
+        "pack": "details/cd-b8ebb3b242303c60fd1da2f47e6148a49fd6b66fc1766d8332b721c130f4d95d.json",
+        "pack_sha256": "b8ebb3b242303c60fd1da2f47e6148a49fd6b66fc1766d8332b721c130f4d95d",
         "status": "available"
       }
     },
@@ -7104,7 +7514,7 @@
         "sha256": "1dd75b311014974e07dc251c1f45a39f9b33fd2a7f97268bc996be038b5b8609",
         "pack": "details/1d-c981121d67716d0daf264e6d172b09acfa6340436424524f8943ea968c340947.json",
         "pack_sha256": "c981121d67716d0daf264e6d172b09acfa6340436424524f8943ea968c340947",
-        "status": "available"
+        "status": "stale"
       }
     },
     "bc744625f441fb04": {
@@ -7122,7 +7532,7 @@
       "ats": "ashby",
       "posted_at": "2026-05-18T22:06:49.747+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Manufacturing (Operations & Engineering)",
@@ -7178,7 +7588,7 @@
         "sha256": "1eb202f7d8be9a848dd4bfa55a20224765683e58db0b416ed5cf776d2219331a",
         "pack": "details/1e-5e1cbf47d5559ff84c4fe6c3efff47b6f8690e1cdaf2d2140cb372c0ce1d5f46.json",
         "pack_sha256": "5e1cbf47d5559ff84c4fe6c3efff47b6f8690e1cdaf2d2140cb372c0ce1d5f46",
-        "status": "available"
+        "status": "stale"
       }
     },
     "c39aa4abe7b294e0": {
@@ -7197,7 +7607,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-02T21:47:12.152+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Engineering, Product, Design",
@@ -7246,7 +7656,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-10T18:03:40.976+00:00",
       "first_seen_at": "2026-11-10T18:07:44Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -7283,7 +7693,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-13T22:59:38.659+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Supply Chain",
@@ -7337,9 +7747,9 @@
       },
       "description_ref": {
         "sha256": "93788a0cb5e5b16304d80ad930b359d4299294b2809242d753541490419300f0",
-        "pack": "details/93-ab948a243b6239ee5967241166564606dd3cb2a2b1e27e266cbc887a70ea0e63.json",
-        "pack_sha256": "ab948a243b6239ee5967241166564606dd3cb2a2b1e27e266cbc887a70ea0e63",
-        "status": "available"
+        "pack": "details/93-5761bc044b265510d9db6d825d04a0707390e368f0b50a9f2a7dfb0e244018f8.json",
+        "pack_sha256": "5761bc044b265510d9db6d825d04a0707390e368f0b50a9f2a7dfb0e244018f8",
+        "status": "stale"
       }
     },
     "c874535fb093940c": {
@@ -7413,8 +7823,8 @@
       },
       "description_ref": {
         "sha256": "e50b774295a733b42d77059839c32c372c4d75f3649eed5465fca84f667d1ae1",
-        "pack": "details/e5-84848f172d53b455b2e659c2552ce26d0a185bf5e219c8c0e6c3ebe565cb0516.json",
-        "pack_sha256": "84848f172d53b455b2e659c2552ce26d0a185bf5e219c8c0e6c3ebe565cb0516",
+        "pack": "details/e5-86f9b1953ffc739cdd9a03019767fc18be88f94124e884180e0e1365680acf88.json",
+        "pack_sha256": "86f9b1953ffc739cdd9a03019767fc18be88f94124e884180e0e1365680acf88",
         "status": "stale"
       }
     },
@@ -7434,7 +7844,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-26T14:56:33.681+00:00",
       "first_seen_at": "2026-09-26T16:38:01Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships & Co-Ops",
@@ -7489,7 +7899,7 @@
         "sha256": "5d911de3f3f7d676d254ce60bcc8c11a875a42b263a744b83534f62832084d2a",
         "pack": "details/5d-6280d09e1f612ce11e0b604b6d5a0a36522ec628f45981db26f0db001d42442a.json",
         "pack_sha256": "6280d09e1f612ce11e0b604b6d5a0a36522ec628f45981db26f0db001d42442a",
-        "status": "available"
+        "status": "stale"
       }
     },
     "cf40177bbc3cd6c8": {
@@ -7507,7 +7917,7 @@
       "ats": "ashby",
       "posted_at": "2026-04-09T01:01:29.953+00:00",
       "first_seen_at": "2026-09-24T01:14:58Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$12.5K per month",
       "employment_type": "Intern",
@@ -7563,8 +7973,8 @@
       },
       "description_ref": {
         "sha256": "2c935ddb9b7806c3a99f421fbde5e340a61968db67972eafc7124a497bb34c27",
-        "pack": "details/2c-cee721cb0ed267dc55556ef33aadcbc89010109bdb4b2acbc59827bd3a101b7e.json",
-        "pack_sha256": "cee721cb0ed267dc55556ef33aadcbc89010109bdb4b2acbc59827bd3a101b7e",
+        "pack": "details/2c-d738c298d346472c238aed131f8f0c3bdd2e03341ca587ce5fc803c72fbe4b48.json",
+        "pack_sha256": "d738c298d346472c238aed131f8f0c3bdd2e03341ca587ce5fc803c72fbe4b48",
         "status": "available"
       }
     },
@@ -7584,7 +7994,7 @@
       "ats": "ashby",
       "posted_at": "2026-11-06T18:42:11.019+00:00",
       "first_seen_at": "2026-11-06T20:44:53Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Early Career",
@@ -7621,7 +8031,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-15T14:21:54.588+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Deployments (Operations & Engineering)",
@@ -7638,8 +8048,8 @@
       },
       "description_ref": {
         "sha256": "915e3822b96f068b61e689cd686b926ace9aa226cb022f7f66f3f13e8ebb00e6",
-        "pack": "details/91-caf7f8cbcc309d3ca7c861c6dc75348a67fb0e83ff69d2855dc09771d794f31e.json",
-        "pack_sha256": "caf7f8cbcc309d3ca7c861c6dc75348a67fb0e83ff69d2855dc09771d794f31e",
+        "pack": "details/91-ba1101ee2e2281223bcb4e4cecb039d5d560fa965e632c73fcb8cba17eb256c5.json",
+        "pack_sha256": "ba1101ee2e2281223bcb4e4cecb039d5d560fa965e632c73fcb8cba17eb256c5",
         "status": "available"
       }
     },
@@ -7661,7 +8071,7 @@
       "ats": "ashby",
       "posted_at": "2026-05-13T17:16:14.014+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -7690,8 +8100,8 @@
       },
       "description_ref": {
         "sha256": "8ac4eabbcbde8dbee56822fb6f54d60ddbb8e005d7d78ab97e4bd0f409ab354f",
-        "pack": "details/8a-f0fd668dfbe520fcf4e78bbe00778ead59cf252afaf6a432a24ff1ef9dc05aae.json",
-        "pack_sha256": "f0fd668dfbe520fcf4e78bbe00778ead59cf252afaf6a432a24ff1ef9dc05aae",
+        "pack": "details/8a-d8ec32d48f5c30b530a2240dbad6d0b670f6b75b87dd8fa4c2c9b6623984f461.json",
+        "pack_sha256": "d8ec32d48f5c30b530a2240dbad6d0b670f6b75b87dd8fa4c2c9b6623984f461",
         "status": "available"
       }
     },
@@ -7730,7 +8140,7 @@
         "sha256": "e2dd465ba5bc025af313b0e033d8d526721187c5afa040f72c4acb8aa52cfba3",
         "pack": "details/e2-af9bc66b8fbd605a3c584c9b20ab6be499ad25b8d895b2e3e9f932b733124b27.json",
         "pack_sha256": "af9bc66b8fbd605a3c584c9b20ab6be499ad25b8d895b2e3e9f932b733124b27",
-        "status": "available"
+        "status": "stale"
       }
     },
     "da31b85702df27cd": {
@@ -7820,9 +8230,9 @@
       },
       "description_ref": {
         "sha256": "a7fe2b4f90b1bba9a9051ce00fff1c351fa2a2337cc6d1b4b46ca2ede850d975",
-        "pack": "details/a7-697e037394f6e6c33e1ac6154c0ebda1e301bff95b5e7c0096f662db76206bee.json",
-        "pack_sha256": "697e037394f6e6c33e1ac6154c0ebda1e301bff95b5e7c0096f662db76206bee",
-        "status": "available"
+        "pack": "details/a7-5b666e25b888fe4932807f55fa756058eb3478477ab8c1c6c4feacec2384b02b.json",
+        "pack_sha256": "5b666e25b888fe4932807f55fa756058eb3478477ab8c1c6c4feacec2384b02b",
+        "status": "stale"
       }
     },
     "da84d508c85a0114": {
@@ -7895,7 +8305,7 @@
         "sha256": "36beb96e8a3cc5f26a6af9ff889a7f36d8cb8eca3733000193ad076e3f945e6e",
         "pack": "details/36-90be01c01fa0b5b5b6abc1495e0ec853484bb11717b1f3c0219b53581cea6caf.json",
         "pack_sha256": "90be01c01fa0b5b5b6abc1495e0ec853484bb11717b1f3c0219b53581cea6caf",
-        "status": "available"
+        "status": "stale"
       }
     },
     "dbdb408812626f61": {
@@ -7913,7 +8323,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-16T23:18:10.643+00:00",
       "first_seen_at": "2026-09-17T04:55:52Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Supply Chain",
@@ -7926,17 +8336,12 @@
           "board": "base-power",
           "job_id": "61f6d0de-3a8e-4c53-90bc-eb5a9f890de9",
           "eu": "false"
-        },
-        "description_acquisition": {
-          "method": "ashby_api",
-          "completeness": "available",
-          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "4b0f0227c424225ff72b205fabb524dd0d7cdb9154de6cd0d3d875de40927136",
-        "pack": "details/4b-3f26733155d9d6135ac0334dc3a7daf566b864fa9d8e7e7692f72463a2b73045.json",
-        "pack_sha256": "3f26733155d9d6135ac0334dc3a7daf566b864fa9d8e7e7692f72463a2b73045",
+        "pack": "details/4b-03e94d95a60add90c053249f9078f663b0cdbbe1b40dc4bc8d7850bea42095a1.json",
+        "pack_sha256": "03e94d95a60add90c053249f9078f663b0cdbbe1b40dc4bc8d7850bea42095a1",
         "status": "available"
       }
     },
@@ -7955,7 +8360,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-25T22:50:06.408+00:00",
       "first_seen_at": "2026-09-25T23:35:46Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$59 per hour",
       "employment_type": "Intern",
@@ -8048,9 +8453,9 @@
       },
       "description_ref": {
         "sha256": "889b4c5740afe7fdf7c4181e4c8f7ce6a1380e95a15d63661fe526b047fa534f",
-        "pack": "details/88-da23c351bb3c310795c283c04748955a2b00a3344b7cd5655c0b1804cd0a100c.json",
-        "pack_sha256": "da23c351bb3c310795c283c04748955a2b00a3344b7cd5655c0b1804cd0a100c",
-        "status": "available"
+        "pack": "details/88-4d4e32d8713f72376decc67f98bcf5e1594072ac9d6839a9d73a5527e68af77f.json",
+        "pack_sha256": "4d4e32d8713f72376decc67f98bcf5e1594072ac9d6839a9d73a5527e68af77f",
+        "status": "stale"
       }
     },
     "de618f3a28034fb5": {
@@ -8084,9 +8489,9 @@
       },
       "description_ref": {
         "sha256": "6233f4a46c23cb8aa80837d281dd9c87ca2dd3a8c93b84d5ae7aa6a08475c6ae",
-        "pack": "details/62-e1ee05ad1fd46bdf5cfe3e0d1eaf9c7968490fc91f4c60b7556cffc982581373.json",
-        "pack_sha256": "e1ee05ad1fd46bdf5cfe3e0d1eaf9c7968490fc91f4c60b7556cffc982581373",
-        "status": "available"
+        "pack": "details/62-650d53bc5d2bc498044a0900a4655a7a8f607c708ba595378f34e975391873dc.json",
+        "pack_sha256": "650d53bc5d2bc498044a0900a4655a7a8f607c708ba595378f34e975391873dc",
+        "status": "stale"
       }
     },
     "e0300f5d239def12": {
@@ -8104,7 +8509,7 @@
       "ats": "ashby",
       "posted_at": "2026-08-14T19:12:39.557+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "FullTime",
       "department": "Early Career",
@@ -8121,8 +8526,8 @@
       },
       "description_ref": {
         "sha256": "35699e05a254c2796008664247246daa444ea0a85b4042914bb396249de9bf28",
-        "pack": "details/35-c62cd0614ece32489c7906839254a8addfa942f1d00e5900f257d0e26da9019a.json",
-        "pack_sha256": "c62cd0614ece32489c7906839254a8addfa942f1d00e5900f257d0e26da9019a",
+        "pack": "details/35-631475955b5dc100ea09ebcf9198dcc646c180ace0b7ed409f873e91ba1ed829.json",
+        "pack_sha256": "631475955b5dc100ea09ebcf9198dcc646c180ace0b7ed409f873e91ba1ed829",
         "status": "available"
       }
     },
@@ -8141,7 +8546,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-16T00:06:44.264+00:00",
       "first_seen_at": "2026-10-16T01:23:16Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$30 – $45 per hour",
       "employment_type": "FullTime",
@@ -8193,11 +8598,6 @@
           "board": "xona-space",
           "job_id": "4bf79312-d4c4-4ae2-bdfc-85c9e63937ad",
           "eu": "false"
-        },
-        "description_acquisition": {
-          "method": "ashby_api",
-          "completeness": "available",
-          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -8280,7 +8680,7 @@
         "sha256": "f4cbdfcaa4b95eb0c018dbec408201128f7b51851f5c87d66f8baa7d15415f03",
         "pack": "details/f4-36b0ff01553d65f60ce97f36e5adfc177f24460ccf4c6fe1f5620ceaaba0d861.json",
         "pack_sha256": "36b0ff01553d65f60ce97f36e5adfc177f24460ccf4c6fe1f5620ceaaba0d861",
-        "status": "available"
+        "status": "stale"
       }
     },
     "e21d2ac09ff8317a": {
@@ -8315,8 +8715,8 @@
       },
       "description_ref": {
         "sha256": "08372f3faa5140e032205aee7772324828b916cb963f8649ddcc0198de8c4550",
-        "pack": "details/08-976344a1682afc1959266c30a3605f5018adc70414a8cf2b11a777f207ecae39.json",
-        "pack_sha256": "976344a1682afc1959266c30a3605f5018adc70414a8cf2b11a777f207ecae39",
+        "pack": "details/08-4825c8445ce833a549e435cbee88aba515d68233a0ef4402b97ebea6f26c2e33.json",
+        "pack_sha256": "4825c8445ce833a549e435cbee88aba515d68233a0ef4402b97ebea6f26c2e33",
         "status": "stale"
       }
     },
@@ -8335,7 +8735,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-30T23:08:03.380+00:00",
       "first_seen_at": "2026-09-30T23:35:05Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "compensation": "$57 per hour",
       "employment_type": "Intern",
@@ -8391,8 +8791,8 @@
       },
       "description_ref": {
         "sha256": "16781ae3ed6f2a2888427e1ec79557920e2251ae2dee1315b635a9ac841be00c",
-        "pack": "details/16-3d9555fd5133b8b0ff68f12243876241300d277711adc51b8e941dca439a7586.json",
-        "pack_sha256": "3d9555fd5133b8b0ff68f12243876241300d277711adc51b8e941dca439a7586",
+        "pack": "details/16-58f66bfc2cb634f3374527efafc824ec3f6e813fc9021138ed8dee8fb90eb86d.json",
+        "pack_sha256": "58f66bfc2cb634f3374527efafc824ec3f6e813fc9021138ed8dee8fb90eb86d",
         "status": "available"
       }
     },
@@ -8411,7 +8811,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-09T19:46:26.327+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships & Co-Ops",
@@ -8428,8 +8828,8 @@
       },
       "description_ref": {
         "sha256": "9ce3ab60d9f2d1d298496455ac2149c02536ff4ebd9781bc3c087522cfc66e49",
-        "pack": "details/9c-d89f88e2fbcf07b1a86f42663eff3b444d02d2c4f019cd2849880e505093376b.json",
-        "pack_sha256": "d89f88e2fbcf07b1a86f42663eff3b444d02d2c4f019cd2849880e505093376b",
+        "pack": "details/9c-1d2d48f5b82eb3867d11d48fc87160cb3758f724633fedf473964c8f00a7eca3.json",
+        "pack_sha256": "1d2d48f5b82eb3867d11d48fc87160cb3758f724633fedf473964c8f00a7eca3",
         "status": "available"
       }
     },
@@ -8504,9 +8904,9 @@
       },
       "description_ref": {
         "sha256": "3c14a8b2019eb7d4b5ef07977b998459fd3c2db1b2fca0a481bd9fb488b69362",
-        "pack": "details/3c-c81d16b91d62491d3cb9b5bdf5b10cf14941fc3aad30bcbbed993f720f88f51f.json",
-        "pack_sha256": "c81d16b91d62491d3cb9b5bdf5b10cf14941fc3aad30bcbbed993f720f88f51f",
-        "status": "available"
+        "pack": "details/3c-5962a118214c0519b8e4666662829c91ab19e92d4ba6ce3ef7de2488e345531b.json",
+        "pack_sha256": "5962a118214c0519b8e4666662829c91ab19e92d4ba6ce3ef7de2488e345531b",
+        "status": "stale"
       }
     },
     "e71d7ddc83d9d6ec": {
@@ -8524,7 +8924,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-20T21:24:57.116+00:00",
       "first_seen_at": "2026-11-03T01:49:10Z",
-      "last_seen_at": "2026-11-28T21:24:08Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "R&D",
@@ -8541,8 +8941,8 @@
       },
       "description_ref": {
         "sha256": "a25b272dc6d7323ff83f9a8684d562409bdab90dafacb5341fa7efcfbc9d31f5",
-        "pack": "details/a2-6426e27411599cf2d7d78000c663e8252e0a410e5f2044d6aeed9e0748d72dd9.json",
-        "pack_sha256": "6426e27411599cf2d7d78000c663e8252e0a410e5f2044d6aeed9e0748d72dd9",
+        "pack": "details/a2-30b67e718ff027fe4a31a582f61010020270de86c79386dae068d87cb0c50378.json",
+        "pack_sha256": "30b67e718ff027fe4a31a582f61010020270de86c79386dae068d87cb0c50378",
         "status": "available"
       }
     },
@@ -8562,7 +8962,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-09T19:47:14.673+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships & Co-Ops",
@@ -8599,7 +8999,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-09T19:45:56.345+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships & Co-Ops",
@@ -8694,7 +9094,7 @@
         "sha256": "5c48af46af06df2d2b19c78f9539053318f1c6b2d0937541252a42b73c9dbece",
         "pack": "details/5c-2a4a6d575f3d9fb1cc76f412dff19ed8f9a54f228eec44fa139e3b10ac532892.json",
         "pack_sha256": "2a4a6d575f3d9fb1cc76f412dff19ed8f9a54f228eec44fa139e3b10ac532892",
-        "status": "available"
+        "status": "stale"
       }
     },
     "ec42ae91e62dd5c3": {
@@ -8712,7 +9112,7 @@
       "ats": "ashby",
       "posted_at": "2026-05-18T21:31:14.996+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Manufacturing (Operations & Engineering)",
@@ -8729,8 +9129,8 @@
       },
       "description_ref": {
         "sha256": "fd95dc5dd68e439045a30f0bb87e453a75ae5d87cafae463835f22a89b1fb993",
-        "pack": "details/fd-50db29600b9ff7b0a3992120abc44f786c87c149a58dfb24f4f443bc0d4139cd.json",
-        "pack_sha256": "50db29600b9ff7b0a3992120abc44f786c87c149a58dfb24f4f443bc0d4139cd",
+        "pack": "details/fd-68600aa38325a0afd6e6a9a433243936d12cfdeb1a597eea5e265f7b658cab4d.json",
+        "pack_sha256": "68600aa38325a0afd6e6a9a433243936d12cfdeb1a597eea5e265f7b658cab4d",
         "status": "available"
       }
     },
@@ -8807,7 +9207,7 @@
         "sha256": "4efd2b97e7def3c5a86db19fef91892964e3382d6760ffddce102aa964161e17",
         "pack": "details/4e-31c911701c093443f72f02c8fc0d0c4f9bc7478c8e84653f5a050064fd849510.json",
         "pack_sha256": "31c911701c093443f72f02c8fc0d0c4f9bc7478c8e84653f5a050064fd849510",
-        "status": "available"
+        "status": "stale"
       }
     },
     "f05374edf8e6bfaa": {
@@ -8844,7 +9244,7 @@
         "sha256": "dad57342dc52ff59ffba4be8f6a527d938c113b50d4002da336a00ff0be06272",
         "pack": "details/da-bb81316a980d190372b8a507a8517df94b02c1900a8f1a8a1c217cf9a1cfbb5e.json",
         "pack_sha256": "bb81316a980d190372b8a507a8517df94b02c1900a8f1a8a1c217cf9a1cfbb5e",
-        "status": "available"
+        "status": "stale"
       }
     },
     "f35d346784e5bb9e": {
@@ -8862,7 +9262,7 @@
       "ats": "ashby",
       "posted_at": "2026-10-29T21:59:24.262+00:00",
       "first_seen_at": "2026-10-30T01:16:42Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Growth (Marketing, Member Experience & Sales)",
@@ -8899,7 +9299,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-29T06:23:45.439+00:00",
       "first_seen_at": "2026-09-22T16:40:23Z",
-      "last_seen_at": "2026-11-30T13:29:24Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "FullTime",
       "department": "Engineering",
@@ -8915,8 +9315,8 @@
       },
       "description_ref": {
         "sha256": "71a8c29a119ecd7cff02cf50f3b498e4fa517713bac976c9ba6205adf0687482",
-        "pack": "details/71-2723be95f4844e36f78add4660797af7d5fadd5a9b7e9151a87fa16f809b1d34.json",
-        "pack_sha256": "2723be95f4844e36f78add4660797af7d5fadd5a9b7e9151a87fa16f809b1d34",
+        "pack": "details/71-6c10782eead6f9c8119877950877a9e1879629c4b204d112470060d676eb4939.json",
+        "pack_sha256": "6c10782eead6f9c8119877950877a9e1879629c4b204d112470060d676eb4939",
         "status": "available"
       }
     },
@@ -8973,7 +9373,7 @@
       "ats": "ashby",
       "posted_at": "2026-09-14T18:51:56.274+00:00",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Growth (Marketing, Member Experience & Sales)",
@@ -9027,9 +9427,9 @@
       },
       "description_ref": {
         "sha256": "889b4c5740afe7fdf7c4181e4c8f7ce6a1380e95a15d63661fe526b047fa534f",
-        "pack": "details/88-da23c351bb3c310795c283c04748955a2b00a3344b7cd5655c0b1804cd0a100c.json",
-        "pack_sha256": "da23c351bb3c310795c283c04748955a2b00a3344b7cd5655c0b1804cd0a100c",
-        "status": "available"
+        "pack": "details/88-4d4e32d8713f72376decc67f98bcf5e1594072ac9d6839a9d73a5527e68af77f.json",
+        "pack_sha256": "4d4e32d8713f72376decc67f98bcf5e1594072ac9d6839a9d73a5527e68af77f",
+        "status": "stale"
       }
     },
     "feb85a40d72d51ff": {
@@ -9047,7 +9447,7 @@
       "ats": "ashby",
       "posted_at": "2026-08-25T21:41:54.472+00:00",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-28T16:26:22Z",
+      "last_seen_at": "2026-11-30T23:35:57Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Hardware Engineering",

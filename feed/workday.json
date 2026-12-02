@@ -1,7 +1,7 @@
 {
   "shard_id": "workday",
-  "updated_at": "2026-12-02T10:59:05Z",
-  "count": 1198,
+  "updated_at": "2026-12-02T18:16:40Z",
+  "count": 1200,
   "postings": {
     "0004d9a7c5a80ffe": {
       "id": "0004d9a7c5a80ffe",
@@ -31,8 +31,8 @@
       },
       "description_ref": {
         "sha256": "76fc36d5d2320112f66ccff425f42ac42faed98eb6b68101026018952db4f0e5",
-        "pack": "details/76-e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4.json",
-        "pack_sha256": "e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4",
+        "pack": "details/76-40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8.json",
+        "pack_sha256": "40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8",
         "status": "stale"
       }
     },
@@ -318,7 +318,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-28T16:26:22Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -570,10 +570,29 @@
       },
       "description_ref": {
         "sha256": "6e48f639681d0d3be69eae8fe0fa72ba2f41617eb1089f085cea7185106c5aa6",
-        "pack": "details/6e-e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b.json",
-        "pack_sha256": "e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b",
+        "pack": "details/6e-b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f.json",
+        "pack_sha256": "b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f",
         "status": "stale"
       }
+    },
+    "024d4f884e292a61": {
+      "id": "024d4f884e292a61",
+      "company": "Micron Technology",
+      "company_slug": "micron",
+      "title": "Intern - Sales Operations AI",
+      "location": "Boise, ID - Main Site",
+      "locations": [
+        "Boise, ID - Main Site"
+      ],
+      "url": "https://micron.wd1.myworkdayjobs.com/External/job/Boise-ID---Main-Site/Intern---Sales-Operations-AI_JR118889",
+      "source": "workday",
+      "source_job_id": "Intern---Sales-Operations-AI_JR118889",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-02T18:16:40Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
+      "closed_at": null,
+      "description_status": "unavailable"
     },
     "029fe0da7368edf2": {
       "id": "029fe0da7368edf2",
@@ -812,8 +831,8 @@
       },
       "description_ref": {
         "sha256": "5fb4be2c6302075dcf721decfa178a677512b54ed205f4b7bdb2da67bd13a9ec",
-        "pack": "details/5f-db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1.json",
-        "pack_sha256": "db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1",
+        "pack": "details/5f-331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370.json",
+        "pack_sha256": "331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370",
         "status": "stale"
       }
     },
@@ -832,7 +851,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -927,8 +946,8 @@
       },
       "description_ref": {
         "sha256": "fd8f09c5bf6df94c669529edf2a0112a87cdf5885c07f447859ad7f5d15f034d",
-        "pack": "details/fd-449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847.json",
-        "pack_sha256": "449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847",
+        "pack": "details/fd-3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5.json",
+        "pack_sha256": "3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5",
         "status": "stale"
       }
     },
@@ -1053,8 +1072,8 @@
       },
       "description_ref": {
         "sha256": "0a9ed64a9011fce6c32ff128556bd0554e5f0bc347bb26e4761b47e335523845",
-        "pack": "details/0a-383bd4cbf7863d0b91e97a901b7f6983a90d98018066ff222bcee7b0235155c5.json",
-        "pack_sha256": "383bd4cbf7863d0b91e97a901b7f6983a90d98018066ff222bcee7b0235155c5",
+        "pack": "details/0a-e9612916672c9d7584cf12560da92cce7feadd70a73ed6ef97f4abedb23e1873.json",
+        "pack_sha256": "e9612916672c9d7584cf12560da92cce7feadd70a73ed6ef97f4abedb23e1873",
         "status": "stale"
       }
     },
@@ -1073,7 +1092,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-30T13:29:24Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1102,7 +1121,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-23T15:46:26Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -1178,7 +1197,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-28T01:36:50Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -1302,7 +1321,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -2072,8 +2091,8 @@
       },
       "description_ref": {
         "sha256": "abd9f71c2cd3507357249defd29ec38370eeb029d286cc03bfd533aa0033bf9f",
-        "pack": "details/ab-0cb432d71355d30c274c2a8a83ac0a37be26922e672d719e1b023c1ae8e577df.json",
-        "pack_sha256": "0cb432d71355d30c274c2a8a83ac0a37be26922e672d719e1b023c1ae8e577df",
+        "pack": "details/ab-0509cad22542b833d20fc646c927a7c0c46f04d8973a9dae4e22c29b9aad7879.json",
+        "pack_sha256": "0509cad22542b833d20fc646c927a7c0c46f04d8973a9dae4e22c29b9aad7879",
         "status": "stale"
       }
     },
@@ -2228,8 +2247,8 @@
       },
       "description_ref": {
         "sha256": "6e225606f7522ef158c872111543136b7bc7b42c7fa79ba25ffeeec4a1670d3e",
-        "pack": "details/6e-e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b.json",
-        "pack_sha256": "e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b",
+        "pack": "details/6e-b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f.json",
+        "pack_sha256": "b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f",
         "status": "stale"
       }
     },
@@ -2343,8 +2362,8 @@
       },
       "description_ref": {
         "sha256": "fd59624b048945865686d805c6f946ee95e1f84124f24f18bf8e873dc9c93b7a",
-        "pack": "details/fd-449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847.json",
-        "pack_sha256": "449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847",
+        "pack": "details/fd-3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5.json",
+        "pack_sha256": "3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5",
         "status": "stale"
       }
     },
@@ -2474,7 +2493,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-24T18:45:07Z",
-      "last_seen_at": "2026-11-28T04:37:30Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -2515,7 +2534,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -2762,7 +2781,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -2990,8 +3009,8 @@
       },
       "description_ref": {
         "sha256": "baa880f90f3b61ca56b5a4323a5c36f831139e91bfa992626f68a27ff8934e00",
-        "pack": "details/ba-ade91036e78a81aefbfd407927db8d8f5d20b06671b71714793ceb1f3e364fb9.json",
-        "pack_sha256": "ade91036e78a81aefbfd407927db8d8f5d20b06671b71714793ceb1f3e364fb9",
+        "pack": "details/ba-e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f.json",
+        "pack_sha256": "e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f",
         "status": "stale"
       }
     },
@@ -3048,8 +3067,8 @@
       },
       "description_ref": {
         "sha256": "17dee73e99de912606ab84c094d0726326003d95d7c79ab6a787345ac2925e78",
-        "pack": "details/17-c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52.json",
-        "pack_sha256": "c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52",
+        "pack": "details/17-bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962.json",
+        "pack_sha256": "bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962",
         "status": "stale"
       }
     },
@@ -3349,8 +3368,8 @@
       },
       "description_ref": {
         "sha256": "28e1f74e4529bb0c20e9d2ed2da8cd03925d5145dd8e3f62688a152dae478e88",
-        "pack": "details/28-2c066b9818d81ecc98daeb138ee7206b401465c8243b7a338ddd10d1fb2965d7.json",
-        "pack_sha256": "2c066b9818d81ecc98daeb138ee7206b401465c8243b7a338ddd10d1fb2965d7",
+        "pack": "details/28-07ba34202266bb64165ac23de16482ec17bdcf3f02d299f66de37a1e4667cc73.json",
+        "pack_sha256": "07ba34202266bb64165ac23de16482ec17bdcf3f02d299f66de37a1e4667cc73",
         "status": "stale"
       }
     },
@@ -4041,8 +4060,8 @@
       },
       "description_ref": {
         "sha256": "330380e19f06aefbcf882b6376cb940d8c84fbc003c970a5ed2784c0caf73507",
-        "pack": "details/33-8e2d2ba41f70be3d8c628600fd1f15fa04202754c90c1a432b452f25a461cb9e.json",
-        "pack_sha256": "8e2d2ba41f70be3d8c628600fd1f15fa04202754c90c1a432b452f25a461cb9e",
+        "pack": "details/33-a03db6f0a820a276a0437e7a7bd7a458ae4752cd5a263e8af093f853da476a0f.json",
+        "pack_sha256": "a03db6f0a820a276a0437e7a7bd7a458ae4752cd5a263e8af093f853da476a0f",
         "status": "stale"
       }
     },
@@ -4082,8 +4101,8 @@
       },
       "description_ref": {
         "sha256": "417c0ecc56dc8827bc32d417138559f1a84dd483ea56990f2e64eb3063730c63",
-        "pack": "details/41-2f424cca9ac3d87f8f79a445d280e0f4c7307ae37e33ac66000accb41626ca2a.json",
-        "pack_sha256": "2f424cca9ac3d87f8f79a445d280e0f4c7307ae37e33ac66000accb41626ca2a",
+        "pack": "details/41-c2b954a50e65d374113cbe7355b3ec471e7e1042c21e1c627653a7d77d9a7660.json",
+        "pack_sha256": "c2b954a50e65d374113cbe7355b3ec471e7e1042c21e1c627653a7d77d9a7660",
         "status": "stale"
       }
     },
@@ -4176,7 +4195,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -4836,8 +4855,8 @@
       },
       "description_ref": {
         "sha256": "17f52baaa1c090698f8ddb1872426473da649a9600b172b2ff1b6431365e87d2",
-        "pack": "details/17-c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52.json",
-        "pack_sha256": "c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52",
+        "pack": "details/17-bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962.json",
+        "pack_sha256": "bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962",
         "status": "available"
       }
     },
@@ -5064,7 +5083,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -5123,9 +5142,10 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-30T23:35:57Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "merged_from": [
         "9f46d43d1a1813bd"
       ],
@@ -5146,7 +5166,18 @@
             "url": "https://nrel.wd5.myworkdayjobs.com/NLR/job/Golden-CO/Spring-Semester-Undergraduate-Intern---Vehicle-Infrastructure-Analysis_R14639",
             "discovered_at": "2026-12-02T10:59:05Z"
           }
-        ]
+        ],
+        "description_acquisition": {
+          "method": "workday_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
+        }
+      },
+      "description_ref": {
+        "sha256": "12beae74cd7633c688f5cbeadd4c01dcb6ef26f93db203a2dfb231e44064afbc",
+        "pack": "details/12-90d022e731d6db5c363b4f38ac1110e7ca161100b42dac2f8607860f9f32dea4.json",
+        "pack_sha256": "90d022e731d6db5c363b4f38ac1110e7ca161100b42dac2f8607860f9f32dea4",
+        "status": "available"
       }
     },
     "1f1e97fe3154ed9f": {
@@ -5177,8 +5208,8 @@
       },
       "description_ref": {
         "sha256": "ce46050352833350d0e5ce98870aeed1c371e55e269e0054b1dd7203d468a2ce",
-        "pack": "details/ce-5fd7b9f7f49e5fe4262e617f2c30af3efd243d5689ba7ff663c254cb196c8f9f.json",
-        "pack_sha256": "5fd7b9f7f49e5fe4262e617f2c30af3efd243d5689ba7ff663c254cb196c8f9f",
+        "pack": "details/ce-fc3ab794e24972746edd05a39f1027e0fced265160aa8a67c01decad3f02f29a.json",
+        "pack_sha256": "fc3ab794e24972746edd05a39f1027e0fced265160aa8a67c01decad3f02f29a",
         "status": "stale"
       }
     },
@@ -5218,8 +5249,8 @@
       },
       "description_ref": {
         "sha256": "5a16c2f3eba5ec1e636537b58bd2355e140a748a07c143b86bc1e3d746c888a9",
-        "pack": "details/5a-5e0d1c8400a225987f63a4ebada6a3def54d8afb6cbf85ba6c739ab0a7ffca82.json",
-        "pack_sha256": "5e0d1c8400a225987f63a4ebada6a3def54d8afb6cbf85ba6c739ab0a7ffca82",
+        "pack": "details/5a-17ed8b22cb3666b240a8542623ad6f35aaeccd14d3f63fd011e21548d1dccfcb.json",
+        "pack_sha256": "17ed8b22cb3666b240a8542623ad6f35aaeccd14d3f63fd011e21548d1dccfcb",
         "status": "stale"
       }
     },
@@ -5490,8 +5521,8 @@
       },
       "description_ref": {
         "sha256": "28cf3d4f2d9dc16354783142d2e694887dfd029d5b4872a35fca836d625925a6",
-        "pack": "details/28-2c066b9818d81ecc98daeb138ee7206b401465c8243b7a338ddd10d1fb2965d7.json",
-        "pack_sha256": "2c066b9818d81ecc98daeb138ee7206b401465c8243b7a338ddd10d1fb2965d7",
+        "pack": "details/28-07ba34202266bb64165ac23de16482ec17bdcf3f02d299f66de37a1e4667cc73.json",
+        "pack_sha256": "07ba34202266bb64165ac23de16482ec17bdcf3f02d299f66de37a1e4667cc73",
         "status": "stale"
       }
     },
@@ -5983,8 +6014,8 @@
       },
       "description_ref": {
         "sha256": "ee7240ee3ec4780112eabc9b92649719d8a21e833d504019642612ba1604f9b7",
-        "pack": "details/ee-5ad847f95eeaac55a99dd89f947c5acdb6fffdc1a1a87802a02f4d3eac8ef092.json",
-        "pack_sha256": "5ad847f95eeaac55a99dd89f947c5acdb6fffdc1a1a87802a02f4d3eac8ef092",
+        "pack": "details/ee-c4a5a38a5b8379628d3625df4531b6a860126fe4150ffe027530c369ae1b8041.json",
+        "pack_sha256": "c4a5a38a5b8379628d3625df4531b6a860126fe4150ffe027530c369ae1b8041",
         "status": "stale"
       }
     },
@@ -6393,7 +6424,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-05T20:48:36Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -6840,8 +6871,8 @@
       },
       "description_ref": {
         "sha256": "d779567e853a95203f2f57729260263971da7f1ec63b1f3466ae07690ba16d84",
-        "pack": "details/d7-abe856fd6e85689c185919fc604375e5a8731019c2c3d2f017a6c510d8926b6f.json",
-        "pack_sha256": "abe856fd6e85689c185919fc604375e5a8731019c2c3d2f017a6c510d8926b6f",
+        "pack": "details/d7-14ae0f920668f4abcf2e7c4c2a21e07811c426f483c81fd3e3ee45ac6f6414e8.json",
+        "pack_sha256": "14ae0f920668f4abcf2e7c4c2a21e07811c426f483c81fd3e3ee45ac6f6414e8",
         "status": "stale"
       }
     },
@@ -7079,7 +7110,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-14T16:53:57Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -7271,8 +7302,8 @@
       },
       "description_ref": {
         "sha256": "17e68db81a0849117f4301d2bb0f6fa8038b7a6ccda0c33d3422141d8f774c11",
-        "pack": "details/17-c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52.json",
-        "pack_sha256": "c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52",
+        "pack": "details/17-bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962.json",
+        "pack_sha256": "bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962",
         "status": "stale"
       }
     },
@@ -7305,8 +7336,8 @@
       },
       "description_ref": {
         "sha256": "6b0a1dcc06d152c574f2bbab5aefb7fe43fa01b2bd6a727f9a367b1f70ebcdf7",
-        "pack": "details/6b-0d634c018e2e52a20e8df0dce594cf212253f16f1327dcef9ab47959950c28ce.json",
-        "pack_sha256": "0d634c018e2e52a20e8df0dce594cf212253f16f1327dcef9ab47959950c28ce",
+        "pack": "details/6b-8145da50a83b5829f2292be7f132d6a54b13c92d58c52ad48d07d0a31d88728f.json",
+        "pack_sha256": "8145da50a83b5829f2292be7f132d6a54b13c92d58c52ad48d07d0a31d88728f",
         "status": "stale"
       }
     },
@@ -7478,8 +7509,8 @@
       },
       "description_ref": {
         "sha256": "12597eb41c2dd87f291fa3472aab8b852f48e0a2d9425336fbc8f35d58d3ab4a",
-        "pack": "details/12-5772d9daf650052a1fc948f6f2c435c669a4a756fa44e2c6b92155f9fce8969e.json",
-        "pack_sha256": "5772d9daf650052a1fc948f6f2c435c669a4a756fa44e2c6b92155f9fce8969e",
+        "pack": "details/12-90d022e731d6db5c363b4f38ac1110e7ca161100b42dac2f8607860f9f32dea4.json",
+        "pack_sha256": "90d022e731d6db5c363b4f38ac1110e7ca161100b42dac2f8607860f9f32dea4",
         "status": "stale"
       }
     },
@@ -7858,8 +7889,8 @@
       },
       "description_ref": {
         "sha256": "4150f8321a0d97c33c7453bd48a45033996c65b8029f77ec4fe307a0f80c5cef",
-        "pack": "details/41-2f424cca9ac3d87f8f79a445d280e0f4c7307ae37e33ac66000accb41626ca2a.json",
-        "pack_sha256": "2f424cca9ac3d87f8f79a445d280e0f4c7307ae37e33ac66000accb41626ca2a",
+        "pack": "details/41-c2b954a50e65d374113cbe7355b3ec471e7e1042c21e1c627653a7d77d9a7660.json",
+        "pack_sha256": "c2b954a50e65d374113cbe7355b3ec471e7e1042c21e1c627653a7d77d9a7660",
         "status": "stale"
       }
     },
@@ -8057,7 +8088,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-01T21:24:06Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -8409,7 +8440,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -8733,7 +8764,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -8798,8 +8829,8 @@
       },
       "description_ref": {
         "sha256": "6e6295380e18ff516e9ae7344cd764059e016b156ba7120c0cfced73211831b6",
-        "pack": "details/6e-e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b.json",
-        "pack_sha256": "e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b",
+        "pack": "details/6e-b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f.json",
+        "pack_sha256": "b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f",
         "status": "stale"
       }
     },
@@ -8934,8 +8965,8 @@
       },
       "description_ref": {
         "sha256": "c143ee819d45bb94ba598959b107f18d60a4d35b6fc0f1df92ad7fe1c7fcfb64",
-        "pack": "details/c1-58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273.json",
-        "pack_sha256": "58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273",
+        "pack": "details/c1-f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01.json",
+        "pack_sha256": "f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01",
         "status": "stale"
       }
     },
@@ -9430,7 +9461,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-30T02:42:54Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -9463,8 +9494,8 @@
       },
       "description_ref": {
         "sha256": "17baf505e6a32ab8adffa2be34fbcca863740218711bfb3d2957f8fec6ffec30",
-        "pack": "details/17-c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52.json",
-        "pack_sha256": "c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52",
+        "pack": "details/17-bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962.json",
+        "pack_sha256": "bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962",
         "status": "available"
       }
     },
@@ -9937,8 +9968,8 @@
       },
       "description_ref": {
         "sha256": "419542c83b399f3094b2144817c063b20cc8f5354327ad26b08d44452494ae8e",
-        "pack": "details/41-2f424cca9ac3d87f8f79a445d280e0f4c7307ae37e33ac66000accb41626ca2a.json",
-        "pack_sha256": "2f424cca9ac3d87f8f79a445d280e0f4c7307ae37e33ac66000accb41626ca2a",
+        "pack": "details/41-c2b954a50e65d374113cbe7355b3ec471e7e1042c21e1c627653a7d77d9a7660.json",
+        "pack_sha256": "c2b954a50e65d374113cbe7355b3ec471e7e1042c21e1c627653a7d77d9a7660",
         "status": "stale"
       }
     },
@@ -9990,7 +10021,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-15T12:40:18Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -10089,8 +10120,8 @@
       },
       "description_ref": {
         "sha256": "ee5377b393889635cc0711a4b130f07a12359d7f3037c5a38a57abffa425a349",
-        "pack": "details/ee-5ad847f95eeaac55a99dd89f947c5acdb6fffdc1a1a87802a02f4d3eac8ef092.json",
-        "pack_sha256": "5ad847f95eeaac55a99dd89f947c5acdb6fffdc1a1a87802a02f4d3eac8ef092",
+        "pack": "details/ee-c4a5a38a5b8379628d3625df4531b6a860126fe4150ffe027530c369ae1b8041.json",
+        "pack_sha256": "c4a5a38a5b8379628d3625df4531b6a860126fe4150ffe027530c369ae1b8041",
         "status": "stale"
       }
     },
@@ -10177,7 +10208,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-30T23:35:05Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -10248,8 +10279,8 @@
       },
       "description_ref": {
         "sha256": "0ae54bffc594807e53e66bf9c6fac338a7f119888ef86856736c06853adb39f1",
-        "pack": "details/0a-383bd4cbf7863d0b91e97a901b7f6983a90d98018066ff222bcee7b0235155c5.json",
-        "pack_sha256": "383bd4cbf7863d0b91e97a901b7f6983a90d98018066ff222bcee7b0235155c5",
+        "pack": "details/0a-e9612916672c9d7584cf12560da92cce7feadd70a73ed6ef97f4abedb23e1873.json",
+        "pack_sha256": "e9612916672c9d7584cf12560da92cce7feadd70a73ed6ef97f4abedb23e1873",
         "status": "stale"
       }
     },
@@ -10318,7 +10349,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-28T16:26:22Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -10530,8 +10561,8 @@
       },
       "description_ref": {
         "sha256": "84afd6e7c369707ed8d4f3d3f880521edab544f340bcbed91a1ca773b32e0de2",
-        "pack": "details/84-f45278d98747531f6e1d23a52882560607b46ec7b3c3e79df4c27e7478a61364.json",
-        "pack_sha256": "f45278d98747531f6e1d23a52882560607b46ec7b3c3e79df4c27e7478a61364",
+        "pack": "details/84-2c8dc385eb0b34534ff9b44c9a2e4d25f0431e9f5840da5d4f9b5778e647861e.json",
+        "pack_sha256": "2c8dc385eb0b34534ff9b44c9a2e4d25f0431e9f5840da5d4f9b5778e647861e",
         "status": "stale"
       }
     },
@@ -10861,7 +10892,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-15T23:12:44Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -10993,8 +11024,8 @@
       },
       "description_ref": {
         "sha256": "128f6d488900eceace2f892b058640b482f900ead178358df0c20a489001fb94",
-        "pack": "details/12-5772d9daf650052a1fc948f6f2c435c669a4a756fa44e2c6b92155f9fce8969e.json",
-        "pack_sha256": "5772d9daf650052a1fc948f6f2c435c669a4a756fa44e2c6b92155f9fce8969e",
+        "pack": "details/12-90d022e731d6db5c363b4f38ac1110e7ca161100b42dac2f8607860f9f32dea4.json",
+        "pack_sha256": "90d022e731d6db5c363b4f38ac1110e7ca161100b42dac2f8607860f9f32dea4",
         "status": "available"
       }
     },
@@ -11256,8 +11287,8 @@
       },
       "description_ref": {
         "sha256": "0a8837e93faf4f5cf578ce413cb6debef6f6355e52d2fc7b5515aa987f882a12",
-        "pack": "details/0a-383bd4cbf7863d0b91e97a901b7f6983a90d98018066ff222bcee7b0235155c5.json",
-        "pack_sha256": "383bd4cbf7863d0b91e97a901b7f6983a90d98018066ff222bcee7b0235155c5",
+        "pack": "details/0a-e9612916672c9d7584cf12560da92cce7feadd70a73ed6ef97f4abedb23e1873.json",
+        "pack_sha256": "e9612916672c9d7584cf12560da92cce7feadd70a73ed6ef97f4abedb23e1873",
         "status": "stale"
       }
     },
@@ -11691,7 +11722,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -12017,7 +12048,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-24T18:19:55Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -12076,7 +12107,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -12128,7 +12159,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-25T21:56:11Z",
-      "last_seen_at": "2026-12-01T23:11:47Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -12190,8 +12221,8 @@
       },
       "description_ref": {
         "sha256": "fd9eb5e976551a4c3a31622daccd009b7433f391d40c9ab0ed5431803bf7ecd8",
-        "pack": "details/fd-449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847.json",
-        "pack_sha256": "449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847",
+        "pack": "details/fd-3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5.json",
+        "pack_sha256": "3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5",
         "status": "stale"
       }
     },
@@ -12384,7 +12415,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-30T01:16:42Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -12423,8 +12454,8 @@
       },
       "description_ref": {
         "sha256": "5fb004f192379a68103a011202d9393c66a7d306934607ce5de905966c3e2893",
-        "pack": "details/5f-db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1.json",
-        "pack_sha256": "db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1",
+        "pack": "details/5f-331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370.json",
+        "pack_sha256": "331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370",
         "status": "available"
       }
     },
@@ -12533,7 +12564,7 @@
         "sha256": "8b4074bea412e4e5081055da79fdc36c99c29352f11b7f92f8dcb5681a39ea53",
         "pack": "details/8b-f11df88c39d8c8dd63d4335af34467437bc341fe56e7b99a3789948ea58e00da.json",
         "pack_sha256": "f11df88c39d8c8dd63d4335af34467437bc341fe56e7b99a3789948ea58e00da",
-        "status": "available"
+        "status": "stale"
       }
     },
     "4d79945ac627a009": {
@@ -12848,7 +12879,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -12988,7 +13019,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -13315,7 +13346,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-28T16:26:22Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -13389,7 +13420,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-27T22:31:02Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -13521,7 +13552,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "merged_from": [
         "f868e1e83eb5a471"
@@ -13574,8 +13605,8 @@
       },
       "description_ref": {
         "sha256": "6e04772e394e3b5277f093840a40fb78b935b4b7ced0fad3c0554ea99adf55c5",
-        "pack": "details/6e-e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b.json",
-        "pack_sha256": "e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b",
+        "pack": "details/6e-b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f.json",
+        "pack_sha256": "b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f",
         "status": "stale"
       }
     },
@@ -14011,8 +14042,8 @@
       },
       "description_ref": {
         "sha256": "93f58a14db44cdadf260c9e17270720d227ab7b5e4946b75519ef826ca66d28e",
-        "pack": "details/93-3effd8aa97cbf7a9b2e1ac393a479b436a3b0ba1855f38f2868d773979dfbf3e.json",
-        "pack_sha256": "3effd8aa97cbf7a9b2e1ac393a479b436a3b0ba1855f38f2868d773979dfbf3e",
+        "pack": "details/93-4ab6bc7ed0586a7eb331c150ed8547ebf857612d22ef154221abdefc99455479.json",
+        "pack_sha256": "4ab6bc7ed0586a7eb331c150ed8547ebf857612d22ef154221abdefc99455479",
         "status": "stale"
       }
     },
@@ -14031,7 +14062,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -14298,8 +14329,8 @@
       },
       "description_ref": {
         "sha256": "ce85f2fb4350a2f61e7f556a30ffa1ca8452014288dab6c25d27cc616a977614",
-        "pack": "details/ce-5fd7b9f7f49e5fe4262e617f2c30af3efd243d5689ba7ff663c254cb196c8f9f.json",
-        "pack_sha256": "5fd7b9f7f49e5fe4262e617f2c30af3efd243d5689ba7ff663c254cb196c8f9f",
+        "pack": "details/ce-fc3ab794e24972746edd05a39f1027e0fced265160aa8a67c01decad3f02f29a.json",
+        "pack_sha256": "fc3ab794e24972746edd05a39f1027e0fced265160aa8a67c01decad3f02f29a",
         "status": "available"
       }
     },
@@ -14384,7 +14415,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-21T21:12:41Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -14591,7 +14622,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -15056,7 +15087,7 @@
         "sha256": "f54f30ff3d952872430bb211b647ce123fb0ccd78bc12f6976295f0eb70c34ad",
         "pack": "details/f5-fefc02962839007ac9d30109e829a48e2876202495e9e6ef633f158258364e5e.json",
         "pack_sha256": "fefc02962839007ac9d30109e829a48e2876202495e9e6ef633f158258364e5e",
-        "status": "available"
+        "status": "stale"
       }
     },
     "5ab99d2b1e43310c": {
@@ -15074,7 +15105,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-12T23:01:00Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -15201,7 +15232,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-27T22:31:02Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -15276,8 +15307,8 @@
       },
       "description_ref": {
         "sha256": "acbaa63f9f3147893fbbddb7916167e8e1d8bdd8f42564c29c30bb2fcc8a1569",
-        "pack": "details/ac-f33afbec59da9c736a324f34dd95eb83e48fccd71b50d58b2eef0fe20047b007.json",
-        "pack_sha256": "f33afbec59da9c736a324f34dd95eb83e48fccd71b50d58b2eef0fe20047b007",
+        "pack": "details/ac-6865b84d41817c663344ae12253e22b6dea50c2062d3969c7844e9b379b6a805.json",
+        "pack_sha256": "6865b84d41817c663344ae12253e22b6dea50c2062d3969c7844e9b379b6a805",
         "status": "stale"
       }
     },
@@ -15452,7 +15483,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-21T22:47:02Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -15474,7 +15505,7 @@
             "source": "simplify",
             "source_job_id": "95ac7ea5-a87e-4891-99ec-b1b4f27a24d0",
             "url": "https://micron.wd1.myworkdayjobs.com/External/job/Boise-ID---Main-Site/Intern---DRAM-Technology-Physical-Design-and-Block-Level-PPA-Optimization_JR109584",
-            "discovered_at": "2026-11-30T23:35:57Z"
+            "discovered_at": "2026-12-02T18:16:40Z"
           },
           {
             "source": "workday",
@@ -15598,8 +15629,8 @@
       },
       "description_ref": {
         "sha256": "fd22e7933b16f3344d008d9f4f0a6042dceeb91f76c98b0438d1bc01d71e06eb",
-        "pack": "details/fd-449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847.json",
-        "pack_sha256": "449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847",
+        "pack": "details/fd-3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5.json",
+        "pack_sha256": "3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5",
         "status": "stale"
       }
     },
@@ -15672,8 +15703,8 @@
       },
       "description_ref": {
         "sha256": "76d052574cbf3399bc05beeff9663343e54ae43bcfa035adc3571de58b432680",
-        "pack": "details/76-e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4.json",
-        "pack_sha256": "e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4",
+        "pack": "details/76-40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8.json",
+        "pack_sha256": "40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8",
         "status": "stale"
       }
     },
@@ -15935,8 +15966,8 @@
       },
       "description_ref": {
         "sha256": "5fa60cc60b1eab484baf79a0ab56ecbc45f0fecb1c3136151c9abbc4c4abf7f7",
-        "pack": "details/5f-db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1.json",
-        "pack_sha256": "db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1",
+        "pack": "details/5f-331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370.json",
+        "pack_sha256": "331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370",
         "status": "stale"
       }
     },
@@ -15996,7 +16027,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-21T22:47:02Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -16177,8 +16208,8 @@
       },
       "description_ref": {
         "sha256": "6e589cf8521f0502e876a26c42f584b5cc63958efad6a7b14548b84273a30055",
-        "pack": "details/6e-e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b.json",
-        "pack_sha256": "e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b",
+        "pack": "details/6e-b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f.json",
+        "pack_sha256": "b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f",
         "status": "stale"
       }
     },
@@ -16312,7 +16343,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-20T21:24:59Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -16344,8 +16375,8 @@
       },
       "description_ref": {
         "sha256": "28042b174e6235ac7341a27b97a8bbc41063db286234a89bdb21640f7f76357d",
-        "pack": "details/28-2c066b9818d81ecc98daeb138ee7206b401465c8243b7a338ddd10d1fb2965d7.json",
-        "pack_sha256": "2c066b9818d81ecc98daeb138ee7206b401465c8243b7a338ddd10d1fb2965d7",
+        "pack": "details/28-07ba34202266bb64165ac23de16482ec17bdcf3f02d299f66de37a1e4667cc73.json",
+        "pack_sha256": "07ba34202266bb64165ac23de16482ec17bdcf3f02d299f66de37a1e4667cc73",
         "status": "stale"
       }
     },
@@ -16512,7 +16543,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-03T01:49:10Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -16693,7 +16724,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -17007,7 +17038,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-13T10:58:02Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -17268,8 +17299,8 @@
       },
       "description_ref": {
         "sha256": "c1831d1b4f490fed8e9e80886b10821cc67860d901957cea684a41c77b1ac21b",
-        "pack": "details/c1-58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273.json",
-        "pack_sha256": "58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273",
+        "pack": "details/c1-f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01.json",
+        "pack_sha256": "f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01",
         "status": "stale"
       }
     },
@@ -17420,7 +17451,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -17454,7 +17485,7 @@
         "sha256": "bb22d8eff0f1fc19fb0d85e43ec742c112938651722f439e5d45124e8cd36ce1",
         "pack": "details/bb-3195b8ebc0712a70b9e970b0b7c0f1a47f85364bda4c1d52b27b52d693060aa5.json",
         "pack_sha256": "3195b8ebc0712a70b9e970b0b7c0f1a47f85364bda4c1d52b27b52d693060aa5",
-        "status": "stale"
+        "status": "available"
       }
     },
     "677fe289b1034ef7": {
@@ -17485,8 +17516,8 @@
       },
       "description_ref": {
         "sha256": "5f707e4d51aa65d1fa7e1b181a2cf264b29ca3a075b2d6edf6e29a55d1248553",
-        "pack": "details/5f-db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1.json",
-        "pack_sha256": "db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1",
+        "pack": "details/5f-331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370.json",
+        "pack_sha256": "331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370",
         "status": "stale"
       }
     },
@@ -17632,8 +17663,8 @@
       },
       "description_ref": {
         "sha256": "c1765e7ac258929ade2ecf4a4b0b41a4442ce38b73fb31396b1617c8e68b510f",
-        "pack": "details/c1-58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273.json",
-        "pack_sha256": "58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273",
+        "pack": "details/c1-f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01.json",
+        "pack_sha256": "f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01",
         "status": "stale"
       }
     },
@@ -17759,7 +17790,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-25T21:56:11Z",
-      "last_seen_at": "2026-12-01T23:11:47Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -17780,8 +17811,8 @@
       },
       "description_ref": {
         "sha256": "0a815cd494ee6e802349d12d021e9bc66e88ec373e3690294e03a54b133a0dd3",
-        "pack": "details/0a-383bd4cbf7863d0b91e97a901b7f6983a90d98018066ff222bcee7b0235155c5.json",
-        "pack_sha256": "383bd4cbf7863d0b91e97a901b7f6983a90d98018066ff222bcee7b0235155c5",
+        "pack": "details/0a-e9612916672c9d7584cf12560da92cce7feadd70a73ed6ef97f4abedb23e1873.json",
+        "pack_sha256": "e9612916672c9d7584cf12560da92cce7feadd70a73ed6ef97f4abedb23e1873",
         "status": "stale"
       }
     },
@@ -17813,8 +17844,8 @@
       },
       "description_ref": {
         "sha256": "4f49c84f889bcccb6676600df81af22d14b7513f2c48195c3d0be1f5d8746781",
-        "pack": "details/4f-79cb2ae6fb80939edc3b6e1b9cb708a9d7da6f029b15a8cd0eb47d8f6986260b.json",
-        "pack_sha256": "79cb2ae6fb80939edc3b6e1b9cb708a9d7da6f029b15a8cd0eb47d8f6986260b",
+        "pack": "details/4f-aec1a9111f93b31ef9784a628040d5633b4dadd895a9d20d7da8eb29e4fb1075.json",
+        "pack_sha256": "aec1a9111f93b31ef9784a628040d5633b4dadd895a9d20d7da8eb29e4fb1075",
         "status": "stale"
       }
     },
@@ -17867,7 +17898,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-26T17:33:30Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -18101,7 +18132,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-22T16:39:40Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "merged_from": [
         "f9d83fac125ceb1f"
@@ -18147,7 +18178,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-21T18:57:41Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -18465,8 +18496,8 @@
       },
       "description_ref": {
         "sha256": "99072b758472d91a5cb0728e03a60595444a74134114b1f87328884a1a8e4af4",
-        "pack": "details/99-ff318860be6809c563bd6f47494ff612af66dbf2d1f6c48d6e1101e307cc0157.json",
-        "pack_sha256": "ff318860be6809c563bd6f47494ff612af66dbf2d1f6c48d6e1101e307cc0157",
+        "pack": "details/99-2a4f8f0e791f59e72a41b5a209d15ea9c7699b2dac6286ae0928c2fb1bd58f15.json",
+        "pack_sha256": "2a4f8f0e791f59e72a41b5a209d15ea9c7699b2dac6286ae0928c2fb1bd58f15",
         "status": "stale"
       }
     },
@@ -18572,8 +18603,8 @@
       },
       "description_ref": {
         "sha256": "17211f6af1856cd2bb9f5feb1033d005f7e3c1d93c479bc75f019689ff6f9542",
-        "pack": "details/17-c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52.json",
-        "pack_sha256": "c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52",
+        "pack": "details/17-bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962.json",
+        "pack_sha256": "bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962",
         "status": "stale"
       }
     },
@@ -18698,8 +18729,8 @@
       },
       "description_ref": {
         "sha256": "40248bfea45631d430c765daba5617f255ed6cc184be0101a67a6964cfa4eeeb",
-        "pack": "details/40-f88469814a8f50bf9e9ec1a34970bc806534bd696c5f6c7de0ddad7087fab0fe.json",
-        "pack_sha256": "f88469814a8f50bf9e9ec1a34970bc806534bd696c5f6c7de0ddad7087fab0fe",
+        "pack": "details/40-d4c32369630cfba83a2222f28aa9b172665d632a34160bb384c6535b5fdebde5.json",
+        "pack_sha256": "d4c32369630cfba83a2222f28aa9b172665d632a34160bb384c6535b5fdebde5",
         "status": "stale"
       }
     },
@@ -19169,7 +19200,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-21T15:38:36Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -19601,8 +19632,8 @@
       },
       "description_ref": {
         "sha256": "ba6414f19481d9ab6e1aa363790c6e09279ad8f6672ee15e2b050f23a4724320",
-        "pack": "details/ba-ade91036e78a81aefbfd407927db8d8f5d20b06671b71714793ceb1f3e364fb9.json",
-        "pack_sha256": "ade91036e78a81aefbfd407927db8d8f5d20b06671b71714793ceb1f3e364fb9",
+        "pack": "details/ba-e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f.json",
+        "pack_sha256": "e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f",
         "status": "stale"
       }
     },
@@ -19634,8 +19665,8 @@
       },
       "description_ref": {
         "sha256": "570e7abe2e083b22a50723990e7d216b066c04162b21438787a97595a325f319",
-        "pack": "details/57-cffcd8ef473c8b76e2757418281afb134f52e16487afe253c5ef489f02024849.json",
-        "pack_sha256": "cffcd8ef473c8b76e2757418281afb134f52e16487afe253c5ef489f02024849",
+        "pack": "details/57-3073488b2020b3446a60eaea34cc28e6ef5e2e1976b0ffe0a03e46da9f9841de.json",
+        "pack_sha256": "3073488b2020b3446a60eaea34cc28e6ef5e2e1976b0ffe0a03e46da9f9841de",
         "status": "stale"
       }
     },
@@ -19750,8 +19781,8 @@
       },
       "description_ref": {
         "sha256": "5f94d3168261ceaae27761ebcbcc5b72a4bb99b65624821dbadceadf1c67bd12",
-        "pack": "details/5f-db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1.json",
-        "pack_sha256": "db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1",
+        "pack": "details/5f-331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370.json",
+        "pack_sha256": "331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370",
         "status": "stale"
       }
     },
@@ -19803,7 +19834,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-17T21:47:37Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -19944,8 +19975,8 @@
       },
       "description_ref": {
         "sha256": "cec49ee198543601bf3d2929760ccfec5f3ee1ba9be633954a48bf480d31a017",
-        "pack": "details/ce-5fd7b9f7f49e5fe4262e617f2c30af3efd243d5689ba7ff663c254cb196c8f9f.json",
-        "pack_sha256": "5fd7b9f7f49e5fe4262e617f2c30af3efd243d5689ba7ff663c254cb196c8f9f",
+        "pack": "details/ce-fc3ab794e24972746edd05a39f1027e0fced265160aa8a67c01decad3f02f29a.json",
+        "pack_sha256": "fc3ab794e24972746edd05a39f1027e0fced265160aa8a67c01decad3f02f29a",
         "status": "stale"
       }
     },
@@ -20338,8 +20369,8 @@
       },
       "description_ref": {
         "sha256": "5f480bbd5fb148bfe9bdc59a81ad039dadf6c0bd77b5da3ea4b3242e0d2b8ef3",
-        "pack": "details/5f-db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1.json",
-        "pack_sha256": "db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1",
+        "pack": "details/5f-331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370.json",
+        "pack_sha256": "331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370",
         "status": "stale"
       }
     },
@@ -20379,8 +20410,8 @@
       },
       "description_ref": {
         "sha256": "76856ded4fe78ac79d1a542ff1f3fee107beb4976b58078dde3f3dffe9fcad6e",
-        "pack": "details/76-e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4.json",
-        "pack_sha256": "e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4",
+        "pack": "details/76-40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8.json",
+        "pack_sha256": "40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8",
         "status": "stale"
       }
     },
@@ -20963,8 +20994,8 @@
       },
       "description_ref": {
         "sha256": "6bfbd0a443e488c3fef4f5c2a8f1302f3463f4507e73fbe61e8a2c06ce20d73d",
-        "pack": "details/6b-0d634c018e2e52a20e8df0dce594cf212253f16f1327dcef9ab47959950c28ce.json",
-        "pack_sha256": "0d634c018e2e52a20e8df0dce594cf212253f16f1327dcef9ab47959950c28ce",
+        "pack": "details/6b-8145da50a83b5829f2292be7f132d6a54b13c92d58c52ad48d07d0a31d88728f.json",
+        "pack_sha256": "8145da50a83b5829f2292be7f132d6a54b13c92d58c52ad48d07d0a31d88728f",
         "status": "stale"
       }
     },
@@ -21016,7 +21047,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-19T04:04:51Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -21203,9 +21234,8 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-02T10:59:05Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
-      "description_status": "unavailable",
       "merged_from": [
         "6aa837f0d061663b"
       ],
@@ -21632,7 +21662,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-23T01:20:19Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -21791,7 +21821,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-03T01:28:33Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -21899,7 +21929,7 @@
         "sha256": "1c69b0d826e61aaecc1f6375f313d9b9ca278179ec45a314280fdb8a4722bed5",
         "pack": "details/1c-e2986e69a48a910396777e5f76f401d29855479ac7c00a9cfd43c2c81a73149f.json",
         "pack_sha256": "e2986e69a48a910396777e5f76f401d29855479ac7c00a9cfd43c2c81a73149f",
-        "status": "available"
+        "status": "stale"
       }
     },
     "7eb09b9c6d27f8de": {
@@ -21963,8 +21993,8 @@
       },
       "description_ref": {
         "sha256": "5765aaad7d5767ddd3934ebc17feed136b3dc180701e589b6d35db83b4b6a27f",
-        "pack": "details/57-cffcd8ef473c8b76e2757418281afb134f52e16487afe253c5ef489f02024849.json",
-        "pack_sha256": "cffcd8ef473c8b76e2757418281afb134f52e16487afe253c5ef489f02024849",
+        "pack": "details/57-3073488b2020b3446a60eaea34cc28e6ef5e2e1976b0ffe0a03e46da9f9841de.json",
+        "pack_sha256": "3073488b2020b3446a60eaea34cc28e6ef5e2e1976b0ffe0a03e46da9f9841de",
         "status": "available"
       }
     },
@@ -21983,7 +22013,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-04T02:35:39Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -22144,8 +22174,8 @@
       },
       "description_ref": {
         "sha256": "acf3c5d4157442ab3dbe43b34bd98dcf82d3a8e7b04b35fcefd090b9cd51ac6c",
-        "pack": "details/ac-f33afbec59da9c736a324f34dd95eb83e48fccd71b50d58b2eef0fe20047b007.json",
-        "pack_sha256": "f33afbec59da9c736a324f34dd95eb83e48fccd71b50d58b2eef0fe20047b007",
+        "pack": "details/ac-6865b84d41817c663344ae12253e22b6dea50c2062d3969c7844e9b379b6a805.json",
+        "pack_sha256": "6865b84d41817c663344ae12253e22b6dea50c2062d3969c7844e9b379b6a805",
         "status": "stale"
       }
     },
@@ -22519,8 +22549,8 @@
       },
       "description_ref": {
         "sha256": "6edb40d7a1de6a4e33fe036e7551accf58032af4c14b5c81ab69411c69ff14ab",
-        "pack": "details/6e-e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b.json",
-        "pack_sha256": "e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b",
+        "pack": "details/6e-b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f.json",
+        "pack_sha256": "b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f",
         "status": "stale"
       }
     },
@@ -22601,8 +22631,8 @@
       },
       "description_ref": {
         "sha256": "76db863fcb90fef79ec68af7d3a0b12ddc1abd50279616c8ae3380cc220b0f28",
-        "pack": "details/76-e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4.json",
-        "pack_sha256": "e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4",
+        "pack": "details/76-40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8.json",
+        "pack_sha256": "40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8",
         "status": "stale"
       }
     },
@@ -22778,6 +22808,25 @@
         "pack_sha256": "db5af5b863d317d80279b3df9f95ee198e9753c97aaa5d35cc41a8efef0f244c",
         "status": "stale"
       }
+    },
+    "822602367d91eec4": {
+      "id": "822602367d91eec4",
+      "company": "Micron Technology",
+      "company_slug": "micron",
+      "title": "Staff University Recruiter",
+      "location": "Boise, ID - Main Site",
+      "locations": [
+        "Boise, ID - Main Site"
+      ],
+      "url": "https://micron.wd1.myworkdayjobs.com/External/job/Boise-ID---Main-Site/Senior-University-Recruiter_JR118634",
+      "source": "workday",
+      "source_job_id": "Senior-University-Recruiter_JR118634",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-02T18:16:40Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
+      "closed_at": null,
+      "description_status": "unavailable"
     },
     "82506ed9479f790f": {
       "id": "82506ed9479f790f",
@@ -23147,8 +23196,8 @@
       },
       "description_ref": {
         "sha256": "b692c60a4718e3c98882bdfbd866c4695374d9f0bc4a92449ddf75f9978d5359",
-        "pack": "details/b6-4ed30f42d82d893c3e82befda23c4507d1a1638361db2bf7df4b17ce36777228.json",
-        "pack_sha256": "4ed30f42d82d893c3e82befda23c4507d1a1638361db2bf7df4b17ce36777228",
+        "pack": "details/b6-bec2cd9e5a8e94f3a2b69b46f84ac52b0ef3d1c21217b5a345811ec78464311f.json",
+        "pack_sha256": "bec2cd9e5a8e94f3a2b69b46f84ac52b0ef3d1c21217b5a345811ec78464311f",
         "status": "stale"
       }
     },
@@ -23327,7 +23376,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-05T20:48:36Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -23365,8 +23414,8 @@
       },
       "description_ref": {
         "sha256": "170ac565c8794a33f359255d94ed844bfb33ba3b944fb61e3cdf2a37cc340fa0",
-        "pack": "details/17-c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52.json",
-        "pack_sha256": "c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52",
+        "pack": "details/17-bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962.json",
+        "pack_sha256": "bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962",
         "status": "stale"
       }
     },
@@ -23426,7 +23475,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -23574,8 +23623,8 @@
       },
       "description_ref": {
         "sha256": "413eb01d6e753329a2327a6f482932906c81d34f6e5ad8908d42b2e8d4d906ff",
-        "pack": "details/41-2f424cca9ac3d87f8f79a445d280e0f4c7307ae37e33ac66000accb41626ca2a.json",
-        "pack_sha256": "2f424cca9ac3d87f8f79a445d280e0f4c7307ae37e33ac66000accb41626ca2a",
+        "pack": "details/41-c2b954a50e65d374113cbe7355b3ec471e7e1042c21e1c627653a7d77d9a7660.json",
+        "pack_sha256": "c2b954a50e65d374113cbe7355b3ec471e7e1042c21e1c627653a7d77d9a7660",
         "status": "stale"
       }
     },
@@ -23609,8 +23658,8 @@
       },
       "description_ref": {
         "sha256": "c120de950913a65bb3ace5183c6a76729b43a26f9a4b5853534f8a7fd14358f9",
-        "pack": "details/c1-58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273.json",
-        "pack_sha256": "58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273",
+        "pack": "details/c1-f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01.json",
+        "pack_sha256": "f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01",
         "status": "stale"
       }
     },
@@ -23642,8 +23691,8 @@
       },
       "description_ref": {
         "sha256": "128e01b66a133831eb4a38f364cc1cc4a922e7a91fb7afd33188327124451686",
-        "pack": "details/12-5772d9daf650052a1fc948f6f2c435c669a4a756fa44e2c6b92155f9fce8969e.json",
-        "pack_sha256": "5772d9daf650052a1fc948f6f2c435c669a4a756fa44e2c6b92155f9fce8969e",
+        "pack": "details/12-90d022e731d6db5c363b4f38ac1110e7ca161100b42dac2f8607860f9f32dea4.json",
+        "pack_sha256": "90d022e731d6db5c363b4f38ac1110e7ca161100b42dac2f8607860f9f32dea4",
         "status": "stale"
       }
     },
@@ -23807,8 +23856,8 @@
       },
       "description_ref": {
         "sha256": "4011713b47a7f2a76314da17ce1c9cd71867b75f55598540e51d7e405d39a30f",
-        "pack": "details/40-f88469814a8f50bf9e9ec1a34970bc806534bd696c5f6c7de0ddad7087fab0fe.json",
-        "pack_sha256": "f88469814a8f50bf9e9ec1a34970bc806534bd696c5f6c7de0ddad7087fab0fe",
+        "pack": "details/40-d4c32369630cfba83a2222f28aa9b172665d632a34160bb384c6535b5fdebde5.json",
+        "pack_sha256": "d4c32369630cfba83a2222f28aa9b172665d632a34160bb384c6535b5fdebde5",
         "status": "stale"
       }
     },
@@ -24079,8 +24128,8 @@
       },
       "description_ref": {
         "sha256": "fd8500cd68e3fb48c467dcaacec0ec3e1907d46dc44ebd879e77f8d2c332fc85",
-        "pack": "details/fd-449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847.json",
-        "pack_sha256": "449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847",
+        "pack": "details/fd-3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5.json",
+        "pack_sha256": "3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5",
         "status": "stale"
       }
     },
@@ -24132,7 +24181,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-12T07:37:02Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -24484,8 +24533,8 @@
       },
       "description_ref": {
         "sha256": "cec6643a0c062556b2a910bca1817d1ad997794fcf99ba777aadd51a215096e9",
-        "pack": "details/ce-5fd7b9f7f49e5fe4262e617f2c30af3efd243d5689ba7ff663c254cb196c8f9f.json",
-        "pack_sha256": "5fd7b9f7f49e5fe4262e617f2c30af3efd243d5689ba7ff663c254cb196c8f9f",
+        "pack": "details/ce-fc3ab794e24972746edd05a39f1027e0fced265160aa8a67c01decad3f02f29a.json",
+        "pack_sha256": "fc3ab794e24972746edd05a39f1027e0fced265160aa8a67c01decad3f02f29a",
         "status": "stale"
       }
     },
@@ -24619,8 +24668,8 @@
       },
       "description_ref": {
         "sha256": "330380e19f06aefbcf882b6376cb940d8c84fbc003c970a5ed2784c0caf73507",
-        "pack": "details/33-8e2d2ba41f70be3d8c628600fd1f15fa04202754c90c1a432b452f25a461cb9e.json",
-        "pack_sha256": "8e2d2ba41f70be3d8c628600fd1f15fa04202754c90c1a432b452f25a461cb9e",
+        "pack": "details/33-a03db6f0a820a276a0437e7a7bd7a458ae4752cd5a263e8af093f853da476a0f.json",
+        "pack_sha256": "a03db6f0a820a276a0437e7a7bd7a458ae4752cd5a263e8af093f853da476a0f",
         "status": "stale"
       }
     },
@@ -24789,7 +24838,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -24931,8 +24980,8 @@
       },
       "description_ref": {
         "sha256": "12d05ee58bb185febacec98a65becaf6b36ac32f231536c1108dc78b9865d9c2",
-        "pack": "details/12-5772d9daf650052a1fc948f6f2c435c669a4a756fa44e2c6b92155f9fce8969e.json",
-        "pack_sha256": "5772d9daf650052a1fc948f6f2c435c669a4a756fa44e2c6b92155f9fce8969e",
+        "pack": "details/12-90d022e731d6db5c363b4f38ac1110e7ca161100b42dac2f8607860f9f32dea4.json",
+        "pack_sha256": "90d022e731d6db5c363b4f38ac1110e7ca161100b42dac2f8607860f9f32dea4",
         "status": "stale"
       }
     },
@@ -24964,8 +25013,8 @@
       },
       "description_ref": {
         "sha256": "d7c73520aa10494891bcfc3e6a11264f60b5927de172501133810232b5a65088",
-        "pack": "details/d7-abe856fd6e85689c185919fc604375e5a8731019c2c3d2f017a6c510d8926b6f.json",
-        "pack_sha256": "abe856fd6e85689c185919fc604375e5a8731019c2c3d2f017a6c510d8926b6f",
+        "pack": "details/d7-14ae0f920668f4abcf2e7c4c2a21e07811c426f483c81fd3e3ee45ac6f6414e8.json",
+        "pack_sha256": "14ae0f920668f4abcf2e7c4c2a21e07811c426f483c81fd3e3ee45ac6f6414e8",
         "status": "stale"
       }
     },
@@ -25087,7 +25136,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-01T21:24:06Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -25385,8 +25434,8 @@
       },
       "description_ref": {
         "sha256": "5fb6d7d257a96bbf5d54b3bdddee2d8f6c33787cdf23107c35e9119ff5bf458d",
-        "pack": "details/5f-db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1.json",
-        "pack_sha256": "db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1",
+        "pack": "details/5f-331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370.json",
+        "pack_sha256": "331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370",
         "status": "stale"
       }
     },
@@ -25871,7 +25920,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -25909,8 +25958,8 @@
       },
       "description_ref": {
         "sha256": "1744d78e03731c30beaa86d0e00a9c55100cdb8fc5ed6acd8dea9c1338fd7a55",
-        "pack": "details/17-c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52.json",
-        "pack_sha256": "c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52",
+        "pack": "details/17-bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962.json",
+        "pack_sha256": "bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962",
         "status": "stale"
       }
     },
@@ -25942,8 +25991,8 @@
       },
       "description_ref": {
         "sha256": "5a3cce2a286330b6194140f92e808bbb868ae623f267ec74f0baf36d5b6790f8",
-        "pack": "details/5a-5e0d1c8400a225987f63a4ebada6a3def54d8afb6cbf85ba6c739ab0a7ffca82.json",
-        "pack_sha256": "5e0d1c8400a225987f63a4ebada6a3def54d8afb6cbf85ba6c739ab0a7ffca82",
+        "pack": "details/5a-17ed8b22cb3666b240a8542623ad6f35aaeccd14d3f63fd011e21548d1dccfcb.json",
+        "pack_sha256": "17ed8b22cb3666b240a8542623ad6f35aaeccd14d3f63fd011e21548d1dccfcb",
         "status": "stale"
       }
     },
@@ -26026,7 +26075,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -26064,8 +26113,8 @@
       },
       "description_ref": {
         "sha256": "ac62330c88f3c44ec59e09a6a94b0476c95d96c79002af3ca8d3ff7381ce9e68",
-        "pack": "details/ac-f33afbec59da9c736a324f34dd95eb83e48fccd71b50d58b2eef0fe20047b007.json",
-        "pack_sha256": "f33afbec59da9c736a324f34dd95eb83e48fccd71b50d58b2eef0fe20047b007",
+        "pack": "details/ac-6865b84d41817c663344ae12253e22b6dea50c2062d3969c7844e9b379b6a805.json",
+        "pack_sha256": "6865b84d41817c663344ae12253e22b6dea50c2062d3969c7844e9b379b6a805",
         "status": "available"
       }
     },
@@ -26179,7 +26228,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-25T21:56:11Z",
-      "last_seen_at": "2026-12-01T23:11:47Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -26266,8 +26315,8 @@
       },
       "description_ref": {
         "sha256": "d7bf8d50377ebb704f7d74565dcdfde5941f62c0515e3a61ecd8eea169725922",
-        "pack": "details/d7-abe856fd6e85689c185919fc604375e5a8731019c2c3d2f017a6c510d8926b6f.json",
-        "pack_sha256": "abe856fd6e85689c185919fc604375e5a8731019c2c3d2f017a6c510d8926b6f",
+        "pack": "details/d7-14ae0f920668f4abcf2e7c4c2a21e07811c426f483c81fd3e3ee45ac6f6414e8.json",
+        "pack_sha256": "14ae0f920668f4abcf2e7c4c2a21e07811c426f483c81fd3e3ee45ac6f6414e8",
         "status": "stale"
       }
     },
@@ -26449,8 +26498,8 @@
       },
       "description_ref": {
         "sha256": "1206f0a3cd11bd1a54c5be3f0a125c7b251d0f81eec583f13ae153b5328c6af5",
-        "pack": "details/12-5772d9daf650052a1fc948f6f2c435c669a4a756fa44e2c6b92155f9fce8969e.json",
-        "pack_sha256": "5772d9daf650052a1fc948f6f2c435c669a4a756fa44e2c6b92155f9fce8969e",
+        "pack": "details/12-90d022e731d6db5c363b4f38ac1110e7ca161100b42dac2f8607860f9f32dea4.json",
+        "pack_sha256": "90d022e731d6db5c363b4f38ac1110e7ca161100b42dac2f8607860f9f32dea4",
         "status": "stale"
       }
     },
@@ -26524,8 +26573,8 @@
       },
       "description_ref": {
         "sha256": "57982e63ff36793da07adc949d91cd43806e71eae0d26b8efc7bbf7ce9e9192d",
-        "pack": "details/57-cffcd8ef473c8b76e2757418281afb134f52e16487afe253c5ef489f02024849.json",
-        "pack_sha256": "cffcd8ef473c8b76e2757418281afb134f52e16487afe253c5ef489f02024849",
+        "pack": "details/57-3073488b2020b3446a60eaea34cc28e6ef5e2e1976b0ffe0a03e46da9f9841de.json",
+        "pack_sha256": "3073488b2020b3446a60eaea34cc28e6ef5e2e1976b0ffe0a03e46da9f9841de",
         "status": "stale"
       }
     },
@@ -26738,8 +26787,8 @@
       },
       "description_ref": {
         "sha256": "5f617d785478be7890ee62e39231e831b3f3e0386537d4a37d698c2f13cf2574",
-        "pack": "details/5f-db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1.json",
-        "pack_sha256": "db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1",
+        "pack": "details/5f-331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370.json",
+        "pack_sha256": "331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370",
         "status": "available"
       }
     },
@@ -26888,8 +26937,8 @@
       },
       "description_ref": {
         "sha256": "c1dbd108acc95f3d74ce0bb391600307d5c90f1a643d4459381ffa3e5c88c6df",
-        "pack": "details/c1-58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273.json",
-        "pack_sha256": "58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273",
+        "pack": "details/c1-f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01.json",
+        "pack_sha256": "f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01",
         "status": "stale"
       }
     },
@@ -26929,8 +26978,8 @@
       },
       "description_ref": {
         "sha256": "56196df511094476eb1cac703924e3edd76b83e7dd541daddac832522209dc66",
-        "pack": "details/56-3ef12119d97f491a38ebf0087ed5b128a4ef6dad246c8726070477d824cac86c.json",
-        "pack_sha256": "3ef12119d97f491a38ebf0087ed5b128a4ef6dad246c8726070477d824cac86c",
+        "pack": "details/56-6e2c13dd5fc153e20a18e57c0eb993598dbb5b6003fd40b73d1589ab37ce19a5.json",
+        "pack_sha256": "6e2c13dd5fc153e20a18e57c0eb993598dbb5b6003fd40b73d1589ab37ce19a5",
         "status": "stale"
       }
     },
@@ -27187,8 +27236,8 @@
       },
       "description_ref": {
         "sha256": "0a0930fd455a2a17a0b87a8261d69065e1cf6c87b89f8bae2d2b91582635a855",
-        "pack": "details/0a-383bd4cbf7863d0b91e97a901b7f6983a90d98018066ff222bcee7b0235155c5.json",
-        "pack_sha256": "383bd4cbf7863d0b91e97a901b7f6983a90d98018066ff222bcee7b0235155c5",
+        "pack": "details/0a-e9612916672c9d7584cf12560da92cce7feadd70a73ed6ef97f4abedb23e1873.json",
+        "pack_sha256": "e9612916672c9d7584cf12560da92cce7feadd70a73ed6ef97f4abedb23e1873",
         "status": "stale"
       }
     },
@@ -27467,8 +27516,8 @@
       },
       "description_ref": {
         "sha256": "17481759712d06920aae1ce3469ba0954143dde25958840b970e81150ce91c65",
-        "pack": "details/17-c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52.json",
-        "pack_sha256": "c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52",
+        "pack": "details/17-bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962.json",
+        "pack_sha256": "bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962",
         "status": "stale"
       }
     },
@@ -27605,8 +27654,8 @@
       },
       "description_ref": {
         "sha256": "5ff609c40d77c4eb2299b1b60eafd9d142dedffd77dba9e97072c414305ba0c9",
-        "pack": "details/5f-db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1.json",
-        "pack_sha256": "db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1",
+        "pack": "details/5f-331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370.json",
+        "pack_sha256": "331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370",
         "status": "stale"
       }
     },
@@ -27701,7 +27750,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -28105,7 +28154,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-24T18:45:07Z",
-      "last_seen_at": "2026-11-28T04:37:30Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -28220,7 +28269,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-19T21:37:56Z",
-      "last_seen_at": "2026-11-28T04:37:30Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -28480,7 +28529,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -28917,8 +28966,8 @@
       },
       "description_ref": {
         "sha256": "d7d1263e84105824c6a048a0d3eef6c23b1cad8fa7e57a75f0c6b4b76044636b",
-        "pack": "details/d7-abe856fd6e85689c185919fc604375e5a8731019c2c3d2f017a6c510d8926b6f.json",
-        "pack_sha256": "abe856fd6e85689c185919fc604375e5a8731019c2c3d2f017a6c510d8926b6f",
+        "pack": "details/d7-14ae0f920668f4abcf2e7c4c2a21e07811c426f483c81fd3e3ee45ac6f6414e8.json",
+        "pack_sha256": "14ae0f920668f4abcf2e7c4c2a21e07811c426f483c81fd3e3ee45ac6f6414e8",
         "status": "stale"
       }
     },
@@ -29247,7 +29296,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-27T22:52:11Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "merged_from": [
         "83f4681d10810a37"
@@ -29307,8 +29356,8 @@
       },
       "description_ref": {
         "sha256": "5fe72e62dae73d2175e74c4894a5f9c810b7c373b8d016b8f05d929c77044fff",
-        "pack": "details/5f-db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1.json",
-        "pack_sha256": "db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1",
+        "pack": "details/5f-331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370.json",
+        "pack_sha256": "331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370",
         "status": "stale"
       }
     },
@@ -29360,8 +29409,8 @@
       },
       "description_ref": {
         "sha256": "fdd64b27a45797cf298453d6e76cbba30765cd77e105185a06d8c8e2b37b60b6",
-        "pack": "details/fd-449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847.json",
-        "pack_sha256": "449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847",
+        "pack": "details/fd-3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5.json",
+        "pack_sha256": "3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5",
         "status": "available"
       }
     },
@@ -29380,7 +29429,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-03T22:18:41Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -30440,8 +30489,8 @@
       },
       "description_ref": {
         "sha256": "b684d547c6400e5ca5c372ae2b36aaf1136e373bd4eb90c9ae2f00a0de9efa7e",
-        "pack": "details/b6-4ed30f42d82d893c3e82befda23c4507d1a1638361db2bf7df4b17ce36777228.json",
-        "pack_sha256": "4ed30f42d82d893c3e82befda23c4507d1a1638361db2bf7df4b17ce36777228",
+        "pack": "details/b6-bec2cd9e5a8e94f3a2b69b46f84ac52b0ef3d1c21217b5a345811ec78464311f.json",
+        "pack_sha256": "bec2cd9e5a8e94f3a2b69b46f84ac52b0ef3d1c21217b5a345811ec78464311f",
         "status": "stale"
       }
     },
@@ -30883,8 +30932,8 @@
       },
       "description_ref": {
         "sha256": "ab111f71cba4422973362593273a1478c742e72bbb17daabd8c81f718256e55b",
-        "pack": "details/ab-0cb432d71355d30c274c2a8a83ac0a37be26922e672d719e1b023c1ae8e577df.json",
-        "pack_sha256": "0cb432d71355d30c274c2a8a83ac0a37be26922e672d719e1b023c1ae8e577df",
+        "pack": "details/ab-0509cad22542b833d20fc646c927a7c0c46f04d8973a9dae4e22c29b9aad7879.json",
+        "pack_sha256": "0509cad22542b833d20fc646c927a7c0c46f04d8973a9dae4e22c29b9aad7879",
         "status": "stale"
       }
     },
@@ -30924,8 +30973,8 @@
       },
       "description_ref": {
         "sha256": "1712b82cfa25372f00c93f002b6f08eceaf49c07d3922f37e49bb020765ccf33",
-        "pack": "details/17-c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52.json",
-        "pack_sha256": "c1b2542df76214b3a7f67bfede2230458555a7284a43c7b9d40f3b565f730e52",
+        "pack": "details/17-bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962.json",
+        "pack_sha256": "bae18db5ed0d09533df13b9c5ae4ac452898e6c2d0be9c97ea5a76aeacb48962",
         "status": "stale"
       }
     },
@@ -30985,7 +31034,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "merged_from": [
         "efbab398d54cae83"
@@ -31139,8 +31188,8 @@
       },
       "description_ref": {
         "sha256": "fda2033a65d3b25e5ec38d02f80ad8aa54694208a0fc746b38ef63a9f09c2c71",
-        "pack": "details/fd-449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847.json",
-        "pack_sha256": "449bf5e68c1e8c1fe6c14bb537063d0ec813d63341a27e2c56d37a46dd736847",
+        "pack": "details/fd-3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5.json",
+        "pack_sha256": "3e9b6aab360d8e285a7fa71a6aca8790b9ce2210577c4182a2d2fa53f0e1b0c5",
         "status": "available"
       }
     },
@@ -31159,7 +31208,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-26T04:02:10Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -31195,8 +31244,8 @@
       },
       "description_ref": {
         "sha256": "dbb99a78024895697769469bb02e8d8888ab8517e8e063889ef8d0862840f5ae",
-        "pack": "details/db-b19deb13284d440a08a7d0d5c51e5dd7d70e3822fe4e95fa02ff9f6698247c9d.json",
-        "pack_sha256": "b19deb13284d440a08a7d0d5c51e5dd7d70e3822fe4e95fa02ff9f6698247c9d",
+        "pack": "details/db-8342b15b0101e1148b148ea71ee12d50f94a1b59884fb36fdd035ab783ff9235.json",
+        "pack_sha256": "8342b15b0101e1148b148ea71ee12d50f94a1b59884fb36fdd035ab783ff9235",
         "status": "stale"
       }
     },
@@ -31376,8 +31425,8 @@
       },
       "description_ref": {
         "sha256": "57460dd0b63e1fe3addc651cc5012de76131c31e45905c9835bf0234008cc8eb",
-        "pack": "details/57-cffcd8ef473c8b76e2757418281afb134f52e16487afe253c5ef489f02024849.json",
-        "pack_sha256": "cffcd8ef473c8b76e2757418281afb134f52e16487afe253c5ef489f02024849",
+        "pack": "details/57-3073488b2020b3446a60eaea34cc28e6ef5e2e1976b0ffe0a03e46da9f9841de.json",
+        "pack_sha256": "3073488b2020b3446a60eaea34cc28e6ef5e2e1976b0ffe0a03e46da9f9841de",
         "status": "stale"
       }
     },
@@ -31396,7 +31445,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-13T23:36:02Z",
-      "last_seen_at": "2026-11-23T22:51:38Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -31406,7 +31455,15 @@
           "completeness": "available",
           "identity": "matched_url_and_title",
           "resolved_url": "https://micron.wd1.myworkdayjobs.com/External/job/Boise-ID---Main-Site/Intern----AI-Engineer-Platform_JR115934"
-        }
+        },
+        "provenance": [
+          {
+            "source": "workday",
+            "source_job_id": "Intern----AI-Engineer-Platform_JR115934",
+            "url": "https://micron.wd1.myworkdayjobs.com/External/job/Boise-ID---Main-Site/Intern----AI-Engineer-Platform_JR115934",
+            "discovered_at": "2026-11-13T23:36:02Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "cd44b9f6cff037e87a10824a3c7845939409750bcd0171548703b98970c7e14a",
@@ -31430,7 +31487,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -31624,8 +31681,8 @@
       },
       "description_ref": {
         "sha256": "baa880f90f3b61ca56b5a4323a5c36f831139e91bfa992626f68a27ff8934e00",
-        "pack": "details/ba-ade91036e78a81aefbfd407927db8d8f5d20b06671b71714793ceb1f3e364fb9.json",
-        "pack_sha256": "ade91036e78a81aefbfd407927db8d8f5d20b06671b71714793ceb1f3e364fb9",
+        "pack": "details/ba-e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f.json",
+        "pack_sha256": "e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f",
         "status": "stale"
       }
     },
@@ -31685,7 +31742,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-23T16:45:31Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -31718,8 +31775,8 @@
       },
       "description_ref": {
         "sha256": "6e5f54e9bf4622de5555eeadc58b1ac6fcf3ed41ad57f34d10ad159911121a21",
-        "pack": "details/6e-e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b.json",
-        "pack_sha256": "e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b",
+        "pack": "details/6e-b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f.json",
+        "pack_sha256": "b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f",
         "status": "stale"
       }
     },
@@ -32009,8 +32066,8 @@
       },
       "description_ref": {
         "sha256": "ce6bb52c9e560acfd31dbb4579717af1151b724d89b54d332e6b9a8efd04b36d",
-        "pack": "details/ce-5fd7b9f7f49e5fe4262e617f2c30af3efd243d5689ba7ff663c254cb196c8f9f.json",
-        "pack_sha256": "5fd7b9f7f49e5fe4262e617f2c30af3efd243d5689ba7ff663c254cb196c8f9f",
+        "pack": "details/ce-fc3ab794e24972746edd05a39f1027e0fced265160aa8a67c01decad3f02f29a.json",
+        "pack_sha256": "fc3ab794e24972746edd05a39f1027e0fced265160aa8a67c01decad3f02f29a",
         "status": "stale"
       }
     },
@@ -32143,8 +32200,8 @@
       },
       "description_ref": {
         "sha256": "4142f12228fbc96e3a701201bc8497b00c7106f865ec5558b3d1c48fcc2da799",
-        "pack": "details/41-2f424cca9ac3d87f8f79a445d280e0f4c7307ae37e33ac66000accb41626ca2a.json",
-        "pack_sha256": "2f424cca9ac3d87f8f79a445d280e0f4c7307ae37e33ac66000accb41626ca2a",
+        "pack": "details/41-c2b954a50e65d374113cbe7355b3ec471e7e1042c21e1c627653a7d77d9a7660.json",
+        "pack_sha256": "c2b954a50e65d374113cbe7355b3ec471e7e1042c21e1c627653a7d77d9a7660",
         "status": "available"
       }
     },
@@ -32163,7 +32220,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -32277,8 +32334,8 @@
       },
       "description_ref": {
         "sha256": "935e3f2a821d8b5c72c167c14c5086803fc1fd5a673348349471d11b6b07d67d",
-        "pack": "details/93-3effd8aa97cbf7a9b2e1ac393a479b436a3b0ba1855f38f2868d773979dfbf3e.json",
-        "pack_sha256": "3effd8aa97cbf7a9b2e1ac393a479b436a3b0ba1855f38f2868d773979dfbf3e",
+        "pack": "details/93-4ab6bc7ed0586a7eb331c150ed8547ebf857612d22ef154221abdefc99455479.json",
+        "pack_sha256": "4ab6bc7ed0586a7eb331c150ed8547ebf857612d22ef154221abdefc99455479",
         "status": "stale"
       }
     },
@@ -32310,8 +32367,8 @@
       },
       "description_ref": {
         "sha256": "6b47e5662f17505457de9df7524036e2c51148c4dd067c090ac89bde685c8204",
-        "pack": "details/6b-0d634c018e2e52a20e8df0dce594cf212253f16f1327dcef9ab47959950c28ce.json",
-        "pack_sha256": "0d634c018e2e52a20e8df0dce594cf212253f16f1327dcef9ab47959950c28ce",
+        "pack": "details/6b-8145da50a83b5829f2292be7f132d6a54b13c92d58c52ad48d07d0a31d88728f.json",
+        "pack_sha256": "8145da50a83b5829f2292be7f132d6a54b13c92d58c52ad48d07d0a31d88728f",
         "status": "stale"
       }
     },
@@ -32433,8 +32490,8 @@
       },
       "description_ref": {
         "sha256": "5a34161887caa619cffcdda89c45de1a4fbaed296833029d5d65d15106eb10c5",
-        "pack": "details/5a-5e0d1c8400a225987f63a4ebada6a3def54d8afb6cbf85ba6c739ab0a7ffca82.json",
-        "pack_sha256": "5e0d1c8400a225987f63a4ebada6a3def54d8afb6cbf85ba6c739ab0a7ffca82",
+        "pack": "details/5a-17ed8b22cb3666b240a8542623ad6f35aaeccd14d3f63fd011e21548d1dccfcb.json",
+        "pack_sha256": "17ed8b22cb3666b240a8542623ad6f35aaeccd14d3f63fd011e21548d1dccfcb",
         "status": "stale"
       }
     },
@@ -32723,7 +32780,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-05T00:05:57Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -33038,7 +33095,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -33205,7 +33262,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-05T20:48:36Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -33659,8 +33716,8 @@
       },
       "description_ref": {
         "sha256": "33f31733b9c6e2163a5726a68bcc5c1bcf1bcec2e91ecdb4e364d7e229a50730",
-        "pack": "details/33-8e2d2ba41f70be3d8c628600fd1f15fa04202754c90c1a432b452f25a461cb9e.json",
-        "pack_sha256": "8e2d2ba41f70be3d8c628600fd1f15fa04202754c90c1a432b452f25a461cb9e",
+        "pack": "details/33-a03db6f0a820a276a0437e7a7bd7a458ae4752cd5a263e8af093f853da476a0f.json",
+        "pack_sha256": "a03db6f0a820a276a0437e7a7bd7a458ae4752cd5a263e8af093f853da476a0f",
         "status": "stale"
       }
     },
@@ -33834,8 +33891,8 @@
       },
       "description_ref": {
         "sha256": "abc17dd4a1b1809c3e7184c45684f828999004ee627db68a3def242a8d2fcadf",
-        "pack": "details/ab-0cb432d71355d30c274c2a8a83ac0a37be26922e672d719e1b023c1ae8e577df.json",
-        "pack_sha256": "0cb432d71355d30c274c2a8a83ac0a37be26922e672d719e1b023c1ae8e577df",
+        "pack": "details/ab-0509cad22542b833d20fc646c927a7c0c46f04d8973a9dae4e22c29b9aad7879.json",
+        "pack_sha256": "0509cad22542b833d20fc646c927a7c0c46f04d8973a9dae4e22c29b9aad7879",
         "status": "stale"
       }
     },
@@ -34063,8 +34120,8 @@
       },
       "description_ref": {
         "sha256": "c1a0d1b011ab60ce8734b42225ff06dc0b8d16605de2e40cda3ae5c37a89860d",
-        "pack": "details/c1-58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273.json",
-        "pack_sha256": "58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273",
+        "pack": "details/c1-f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01.json",
+        "pack_sha256": "f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01",
         "status": "stale"
       }
     },
@@ -34263,8 +34320,8 @@
       },
       "description_ref": {
         "sha256": "76e09a7014190948a076b5f46f26540fdbbfc9aa2b02c5089b005d7776a2d177",
-        "pack": "details/76-e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4.json",
-        "pack_sha256": "e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4",
+        "pack": "details/76-40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8.json",
+        "pack_sha256": "40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8",
         "status": "stale"
       }
     },
@@ -34316,7 +34373,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-27T18:20:10Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -34465,8 +34522,8 @@
       },
       "description_ref": {
         "sha256": "0a238f1f34598748282ee6b604e095c90d080f993ca32725ed845df0775c72df",
-        "pack": "details/0a-383bd4cbf7863d0b91e97a901b7f6983a90d98018066ff222bcee7b0235155c5.json",
-        "pack_sha256": "383bd4cbf7863d0b91e97a901b7f6983a90d98018066ff222bcee7b0235155c5",
+        "pack": "details/0a-e9612916672c9d7584cf12560da92cce7feadd70a73ed6ef97f4abedb23e1873.json",
+        "pack_sha256": "e9612916672c9d7584cf12560da92cce7feadd70a73ed6ef97f4abedb23e1873",
         "status": "stale"
       }
     },
@@ -34498,8 +34555,8 @@
       },
       "description_ref": {
         "sha256": "0ff7b20c7e81da7722a18c3e07f9d9dcb4310dfaba114b4aff2f1bd0c1573653",
-        "pack": "details/0f-1111ca4279bd9007b006adb648aa93b9ab901fb9656aaad0b04ec528decfd306.json",
-        "pack_sha256": "1111ca4279bd9007b006adb648aa93b9ab901fb9656aaad0b04ec528decfd306",
+        "pack": "details/0f-ac4e734eb1145b2f0dfa0013dc6eea11af7d972c8d88d2951d46a405c5200ad7.json",
+        "pack_sha256": "ac4e734eb1145b2f0dfa0013dc6eea11af7d972c8d88d2951d46a405c5200ad7",
         "status": "stale"
       }
     },
@@ -34610,8 +34667,8 @@
       },
       "description_ref": {
         "sha256": "5aa48c22fd00c206c44398b15d35856917a255e20645e66237984892900201e8",
-        "pack": "details/5a-5e0d1c8400a225987f63a4ebada6a3def54d8afb6cbf85ba6c739ab0a7ffca82.json",
-        "pack_sha256": "5e0d1c8400a225987f63a4ebada6a3def54d8afb6cbf85ba6c739ab0a7ffca82",
+        "pack": "details/5a-17ed8b22cb3666b240a8542623ad6f35aaeccd14d3f63fd011e21548d1dccfcb.json",
+        "pack_sha256": "17ed8b22cb3666b240a8542623ad6f35aaeccd14d3f63fd011e21548d1dccfcb",
         "status": "stale"
       }
     },
@@ -34729,7 +34786,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-19T20:06:44Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -34782,7 +34839,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-26T13:46:34Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "merged_from": [
         "416e634cbdb2d6c1",
@@ -34930,8 +34987,8 @@
       },
       "description_ref": {
         "sha256": "33ea302edb7d5bd34b606a31d134c80343e6072ad978720482825ef1f7df8431",
-        "pack": "details/33-8e2d2ba41f70be3d8c628600fd1f15fa04202754c90c1a432b452f25a461cb9e.json",
-        "pack_sha256": "8e2d2ba41f70be3d8c628600fd1f15fa04202754c90c1a432b452f25a461cb9e",
+        "pack": "details/33-a03db6f0a820a276a0437e7a7bd7a458ae4752cd5a263e8af093f853da476a0f.json",
+        "pack_sha256": "a03db6f0a820a276a0437e7a7bd7a458ae4752cd5a263e8af093f853da476a0f",
         "status": "stale"
       }
     },
@@ -35099,7 +35156,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -35706,7 +35763,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -35830,8 +35887,8 @@
       },
       "description_ref": {
         "sha256": "767cb0535f06e56af3aa1784e1f21862b313e9e088a593938eb99d9a8f6b84bb",
-        "pack": "details/76-e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4.json",
-        "pack_sha256": "e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4",
+        "pack": "details/76-40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8.json",
+        "pack_sha256": "40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8",
         "status": "stale"
       }
     },
@@ -35872,8 +35929,8 @@
       },
       "description_ref": {
         "sha256": "40fdd700c01e49c236c1901a064741aa4d9392786b87d02fea04baa6b58b91c7",
-        "pack": "details/40-f88469814a8f50bf9e9ec1a34970bc806534bd696c5f6c7de0ddad7087fab0fe.json",
-        "pack_sha256": "f88469814a8f50bf9e9ec1a34970bc806534bd696c5f6c7de0ddad7087fab0fe",
+        "pack": "details/40-d4c32369630cfba83a2222f28aa9b172665d632a34160bb384c6535b5fdebde5.json",
+        "pack_sha256": "d4c32369630cfba83a2222f28aa9b172665d632a34160bb384c6535b5fdebde5",
         "status": "stale"
       }
     },
@@ -36315,7 +36372,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -36380,8 +36437,8 @@
       },
       "description_ref": {
         "sha256": "d71da14f1de981d87e7dccf3b6624c32ae14da8b392cae5a4538652153df615e",
-        "pack": "details/d7-abe856fd6e85689c185919fc604375e5a8731019c2c3d2f017a6c510d8926b6f.json",
-        "pack_sha256": "abe856fd6e85689c185919fc604375e5a8731019c2c3d2f017a6c510d8926b6f",
+        "pack": "details/d7-14ae0f920668f4abcf2e7c4c2a21e07811c426f483c81fd3e3ee45ac6f6414e8.json",
+        "pack_sha256": "14ae0f920668f4abcf2e7c4c2a21e07811c426f483c81fd3e3ee45ac6f6414e8",
         "status": "stale"
       }
     },
@@ -36446,8 +36503,8 @@
       },
       "description_ref": {
         "sha256": "eec4332301855fc85650f756a5bc92c7d70c26a1cd052287266c15c44b86e2c5",
-        "pack": "details/ee-5ad847f95eeaac55a99dd89f947c5acdb6fffdc1a1a87802a02f4d3eac8ef092.json",
-        "pack_sha256": "5ad847f95eeaac55a99dd89f947c5acdb6fffdc1a1a87802a02f4d3eac8ef092",
+        "pack": "details/ee-c4a5a38a5b8379628d3625df4531b6a860126fe4150ffe027530c369ae1b8041.json",
+        "pack_sha256": "c4a5a38a5b8379628d3625df4531b6a860126fe4150ffe027530c369ae1b8041",
         "status": "stale"
       }
     },
@@ -36594,8 +36651,8 @@
       },
       "description_ref": {
         "sha256": "76647d50620ea534693e56122c0ce34fc41b23eb5de66e6fd2887175d9445047",
-        "pack": "details/76-e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4.json",
-        "pack_sha256": "e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4",
+        "pack": "details/76-40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8.json",
+        "pack_sha256": "40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8",
         "status": "stale"
       }
     },
@@ -36675,7 +36732,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-22T19:25:18Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -36704,8 +36761,8 @@
       },
       "description_ref": {
         "sha256": "99582935aa40bc641fb8409694dd9949ec1848c5c006eb447b2187c0d7555256",
-        "pack": "details/99-ff318860be6809c563bd6f47494ff612af66dbf2d1f6c48d6e1101e307cc0157.json",
-        "pack_sha256": "ff318860be6809c563bd6f47494ff612af66dbf2d1f6c48d6e1101e307cc0157",
+        "pack": "details/99-2a4f8f0e791f59e72a41b5a209d15ea9c7699b2dac6286ae0928c2fb1bd58f15.json",
+        "pack_sha256": "2a4f8f0e791f59e72a41b5a209d15ea9c7699b2dac6286ae0928c2fb1bd58f15",
         "status": "available"
       }
     },
@@ -36757,7 +36814,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -36984,8 +37041,8 @@
       },
       "description_ref": {
         "sha256": "562a187ed47d45a388cca292b1ec775874bfbd521fa02ca660c6eeda794c7a04",
-        "pack": "details/56-3ef12119d97f491a38ebf0087ed5b128a4ef6dad246c8726070477d824cac86c.json",
-        "pack_sha256": "3ef12119d97f491a38ebf0087ed5b128a4ef6dad246c8726070477d824cac86c",
+        "pack": "details/56-6e2c13dd5fc153e20a18e57c0eb993598dbb5b6003fd40b73d1589ab37ce19a5.json",
+        "pack_sha256": "6e2c13dd5fc153e20a18e57c0eb993598dbb5b6003fd40b73d1589ab37ce19a5",
         "status": "available"
       }
     },
@@ -37045,7 +37102,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-05T05:44:32Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -37327,7 +37384,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -37517,8 +37574,8 @@
       },
       "description_ref": {
         "sha256": "32b3980a832b22708c616d4408977f2d77a88ed6d44d3209a1ec0e5f37629a9e",
-        "pack": "details/32-53a49f4027ad49ec873680f8a215b03cac7b44bb57e8f021333688fe4ff43adc.json",
-        "pack_sha256": "53a49f4027ad49ec873680f8a215b03cac7b44bb57e8f021333688fe4ff43adc",
+        "pack": "details/32-87ba324ce362a0c50543bddb8566236a1b1cdd59ce0759510e3cc29787fb63b7.json",
+        "pack_sha256": "87ba324ce362a0c50543bddb8566236a1b1cdd59ce0759510e3cc29787fb63b7",
         "status": "stale"
       }
     },
@@ -37550,8 +37607,8 @@
       },
       "description_ref": {
         "sha256": "84c0925961c1f2248809dd6399c916a76bfcb0ff2e64f3b26db86073e8468339",
-        "pack": "details/84-f45278d98747531f6e1d23a52882560607b46ec7b3c3e79df4c27e7478a61364.json",
-        "pack_sha256": "f45278d98747531f6e1d23a52882560607b46ec7b3c3e79df4c27e7478a61364",
+        "pack": "details/84-2c8dc385eb0b34534ff9b44c9a2e4d25f0431e9f5840da5d4f9b5778e647861e.json",
+        "pack_sha256": "2c8dc385eb0b34534ff9b44c9a2e4d25f0431e9f5840da5d4f9b5778e647861e",
         "status": "stale"
       }
     },
@@ -37802,7 +37859,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-09T20:09:29Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -38245,8 +38302,8 @@
       },
       "description_ref": {
         "sha256": "5f6c0e3f19a2d909cbd25d21052244ac9582f4650c10f51a6b5705eda844a725",
-        "pack": "details/5f-db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1.json",
-        "pack_sha256": "db5305c2f1d6053e9a6715f24ffeea3cea5eaf1961e8da5089d936bddca48ec1",
+        "pack": "details/5f-331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370.json",
+        "pack_sha256": "331d791b334b4ccb42d355d195db84a8873f4dba4d61408de0d0f0036ddca370",
         "status": "stale"
       }
     },
@@ -38438,8 +38495,8 @@
       },
       "description_ref": {
         "sha256": "99c6d8b3cab19ddb5395892edfb7beeb2860c123b9f405aadf8f0ad2829204aa",
-        "pack": "details/99-ff318860be6809c563bd6f47494ff612af66dbf2d1f6c48d6e1101e307cc0157.json",
-        "pack_sha256": "ff318860be6809c563bd6f47494ff612af66dbf2d1f6c48d6e1101e307cc0157",
+        "pack": "details/99-2a4f8f0e791f59e72a41b5a209d15ea9c7699b2dac6286ae0928c2fb1bd58f15.json",
+        "pack_sha256": "2a4f8f0e791f59e72a41b5a209d15ea9c7699b2dac6286ae0928c2fb1bd58f15",
         "status": "stale"
       }
     },
@@ -38582,8 +38639,8 @@
       },
       "description_ref": {
         "sha256": "5a187c737254e749234bff58adf2aca90469bdbc8440f3b3a08f3509c3b7cd11",
-        "pack": "details/5a-5e0d1c8400a225987f63a4ebada6a3def54d8afb6cbf85ba6c739ab0a7ffca82.json",
-        "pack_sha256": "5e0d1c8400a225987f63a4ebada6a3def54d8afb6cbf85ba6c739ab0a7ffca82",
+        "pack": "details/5a-17ed8b22cb3666b240a8542623ad6f35aaeccd14d3f63fd011e21548d1dccfcb.json",
+        "pack_sha256": "17ed8b22cb3666b240a8542623ad6f35aaeccd14d3f63fd011e21548d1dccfcb",
         "status": "stale"
       }
     },
@@ -38782,7 +38839,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -38817,8 +38874,8 @@
       },
       "description_ref": {
         "sha256": "84c4343dd6de592b238a1f2d2d8c09bcd049f602c8c4602e1290108523b82fbc",
-        "pack": "details/84-f45278d98747531f6e1d23a52882560607b46ec7b3c3e79df4c27e7478a61364.json",
-        "pack_sha256": "f45278d98747531f6e1d23a52882560607b46ec7b3c3e79df4c27e7478a61364",
+        "pack": "details/84-2c8dc385eb0b34534ff9b44c9a2e4d25f0431e9f5840da5d4f9b5778e647861e.json",
+        "pack_sha256": "2c8dc385eb0b34534ff9b44c9a2e4d25f0431e9f5840da5d4f9b5778e647861e",
         "status": "stale"
       }
     },
@@ -38940,7 +38997,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -39042,8 +39099,8 @@
       },
       "description_ref": {
         "sha256": "baed100101c0249f0374b8a4d4df77fbccabad06acecd5ee5968b0834cfb4e60",
-        "pack": "details/ba-ade91036e78a81aefbfd407927db8d8f5d20b06671b71714793ceb1f3e364fb9.json",
-        "pack_sha256": "ade91036e78a81aefbfd407927db8d8f5d20b06671b71714793ceb1f3e364fb9",
+        "pack": "details/ba-e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f.json",
+        "pack_sha256": "e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f",
         "status": "stale"
       }
     },
@@ -39075,8 +39132,8 @@
       },
       "description_ref": {
         "sha256": "282a8ea69c60940bae7c06dca406a4141f4428690165c1b06571f9a82df11dc7",
-        "pack": "details/28-2c066b9818d81ecc98daeb138ee7206b401465c8243b7a338ddd10d1fb2965d7.json",
-        "pack_sha256": "2c066b9818d81ecc98daeb138ee7206b401465c8243b7a338ddd10d1fb2965d7",
+        "pack": "details/28-07ba34202266bb64165ac23de16482ec17bdcf3f02d299f66de37a1e4667cc73.json",
+        "pack_sha256": "07ba34202266bb64165ac23de16482ec17bdcf3f02d299f66de37a1e4667cc73",
         "status": "available"
       }
     },
@@ -39137,8 +39194,8 @@
       },
       "description_ref": {
         "sha256": "328242eeaee34806fa7cc145c6dbd5dfb1762ce55e582ed432248ee652be536b",
-        "pack": "details/32-53a49f4027ad49ec873680f8a215b03cac7b44bb57e8f021333688fe4ff43adc.json",
-        "pack_sha256": "53a49f4027ad49ec873680f8a215b03cac7b44bb57e8f021333688fe4ff43adc",
+        "pack": "details/32-87ba324ce362a0c50543bddb8566236a1b1cdd59ce0759510e3cc29787fb63b7.json",
+        "pack_sha256": "87ba324ce362a0c50543bddb8566236a1b1cdd59ce0759510e3cc29787fb63b7",
         "status": "stale"
       }
     },
@@ -39622,8 +39679,8 @@
       },
       "description_ref": {
         "sha256": "761897aa80bb1c8fa2cd8c3c7feab061415b60a2c231c38ca28b3b485e536bb7",
-        "pack": "details/76-e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4.json",
-        "pack_sha256": "e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4",
+        "pack": "details/76-40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8.json",
+        "pack_sha256": "40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8",
         "status": "stale"
       }
     },
@@ -39688,8 +39745,8 @@
       },
       "description_ref": {
         "sha256": "284769649edba5559c7aec8740458691ac0cdc5b9f24d561d062a5b1ffca24c4",
-        "pack": "details/28-2c066b9818d81ecc98daeb138ee7206b401465c8243b7a338ddd10d1fb2965d7.json",
-        "pack_sha256": "2c066b9818d81ecc98daeb138ee7206b401465c8243b7a338ddd10d1fb2965d7",
+        "pack": "details/28-07ba34202266bb64165ac23de16482ec17bdcf3f02d299f66de37a1e4667cc73.json",
+        "pack_sha256": "07ba34202266bb64165ac23de16482ec17bdcf3f02d299f66de37a1e4667cc73",
         "status": "stale"
       }
     },
@@ -39741,7 +39798,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "merged_from": [
         "8a6cb21bedf83961"
@@ -39809,8 +39866,8 @@
       },
       "description_ref": {
         "sha256": "6e85b62e40a49fb2dff63ce0ce45b93c1aa50e13ec3f2a10a0fd99ab061e0557",
-        "pack": "details/6e-e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b.json",
-        "pack_sha256": "e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b",
+        "pack": "details/6e-b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f.json",
+        "pack_sha256": "b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f",
         "status": "stale"
       }
     },
@@ -40024,8 +40081,8 @@
       },
       "description_ref": {
         "sha256": "ba2cc91bec1b626510f6087fdd4daf3420640fc7703d921ac2dabed68e905fee",
-        "pack": "details/ba-ade91036e78a81aefbfd407927db8d8f5d20b06671b71714793ceb1f3e364fb9.json",
-        "pack_sha256": "ade91036e78a81aefbfd407927db8d8f5d20b06671b71714793ceb1f3e364fb9",
+        "pack": "details/ba-e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f.json",
+        "pack_sha256": "e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f",
         "status": "stale"
       }
     },
@@ -40090,8 +40147,8 @@
       },
       "description_ref": {
         "sha256": "5c7a8ff84d2b176556d2001b5c1916c916809fe9477df979f5ea500d33d0e2ef",
-        "pack": "details/5c-2a4a6d575f3d9fb1cc76f412dff19ed8f9a54f228eec44fa139e3b10ac532892.json",
-        "pack_sha256": "2a4a6d575f3d9fb1cc76f412dff19ed8f9a54f228eec44fa139e3b10ac532892",
+        "pack": "details/5c-a44638eb2930331f3e2d3fd970263d4596cc338ad7c35ffa7dc043defada6c4b.json",
+        "pack_sha256": "a44638eb2930331f3e2d3fd970263d4596cc338ad7c35ffa7dc043defada6c4b",
         "status": "stale"
       }
     },
@@ -40187,8 +40244,8 @@
       },
       "description_ref": {
         "sha256": "dbc4cc1e2db22f59eea32f607dd4e27652a4cdad0c74019c4c2bf769eb2316e3",
-        "pack": "details/db-b19deb13284d440a08a7d0d5c51e5dd7d70e3822fe4e95fa02ff9f6698247c9d.json",
-        "pack_sha256": "b19deb13284d440a08a7d0d5c51e5dd7d70e3822fe4e95fa02ff9f6698247c9d",
+        "pack": "details/db-8342b15b0101e1148b148ea71ee12d50f94a1b59884fb36fdd035ab783ff9235.json",
+        "pack_sha256": "8342b15b0101e1148b148ea71ee12d50f94a1b59884fb36fdd035ab783ff9235",
         "status": "stale"
       }
     },
@@ -40228,8 +40285,8 @@
       },
       "description_ref": {
         "sha256": "c18f56bcaf3cb51c1aae9ea93e5980c1e126839fa331f4083deb6e3afa3fcec7",
-        "pack": "details/c1-58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273.json",
-        "pack_sha256": "58d5d6bdde1e72cd5faf89e25d0af7de654d8855de57e48633d905e7c5c63273",
+        "pack": "details/c1-f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01.json",
+        "pack_sha256": "f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01",
         "status": "stale"
       }
     },
@@ -40504,8 +40561,8 @@
       },
       "description_ref": {
         "sha256": "6b65574e1dd7c8904567f6f6870f7bf90b4f6330987885bdeeead3c0536ff3ee",
-        "pack": "details/6b-0d634c018e2e52a20e8df0dce594cf212253f16f1327dcef9ab47959950c28ce.json",
-        "pack_sha256": "0d634c018e2e52a20e8df0dce594cf212253f16f1327dcef9ab47959950c28ce",
+        "pack": "details/6b-8145da50a83b5829f2292be7f132d6a54b13c92d58c52ad48d07d0a31d88728f.json",
+        "pack_sha256": "8145da50a83b5829f2292be7f132d6a54b13c92d58c52ad48d07d0a31d88728f",
         "status": "stale"
       }
     },
@@ -40809,7 +40866,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-21T21:12:41Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -40867,7 +40924,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-25T21:56:11Z",
-      "last_seen_at": "2026-12-01T23:11:47Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -41466,8 +41523,8 @@
       },
       "description_ref": {
         "sha256": "6e009af625966b7f0218d5d3265d8c03cf97d963062ef181636bdcdaec02e379",
-        "pack": "details/6e-e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b.json",
-        "pack_sha256": "e82f08d5fc9967b640aff51b3ae3fc5e4a6e1f39d751a307a029eaca23ce933b",
+        "pack": "details/6e-b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f.json",
+        "pack_sha256": "b2beab73373e63e97ccdc28f25942273e215c87ba2c883cff93ee3f00773ca2f",
         "status": "stale"
       }
     },
@@ -41763,7 +41820,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-30T01:16:42Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -42041,8 +42098,8 @@
       },
       "description_ref": {
         "sha256": "76c816b25a4c0d5e912adeaded4862374cc1d40d004184cca5061aa384ce1a2e",
-        "pack": "details/76-e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4.json",
-        "pack_sha256": "e21fc9e079f845658db32da46e1d291753443b72f65ba10857def4cdb26aa4c4",
+        "pack": "details/76-40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8.json",
+        "pack_sha256": "40fa72bb14d6cfeea3c7b98dd8367cc489a01571ae4775b2d1cd7c3222d2d2b8",
         "status": "stale"
       }
     },
@@ -42296,7 +42353,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-13T18:06:47Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -42349,7 +42406,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-21T22:47:02Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -42470,7 +42527,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-19T20:06:44Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -42731,7 +42788,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-12T22:24:30Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -42857,7 +42914,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-02T10:59:05Z",
+      "last_seen_at": "2026-12-02T18:16:40Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -43171,8 +43228,8 @@
       },
       "description_ref": {
         "sha256": "6b2dae5675cd3a7082ba680c8045a16737274d31a6d3db2b9f39c8d3ed6719f3",
-        "pack": "details/6b-0d634c018e2e52a20e8df0dce594cf212253f16f1327dcef9ab47959950c28ce.json",
-        "pack_sha256": "0d634c018e2e52a20e8df0dce594cf212253f16f1327dcef9ab47959950c28ce",
+        "pack": "details/6b-8145da50a83b5829f2292be7f132d6a54b13c92d58c52ad48d07d0a31d88728f.json",
+        "pack_sha256": "8145da50a83b5829f2292be7f132d6a54b13c92d58c52ad48d07d0a31d88728f",
         "status": "stale"
       }
     },
@@ -43264,8 +43321,8 @@
       },
       "description_ref": {
         "sha256": "574202ed4c6803471c4b4e223983327214e717b6eb552e2c5fc5cded219714c7",
-        "pack": "details/57-cffcd8ef473c8b76e2757418281afb134f52e16487afe253c5ef489f02024849.json",
-        "pack_sha256": "cffcd8ef473c8b76e2757418281afb134f52e16487afe253c5ef489f02024849",
+        "pack": "details/57-3073488b2020b3446a60eaea34cc28e6ef5e2e1976b0ffe0a03e46da9f9841de.json",
+        "pack_sha256": "3073488b2020b3446a60eaea34cc28e6ef5e2e1976b0ffe0a03e46da9f9841de",
         "status": "stale"
       }
     },
@@ -43346,8 +43403,8 @@
       },
       "description_ref": {
         "sha256": "933e9d24af6e1771d71484e5bdf5f74d99be1b5b0e2277d98f245b4192fdfdb6",
-        "pack": "details/93-3effd8aa97cbf7a9b2e1ac393a479b436a3b0ba1855f38f2868d773979dfbf3e.json",
-        "pack_sha256": "3effd8aa97cbf7a9b2e1ac393a479b436a3b0ba1855f38f2868d773979dfbf3e",
+        "pack": "details/93-4ab6bc7ed0586a7eb331c150ed8547ebf857612d22ef154221abdefc99455479.json",
+        "pack_sha256": "4ab6bc7ed0586a7eb331c150ed8547ebf857612d22ef154221abdefc99455479",
         "status": "stale"
       }
     },

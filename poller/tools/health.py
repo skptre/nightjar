@@ -11,6 +11,8 @@ from typing import Any
 from poller.models import SourceHealth
 from poller.store import RunState, load_state
 
+MAX_FAILING_SHARE = 0.15
+
 
 def build_health_report(
     state: RunState, now: datetime, *, source_keys: set[str] | None = None
@@ -44,11 +46,28 @@ def build_health_report(
         }
         for key, health in sorted(active.items())
     }
+    # A collection of hundreds of boards always has a few rate-limited or briefly
+    # stale ones, so the overall verdict tolerates a small share of them. Sources
+    # marked incomplete already have closures blocked, which is the safe outcome,
+    # so they are counted but do not fail the collection. A suspicious drop needs
+    # a person to approve it, so it always does.
+    needs_review = sorted(k for k, s in sources.items() if s["needs_review"])
+    failing = sorted(
+        k
+        for k, s in sources.items()
+        if not s["healthy"] and not s["incomplete"] and not s["needs_review"]
+    )
+    incomplete = sorted(k for k, s in sources.items() if s["incomplete"] and not s["needs_review"])
+    failing_share = len(failing) / len(sources) if sources else 1.0
     return {
         "checked_at": now.isoformat(),
         "last_collection_at": state.last_run_at,
         "collection_age_minutes": age(state.last_run_at),
-        "healthy": bool(sources) and all(s["healthy"] for s in sources.values()),
+        "healthy": bool(sources) and failing_share <= MAX_FAILING_SHARE and not needs_review,
+        "failing_sources": len(failing),
+        "failing_share": round(failing_share, 3),
+        "incomplete_sources": len(incomplete),
+        "needs_review": needs_review,
         "sources": sources,
     }
 

@@ -5,6 +5,8 @@ import { bundlePublicFeed } from './bundle-public-feed.mjs';
 
 it('bundles only the current sharded feed and its referenced documents', () => {
   const root = path.resolve('../.tmp');
+  // .tmp is gitignored, so a fresh checkout (CI) doesn't have it yet.
+  fs.mkdirSync(root, { recursive: true });
   const output = fs.mkdtempSync(path.join(root, 'bundle-test-'));
   try {
     const source = path.resolve('../data');

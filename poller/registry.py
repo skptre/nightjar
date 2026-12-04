@@ -52,7 +52,10 @@ MIN_ADAPTIVE_POLLS = 48
 HOT_THRESHOLD = 2
 ACTIVE_THRESHOLD = 10
 ACTIVITY_EMA_ALPHA = 0.2
-MAX_STARVATION_HOURS = 48
+# Quiet sources may be deferred by the cost budget, but never longer than this.
+# The budget sums per-source durations even though sources poll in parallel, so
+# it over-defers; this cap keeps every source at most two quiet intervals old.
+MAX_STARVATION_HOURS = 12
 
 
 def load_registry(path: Path | None = None) -> list[Company]:

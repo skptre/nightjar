@@ -735,7 +735,7 @@ def main() -> None:
     else:
         logger.info("nightjar poller: live mode")
 
-    result = asyncio.run(
+    asyncio.run(
         run_pipeline(
             dry_run=dry_run,
             skip_simplify=args.skip_simplify,
@@ -750,5 +750,13 @@ def main() -> None:
     if args.fail_on_degraded:
         report_path = (args.data_dir or DATA_DIR) / "health.json"
         report = json.loads(report_path.read_text(encoding="utf-8"))
-        if result.failed_keys or not report["healthy"]:
+        # Individual failed sources are expected at this scale (rate limits, moved
+        # boards); the report's verdict decides whether the collection is degraded.
+        if not report["healthy"]:
+            logger.error(
+                "collection degraded: %d failing sources (%.0f%%), needs review: %s",
+                report["failing_sources"],
+                report["failing_share"] * 100,
+                ", ".join(report["needs_review"]) or "none",
+            )
             sys.exit(2)

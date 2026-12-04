@@ -41,6 +41,7 @@ jobs:
               print('A collector is already pending or running.')
               raise SystemExit(0)
           subprocess.run(['gh', 'workflow', 'run', 'poll.yml', '--repo', repo], check=True)
+          # Dispatching the recovery poll is the watchdog doing its job, so the run
+          # succeeds with a warning; the poll itself reports whether collection works.
           print('::warning::Collection exceeded its freshness target; recovery poll dispatched.')
-          raise SystemExit(1)
           PY

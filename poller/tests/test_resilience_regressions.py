@@ -89,6 +89,48 @@ def test_old_success_is_not_reported_as_current_source_health() -> None:
     assert not report["sources"]["greenhouse:acme"]["healthy"]
 
 
+def test_health_tolerates_a_few_failing_and_incomplete_sources() -> None:
+    from poller.tools.health import build_health_report
+
+    now = datetime(2026, 12, 1, 12, tzinfo=UTC)
+    fresh = "2026-12-01T11:00:00Z"
+    ok = SourceHealth(healthy=True, last_polled_at=fresh)
+    sources = {f"greenhouse:co{i}": ok for i in range(18)}
+    sources["workday:limited"] = SourceHealth(
+        healthy=False, last_polled_at=fresh, error="HTTP 429"
+    )
+    sources["workday:partial"] = SourceHealth(
+        healthy=False, last_polled_at=fresh, potentially_truncated=True
+    )
+    report = build_health_report(RunState(last_run_at=fresh, sources=sources), now)
+    assert report["healthy"]
+    assert report["failing_sources"] == 1
+    assert report["incomplete_sources"] == 1
+
+
+def test_health_fails_on_widespread_failure_or_unreviewed_drop() -> None:
+    from poller.tools.health import build_health_report
+
+    now = datetime(2026, 12, 1, 12, tzinfo=UTC)
+    fresh = "2026-12-01T11:00:00Z"
+    ok = SourceHealth(healthy=True, last_polled_at=fresh)
+    bad = SourceHealth(healthy=False, last_polled_at=fresh, error="HTTP 500")
+    sources = {f"greenhouse:co{i}": ok for i in range(5)}
+    broken = {f"lever:co{i}": bad for i in range(5)}
+    widespread = RunState(last_run_at=fresh, sources={**sources, **broken})
+    assert not build_health_report(widespread, now)["healthy"]
+    dropped = SourceHealth(
+        healthy=False,
+        last_polled_at=fresh,
+        potentially_truncated=True,
+        error="Suspicious result drop: 9570 -> 4396",
+    )
+    review = RunState(last_run_at=fresh, sources={**sources, "simplify:__meta__": dropped})
+    report = build_health_report(review, now)
+    assert not report["healthy"]
+    assert report["needs_review"] == ["simplify:__meta__"]
+
+
 @pytest.mark.asyncio
 async def test_invalid_secret_fails_before_any_request(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("USAJOBS_API_KEY", "USAJOBS_API_KEY = sentinel-secret\n")

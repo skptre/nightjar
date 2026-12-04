@@ -1,7 +1,7 @@
 {
   "shard_id": "public_careers",
-  "updated_at": "2026-12-04T17:07:23Z",
-  "count": 137,
+  "updated_at": "2026-12-04T19:27:18Z",
+  "count": 143,
   "postings": {
     "02370dc5bd75db75": {
       "id": "02370dc5bd75db75",
@@ -18,7 +18,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -48,7 +48,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -77,7 +77,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -105,7 +105,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -164,7 +164,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -185,7 +185,7 @@
             "source": "simplify",
             "source_job_id": "0bd3b5e2-7522-4160-93d9-aa94c49da2cd",
             "url": "https://www.google.com/about/careers/applications/jobs/results/97352132356645574",
-            "discovered_at": "2026-12-04T17:07:23Z"
+            "discovered_at": "2026-12-04T19:27:18Z"
           }
         ]
       },
@@ -194,6 +194,42 @@
         "pack": "details/e2-a6f8e75372fd8228ca86efc743513852f9a77db6c1de1bbba3130e0220aacf50.json",
         "pack_sha256": "a6f8e75372fd8228ca86efc743513852f9a77db6c1de1bbba3130e0220aacf50",
         "status": "stale"
+      }
+    },
+    "069af0d892631c0a": {
+      "id": "069af0d892631c0a",
+      "company": "Amazon",
+      "company_slug": "amazon",
+      "title": "Software Engineering Intern",
+      "location": "San Francisco, CA, USA",
+      "locations": [
+        "San Francisco, CA, USA",
+        "San Francisco, California, USA, United States"
+      ],
+      "url": "https://www.amazon.jobs/en/jobs/10621262/software-engineering-intern",
+      "source": "public_careers",
+      "source_job_id": "10621262",
+      "ats": "other",
+      "posted_at": null,
+      "first_seen_at": "2026-12-04T19:27:18Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10621262/software-engineering-intern"
+        }
+      },
+      "description_ref": {
+        "sha256": "2ace48cebafff4272b39f530d5adbfd97b1ca09ca0dd9de48f8f6feedc53b235",
+        "pack": "details/2a-a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35.json",
+        "pack_sha256": "a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35",
+        "status": "partial"
       }
     },
     "080192c2d4ec2bce": {
@@ -215,7 +251,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -250,7 +286,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -284,7 +320,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-25T21:56:11Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -313,7 +349,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -370,7 +406,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -391,7 +427,7 @@
             "source": "simplify",
             "source_job_id": "cd7682b8-7722-4a26-9813-42ece290a387",
             "url": "https://www.google.com/about/careers/applications/jobs/results/91436104816698054",
-            "discovered_at": "2026-12-04T17:07:23Z"
+            "discovered_at": "2026-12-04T19:27:18Z"
           }
         ]
       },
@@ -417,7 +453,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -456,7 +492,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -485,7 +521,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -493,8 +529,8 @@
       },
       "description_ref": {
         "sha256": "6820350d169bad41e62827270f5704304a9ffd1a8d0887d242eb67fd2d6f8626",
-        "pack": "details/68-699c6a4dcf3bf3d9c5773e3536f90e6b90a8c41082b6b5ba1c9baf8de106f4ed.json",
-        "pack_sha256": "699c6a4dcf3bf3d9c5773e3536f90e6b90a8c41082b6b5ba1c9baf8de106f4ed",
+        "pack": "details/68-89753d3da61aac3344782d012ebb46d65ec84899e8185d66b71b1019794cfa48.json",
+        "pack_sha256": "89753d3da61aac3344782d012ebb46d65ec84899e8185d66b71b1019794cfa48",
         "status": "stale"
       }
     },
@@ -513,7 +549,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -542,7 +578,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -574,7 +610,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -602,7 +638,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -641,7 +677,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -649,8 +685,8 @@
       },
       "description_ref": {
         "sha256": "faeb894bc6863050aea90239540a729d0e7af27b21daf19adbf8eb219feabaa6",
-        "pack": "details/fa-4c392c6040b14629ee17a0dab5f00b4c57a4bef8b73c0abf867ef3b4e8d8ea6f.json",
-        "pack_sha256": "4c392c6040b14629ee17a0dab5f00b4c57a4bef8b73c0abf867ef3b4e8d8ea6f",
+        "pack": "details/fa-0575ec7f8ce6df9e5a7210c03447ce34e7172a5e7fc0fa9b905a6b8247f5ad01.json",
+        "pack_sha256": "0575ec7f8ce6df9e5a7210c03447ce34e7172a5e7fc0fa9b905a6b8247f5ad01",
         "status": "stale"
       }
     },
@@ -670,7 +706,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -705,7 +741,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -783,6 +819,42 @@
         "status": "stale"
       }
     },
+    "1c2cbe65ef7f8111": {
+      "id": "1c2cbe65ef7f8111",
+      "company": "Amazon",
+      "company_slug": "amazon",
+      "title": "Software Engineering Intern",
+      "location": "San Francisco, CA, USA",
+      "locations": [
+        "San Francisco, CA, USA",
+        "San Francisco, California, USA, United States"
+      ],
+      "url": "https://www.amazon.jobs/en/jobs/10621267/software-engineering-intern",
+      "source": "public_careers",
+      "source_job_id": "10621267",
+      "ats": "other",
+      "posted_at": null,
+      "first_seen_at": "2026-12-04T19:27:18Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10621267/software-engineering-intern"
+        }
+      },
+      "description_ref": {
+        "sha256": "9d87c355d0dff2572c56a288ed69a2721c5231919b5ca56917869ab1eca48d8f",
+        "pack": "details/9d-fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480.json",
+        "pack_sha256": "fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480",
+        "status": "partial"
+      }
+    },
     "1c9c244a32d0bfc2": {
       "id": "1c9c244a32d0bfc2",
       "company": "Amazon",
@@ -799,7 +871,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -857,7 +929,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -878,7 +950,7 @@
             "source": "simplify",
             "source_job_id": "0a3f57fc-708c-4b77-9a27-a3fcff485267",
             "url": "https://www.google.com/about/careers/applications/jobs/results/89965613241246406",
-            "discovered_at": "2026-12-04T17:07:23Z"
+            "discovered_at": "2026-12-04T19:27:18Z"
           }
         ]
       },
@@ -904,7 +976,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -943,7 +1015,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -972,7 +1044,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1001,7 +1073,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1030,7 +1102,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1087,7 +1159,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1116,7 +1188,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1145,7 +1217,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1184,7 +1256,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1216,7 +1288,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1224,8 +1296,8 @@
       },
       "description_ref": {
         "sha256": "122606717aecda5de204657a895618556b1a0bb3e607ce947a427e56fe421020",
-        "pack": "details/12-96358a1de152017b9d7960d08436de26e4b33a7514d8a6ec213239a75ced148d.json",
-        "pack_sha256": "96358a1de152017b9d7960d08436de26e4b33a7514d8a6ec213239a75ced148d",
+        "pack": "details/12-8759d18e06bbb77312804762523d7db6a661382e5a72e29e4ca34528f2bc5173.json",
+        "pack_sha256": "8759d18e06bbb77312804762523d7db6a661382e5a72e29e4ca34528f2bc5173",
         "status": "stale"
       }
     },
@@ -1247,7 +1319,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1277,7 +1349,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1306,7 +1378,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1340,7 +1412,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1376,7 +1448,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1384,8 +1456,8 @@
       },
       "description_ref": {
         "sha256": "04fbcb83e48473df3406006ede33f7426517e41c1c1243f844c83b8e7b8d071c",
-        "pack": "details/04-a82d0019e722cf93f04f0b5ecc99f5b012640c6885933184f310da8e7266e4a5.json",
-        "pack_sha256": "a82d0019e722cf93f04f0b5ecc99f5b012640c6885933184f310da8e7266e4a5",
+        "pack": "details/04-2ca3b5ae677f2d1f34fd7a81b00ce21386e5e3869203a99c8eac935355bf3e9e.json",
+        "pack_sha256": "2ca3b5ae677f2d1f34fd7a81b00ce21386e5e3869203a99c8eac935355bf3e9e",
         "status": "stale"
       }
     },
@@ -1414,7 +1486,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1442,7 +1514,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1472,7 +1544,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1502,7 +1574,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1531,7 +1603,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1560,7 +1632,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1590,7 +1662,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1624,7 +1696,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1654,7 +1726,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -1675,7 +1747,7 @@
             "source": "simplify",
             "source_job_id": "ec5c4c16-d094-43ba-bd78-5d3ad61ff729",
             "url": "https://www.google.com/about/careers/applications/jobs/results/136529930677560006",
-            "discovered_at": "2026-12-04T17:07:23Z"
+            "discovered_at": "2026-12-04T19:27:18Z"
           }
         ]
       },
@@ -1702,7 +1774,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1731,7 +1803,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1760,7 +1832,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1789,7 +1861,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1817,7 +1889,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1846,7 +1918,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1902,7 +1974,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-01T12:47:04Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -1923,7 +1995,7 @@
             "source": "simplify",
             "source_job_id": "e3dc5e7f-9828-4121-8b6f-6d45091a92a4",
             "url": "https://www.google.com/about/careers/applications/jobs/results/86701057991680710",
-            "discovered_at": "2026-12-04T17:07:23Z"
+            "discovered_at": "2026-12-04T19:27:18Z"
           }
         ]
       },
@@ -1954,7 +2026,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1986,7 +2058,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2015,7 +2087,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2048,7 +2120,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2078,7 +2150,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2130,7 +2202,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2191,7 +2263,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2223,7 +2295,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2252,15 +2324,15 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T08:18:05Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "source_metadata": {
         "public_contract": "amazon_json"
       },
       "description_ref": {
         "sha256": "1069a71443f985f22969bbe929006a5562ee731dff47e9da82e4ff41451b32fb",
-        "pack": "details/10-27957445d535894a14c1bcffd292c77f2426adeeda0223df55701530cd83d24d.json",
-        "pack_sha256": "27957445d535894a14c1bcffd292c77f2426adeeda0223df55701530cd83d24d",
+        "pack": "details/10-1b3b4151acdb277501a3aab334e53cd631eaedd8b245be1e44ec43ffed4d24f3.json",
+        "pack_sha256": "1b3b4151acdb277501a3aab334e53cd631eaedd8b245be1e44ec43ffed4d24f3",
         "status": null
       },
       "description_status": "unavailable"
@@ -2281,7 +2353,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2312,7 +2384,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2341,7 +2413,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2371,7 +2443,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2400,7 +2472,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2435,7 +2507,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2467,7 +2539,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2495,7 +2567,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2524,7 +2596,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2582,7 +2654,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2640,7 +2712,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2648,8 +2720,8 @@
       },
       "description_ref": {
         "sha256": "fa05ffadb6f181d22a4e43539b554dd1f658a779eabbb376261defb8c99e3433",
-        "pack": "details/fa-4c392c6040b14629ee17a0dab5f00b4c57a4bef8b73c0abf867ef3b4e8d8ea6f.json",
-        "pack_sha256": "4c392c6040b14629ee17a0dab5f00b4c57a4bef8b73c0abf867ef3b4e8d8ea6f",
+        "pack": "details/fa-0575ec7f8ce6df9e5a7210c03447ce34e7172a5e7fc0fa9b905a6b8247f5ad01.json",
+        "pack_sha256": "0575ec7f8ce6df9e5a7210c03447ce34e7172a5e7fc0fa9b905a6b8247f5ad01",
         "status": "stale"
       }
     },
@@ -2670,7 +2742,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2702,7 +2774,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2754,7 +2826,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -2775,7 +2847,7 @@
             "source": "simplify",
             "source_job_id": "05b3642e-a1c8-4a0a-b252-24530e109900",
             "url": "https://www.google.com/about/careers/applications/jobs/results/117572151191446214",
-            "discovered_at": "2026-12-04T17:07:23Z"
+            "discovered_at": "2026-12-04T19:27:18Z"
           }
         ]
       },
@@ -2802,7 +2874,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2860,7 +2932,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -2881,7 +2953,7 @@
             "source": "simplify",
             "source_job_id": "747b784e-260a-408e-9aaa-b44aae10b4e9",
             "url": "https://www.google.com/about/careers/applications/jobs/results/134577198026629830",
-            "discovered_at": "2026-12-04T17:07:23Z"
+            "discovered_at": "2026-12-04T19:27:18Z"
           }
         ]
       },
@@ -2907,7 +2979,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2945,7 +3017,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2997,7 +3069,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -3018,7 +3090,7 @@
             "source": "simplify",
             "source_job_id": "9850b5dd-6e6b-4fb0-81b2-240f12f59dd7",
             "url": "https://www.google.com/about/careers/applications/jobs/results/134313315235963590",
-            "discovered_at": "2026-12-04T17:07:23Z"
+            "discovered_at": "2026-12-04T19:27:18Z"
           }
         ]
       },
@@ -3044,7 +3116,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3074,7 +3146,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3112,7 +3184,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3141,7 +3213,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3170,7 +3242,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3199,7 +3271,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3231,7 +3303,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-18T16:28:34Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -3252,7 +3324,7 @@
             "source": "simplify",
             "source_job_id": "3c660071-514f-4ae0-933a-05082c35f633",
             "url": "https://www.google.com/about/careers/applications/jobs/results/81809776362562246",
-            "discovered_at": "2026-12-04T17:07:23Z"
+            "discovered_at": "2026-12-04T19:27:18Z"
           }
         ]
       },
@@ -3279,7 +3351,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3290,6 +3362,114 @@
         "pack": "details/45-a3a3c93a95369951b2e384dcca7ec821f6f5a67a2dc306c09825eb1c8343de5a.json",
         "pack_sha256": "a3a3c93a95369951b2e384dcca7ec821f6f5a67a2dc306c09825eb1c8343de5a",
         "status": "stale"
+      }
+    },
+    "acc358ca1e26a167": {
+      "id": "acc358ca1e26a167",
+      "company": "Amazon",
+      "company_slug": "amazon",
+      "title": "Software Engineering Intern",
+      "location": "San Francisco, CA, USA",
+      "locations": [
+        "San Francisco, CA, USA",
+        "San Francisco, California, USA, United States"
+      ],
+      "url": "https://www.amazon.jobs/en/jobs/10621263/software-engineering-intern",
+      "source": "public_careers",
+      "source_job_id": "10621263",
+      "ats": "other",
+      "posted_at": null,
+      "first_seen_at": "2026-12-04T19:27:18Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10621263/software-engineering-intern"
+        }
+      },
+      "description_ref": {
+        "sha256": "2ace48cebafff4272b39f530d5adbfd97b1ca09ca0dd9de48f8f6feedc53b235",
+        "pack": "details/2a-a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35.json",
+        "pack_sha256": "a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35",
+        "status": "partial"
+      }
+    },
+    "adb78930f7e7519b": {
+      "id": "adb78930f7e7519b",
+      "company": "Amazon",
+      "company_slug": "amazon",
+      "title": "Software Engineering Intern",
+      "location": "San Francisco, CA, USA",
+      "locations": [
+        "San Francisco, CA, USA",
+        "San Francisco, California, USA, United States"
+      ],
+      "url": "https://www.amazon.jobs/en/jobs/10621266/software-engineering-intern",
+      "source": "public_careers",
+      "source_job_id": "10621266",
+      "ats": "other",
+      "posted_at": null,
+      "first_seen_at": "2026-12-04T19:27:18Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10621266/software-engineering-intern"
+        }
+      },
+      "description_ref": {
+        "sha256": "2ace48cebafff4272b39f530d5adbfd97b1ca09ca0dd9de48f8f6feedc53b235",
+        "pack": "details/2a-a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35.json",
+        "pack_sha256": "a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35",
+        "status": "partial"
+      }
+    },
+    "ae01a4ac72824364": {
+      "id": "ae01a4ac72824364",
+      "company": "Amazon",
+      "company_slug": "amazon",
+      "title": "Software Engineering Intern",
+      "location": "San Francisco, CA, USA",
+      "locations": [
+        "San Francisco, CA, USA",
+        "San Francisco, California, USA, United States"
+      ],
+      "url": "https://www.amazon.jobs/en/jobs/10621265/software-engineering-intern",
+      "source": "public_careers",
+      "source_job_id": "10621265",
+      "ats": "other",
+      "posted_at": null,
+      "first_seen_at": "2026-12-04T19:27:18Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10621265/software-engineering-intern"
+        }
+      },
+      "description_ref": {
+        "sha256": "9d87c355d0dff2572c56a288ed69a2721c5231919b5ca56917869ab1eca48d8f",
+        "pack": "details/9d-fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480.json",
+        "pack_sha256": "fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480",
+        "status": "partial"
       }
     },
     "ae9931485541e6e6": {
@@ -3308,7 +3488,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3345,7 +3525,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3374,7 +3554,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3408,7 +3588,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3416,8 +3596,8 @@
       },
       "description_ref": {
         "sha256": "02e57e3d43787d15bee899b48e5cc8d5f20b881686107482805d5dddfaed3c1c",
-        "pack": "details/02-c0e769301991184a1e464efa0ec01c506a0782752f52c466fb46e90bab8ed9ec.json",
-        "pack_sha256": "c0e769301991184a1e464efa0ec01c506a0782752f52c466fb46e90bab8ed9ec",
+        "pack": "details/02-59f4767dbfbdf7b1033049dad9be1d2a39937674114487ec16f3f6fd4de22f24.json",
+        "pack_sha256": "59f4767dbfbdf7b1033049dad9be1d2a39937674114487ec16f3f6fd4de22f24",
         "status": "stale"
       }
     },
@@ -3446,7 +3626,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3475,7 +3655,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3511,7 +3691,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3540,7 +3720,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3576,7 +3756,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3650,7 +3830,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3659,8 +3839,8 @@
       },
       "description_ref": {
         "sha256": "486a1e7ab425cc73e2e4bc4e4ec85a3e0606063203ffcc0b97deb8059e45d8e0",
-        "pack": "details/48-ae62285a0b75d624cd4b6317a6a536bd65bb72d7920d61b0359c1038738f9389.json",
-        "pack_sha256": "ae62285a0b75d624cd4b6317a6a536bd65bb72d7920d61b0359c1038738f9389",
+        "pack": "details/48-596bf753f52e28cccbad6c4b2606801bbf60be2d48d831fe14449d98ff582c14.json",
+        "pack_sha256": "596bf753f52e28cccbad6c4b2606801bbf60be2d48d831fe14449d98ff582c14",
         "status": "stale"
       }
     },
@@ -3682,7 +3862,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3711,7 +3891,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3739,7 +3919,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3768,7 +3948,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3798,7 +3978,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3806,8 +3986,8 @@
       },
       "description_ref": {
         "sha256": "6899dddefe5102b403e3cf4dfa0ed13502a4aab60f85beb9a07799a5a6fb0086",
-        "pack": "details/68-699c6a4dcf3bf3d9c5773e3536f90e6b90a8c41082b6b5ba1c9baf8de106f4ed.json",
-        "pack_sha256": "699c6a4dcf3bf3d9c5773e3536f90e6b90a8c41082b6b5ba1c9baf8de106f4ed",
+        "pack": "details/68-89753d3da61aac3344782d012ebb46d65ec84899e8185d66b71b1019794cfa48.json",
+        "pack_sha256": "89753d3da61aac3344782d012ebb46d65ec84899e8185d66b71b1019794cfa48",
         "status": "stale"
       }
     },
@@ -3826,7 +4006,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3856,7 +4036,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3885,7 +4065,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T08:18:05Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "source_metadata": {
         "public_contract": "amazon_json"
@@ -3914,7 +4094,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3945,7 +4125,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3983,7 +4163,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4012,7 +4192,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4044,7 +4224,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4073,7 +4253,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4101,7 +4281,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4131,7 +4311,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4160,7 +4340,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4189,7 +4369,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4221,7 +4401,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4259,7 +4439,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4296,7 +4476,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4325,7 +4505,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4354,7 +4534,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4362,8 +4542,8 @@
       },
       "description_ref": {
         "sha256": "04d7f934abb399550469adbf5d4162372d073a9156b2d8e9e420ff4d5066e407",
-        "pack": "details/04-a82d0019e722cf93f04f0b5ecc99f5b012640c6885933184f310da8e7266e4a5.json",
-        "pack_sha256": "a82d0019e722cf93f04f0b5ecc99f5b012640c6885933184f310da8e7266e4a5",
+        "pack": "details/04-2ca3b5ae677f2d1f34fd7a81b00ce21386e5e3869203a99c8eac935355bf3e9e.json",
+        "pack_sha256": "2ca3b5ae677f2d1f34fd7a81b00ce21386e5e3869203a99c8eac935355bf3e9e",
         "status": "stale"
       }
     },
@@ -4384,7 +4564,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4412,7 +4592,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4447,7 +4627,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4475,7 +4655,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4506,7 +4686,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4535,7 +4715,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4564,7 +4744,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4593,7 +4773,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4625,7 +4805,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4636,6 +4816,42 @@
         "pack": "details/2d-3ead3f0290af789e62771c54b03ab8ec72c483f4ce96e7bc7066aef1f2748f2e.json",
         "pack_sha256": "3ead3f0290af789e62771c54b03ab8ec72c483f4ce96e7bc7066aef1f2748f2e",
         "status": "stale"
+      }
+    },
+    "fd04ca5f81c4b437": {
+      "id": "fd04ca5f81c4b437",
+      "company": "Amazon",
+      "company_slug": "amazon",
+      "title": "Software Engineering Intern",
+      "location": "San Francisco, CA, USA",
+      "locations": [
+        "San Francisco, CA, USA",
+        "San Francisco, California, USA, United States"
+      ],
+      "url": "https://www.amazon.jobs/en/jobs/10621264/software-engineering-intern",
+      "source": "public_careers",
+      "source_job_id": "10621264",
+      "ats": "other",
+      "posted_at": null,
+      "first_seen_at": "2026-12-04T19:27:18Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10621264/software-engineering-intern"
+        }
+      },
+      "description_ref": {
+        "sha256": "9d87c355d0dff2572c56a288ed69a2721c5231919b5ca56917869ab1eca48d8f",
+        "pack": "details/9d-fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480.json",
+        "pack_sha256": "fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480",
+        "status": "partial"
       }
     },
     "ffaa4abf7b463fcd": {
@@ -4656,7 +4872,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T17:07:23Z",
+      "last_seen_at": "2026-12-04T19:27:18Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {

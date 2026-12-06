@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-06T08:51:05.979502+00:00",
-  "last_collection_at": "2026-12-06T08:51:05Z",
+  "checked_at": "2026-12-06T12:30:38.739726+00:00",
+  "last_collection_at": "2026-12-06T12:30:38Z",
   "collection_age_minutes": 0.0,
   "healthy": false,
-  "failing_sources": 10,
-  "failing_share": 0.023,
+  "failing_sources": 12,
+  "failing_share": 0.028,
   "incomplete_sources": 92,
   "needs_review": [
     "simplify:__meta__"
@@ -12,14 +12,14 @@
   "sources": {
     "ashby:1password": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:1x": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -27,76 +27,76 @@
     "ashby:a16z-crypto": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:abridge": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:alchemy": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:anyscale": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:applied-intuition": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:ashby": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:astera": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:atlan": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:axelera-ai": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:base-power": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:baseten": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -104,48 +104,48 @@
     "ashby:benchling": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:cerebras": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:coder": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:cohere": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:color-health": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:creatify-lab": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:crusoe": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -153,13 +153,13 @@
     "ashby:cursor": {
       "healthy": false,
       "last_verified_at": "2026-11-30T13:29:24Z",
-      "age_minutes": 8361.7,
+      "age_minutes": 8581.2,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:cybernetic-labs": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -167,34 +167,34 @@
     "ashby:d-matrix": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:dedalus-labs": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:deel": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:deepgram": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:doppler": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -202,27 +202,27 @@
     "ashby:droyd-robotics": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:etched": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:firefly-aerospace": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:fireworks": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -230,13 +230,13 @@
     "ashby:form-energy": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:gecko-robotics": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -244,34 +244,34 @@
     "ashby:granola": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:hadrian": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:harvey": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:havoc-ai": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:helion-energy": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -279,13 +279,13 @@
     "ashby:heliux": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:heron-power": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -293,41 +293,41 @@
     "ashby:hex": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:hightouch": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:hrt": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:impulse-space": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:infisical": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:inngest": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -335,41 +335,41 @@
     "ashby:k-id": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:kalshi": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:kastle-ai": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:lambda": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:langchain": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:linear": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -377,48 +377,48 @@
     "ashby:llamaindex": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:loom": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:marqeta": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:melius": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:melotech": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:mercury": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:meshy": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -426,104 +426,104 @@
     "ashby:midjourney": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:miro": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:modal": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:neon": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:notion": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:openai": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:opusclip": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:oyster": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:paradigm": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:perplexity": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:persona-ai": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:phantom": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:physical-intelligence": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:pinecone": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:plaid": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -531,20 +531,20 @@
     "ashby:polymarket": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:prefect": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:propel": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -552,34 +552,34 @@
     "ashby:quadrillion": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:railway": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:ramp": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:regent-craft": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:reliable-robotics": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -587,41 +587,41 @@
     "ashby:render": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:replit": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:resend": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:rewind": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:runway": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:saronic": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -629,34 +629,34 @@
     "ashby:semgrep": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:sierra": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:skydio": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:snowflake": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:socket": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -664,27 +664,27 @@
     "ashby:standard-bots": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:stytch": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:supabase": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:super": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -692,111 +692,111 @@
     "ashby:synthesia": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:temporal": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:terranova": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:tilde-research": {
       "healthy": false,
       "last_verified_at": "2026-10-30T14:16:35Z",
-      "age_minutes": 52954.5,
+      "age_minutes": 53174.1,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:tldraw": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:turion-space": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:twelve": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:uniswap": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:unstructured": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:valstad": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:warp": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:wayve": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:weaviate": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:workos": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:writer": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "ashby:xona-space-systems": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -804,34 +804,34 @@
     "ashby:zed": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "eightfold:microsoft": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "eightfold:netflix": {
       "healthy": false,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": true,
       "needs_review": false
     },
     "greenhouse:affirm": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:agility-robotics": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -839,48 +839,48 @@
     "greenhouse:airbnb": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:airtable": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:akuna-capital": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:albedo": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:allen-control-systems": {
       "healthy": false,
       "last_verified_at": "2026-11-04T09:54:07Z",
-      "age_minutes": 46017.0,
+      "age_minutes": 46236.5,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:anduril": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:anthropic": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -888,20 +888,20 @@
     "greenhouse:antora-energy": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:appian": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:apptronik": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -909,27 +909,27 @@
     "greenhouse:aqr": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:aquatic-capital-management": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:archer-aviation": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:asana": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -937,13 +937,13 @@
     "greenhouse:astera-labs": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:astranis": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -951,48 +951,48 @@
     "greenhouse:blackedge-capital": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:block": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:bot-auto": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:braze": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:brex": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:bungie": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:calendly": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1000,20 +1000,20 @@
     "greenhouse:carta": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:carvana": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:castelion": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1021,34 +1021,34 @@
     "greenhouse:chaos-industries": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:chicago-trading-company": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:chime": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:cloudflare": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:clover-health": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1056,34 +1056,34 @@
     "greenhouse:cockroachlabs": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:coinbase": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:contentful": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:coupang": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:cresta": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1091,41 +1091,41 @@
     "greenhouse:databricks": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:datadog": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:descript": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:diligent-robotics": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:discord": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:divergent": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1133,20 +1133,20 @@
     "greenhouse:docugami": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:doordash": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:dropbox": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1154,34 +1154,34 @@
     "greenhouse:drw": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:duolingo": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:dv-trading": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:elastic": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:epic-games": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1189,34 +1189,34 @@
     "greenhouse:epirus": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:exoduspoint": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:faire": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:figma": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:figure": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1224,27 +1224,27 @@
     "greenhouse:five-rings": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:fivetran": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:flatiron-health": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:flexport": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1252,34 +1252,34 @@
     "greenhouse:flow-traders": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:formic": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:formlabs": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:ginkgo-bioworks": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:gitlab": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1287,41 +1287,41 @@
     "greenhouse:gravitics": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:gusto": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:hpr-hyannis-port-research": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:imc": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:inflection-ai": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:instacart": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1329,34 +1329,34 @@
     "greenhouse:integra-fec": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:jane-street": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:jump-trading": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:kairos-power": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:kodiak-robotics": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1364,27 +1364,27 @@
     "greenhouse:later": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:launchdarkly": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:leolabs": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:lightmatter": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1392,27 +1392,27 @@
     "greenhouse:lila-sciences": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:locus-robotics": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:lucid-motors": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:lyft": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1420,55 +1420,55 @@
     "greenhouse:mach-industries": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:man-group": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:marshall-wace": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:maven-securities": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:may-mobility": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:melio": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:momentus": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:mongodb": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1476,20 +1476,20 @@
     "greenhouse:muon-space": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:neros": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:neuralink": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1497,27 +1497,27 @@
     "greenhouse:nextdoor": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:nimble-robotics": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:nuro": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:okta": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1525,27 +1525,27 @@
     "greenhouse:old-mission": {
       "healthy": false,
       "last_verified_at": "2026-10-21T09:33:37Z",
-      "age_minutes": 66197.5,
+      "age_minutes": 66417.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:optiver": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:pagerduty": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:path-robotics": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1553,20 +1553,20 @@
     "greenhouse:pdt-partners": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:pinterest": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:planet-labs": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1574,118 +1574,118 @@
     "greenhouse:point72": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:portal-space-systems": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:psiquantum": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:qube-rt": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:recursion": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:reddit": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:redwood-materials": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:relativity-space": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:riot-games": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:robinhood": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:roblox": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:rocket-lab": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:roku": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:saildrone": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:sambanova": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:samsara": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:scaleai": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1693,34 +1693,34 @@
     "greenhouse:schonfeld": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:scout-motors": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:seven-research": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:sharkninja": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:sila-nanotechnologies": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1728,41 +1728,41 @@
     "greenhouse:skild-ai": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:slingshot-aerospace": {
       "healthy": false,
       "last_verified_at": "2026-10-22T05:24:48Z",
-      "age_minutes": 65006.3,
+      "age_minutes": 65225.8,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:smartsheet": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:snorkel-ai": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:sofi": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:spacex": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1770,13 +1770,13 @@
     "greenhouse:squarepoint-capital": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:squarespace": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1784,27 +1784,27 @@
     "greenhouse:stack-av": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:stoke-space": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:stripe": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:tenstorrent": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1812,13 +1812,13 @@
     "greenhouse:the-nuclear-company": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:toast": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1826,13 +1826,13 @@
     "greenhouse:together-ai": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:tower-research": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1840,20 +1840,20 @@
     "greenhouse:transmarket-group": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:true-anomaly": {
       "healthy": true,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:twilio": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1861,62 +1861,62 @@
     "greenhouse:twitch": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:upstart": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:ursa-major": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:vannevar-labs": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:varda-space": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:vast-space": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:vercel": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:verkada": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:virtu-financial": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1924,13 +1924,13 @@
     "greenhouse:voloridge": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:walleye-capital": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1938,13 +1938,13 @@
     "greenhouse:watershed": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:waymo": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -1952,55 +1952,55 @@
     "greenhouse:webflow": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:worldquant": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:xantium": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:xtx-markets": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:zipline": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:ziprecruiter": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "greenhouse:zscaler": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "icims:joby-aviation": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2008,13 +2008,13 @@
     "lever:anybotics": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "lever:atom-computing": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2022,20 +2022,20 @@
     "lever:belvedere-trading": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "lever:bright-machines": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "lever:dexterity": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2043,13 +2043,13 @@
     "lever:diversified-automation": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "lever:field-ai": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2057,13 +2057,13 @@
     "lever:hermeus": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "lever:institute-of-foundation-models": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2071,34 +2071,34 @@
     "lever:kepler-communications": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "lever:lever": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "lever:loft-orbital": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "lever:magnet-forensics": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "lever:mainspring-energy": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2106,27 +2106,27 @@
     "lever:merlin-labs": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "lever:multiply-labs": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "lever:nio": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "lever:palantir": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2134,20 +2134,20 @@
     "lever:shield-ai": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "lever:spotify": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "lever:waabi": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2155,13 +2155,13 @@
     "lever:xsolla": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "lever:zoox": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2169,27 +2169,27 @@
     "oracle_careers:dell": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "public_careers:amazon": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "public_careers:apple": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "public_careers:google": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2197,20 +2197,20 @@
     "recruitpro:calstart": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "simplify:__meta__": {
       "healthy": false,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": true,
       "needs_review": true
     },
     "smartrecruiters:bosch": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2218,20 +2218,20 @@
     "smartrecruiters:caci": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "smartrecruiters:canva": {
       "healthy": true,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "smartrecruiters:equinox": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2239,13 +2239,13 @@
     "smartrecruiters:fannie-mae": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "smartrecruiters:ikea": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2253,13 +2253,13 @@
     "smartrecruiters:infinitequant": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "smartrecruiters:lawrence-livermore-national-laboratory-llnl": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2267,48 +2267,48 @@
     "smartrecruiters:mapjects": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "smartrecruiters:northwestern-mutual": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "smartrecruiters:rrs-group": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "smartrecruiters:skechers": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "smartrecruiters:visa": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "smartrecruiters:wabtec": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "smartrecruiters:western-digital": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2323,76 +2323,76 @@
     "workday:3m": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:abbott": {
       "healthy": false,
       "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "age_minutes": 827.9,
       "incomplete": true,
       "needs_review": false
     },
     "workday:aerovironment": {
       "healthy": false,
       "last_verified_at": "2026-12-06T00:57:47Z",
-      "age_minutes": 473.3,
+      "age_minutes": 692.9,
       "incomplete": true,
       "needs_review": false
     },
     "workday:amcor": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:ameren": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:american-fidelity": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:analog-devices": {
       "healthy": false,
       "last_verified_at": "2026-12-06T00:57:47Z",
-      "age_minutes": 473.3,
+      "age_minutes": 692.9,
       "incomplete": true,
       "needs_review": false
     },
     "workday:applied-materials": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:aptiv": {
       "healthy": false,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": true,
       "needs_review": false
     },
     "workday:argonne-national-laboratory": {
-      "healthy": true,
+      "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "workday:arlo": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2400,146 +2400,146 @@
     "workday:arrowstreet-capital": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:asm-global": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:autodesk": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "workday:bank-of-montreal": {
       "healthy": false,
       "last_verified_at": "2026-11-30T10:25:17Z",
-      "age_minutes": 8545.8,
+      "age_minutes": 8765.4,
       "incomplete": true,
       "needs_review": false
     },
     "workday:becton-dickinson": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:blackrock": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:blackstone": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:blue-origin": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:boeing": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:borgwarner": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:bp": {
       "healthy": false,
       "last_verified_at": "2026-12-05T10:38:34Z",
-      "age_minutes": 1332.5,
+      "age_minutes": 1552.1,
       "incomplete": true,
       "needs_review": false
     },
     "workday:bristol-myers-squibb": {
       "healthy": false,
       "last_verified_at": "2026-12-05T16:13:18Z",
-      "age_minutes": 997.8,
+      "age_minutes": 1217.3,
       "incomplete": true,
       "needs_review": false
     },
     "workday:brookfield": {
       "healthy": false,
-      "last_verified_at": "2026-12-05T16:13:18Z",
-      "age_minutes": 997.8,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": true,
       "needs_review": false
     },
     "workday:cadence-design-systems": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:capital-one": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "workday:chevron-corporation": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:ciena": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:cisco": {
       "healthy": false,
       "last_verified_at": "2026-12-05T16:13:18Z",
-      "age_minutes": 997.8,
+      "age_minutes": 1217.3,
       "incomplete": true,
       "needs_review": false
     },
     "workday:conocophillips": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:continental-resources": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:crowe": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2547,41 +2547,41 @@
     "workday:danaher": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:delta-dental": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:dimensional-fund-advisors": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:disney": {
       "healthy": false,
       "last_verified_at": "2026-12-06T03:31:09Z",
-      "age_minutes": 319.9,
+      "age_minutes": 539.5,
       "incomplete": false,
       "needs_review": false
     },
     "workday:edwards-lifesciences": {
       "healthy": false,
       "last_verified_at": "2026-12-05T16:13:18Z",
-      "age_minutes": 997.8,
+      "age_minutes": 1217.3,
       "incomplete": true,
       "needs_review": false
     },
     "workday:eli-lilly": {
       "healthy": false,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": true,
       "needs_review": false
@@ -2589,27 +2589,27 @@
     "workday:ensemble-health-partners": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:equifax": {
-      "healthy": true,
+      "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "workday:excellus-bcbs": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:fti-consulting": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2617,223 +2617,223 @@
     "workday:g-research": {
       "healthy": false,
       "last_verified_at": "2026-12-04T19:27:18Z",
-      "age_minutes": 2243.8,
+      "age_minutes": 2463.3,
       "incomplete": true,
       "needs_review": false
     },
     "workday:gdit": {
       "healthy": false,
       "last_verified_at": "2026-12-05T06:53:44Z",
-      "age_minutes": 1557.4,
+      "age_minutes": 1776.9,
       "incomplete": true,
       "needs_review": false
     },
     "workday:ge-aerospace": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:ge-appliances": {
       "healthy": false,
       "last_verified_at": "2026-12-05T10:38:34Z",
-      "age_minutes": 1332.5,
+      "age_minutes": 1552.1,
       "incomplete": true,
       "needs_review": false
     },
     "workday:ge-healthcare": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:ge-vernova": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:generac": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:general-mills": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:hitachi": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:hntb": {
       "healthy": false,
       "last_verified_at": "2026-12-05T16:13:18Z",
-      "age_minutes": 997.8,
+      "age_minutes": 1217.3,
       "incomplete": true,
       "needs_review": false
     },
     "workday:hp": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:humana": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:intel": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:interdigital": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:international-rescue-committee-irc": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:jade-global": {
       "healthy": false,
       "last_verified_at": "2026-12-05T16:13:18Z",
-      "age_minutes": 997.8,
+      "age_minutes": 1217.3,
       "incomplete": true,
       "needs_review": false
     },
     "workday:johnson-johnson": {
       "healthy": false,
       "last_verified_at": "2026-12-05T06:53:44Z",
-      "age_minutes": 1557.4,
+      "age_minutes": 1776.9,
       "incomplete": true,
       "needs_review": false
     },
     "workday:keybank": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:kla": {
       "healthy": false,
       "last_verified_at": "2026-12-06T00:57:47Z",
-      "age_minutes": 473.3,
+      "age_minutes": 692.9,
       "incomplete": true,
       "needs_review": false
     },
     "workday:kraft-heinz": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:lpl-financial-holdings": {
       "healthy": false,
       "last_verified_at": "2026-12-06T00:57:47Z",
-      "age_minutes": 473.3,
+      "age_minutes": 692.9,
       "incomplete": true,
       "needs_review": false
     },
     "workday:marmon-holdings": {
       "healthy": false,
       "last_verified_at": "2026-11-11T10:32:39Z",
-      "age_minutes": 35898.4,
+      "age_minutes": 36118.0,
       "incomplete": false,
       "needs_review": false
     },
     "workday:marvell": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:mckesson": {
       "healthy": false,
       "last_verified_at": "2026-11-29T19:03:57Z",
-      "age_minutes": 9467.1,
+      "age_minutes": 9686.7,
       "incomplete": true,
       "needs_review": false
     },
     "workday:medtronic": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:merck": {
       "healthy": false,
       "last_verified_at": "2026-12-05T06:53:44Z",
-      "age_minutes": 1557.4,
+      "age_minutes": 1776.9,
       "incomplete": true,
       "needs_review": false
     },
     "workday:micron": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:mondelez": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:motorola": {
       "healthy": false,
       "last_verified_at": "2026-12-05T16:13:18Z",
-      "age_minutes": 997.8,
+      "age_minutes": 1217.3,
       "incomplete": true,
       "needs_review": false
     },
     "workday:nasa-jpl": {
       "healthy": false,
       "last_verified_at": "2026-12-05T16:13:18Z",
-      "age_minutes": 997.8,
+      "age_minutes": 1217.3,
       "incomplete": true,
       "needs_review": false
     },
     "workday:nidec": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:nightwing-intelligence-solutions": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2841,104 +2841,104 @@
     "workday:northrop-grumman": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:novanta": {
       "healthy": false,
-      "last_verified_at": "2026-12-05T22:42:47Z",
-      "age_minutes": 608.3,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": true,
       "needs_review": false
     },
     "workday:nrel": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:nvidia": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:nxp-semiconductors": {
       "healthy": false,
       "last_verified_at": "2026-11-07T13:26:59Z",
-      "age_minutes": 41484.1,
+      "age_minutes": 41703.7,
       "incomplete": false,
       "needs_review": false
     },
     "workday:oneok": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:ontario-teachers-pension-plan": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:palo-alto-networks": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:pfizer": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:pimco": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:pnc-financial-services": {
       "healthy": false,
       "last_verified_at": "2026-12-05T16:13:18Z",
-      "age_minutes": 997.8,
+      "age_minutes": 1217.3,
       "incomplete": true,
       "needs_review": false
     },
     "workday:postman": {
       "healthy": true,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": false,
       "needs_review": false
     },
     "workday:pricewaterhousecoopers-pwc": {
       "healthy": false,
       "last_verified_at": "2026-12-05T10:38:34Z",
-      "age_minutes": 1332.5,
+      "age_minutes": 1552.1,
       "incomplete": true,
       "needs_review": false
     },
     "workday:procter-gamble": {
       "healthy": false,
       "last_verified_at": "2026-12-05T16:13:18Z",
-      "age_minutes": 997.8,
+      "age_minutes": 1217.3,
       "incomplete": true,
       "needs_review": false
     },
     "workday:rfcuny": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
@@ -2946,111 +2946,111 @@
     "workday:royal-bank-of-canada": {
       "healthy": false,
       "last_verified_at": "2026-12-05T10:38:34Z",
-      "age_minutes": 1332.5,
+      "age_minutes": 1552.1,
       "incomplete": true,
       "needs_review": false
     },
     "workday:rtx": {
       "healthy": false,
       "last_verified_at": "2026-11-19T04:04:51Z",
-      "age_minutes": 24766.2,
+      "age_minutes": 24985.8,
       "incomplete": false,
       "needs_review": false
     },
     "workday:schweitzer-engineering-laboratories": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:sierra-nevada-corporation": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:sierra-space": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:sony": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:soti": {
       "healthy": false,
       "last_verified_at": "2026-12-05T18:58:43Z",
-      "age_minutes": 832.4,
+      "age_minutes": 1051.9,
       "incomplete": true,
       "needs_review": false
     },
     "workday:stryker": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:suncor": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:synchrony-financial": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:target": {
       "healthy": false,
-      "last_verified_at": "2026-12-05T16:13:18Z",
-      "age_minutes": 997.8,
+      "last_verified_at": "2026-12-06T12:30:38Z",
+      "age_minutes": 0.0,
       "incomplete": true,
       "needs_review": false
     },
     "workday:teledyne": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:tencent": {
       "healthy": false,
       "last_verified_at": "2026-12-06T00:57:47Z",
-      "age_minutes": 473.3,
+      "age_minutes": 692.9,
       "incomplete": true,
       "needs_review": false
     },
     "workday:thomson-reuters": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     },
     "workday:thyssenkrupp": {
       "healthy": true,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": false,
       "needs_review": false
     },
     "workday:vanguard": {
       "healthy": false,
-      "last_verified_at": "2026-12-06T08:51:05Z",
+      "last_verified_at": "2026-12-06T12:30:38Z",
       "age_minutes": 0.0,
       "incomplete": true,
       "needs_review": false
@@ -3058,7 +3058,7 @@
     "workday:walmart": {
       "healthy": false,
       "last_verified_at": "2026-12-06T08:51:05Z",
-      "age_minutes": 0.0,
+      "age_minutes": 219.6,
       "incomplete": true,
       "needs_review": false
     }

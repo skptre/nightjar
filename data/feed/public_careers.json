@@ -1,6 +1,6 @@
 {
   "shard_id": "public_careers",
-  "updated_at": "2026-12-07T11:57:43Z",
+  "updated_at": "2026-12-07T22:08:25Z",
   "count": 143,
   "postings": {
     "02370dc5bd75db75": {
@@ -18,7 +18,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -48,7 +48,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -77,7 +77,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -105,7 +105,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -164,7 +164,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -185,7 +185,13 @@
             "source": "simplify",
             "source_job_id": "0bd3b5e2-7522-4160-93d9-aa94c49da2cd",
             "url": "https://www.google.com/about/careers/applications/jobs/results/97352132356645574",
-            "discovered_at": "2026-12-07T11:57:43Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "public_careers",
+            "source_job_id": "97352132356645574",
+            "url": "https://www.google.com/about/careers/applications/jobs/results/97352132356645574",
+            "discovered_at": "2026-09-15T16:26:04Z"
           }
         ]
       },
@@ -212,8 +218,9 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
+      "description_status": "unavailable",
       "source_metadata": {
         "public_contract": "amazon_json"
       },
@@ -221,9 +228,8 @@
         "sha256": "1069a71443f985f22969bbe929006a5562ee731dff47e9da82e4ff41451b32fb",
         "pack": "details/10-2c7c85b9133cf35f564915f87adfbf6e0624175d29a6c87972202e759367ea29.json",
         "pack_sha256": "2c7c85b9133cf35f564915f87adfbf6e0624175d29a6c87972202e759367ea29",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "stale"
+      }
     },
     "080192c2d4ec2bce": {
       "id": "080192c2d4ec2bce",
@@ -244,7 +250,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -252,8 +258,8 @@
       },
       "description_ref": {
         "sha256": "c388891105911fb8621ca3b9dc39e37a79b0e93fd9df3db97ec84b15d4de97ff",
-        "pack": "details/c3-0eb16cb55a2cce636d436a68d236402c9327ae3178e88f567d3385f581459990.json",
-        "pack_sha256": "0eb16cb55a2cce636d436a68d236402c9327ae3178e88f567d3385f581459990",
+        "pack": "details/c3-8d4baf8c1b4dce452b17fbb46a1a40a74ff1c9dc3d65a9d0d3e1368a0d1a8ba8.json",
+        "pack_sha256": "8d4baf8c1b4dce452b17fbb46a1a40a74ff1c9dc3d65a9d0d3e1368a0d1a8ba8",
         "status": "stale"
       }
     },
@@ -279,7 +285,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -313,7 +319,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-25T21:56:11Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -342,7 +348,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -399,7 +405,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -420,7 +426,13 @@
             "source": "simplify",
             "source_job_id": "cd7682b8-7722-4a26-9813-42ece290a387",
             "url": "https://www.google.com/about/careers/applications/jobs/results/91436104816698054",
-            "discovered_at": "2026-12-07T11:57:43Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "public_careers",
+            "source_job_id": "91436104816698054",
+            "url": "https://www.google.com/about/careers/applications/jobs/results/91436104816698054",
+            "discovered_at": "2026-08-31T00:00:06Z"
           }
         ]
       },
@@ -446,7 +458,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -485,7 +497,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -493,8 +505,8 @@
       },
       "description_ref": {
         "sha256": "e97322bc84bdb6d231588451052006ebca461d4ec1d45aacd83beb3d4502aaf3",
-        "pack": "details/e9-315b908763092336ae33acb445c6b3472e80c9b6c6ff411521a5942ca267792d.json",
-        "pack_sha256": "315b908763092336ae33acb445c6b3472e80c9b6c6ff411521a5942ca267792d",
+        "pack": "details/e9-5779342e21e63c7f0705ac4349a78f563506b47f06d52d2f348a8ca0cfb26212.json",
+        "pack_sha256": "5779342e21e63c7f0705ac4349a78f563506b47f06d52d2f348a8ca0cfb26212",
         "status": "stale"
       }
     },
@@ -514,7 +526,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -542,7 +554,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -571,7 +583,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -603,7 +615,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -631,7 +643,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -670,7 +682,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -678,8 +690,8 @@
       },
       "description_ref": {
         "sha256": "faeb894bc6863050aea90239540a729d0e7af27b21daf19adbf8eb219feabaa6",
-        "pack": "details/fa-09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d.json",
-        "pack_sha256": "09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d",
+        "pack": "details/fa-6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8.json",
+        "pack_sha256": "6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8",
         "status": "stale"
       }
     },
@@ -699,7 +711,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -734,7 +746,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -807,8 +819,8 @@
       },
       "description_ref": {
         "sha256": "a607fc645c1734c226d3adb06a2b9fff290c71a6ce9f25e0e4b63583fa62605e",
-        "pack": "details/a6-7b68651d2dcd8f4a885dbbdd216a7b9ad9a96936840be3844f525a2ce81a05aa.json",
-        "pack_sha256": "7b68651d2dcd8f4a885dbbdd216a7b9ad9a96936840be3844f525a2ce81a05aa",
+        "pack": "details/a6-806921c1ce649ce267be50aa31f384e6af51afc31c177287b67073ca8c3ef216.json",
+        "pack_sha256": "806921c1ce649ce267be50aa31f384e6af51afc31c177287b67073ca8c3ef216",
         "status": "stale"
       }
     },
@@ -828,18 +840,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
+      "description_status": "unavailable",
       "source_metadata": {
         "public_contract": "amazon_json"
       },
       "description_ref": {
         "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
-        "pack": "details/6a-40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc.json",
-        "pack_sha256": "40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
+        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
+        "status": "stale"
+      }
     },
     "1c9c244a32d0bfc2": {
       "id": "1c9c244a32d0bfc2",
@@ -857,7 +869,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -915,7 +927,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -936,7 +948,13 @@
             "source": "simplify",
             "source_job_id": "0a3f57fc-708c-4b77-9a27-a3fcff485267",
             "url": "https://www.google.com/about/careers/applications/jobs/results/89965613241246406",
-            "discovered_at": "2026-12-07T11:57:43Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "public_careers",
+            "source_job_id": "89965613241246406",
+            "url": "https://www.google.com/about/careers/applications/jobs/results/89965613241246406",
+            "discovered_at": "2026-09-15T16:26:04Z"
           }
         ]
       },
@@ -962,7 +980,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1001,7 +1019,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1030,7 +1048,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1059,7 +1077,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1088,7 +1106,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1145,7 +1163,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1174,7 +1192,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1203,7 +1221,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1242,7 +1260,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1274,7 +1292,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1305,7 +1323,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1335,7 +1353,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1364,7 +1382,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1398,7 +1416,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1434,7 +1452,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1472,7 +1490,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1480,8 +1498,8 @@
       },
       "description_ref": {
         "sha256": "96420faa8c30e09483426fe73aca18b926a0da49435bb5abe8ab8becb4d39773",
-        "pack": "details/96-23264098e88a3d10b1184ea478d90f8e66a636fb8df26c0f0855592004c7bbb0.json",
-        "pack_sha256": "23264098e88a3d10b1184ea478d90f8e66a636fb8df26c0f0855592004c7bbb0",
+        "pack": "details/96-46b07030b19e7d442a9b5715b95bb810294c7bab9632137f71eb8313cebc3179.json",
+        "pack_sha256": "46b07030b19e7d442a9b5715b95bb810294c7bab9632137f71eb8313cebc3179",
         "status": "stale"
       }
     },
@@ -1500,7 +1518,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1530,7 +1548,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1538,8 +1556,8 @@
       },
       "description_ref": {
         "sha256": "294d07bfbb3c691dbceee41a5d99085c4606bd48380842d1d166809660cc1de0",
-        "pack": "details/29-2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5.json",
-        "pack_sha256": "2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5",
+        "pack": "details/29-35a48fa7421936b663ddcfb54556fcb8631e9357a9d46ca5993ad1cb639ab551.json",
+        "pack_sha256": "35a48fa7421936b663ddcfb54556fcb8631e9357a9d46ca5993ad1cb639ab551",
         "status": "stale"
       }
     },
@@ -1560,7 +1578,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1589,7 +1607,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1618,7 +1636,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1648,7 +1666,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1682,7 +1700,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1690,8 +1708,8 @@
       },
       "description_ref": {
         "sha256": "6accb2211815313310db85e5e121991ed17aa59ec611262ddf72ae07425f29b2",
-        "pack": "details/6a-40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc.json",
-        "pack_sha256": "40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc",
+        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
+        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
         "status": "stale"
       }
     },
@@ -1712,7 +1730,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -1733,7 +1751,13 @@
             "source": "simplify",
             "source_job_id": "ec5c4c16-d094-43ba-bd78-5d3ad61ff729",
             "url": "https://www.google.com/about/careers/applications/jobs/results/136529930677560006",
-            "discovered_at": "2026-12-07T11:57:43Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "public_careers",
+            "source_job_id": "136529930677560006",
+            "url": "https://www.google.com/about/careers/applications/jobs/results/136529930677560006",
+            "discovered_at": "2026-09-15T16:26:04Z"
           }
         ]
       },
@@ -1760,7 +1784,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1789,7 +1813,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1818,7 +1842,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1847,7 +1871,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -1875,7 +1899,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1904,7 +1928,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1960,7 +1984,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-01T12:47:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -1981,7 +2005,13 @@
             "source": "simplify",
             "source_job_id": "e3dc5e7f-9828-4121-8b6f-6d45091a92a4",
             "url": "https://www.google.com/about/careers/applications/jobs/results/86701057991680710",
-            "discovered_at": "2026-12-07T11:57:43Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "public_careers",
+            "source_job_id": "86701057991680710",
+            "url": "https://www.google.com/about/careers/applications/jobs/results/86701057991680710",
+            "discovered_at": "2026-09-01T12:47:04Z"
           }
         ]
       },
@@ -2012,7 +2042,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2044,7 +2074,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2073,7 +2103,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2081,8 +2111,8 @@
       },
       "description_ref": {
         "sha256": "f383647d234420334c969bc3e08869823e29a72a8fc17b7db8e1c2b38e83ec0d",
-        "pack": "details/f3-831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb.json",
-        "pack_sha256": "831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb",
+        "pack": "details/f3-f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27.json",
+        "pack_sha256": "f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27",
         "status": "stale"
       }
     },
@@ -2106,7 +2136,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2136,7 +2166,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2188,11 +2218,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "google_ssr"
+        "public_contract": "google_ssr",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "131518356678156998",
+            "url": "https://www.google.com/about/careers/applications/jobs/results/131518356678156998",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "e5f3a2f4019511c0929939672ee7e8462a7b825cd267685ec0b223df6f4c64a0",
@@ -2249,7 +2287,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2281,7 +2319,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2310,7 +2348,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T08:18:05Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2339,7 +2377,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2370,7 +2408,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2399,7 +2437,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2458,7 +2496,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2493,7 +2531,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2525,7 +2563,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2553,7 +2591,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2582,7 +2620,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2640,7 +2678,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2698,16 +2736,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "google_ssr"
+        "public_contract": "google_ssr",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "137409539979780806",
+            "url": "https://www.google.com/about/careers/applications/jobs/results/137409539979780806",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "fa05ffadb6f181d22a4e43539b554dd1f658a779eabbb376261defb8c99e3433",
-        "pack": "details/fa-09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d.json",
-        "pack_sha256": "09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d",
+        "pack": "details/fa-6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8.json",
+        "pack_sha256": "6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8",
         "status": "stale"
       }
     },
@@ -2728,7 +2774,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2736,8 +2782,8 @@
       },
       "description_ref": {
         "sha256": "a60ddfbb0523c38e7d203c872c8e676c747a2d74dcc5eb4770193c57f4cd96b7",
-        "pack": "details/a6-7b68651d2dcd8f4a885dbbdd216a7b9ad9a96936840be3844f525a2ce81a05aa.json",
-        "pack_sha256": "7b68651d2dcd8f4a885dbbdd216a7b9ad9a96936840be3844f525a2ce81a05aa",
+        "pack": "details/a6-806921c1ce649ce267be50aa31f384e6af51afc31c177287b67073ca8c3ef216.json",
+        "pack_sha256": "806921c1ce649ce267be50aa31f384e6af51afc31c177287b67073ca8c3ef216",
         "status": "stale"
       }
     },
@@ -2760,7 +2806,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2812,7 +2858,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -2833,7 +2879,13 @@
             "source": "simplify",
             "source_job_id": "05b3642e-a1c8-4a0a-b252-24530e109900",
             "url": "https://www.google.com/about/careers/applications/jobs/results/117572151191446214",
-            "discovered_at": "2026-12-07T11:57:43Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "public_careers",
+            "source_job_id": "117572151191446214",
+            "url": "https://www.google.com/about/careers/applications/jobs/results/117572151191446214",
+            "discovered_at": "2026-09-15T16:26:04Z"
           }
         ]
       },
@@ -2860,7 +2912,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2918,7 +2970,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -2939,7 +2991,13 @@
             "source": "simplify",
             "source_job_id": "747b784e-260a-408e-9aaa-b44aae10b4e9",
             "url": "https://www.google.com/about/careers/applications/jobs/results/134577198026629830",
-            "discovered_at": "2026-12-07T11:57:43Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "public_careers",
+            "source_job_id": "134577198026629830",
+            "url": "https://www.google.com/about/careers/applications/jobs/results/134577198026629830",
+            "discovered_at": "2026-09-15T16:26:04Z"
           }
         ]
       },
@@ -2965,7 +3023,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3003,7 +3061,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3055,7 +3113,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -3076,7 +3134,13 @@
             "source": "simplify",
             "source_job_id": "9850b5dd-6e6b-4fb0-81b2-240f12f59dd7",
             "url": "https://www.google.com/about/careers/applications/jobs/results/134313315235963590",
-            "discovered_at": "2026-12-07T11:57:43Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "public_careers",
+            "source_job_id": "134313315235963590",
+            "url": "https://www.google.com/about/careers/applications/jobs/results/134313315235963590",
+            "discovered_at": "2026-09-15T16:26:04Z"
           }
         ]
       },
@@ -3102,7 +3166,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3132,7 +3196,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3170,7 +3234,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3199,7 +3263,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3228,7 +3292,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3257,7 +3321,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3289,7 +3353,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-18T16:28:34Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -3310,7 +3374,13 @@
             "source": "simplify",
             "source_job_id": "3c660071-514f-4ae0-933a-05082c35f633",
             "url": "https://www.google.com/about/careers/applications/jobs/results/81809776362562246",
-            "discovered_at": "2026-12-07T11:57:43Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "public_careers",
+            "source_job_id": "81809776362562246",
+            "url": "https://www.google.com/about/careers/applications/jobs/results/81809776362562246",
+            "discovered_at": "2026-11-18T16:28:34Z"
           }
         ]
       },
@@ -3337,7 +3407,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3366,8 +3436,9 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
+      "description_status": "unavailable",
       "source_metadata": {
         "public_contract": "amazon_json"
       },
@@ -3375,9 +3446,8 @@
         "sha256": "1069a71443f985f22969bbe929006a5562ee731dff47e9da82e4ff41451b32fb",
         "pack": "details/10-2c7c85b9133cf35f564915f87adfbf6e0624175d29a6c87972202e759367ea29.json",
         "pack_sha256": "2c7c85b9133cf35f564915f87adfbf6e0624175d29a6c87972202e759367ea29",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "stale"
+      }
     },
     "adb78930f7e7519b": {
       "id": "adb78930f7e7519b",
@@ -3395,8 +3465,9 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
+      "description_status": "unavailable",
       "source_metadata": {
         "public_contract": "amazon_json"
       },
@@ -3404,9 +3475,8 @@
         "sha256": "1069a71443f985f22969bbe929006a5562ee731dff47e9da82e4ff41451b32fb",
         "pack": "details/10-2c7c85b9133cf35f564915f87adfbf6e0624175d29a6c87972202e759367ea29.json",
         "pack_sha256": "2c7c85b9133cf35f564915f87adfbf6e0624175d29a6c87972202e759367ea29",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "stale"
+      }
     },
     "ae01a4ac72824364": {
       "id": "ae01a4ac72824364",
@@ -3424,18 +3494,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
+      "description_status": "unavailable",
       "source_metadata": {
         "public_contract": "amazon_json"
       },
       "description_ref": {
         "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
-        "pack": "details/6a-40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc.json",
-        "pack_sha256": "40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
+        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
+        "status": "stale"
+      }
     },
     "ae9931485541e6e6": {
       "id": "ae9931485541e6e6",
@@ -3453,7 +3523,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3490,7 +3560,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3519,7 +3589,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3553,7 +3623,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3591,7 +3661,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3620,7 +3690,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3656,7 +3726,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3685,7 +3755,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3721,7 +3791,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3795,7 +3865,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3827,7 +3897,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3856,7 +3926,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3884,7 +3954,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3913,7 +3983,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3943,7 +4013,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3971,7 +4041,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4001,7 +4071,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4030,7 +4100,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T08:18:05Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4059,7 +4129,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4090,7 +4160,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4128,7 +4198,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4157,11 +4227,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "google_ssr"
+        "public_contract": "google_ssr",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "121628144896484038",
+            "url": "https://www.google.com/about/careers/applications/jobs/results/121628144896484038",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "bbf8597fcdab8b064790c69a57950bb5637198b338958c460604b898acc1e5d1",
@@ -4189,7 +4267,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4218,7 +4296,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4246,7 +4324,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4276,7 +4354,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4305,7 +4383,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4334,16 +4412,16 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
         "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "f3bd431ed7f8b57b35a270ba46c14094f8f78a229d0fd0a4879491cb52efe5c8",
-        "pack": "details/f3-831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb.json",
-        "pack_sha256": "831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb",
+        "sha256": "421473795950ed37ef49f37ad2c2b7ec567b74c848188d9f7adb82bb04e96710",
+        "pack": "details/42-9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7.json",
+        "pack_sha256": "9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7",
         "status": "stale"
       }
     },
@@ -4366,7 +4444,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4404,7 +4482,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4441,7 +4519,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4470,7 +4548,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4478,8 +4556,8 @@
       },
       "description_ref": {
         "sha256": "f5846cc01433c060b8531d06287d0c43fd68b948d780aadb4c46f7c913eb66c7",
-        "pack": "details/f5-7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c.json",
-        "pack_sha256": "7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c",
+        "pack": "details/f5-7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa.json",
+        "pack_sha256": "7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa",
         "status": "stale"
       }
     },
@@ -4499,7 +4577,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4529,7 +4607,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4557,7 +4635,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4592,7 +4670,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4620,7 +4698,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4651,7 +4729,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4659,8 +4737,8 @@
       },
       "description_ref": {
         "sha256": "c62118f5447f56ff1a300bee080fcda397c042cd63579a0637aaa7d529b68fd2",
-        "pack": "details/c6-87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd.json",
-        "pack_sha256": "87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd",
+        "pack": "details/c6-864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9.json",
+        "pack_sha256": "864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9",
         "status": "stale"
       }
     },
@@ -4680,7 +4758,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4688,8 +4766,8 @@
       },
       "description_ref": {
         "sha256": "7aabfcbffd745b901744d3e156ecffcdd35c917b6d992868eaf0fde711dbf27a",
-        "pack": "details/7a-dc7cd75e23b7aa7900824f3c1b3bbd2cef3fe3ef4f596baf08cb6a49b19fa468.json",
-        "pack_sha256": "dc7cd75e23b7aa7900824f3c1b3bbd2cef3fe3ef4f596baf08cb6a49b19fa468",
+        "pack": "details/7a-01e1c2b60180036cd42537b1bf0c6998c435b90f56f250a491550ff96fe24549.json",
+        "pack_sha256": "01e1c2b60180036cd42537b1bf0c6998c435b90f56f250a491550ff96fe24549",
         "status": "stale"
       }
     },
@@ -4709,7 +4787,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4738,7 +4816,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4770,7 +4848,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4778,8 +4856,8 @@
       },
       "description_ref": {
         "sha256": "2ddfe3445bc8b12b391fe02590cfe5cd7e12804d058c3770f37f16b91a9cabfb",
-        "pack": "details/2d-a46322da04a5350253a6999607b071410855ec701ad58b2dd7a13ad34c2ae8cb.json",
-        "pack_sha256": "a46322da04a5350253a6999607b071410855ec701ad58b2dd7a13ad34c2ae8cb",
+        "pack": "details/2d-289e695201df23e503e9d413ce3e0f1a544fe8108a3fa480d4e5cfe78dd85d2c.json",
+        "pack_sha256": "289e695201df23e503e9d413ce3e0f1a544fe8108a3fa480d4e5cfe78dd85d2c",
         "status": "stale"
       }
     },
@@ -4799,18 +4877,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
+      "description_status": "unavailable",
       "source_metadata": {
         "public_contract": "amazon_json"
       },
       "description_ref": {
         "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
-        "pack": "details/6a-40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc.json",
-        "pack_sha256": "40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
+        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
+        "status": "stale"
+      }
     },
     "ffaa4abf7b463fcd": {
       "id": "ffaa4abf7b463fcd",
@@ -4830,7 +4908,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {

@@ -1,7 +1,7 @@
 {
   "shard_id": "workday",
-  "updated_at": "2026-12-07T11:57:43Z",
-  "count": 1384,
+  "updated_at": "2026-12-07T22:08:25Z",
+  "count": 1400,
   "postings": {
     "0004d9a7c5a80ffe": {
       "id": "0004d9a7c5a80ffe",
@@ -324,8 +324,8 @@
       },
       "description_ref": {
         "sha256": "fc56423b90efa9aff6e7c491b38546b84c69b1adb48e2bb8c459338d9e07fe0e",
-        "pack": "details/fc-bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada.json",
-        "pack_sha256": "bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada",
+        "pack": "details/fc-318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77.json",
+        "pack_sha256": "318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77",
         "status": "stale"
       }
     },
@@ -464,8 +464,8 @@
       },
       "description_ref": {
         "sha256": "2de8f89bd0aaa2c5f20ec8d5ed077461965901c9194bcbe043e20226d33c3cbd",
-        "pack": "details/2d-a46322da04a5350253a6999607b071410855ec701ad58b2dd7a13ad34c2ae8cb.json",
-        "pack_sha256": "a46322da04a5350253a6999607b071410855ec701ad58b2dd7a13ad34c2ae8cb",
+        "pack": "details/2d-289e695201df23e503e9d413ce3e0f1a544fe8108a3fa480d4e5cfe78dd85d2c.json",
+        "pack_sha256": "289e695201df23e503e9d413ce3e0f1a544fe8108a3fa480d4e5cfe78dd85d2c",
         "status": "stale"
       }
     },
@@ -563,8 +563,8 @@
       },
       "description_ref": {
         "sha256": "421a3d830e6fb20a3c7c10d5e7e77383b7df344698d3818db14c43fb33bbc815",
-        "pack": "details/42-3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257.json",
-        "pack_sha256": "3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257",
+        "pack": "details/42-9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7.json",
+        "pack_sha256": "9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7",
         "status": "stale"
       }
     },
@@ -755,8 +755,8 @@
       },
       "description_ref": {
         "sha256": "781070d98098b0a9d68b0fd0d31b911e47e255d1cb7f2d365e679e16db4eeffe",
-        "pack": "details/78-f1ca35aba02679f63b55abb2437c7a51eb9744f642cb144380d5e94735a2b98f.json",
-        "pack_sha256": "f1ca35aba02679f63b55abb2437c7a51eb9744f642cb144380d5e94735a2b98f",
+        "pack": "details/78-936b806540857bdc88193e585e3a8f986db3eb3fe7932c857c7faa4ec2dcd0dc.json",
+        "pack_sha256": "936b806540857bdc88193e585e3a8f986db3eb3fe7932c857c7faa4ec2dcd0dc",
         "status": "stale"
       }
     },
@@ -920,8 +920,8 @@
       },
       "description_ref": {
         "sha256": "5fb4be2c6302075dcf721decfa178a677512b54ed205f4b7bdb2da67bd13a9ec",
-        "pack": "details/5f-88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5.json",
-        "pack_sha256": "88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5",
+        "pack": "details/5f-37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0.json",
+        "pack_sha256": "37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0",
         "status": "stale"
       }
     },
@@ -961,8 +961,8 @@
       },
       "description_ref": {
         "sha256": "fa80fe2eeeac040ba523072b23da0d6facea5905b461ddb9f0b9a609ed1e0525",
-        "pack": "details/fa-09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d.json",
-        "pack_sha256": "09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d",
+        "pack": "details/fa-6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8.json",
+        "pack_sha256": "6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8",
         "status": "stale"
       }
     },
@@ -1220,7 +1220,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-23T15:46:26Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -1238,7 +1238,13 @@
             "source": "simplify",
             "source_job_id": "37c49cf0-32b3-401f-a00e-3f878679c268",
             "url": "https://synchronyfinancial.wd5.myworkdayjobs.com/University/job/Stamford-Hub/UConn-Stamford-Digital-Technology-Center-Intern---Summer-2027_2602661",
-            "discovered_at": "2026-12-07T02:21:23Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "workday",
+            "source_job_id": "UConn-Stamford-Digital-Technology-Center-Intern---Summer-2027_2602661",
+            "url": "https://synchronyfinancial.wd5.myworkdayjobs.com/University/job/Stamford-Hub/UConn-Stamford-Digital-Technology-Center-Intern---Summer-2027_2602661",
+            "discovered_at": "2026-10-23T15:46:26Z"
           }
         ],
         "description_acquisition": {
@@ -1302,7 +1308,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-28T01:36:50Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -1426,7 +1432,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -1551,8 +1557,8 @@
       },
       "description_ref": {
         "sha256": "30e3f224b81c0238227bc98f675008da27652bb3f785323a1936b0158f2b5097",
-        "pack": "details/30-5782c2f7373c13ad1c22b799a70ac40cb6c3741147d7a8fffe3b3680870cff8e.json",
-        "pack_sha256": "5782c2f7373c13ad1c22b799a70ac40cb6c3741147d7a8fffe3b3680870cff8e",
+        "pack": "details/30-4fede32e1b6dcf4dc5ec71ba71dd3655476d974562ee9d701ec06077ea7be933.json",
+        "pack_sha256": "4fede32e1b6dcf4dc5ec71ba71dd3655476d974562ee9d701ec06077ea7be933",
         "status": "stale"
       }
     },
@@ -2531,8 +2537,8 @@
       },
       "description_ref": {
         "sha256": "8345893842948e1d14f5667d808a20640153e63503e526a463ae574d7252204f",
-        "pack": "details/83-a71ff01ed39380ee7b2b8eb025d1970ade30e4b6b16d1402adedf7f3bfb2ac39.json",
-        "pack_sha256": "a71ff01ed39380ee7b2b8eb025d1970ade30e4b6b16d1402adedf7f3bfb2ac39",
+        "pack": "details/83-733e6af3d389af36431a636ced6df7991f32125a6148590ee583def565b16c63.json",
+        "pack_sha256": "733e6af3d389af36431a636ced6df7991f32125a6148590ee583def565b16c63",
         "status": "stale"
       }
     },
@@ -2659,7 +2665,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-04T23:56:13Z",
-      "last_seen_at": "2026-12-07T08:17:58Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2672,6 +2678,25 @@
           }
         ]
       }
+    },
+    "0bcaff4e8d095396": {
+      "id": "0bcaff4e8d095396",
+      "company": "National Renewable Energy Laboratory",
+      "company_slug": "nrel",
+      "title": "Graduate Intern (Year-Round) - Engineered Wood, Roll-to-Roll Processing, and Latex Report Writing - Chemist/Mechanical Engineer/Civil Engineer",
+      "location": "Golden, CO",
+      "locations": [
+        "Golden, CO"
+      ],
+      "url": "https://nrel.wd5.myworkdayjobs.com/NLR/job/Golden-CO/Graduate-Intern--Year-Round----Engineered-Wood--Roll-to-Roll-Processing--and-Latex-Report-Writing---Chemist-Mechanical-Engineer-Civil-Engineer_R14650",
+      "source": "workday",
+      "source_job_id": "Graduate-Intern--Year-Round----Engineered-Wood--Roll-to-Roll-Processing--and-Latex-Report-Writing---Chemist-Mechanical-Engineer-Civil-Engineer_R14650",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable"
     },
     "0bcc6490509ae369": {
       "id": "0bcc6490509ae369",
@@ -2729,7 +2754,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -2825,9 +2850,42 @@
       },
       "description_ref": {
         "sha256": "f5f1a932eb71b8f678dc5ab8af9504c9a864341ea7a7b2d81b14f3a8329fd012",
-        "pack": "details/f5-7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c.json",
-        "pack_sha256": "7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c",
+        "pack": "details/f5-7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa.json",
+        "pack_sha256": "7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa",
         "status": "stale"
+      }
+    },
+    "0d59292730fdc1ad": {
+      "id": "0d59292730fdc1ad",
+      "company": "Capital One",
+      "company_slug": "capital-one",
+      "title": "Investment Banking Summer Internship Analyst - KippsDeSanto - Summer 2028",
+      "location": "McLean, VA",
+      "locations": [
+        "McLean, VA"
+      ],
+      "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Investment-Banking-Summer-Internship-Analyst---KippsDeSanto---Summer-2028_R1006809-1",
+      "source": "workday",
+      "source_job_id": "Investment-Banking-Summer-Internship-Analyst---KippsDeSanto---Summer-2028_R1006809-1",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "description_acquisition": {
+          "method": "workday_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
+        }
+      },
+      "description_ref": {
+        "sha256": "c315e3c5c87a10529c29b5e68763f11b2a0bd66c7e90827efc77aa93f7ee40d6",
+        "pack": "details/c3-8d4baf8c1b4dce452b17fbb46a1a40a74ff1c9dc3d65a9d0d3e1368a0d1a8ba8.json",
+        "pack_sha256": "8d4baf8c1b4dce452b17fbb46a1a40a74ff1c9dc3d65a9d0d3e1368a0d1a8ba8",
+        "status": "available"
       }
     },
     "0d7000b0f0fdbcaf": {
@@ -2879,7 +2937,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-04T08:18:05Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -3052,6 +3110,25 @@
         "status": "stale"
       }
     },
+    "0e4417584277d2bd": {
+      "id": "0e4417584277d2bd",
+      "company": "National Renewable Energy Laboratory",
+      "company_slug": "nrel",
+      "title": "Graduate Year Round Intern - Data Center Dynamic Modeling and Bulk Power System Impact Assessment",
+      "location": "Golden, CO",
+      "locations": [
+        "Golden, CO"
+      ],
+      "url": "https://nrel.wd5.myworkdayjobs.com/NLR/job/Golden-CO/Graduate-Year-Round-Intern---Data-Center-Dynamic-Modeling-and-Bulk-Power-System-Impact-Assessment_R14678",
+      "source": "workday",
+      "source_job_id": "Graduate-Year-Round-Intern---Data-Center-Dynamic-Modeling-and-Bulk-Power-System-Impact-Assessment_R14678",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable"
+    },
     "0e829b13ab940667": {
       "id": "0e829b13ab940667",
       "company": "Micron Technology",
@@ -3119,7 +3196,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -3225,8 +3302,8 @@
       },
       "description_ref": {
         "sha256": "2b2fc1fce55f4c84008c5d417fb9af53255332d4b18686594d315cd4af80d381",
-        "pack": "details/2b-0c202599626139ccf251e0389081757c1ce2f23c9d0517b338a0c1c294955460.json",
-        "pack_sha256": "0c202599626139ccf251e0389081757c1ce2f23c9d0517b338a0c1c294955460",
+        "pack": "details/2b-728cd8257086591c2d88269ccd3b5e87186bb9016cf56c88705e42114cffa1a7.json",
+        "pack_sha256": "728cd8257086591c2d88269ccd3b5e87186bb9016cf56c88705e42114cffa1a7",
         "status": "stale"
       }
     },
@@ -3510,8 +3587,8 @@
       },
       "description_ref": {
         "sha256": "8f85f9bbb63a3eb9fbbdee78c782a4f568ba579662b39cb6ce9d6bc6351d0d1b",
-        "pack": "details/8f-72f85343e83b071b8d31cbcf16a5e1f460db73e319845d27e1fa1e425ef3023a.json",
-        "pack_sha256": "72f85343e83b071b8d31cbcf16a5e1f460db73e319845d27e1fa1e425ef3023a",
+        "pack": "details/8f-e2b6adc8c7252d11295bf09a3efa5786d819481c6d39e118c4e35ac47a078926.json",
+        "pack_sha256": "e2b6adc8c7252d11295bf09a3efa5786d819481c6d39e118c4e35ac47a078926",
         "status": "stale"
       }
     },
@@ -3637,9 +3714,19 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-27T22:52:11Z",
-      "last_seen_at": "2026-11-27T22:52:11Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
-      "description_status": "unavailable"
+      "description_status": "unavailable",
+      "source_metadata": {
+        "provenance": [
+          {
+            "source": "workday",
+            "source_job_id": "XMLNAME-2027-IT-Intern_31159432",
+            "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-States---Illinois---Waukegan/XMLNAME-2027-IT-Intern_31159432",
+            "discovered_at": "2026-11-27T22:52:11Z"
+          }
+        ]
+      }
     },
     "12e3976b080e7da1": {
       "id": "12e3976b080e7da1",
@@ -3685,7 +3772,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -4294,9 +4381,9 @@
       },
       "description_ref": {
         "sha256": "c6ee4dc44560e43a15d54f97803c8215f0f8d76c66e20df0d4597ec261e71cac",
-        "pack": "details/c6-87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd.json",
-        "pack_sha256": "87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd",
-        "status": "available"
+        "pack": "details/c6-864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9.json",
+        "pack_sha256": "864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9",
+        "status": "stale"
       }
     },
     "17035613f5e56cee": {
@@ -4380,7 +4467,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -4487,7 +4574,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-24T23:19:32Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -4590,8 +4677,8 @@
       },
       "description_ref": {
         "sha256": "c4821ef0f8983449c4776eccf8f45a87e84346814fc8492a5e777ae01aa59fcd",
-        "pack": "details/c4-21cc0ff82736ec324808c8e1c68fa4c8accf4dc40db6170eea050da38b6ee50e.json",
-        "pack_sha256": "21cc0ff82736ec324808c8e1c68fa4c8accf4dc40db6170eea050da38b6ee50e",
+        "pack": "details/c4-d0ef94aac89c20671bab09384440f7e83a842b01c954f1c69f1ca88ed1a46875.json",
+        "pack_sha256": "d0ef94aac89c20671bab09384440f7e83a842b01c954f1c69f1ca88ed1a46875",
         "status": "stale"
       }
     },
@@ -4643,7 +4730,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -4736,7 +4823,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-05T06:53:44Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "merged_from": [
         "9459190b8233f8c2"
@@ -5118,8 +5205,8 @@
       },
       "description_ref": {
         "sha256": "adc6e535889008354a7228a3e7f7a81354797cf6e1667a4a924951ea0f1fea27",
-        "pack": "details/ad-95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506.json",
-        "pack_sha256": "95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506",
+        "pack": "details/ad-d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5.json",
+        "pack_sha256": "d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5",
         "status": "stale"
       }
     },
@@ -5171,7 +5258,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-27T23:44:45Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null
     },
     "1bcc721a059681ff": {
@@ -5382,7 +5469,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -5819,7 +5906,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -5878,7 +5965,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-30T23:35:57Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -5900,7 +5987,7 @@
             "source": "simplify",
             "source_job_id": "1b368d12-1c41-4d9d-b243-aa16996e912c",
             "url": "https://nrel.wd5.myworkdayjobs.com/NLR/job/Golden-CO/Spring-Semester-Undergraduate-Intern---Vehicle-Infrastructure-Analysis_R14639",
-            "discovered_at": "2026-12-07T08:17:58Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
           },
           {
             "source": "workday",
@@ -5937,9 +6024,8 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-04T08:18:05Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
-      "description_status": "unavailable",
       "merged_from": [
         "7165b29ca88b3a2d"
       ],
@@ -6177,8 +6263,8 @@
       },
       "description_ref": {
         "sha256": "c3beb205cb15d3e4ed1619a3c1619df13dd30c468c8f71bc29c174d6b969d0c4",
-        "pack": "details/c3-0eb16cb55a2cce636d436a68d236402c9327ae3178e88f567d3385f581459990.json",
-        "pack_sha256": "0eb16cb55a2cce636d436a68d236402c9327ae3178e88f567d3385f581459990",
+        "pack": "details/c3-8d4baf8c1b4dce452b17fbb46a1a40a74ff1c9dc3d65a9d0d3e1368a0d1a8ba8.json",
+        "pack_sha256": "8d4baf8c1b4dce452b17fbb46a1a40a74ff1c9dc3d65a9d0d3e1368a0d1a8ba8",
         "status": "stale"
       }
     },
@@ -6276,8 +6362,8 @@
       },
       "description_ref": {
         "sha256": "29868a0bc6ea5e8cffd1ae7cf965a167c2207ccc7f4fcf5cd7d2fb0a5fafa9d8",
-        "pack": "details/29-2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5.json",
-        "pack_sha256": "2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5",
+        "pack": "details/29-35a48fa7421936b663ddcfb54556fcb8631e9357a9d46ca5993ad1cb639ab551.json",
+        "pack_sha256": "35a48fa7421936b663ddcfb54556fcb8631e9357a9d46ca5993ad1cb639ab551",
         "status": "stale"
       }
     },
@@ -6640,7 +6726,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -6769,7 +6855,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-05T06:53:44Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -6857,8 +6943,8 @@
       },
       "description_ref": {
         "sha256": "8f3851c1357be783f10275382722dd04bcf7fc74caf7c0cb69ff2e999063a057",
-        "pack": "details/8f-72f85343e83b071b8d31cbcf16a5e1f460db73e319845d27e1fa1e425ef3023a.json",
-        "pack_sha256": "72f85343e83b071b8d31cbcf16a5e1f460db73e319845d27e1fa1e425ef3023a",
+        "pack": "details/8f-e2b6adc8c7252d11295bf09a3efa5786d819481c6d39e118c4e35ac47a078926.json",
+        "pack_sha256": "e2b6adc8c7252d11295bf09a3efa5786d819481c6d39e118c4e35ac47a078926",
         "status": "stale"
       }
     },
@@ -7213,8 +7299,8 @@
       },
       "description_ref": {
         "sha256": "96c8bf786dc0f760a12369b145a6b797cce0c2e7c9a0053862ed5c4cf47d1f92",
-        "pack": "details/96-23264098e88a3d10b1184ea478d90f8e66a636fb8df26c0f0855592004c7bbb0.json",
-        "pack_sha256": "23264098e88a3d10b1184ea478d90f8e66a636fb8df26c0f0855592004c7bbb0",
+        "pack": "details/96-46b07030b19e7d442a9b5715b95bb810294c7bab9632137f71eb8313cebc3179.json",
+        "pack_sha256": "46b07030b19e7d442a9b5715b95bb810294c7bab9632137f71eb8313cebc3179",
         "status": "stale"
       }
     },
@@ -7300,7 +7386,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-05T20:48:36Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -7444,6 +7530,39 @@
         "status": "stale"
       }
     },
+    "26f2c00f0f727dfd": {
+      "id": "26f2c00f0f727dfd",
+      "company": "Capital One",
+      "company_slug": "capital-one",
+      "title": "Investment Banking Summer Internship Analyst - Capital Markets, Derivatives - Summer 2028",
+      "location": "New York, NY",
+      "locations": [
+        "New York, NY"
+      ],
+      "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Investment-Banking-Summer-Internship-Analyst---Capital-Markets--Derivatives---Summer-2028_R1006748-1",
+      "source": "workday",
+      "source_job_id": "Investment-Banking-Summer-Internship-Analyst---Capital-Markets--Derivatives---Summer-2028_R1006748-1",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "description_acquisition": {
+          "method": "workday_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
+        }
+      },
+      "description_ref": {
+        "sha256": "6a1412471243a01d794aa597a22d2f526a34c282e25f04119e37ec120e0ffdf7",
+        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
+        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
+        "status": "available"
+      }
+    },
     "273802fda7911d15": {
       "id": "273802fda7911d15",
       "company": "Northrop Grumman",
@@ -7497,8 +7616,8 @@
       },
       "description_ref": {
         "sha256": "decaccf8ba4d476c835d1353343aea6b2d4aab3e38132e475af294a3ab60ca5a",
-        "pack": "details/de-4f99fe2304c119807b18ccc038bf7b92ffdf9bb941b586cbb757f43a99750689.json",
-        "pack_sha256": "4f99fe2304c119807b18ccc038bf7b92ffdf9bb941b586cbb757f43a99750689",
+        "pack": "details/de-5dcb020487f96b1d8983fcaaff579496af691e0e25934aaac29d811c7f8b5f8d.json",
+        "pack_sha256": "5dcb020487f96b1d8983fcaaff579496af691e0e25934aaac29d811c7f8b5f8d",
         "status": "stale"
       }
     },
@@ -7530,8 +7649,8 @@
       },
       "description_ref": {
         "sha256": "2915db544510c91035debe46cc3c1c1a14488a0bf79cb82ce497f4ea34d68787",
-        "pack": "details/29-2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5.json",
-        "pack_sha256": "2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5",
+        "pack": "details/29-35a48fa7421936b663ddcfb54556fcb8631e9357a9d46ca5993ad1cb639ab551.json",
+        "pack_sha256": "35a48fa7421936b663ddcfb54556fcb8631e9357a9d46ca5993ad1cb639ab551",
         "status": "stale"
       }
     },
@@ -7644,7 +7763,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-11-27T22:52:11Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -7728,8 +7847,8 @@
       },
       "description_ref": {
         "sha256": "421101625d078f8054a867171377dec12d7747cb5d3e06d413380a66e8f8ed79",
-        "pack": "details/42-3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257.json",
-        "pack_sha256": "3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257",
+        "pack": "details/42-9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7.json",
+        "pack_sha256": "9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7",
         "status": "available"
       }
     },
@@ -7847,7 +7966,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-02T19:43:54Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -7908,7 +8027,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-05T06:53:44Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -8004,8 +8123,8 @@
       },
       "description_ref": {
         "sha256": "4212f08a1810a2e71614435a478a08d085cb9e1c6d95be15cc199dc442b8d9db",
-        "pack": "details/42-3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257.json",
-        "pack_sha256": "3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257",
+        "pack": "details/42-9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7.json",
+        "pack_sha256": "9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7",
         "status": "stale"
       }
     },
@@ -8078,8 +8197,8 @@
       },
       "description_ref": {
         "sha256": "b0b6531599ddadeb2f84cbf70dedeafdf1d1ee966d5e3709508d04f37d0ea3c3",
-        "pack": "details/b0-1ec487ba388d9c22c67d3f7c40c2dcc1cafa170133b3bb88f123eedc4669f092.json",
-        "pack_sha256": "1ec487ba388d9c22c67d3f7c40c2dcc1cafa170133b3bb88f123eedc4669f092",
+        "pack": "details/b0-4d6c0eb9cd0e554cfaf0d743d229d028e673eabd375435ffaea418f3da0a9b74.json",
+        "pack_sha256": "4d6c0eb9cd0e554cfaf0d743d229d028e673eabd375435ffaea418f3da0a9b74",
         "status": "stale"
       }
     },
@@ -8127,7 +8246,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-14T06:34:59Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -8166,8 +8285,8 @@
       },
       "description_ref": {
         "sha256": "5ff66567542821e67679ab9157e26dba020f41e51ee3990c8eb835f0de5a88ad",
-        "pack": "details/5f-88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5.json",
-        "pack_sha256": "88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5",
+        "pack": "details/5f-37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0.json",
+        "pack_sha256": "37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0",
         "status": "available"
       }
     },
@@ -8186,7 +8305,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-14T16:53:57Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -8209,7 +8328,7 @@
             "source": "simplify",
             "source_job_id": "07314994-8ce1-406a-91bb-b8b31de49a91",
             "url": "https://postman.wd108.myworkdayjobs.com/careers/job/San-Francisco-CA-US/AI-Engineer--Intern_JR1000055",
-            "discovered_at": "2026-12-07T08:17:58Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
           }
         ],
         "description_acquisition": {
@@ -8240,7 +8359,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-10T00:53:51Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -8338,8 +8457,8 @@
       },
       "description_ref": {
         "sha256": "f509a13d12cd508990042ba19023d66e80b3bf78be58ce8e35a893fa326ef90c",
-        "pack": "details/f5-7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c.json",
-        "pack_sha256": "7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c",
+        "pack": "details/f5-7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa.json",
+        "pack_sha256": "7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa",
         "status": "stale"
       }
     },
@@ -8582,7 +8701,7 @@
         "sha256": "48a981565e2b944097ec705a875c292e08255f7568dd66b54363e3620995cd5c",
         "pack": "details/48-596bf753f52e28cccbad6c4b2606801bbf60be2d48d831fe14449d98ff582c14.json",
         "pack_sha256": "596bf753f52e28cccbad6c4b2606801bbf60be2d48d831fe14449d98ff582c14",
-        "status": "available"
+        "status": "stale"
       }
     },
     "2e773b03b0f98c41": {
@@ -8687,8 +8806,8 @@
       },
       "description_ref": {
         "sha256": "c936a793edf5cf2b18fbe58f2e7dfb7b4ca3e572d2d3f15c9df38a785bc72ece",
-        "pack": "details/c9-73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f.json",
-        "pack_sha256": "73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f",
+        "pack": "details/c9-8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f.json",
+        "pack_sha256": "8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f",
         "status": "stale"
       }
     },
@@ -8806,8 +8925,8 @@
       },
       "description_ref": {
         "sha256": "30f77d84d77ec2c16e39b3a4a2179ed0820f6a9bc11a9b1f629c3648a8a1518c",
-        "pack": "details/30-5782c2f7373c13ad1c22b799a70ac40cb6c3741147d7a8fffe3b3680870cff8e.json",
-        "pack_sha256": "5782c2f7373c13ad1c22b799a70ac40cb6c3741147d7a8fffe3b3680870cff8e",
+        "pack": "details/30-4fede32e1b6dcf4dc5ec71ba71dd3655476d974562ee9d701ec06077ea7be933.json",
+        "pack_sha256": "4fede32e1b6dcf4dc5ec71ba71dd3655476d974562ee9d701ec06077ea7be933",
         "status": "stale"
       }
     },
@@ -8946,8 +9065,8 @@
       },
       "description_ref": {
         "sha256": "7a5178bd16d4b879712a36ebca3b05e42ed3869b64b46daf4fa67451e18f9354",
-        "pack": "details/7a-dc7cd75e23b7aa7900824f3c1b3bbd2cef3fe3ef4f596baf08cb6a49b19fa468.json",
-        "pack_sha256": "dc7cd75e23b7aa7900824f3c1b3bbd2cef3fe3ef4f596baf08cb6a49b19fa468",
+        "pack": "details/7a-01e1c2b60180036cd42537b1bf0c6998c435b90f56f250a491550ff96fe24549.json",
+        "pack_sha256": "01e1c2b60180036cd42537b1bf0c6998c435b90f56f250a491550ff96fe24549",
         "status": "stale"
       }
     },
@@ -9014,7 +9133,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-07T12:02:14Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -9354,7 +9473,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-01T21:24:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -9681,8 +9800,8 @@
       },
       "description_ref": {
         "sha256": "2d11048f895f303de24b94a22fa226410458548e3533a605469816e3ac9ca616",
-        "pack": "details/2d-a46322da04a5350253a6999607b071410855ec701ad58b2dd7a13ad34c2ae8cb.json",
-        "pack_sha256": "a46322da04a5350253a6999607b071410855ec701ad58b2dd7a13ad34c2ae8cb",
+        "pack": "details/2d-289e695201df23e503e9d413ce3e0f1a544fe8108a3fa480d4e5cfe78dd85d2c.json",
+        "pack_sha256": "289e695201df23e503e9d413ce3e0f1a544fe8108a3fa480d4e5cfe78dd85d2c",
         "status": "stale"
       }
     },
@@ -9736,7 +9855,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -9757,7 +9876,13 @@
             "source": "simplify",
             "source_job_id": "d6cc7924-5545-46c3-8847-89f485a17231",
             "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Current-PhD--Applied-Research-Internship-Program---Summer-2027_R244323-1",
-            "discovered_at": "2026-12-07T08:17:58Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "workday",
+            "source_job_id": "Current-PhD--Applied-Research-Internship-Program---Summer-2027_R244323-1",
+            "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Current-PhD--Applied-Research-Internship-Program---Summer-2027_R244323-1",
+            "discovered_at": "2026-09-15T16:26:04Z"
           }
         ],
         "description_acquisition": {
@@ -9768,8 +9893,8 @@
       },
       "description_ref": {
         "sha256": "96873bb7b2d55e88d8c3e84e82e2103fa68edb6754fbc3210cdb2bc762d53db9",
-        "pack": "details/96-23264098e88a3d10b1184ea478d90f8e66a636fb8df26c0f0855592004c7bbb0.json",
-        "pack_sha256": "23264098e88a3d10b1184ea478d90f8e66a636fb8df26c0f0855592004c7bbb0",
+        "pack": "details/96-46b07030b19e7d442a9b5715b95bb810294c7bab9632137f71eb8313cebc3179.json",
+        "pack_sha256": "46b07030b19e7d442a9b5715b95bb810294c7bab9632137f71eb8313cebc3179",
         "status": "available"
       }
     },
@@ -9838,8 +9963,8 @@
       },
       "description_ref": {
         "sha256": "fa8d4b3c95b8bd7a152b056a807d98e3daa91489a0acd458b9cafa651ad6cc07",
-        "pack": "details/fa-09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d.json",
-        "pack_sha256": "09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d",
+        "pack": "details/fa-6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8.json",
+        "pack_sha256": "6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8",
         "status": "stale"
       }
     },
@@ -10089,7 +10214,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -10195,8 +10320,8 @@
       },
       "description_ref": {
         "sha256": "b01e4b0daf5e89d39ae9da5d1156417bb1156280264ad58068f21057bc03e7f4",
-        "pack": "details/b0-1ec487ba388d9c22c67d3f7c40c2dcc1cafa170133b3bb88f123eedc4669f092.json",
-        "pack_sha256": "1ec487ba388d9c22c67d3f7c40c2dcc1cafa170133b3bb88f123eedc4669f092",
+        "pack": "details/b0-4d6c0eb9cd0e554cfaf0d743d229d028e673eabd375435ffaea418f3da0a9b74.json",
+        "pack_sha256": "4d6c0eb9cd0e554cfaf0d743d229d028e673eabd375435ffaea418f3da0a9b74",
         "status": "stale"
       }
     },
@@ -10257,8 +10382,8 @@
       },
       "description_ref": {
         "sha256": "fc5970e84cd71bf2939eb4d0efa673baaecca576254fdef169e3d2f0629dab6d",
-        "pack": "details/fc-bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada.json",
-        "pack_sha256": "bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada",
+        "pack": "details/fc-318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77.json",
+        "pack_sha256": "318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77",
         "status": "stale"
       }
     },
@@ -10667,8 +10792,8 @@
       },
       "description_ref": {
         "sha256": "2d11048f895f303de24b94a22fa226410458548e3533a605469816e3ac9ca616",
-        "pack": "details/2d-a46322da04a5350253a6999607b071410855ec701ad58b2dd7a13ad34c2ae8cb.json",
-        "pack_sha256": "a46322da04a5350253a6999607b071410855ec701ad58b2dd7a13ad34c2ae8cb",
+        "pack": "details/2d-289e695201df23e503e9d413ce3e0f1a544fe8108a3fa480d4e5cfe78dd85d2c.json",
+        "pack_sha256": "289e695201df23e503e9d413ce3e0f1a544fe8108a3fa480d4e5cfe78dd85d2c",
         "status": "stale"
       }
     },
@@ -10794,7 +10919,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-30T02:42:54Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -10828,8 +10953,8 @@
       },
       "description_ref": {
         "sha256": "83b692d91b2ee68afdb7882fe860bd2ee16e83fa2b5080cb68013be60fe71c89",
-        "pack": "details/83-a71ff01ed39380ee7b2b8eb025d1970ade30e4b6b16d1402adedf7f3bfb2ac39.json",
-        "pack_sha256": "a71ff01ed39380ee7b2b8eb025d1970ade30e4b6b16d1402adedf7f3bfb2ac39",
+        "pack": "details/83-733e6af3d389af36431a636ced6df7991f32125a6148590ee583def565b16c63.json",
+        "pack_sha256": "733e6af3d389af36431a636ced6df7991f32125a6148590ee583def565b16c63",
         "status": "stale"
       }
     },
@@ -10871,7 +10996,7 @@
         "sha256": "046b8d36d8cf375c344056be3bf814a9584721052948ef7fbeb84a1005dd8395",
         "pack": "details/04-6b8085e846b12be74d368e5f7dac0cb58a1ec0ee74f1d2be18eba8d61a1ea4f8.json",
         "pack_sha256": "6b8085e846b12be74d368e5f7dac0cb58a1ec0ee74f1d2be18eba8d61a1ea4f8",
-        "status": "available"
+        "status": "stale"
       }
     },
     "39da7f7f87e1641b": {
@@ -10889,7 +11014,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -10977,8 +11102,8 @@
       },
       "description_ref": {
         "sha256": "adb88e31de4403aeaa9473ee6399f9d982ff9ea7ca89296765dfe66f5cadd1e2",
-        "pack": "details/ad-95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506.json",
-        "pack_sha256": "95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506",
+        "pack": "details/ad-d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5.json",
+        "pack_sha256": "d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5",
         "status": "stale"
       }
     },
@@ -11085,8 +11210,8 @@
       },
       "description_ref": {
         "sha256": "f327f829f0e5f504223b459553ad81fbf3fd1d21482e9e83f046497f9e300258",
-        "pack": "details/f3-831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb.json",
-        "pack_sha256": "831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb",
+        "pack": "details/f3-f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27.json",
+        "pack_sha256": "f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27",
         "status": "stale"
       }
     },
@@ -11245,7 +11370,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-24T01:14:58Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -11517,7 +11642,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-15T12:40:18Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -11718,7 +11843,7 @@
         "sha256": "51d304ee88bee4cc9b9c6cc80165005842e413e2eec7e754cca790a80ca37620",
         "pack": "details/51-115e03322f1e6f9d50800a7c75e793912f6697cae40c03a6edb41227bf67ef3a.json",
         "pack_sha256": "115e03322f1e6f9d50800a7c75e793912f6697cae40c03a6edb41227bf67ef3a",
-        "status": "available"
+        "status": "stale"
       }
     },
     "3cf6456a9619b621": {
@@ -11737,7 +11862,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-30T23:35:05Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -12049,8 +12174,8 @@
       },
       "description_ref": {
         "sha256": "fcd89dba5db90568e42c120b50c20baafbb54ee6fd678740b79651df6ede9d85",
-        "pack": "details/fc-bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada.json",
-        "pack_sha256": "bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada",
+        "pack": "details/fc-318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77.json",
+        "pack_sha256": "318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77",
         "status": "stale"
       }
     },
@@ -12184,7 +12309,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-22T01:21:44Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -12454,10 +12579,29 @@
       },
       "description_ref": {
         "sha256": "29c1263ebf4ce711bbf1330dd612b83dc4e8ffd1def82f2b117479d8a88cb5ec",
-        "pack": "details/29-2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5.json",
-        "pack_sha256": "2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5",
+        "pack": "details/29-35a48fa7421936b663ddcfb54556fcb8631e9357a9d46ca5993ad1cb639ab551.json",
+        "pack_sha256": "35a48fa7421936b663ddcfb54556fcb8631e9357a9d46ca5993ad1cb639ab551",
         "status": "stale"
       }
+    },
+    "405dc4ea496cbfb4": {
+      "id": "405dc4ea496cbfb4",
+      "company": "Bristol-Myers Squibb",
+      "company_slug": "bristol-myers-squibb",
+      "title": "Multi-Omic Spatial Profiling Intern",
+      "location": "Cambridge Crossing - MA - US",
+      "locations": [
+        "Cambridge Crossing - MA - US"
+      ],
+      "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/BMS/job/Cambridge-Crossing---MA---US/Multi-Omic-Spatial-Profiling-Intern_R1609304",
+      "source": "workday",
+      "source_job_id": "Multi-Omic-Spatial-Profiling-Intern_R1609304",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable"
     },
     "419bb6f626751cc2": {
       "id": "419bb6f626751cc2",
@@ -12534,7 +12678,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-22T08:38:26Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "merged_from": [
         "eb5c115630a9e63d"
@@ -12586,8 +12730,8 @@
       },
       "description_ref": {
         "sha256": "2b70823e8c12b816648bf4554e868429f0be3e0074cd7743bcaefe7c9673c9a4",
-        "pack": "details/2b-0c202599626139ccf251e0389081757c1ce2f23c9d0517b338a0c1c294955460.json",
-        "pack_sha256": "0c202599626139ccf251e0389081757c1ce2f23c9d0517b338a0c1c294955460",
+        "pack": "details/2b-728cd8257086591c2d88269ccd3b5e87186bb9016cf56c88705e42114cffa1a7.json",
+        "pack_sha256": "728cd8257086591c2d88269ccd3b5e87186bb9016cf56c88705e42114cffa1a7",
         "status": "stale"
       }
     },
@@ -12645,8 +12789,8 @@
       },
       "description_ref": {
         "sha256": "c68fc884f4862f1fb8242996f87e9a5ac3a33795b758f5951f96f3beac25195d",
-        "pack": "details/c6-87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd.json",
-        "pack_sha256": "87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd",
+        "pack": "details/c6-864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9.json",
+        "pack_sha256": "864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9",
         "status": "stale"
       }
     },
@@ -13429,8 +13573,8 @@
       },
       "description_ref": {
         "sha256": "83b5ca509962d900a4f1be52884b9abb3b41d600393b88d2210b473dc9bae0b5",
-        "pack": "details/83-a71ff01ed39380ee7b2b8eb025d1970ade30e4b6b16d1402adedf7f3bfb2ac39.json",
-        "pack_sha256": "a71ff01ed39380ee7b2b8eb025d1970ade30e4b6b16d1402adedf7f3bfb2ac39",
+        "pack": "details/83-733e6af3d389af36431a636ced6df7991f32125a6148590ee583def565b16c63.json",
+        "pack_sha256": "733e6af3d389af36431a636ced6df7991f32125a6148590ee583def565b16c63",
         "status": "stale"
       }
     },
@@ -13492,7 +13636,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -13529,6 +13673,25 @@
         "pack_sha256": "e8c7d8783187fc9c9114497f77b80ae708c996d7ef7ebdfa4c848ee1a061af7a",
         "status": "stale"
       }
+    },
+    "483bcb88e23bced0": {
+      "id": "483bcb88e23bced0",
+      "company": "Abbott",
+      "company_slug": "abbott",
+      "title": "CRM Clinical Field Intern - Summer 2027",
+      "location": "United States - Illinois - Abbott Park",
+      "locations": [
+        "United States - Illinois - Abbott Park"
+      ],
+      "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-States---Illinois---Abbott-Park/CRM-Clinical-Field-Intern---Summer-2027_31160750",
+      "source": "workday",
+      "source_job_id": "CRM-Clinical-Field-Intern---Summer-2027_31160750",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable"
     },
     "48c5087f55b5927f": {
       "id": "48c5087f55b5927f",
@@ -13852,7 +14015,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-24T18:19:55Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -13891,8 +14054,8 @@
       },
       "description_ref": {
         "sha256": "adf89988e535e7b1a5d3bf9444b8b00937b3bf595495e6feec4652772e09f4b3",
-        "pack": "details/ad-95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506.json",
-        "pack_sha256": "95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506",
+        "pack": "details/ad-d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5.json",
+        "pack_sha256": "d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5",
         "status": "stale"
       }
     },
@@ -13911,7 +14074,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -14038,9 +14201,19 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-07T11:57:43Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
-      "description_status": "unavailable"
+      "description_status": "unavailable",
+      "source_metadata": {
+        "provenance": [
+          {
+            "source": "workday",
+            "source_job_id": "GOSO---Intern_R-111209",
+            "url": "https://lilly.wd115.myworkdayjobs.com/LLY/job/IN-Lilly-Bengaluru/GOSO---Intern_R-111209",
+            "discovered_at": "2026-12-07T11:57:43Z"
+          }
+        ]
+      }
     },
     "4bba260b9969bf61": {
       "id": "4bba260b9969bf61",
@@ -14201,7 +14374,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -14355,7 +14528,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-30T01:16:42Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -14394,8 +14567,8 @@
       },
       "description_ref": {
         "sha256": "5fb004f192379a68103a011202d9393c66a7d306934607ce5de905966c3e2893",
-        "pack": "details/5f-88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5.json",
-        "pack_sha256": "88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5",
+        "pack": "details/5f-37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0.json",
+        "pack_sha256": "37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0",
         "status": "available"
       }
     },
@@ -14427,8 +14600,8 @@
       },
       "description_ref": {
         "sha256": "3159c82db2eb43cc955425e62c2ce80067f612a83e738010b668eacb3d547b59",
-        "pack": "details/31-eb74c4f02eb968190b0413f5ce81296e5c840a4e0e227fffc5ee25c07b71311a.json",
-        "pack_sha256": "eb74c4f02eb968190b0413f5ce81296e5c840a4e0e227fffc5ee25c07b71311a",
+        "pack": "details/31-c0d69d2b765cc2c5b141287b54f779d4fcbed75076218aa53f9bcd80382d1094.json",
+        "pack_sha256": "c0d69d2b765cc2c5b141287b54f779d4fcbed75076218aa53f9bcd80382d1094",
         "status": "stale"
       }
     },
@@ -14487,8 +14660,8 @@
       },
       "description_ref": {
         "sha256": "c424fc1c3d611698468f0d75e7d7fa59996bb346c24c241b74642feafd04dc31",
-        "pack": "details/c4-21cc0ff82736ec324808c8e1c68fa4c8accf4dc40db6170eea050da38b6ee50e.json",
-        "pack_sha256": "21cc0ff82736ec324808c8e1c68fa4c8accf4dc40db6170eea050da38b6ee50e",
+        "pack": "details/c4-d0ef94aac89c20671bab09384440f7e83a842b01c954f1c69f1ca88ed1a46875.json",
+        "pack_sha256": "d0ef94aac89c20671bab09384440f7e83a842b01c954f1c69f1ca88ed1a46875",
         "status": "stale"
       }
     },
@@ -14705,7 +14878,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-10T23:24:47Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -14797,8 +14970,8 @@
       },
       "description_ref": {
         "sha256": "c9380588a40d8966788f9710693e0cb3053c0901e9ae247f7a4115254ba65b80",
-        "pack": "details/c9-73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f.json",
-        "pack_sha256": "73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f",
+        "pack": "details/c9-8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f.json",
+        "pack_sha256": "8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f",
         "status": "stale"
       }
     },
@@ -14891,7 +15064,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -14970,8 +15143,8 @@
       },
       "description_ref": {
         "sha256": "677d1db39cd98b6bd2a47c5dd83d8aeeb1e9d8ad0bbdf56485b872d6e1771e9f",
-        "pack": "details/67-0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae.json",
-        "pack_sha256": "0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae",
+        "pack": "details/67-590a9005284ba41c9623b0941bec9ccaa7f853a66ab64b9b848fe6c118e8edbe.json",
+        "pack_sha256": "590a9005284ba41c9623b0941bec9ccaa7f853a66ab64b9b848fe6c118e8edbe",
         "status": "stale"
       }
     },
@@ -15031,7 +15204,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -15210,8 +15383,8 @@
       },
       "description_ref": {
         "sha256": "a658579f29f85d1149cacb200eb47b86736b3a5ef07c079c13c916506a0543d3",
-        "pack": "details/a6-7b68651d2dcd8f4a885dbbdd216a7b9ad9a96936840be3844f525a2ce81a05aa.json",
-        "pack_sha256": "7b68651d2dcd8f4a885dbbdd216a7b9ad9a96936840be3844f525a2ce81a05aa",
+        "pack": "details/a6-806921c1ce649ce267be50aa31f384e6af51afc31c177287b67073ca8c3ef216.json",
+        "pack_sha256": "806921c1ce649ce267be50aa31f384e6af51afc31c177287b67073ca8c3ef216",
         "status": "stale"
       }
     },
@@ -15262,8 +15435,8 @@
       },
       "description_ref": {
         "sha256": "318fbf20238d27b38f949b55ed42cb5063954469964dca618241e28ffc748009",
-        "pack": "details/31-eb74c4f02eb968190b0413f5ce81296e5c840a4e0e227fffc5ee25c07b71311a.json",
-        "pack_sha256": "eb74c4f02eb968190b0413f5ce81296e5c840a4e0e227fffc5ee25c07b71311a",
+        "pack": "details/31-c0d69d2b765cc2c5b141287b54f779d4fcbed75076218aa53f9bcd80382d1094.json",
+        "pack_sha256": "c0d69d2b765cc2c5b141287b54f779d4fcbed75076218aa53f9bcd80382d1094",
         "status": "stale"
       }
     },
@@ -15318,6 +15491,25 @@
         "pack_sha256": "ed5d42ed9938233db6df0f5d1d05fe0f0b161e5c25e022033e05f4b15b82c98a",
         "status": "stale"
       }
+    },
+    "51cb27d06662836b": {
+      "id": "51cb27d06662836b",
+      "company": "Bristol-Myers Squibb",
+      "company_slug": "bristol-myers-squibb",
+      "title": "Summer Intern - AI for Single-Cell & Spatial Genomics in Neurodegeneration",
+      "location": "Seattle 400 Dexter - WA - US",
+      "locations": [
+        "Seattle 400 Dexter - WA - US"
+      ],
+      "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/BMS/job/Seattle-400-Dexter---WA---US/Summer-Intern---AI-for-Single-Cell---Spatial-Genomics-in-Neurodegeneration_R1609308",
+      "source": "workday",
+      "source_job_id": "Summer-Intern---AI-for-Single-Cell---Spatial-Genomics-in-Neurodegeneration_R1609308",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable"
     },
     "52332ad74228275a": {
       "id": "52332ad74228275a",
@@ -15424,7 +15616,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-16T18:48:39Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -15509,7 +15701,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-27T22:31:02Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -15641,7 +15833,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "merged_from": [
         "f868e1e83eb5a471"
@@ -15740,6 +15932,39 @@
         "status": "stale"
       }
     },
+    "53970236a063c87a": {
+      "id": "53970236a063c87a",
+      "company": "Bristol-Myers Squibb",
+      "company_slug": "bristol-myers-squibb",
+      "title": "Summer Intern, Pancreatic Cancer Translational Multi-Omics",
+      "location": "Cambridge Crossing - MA - US",
+      "locations": [
+        "Cambridge Crossing - MA - US"
+      ],
+      "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/BMS/job/Cambridge-Crossing---MA---US/Summer-Intern--Pancreatic-Cancer-Translational-Multi-Omics_R1609296",
+      "source": "workday",
+      "source_job_id": "Summer-Intern--Pancreatic-Cancer-Translational-Multi-Omics_R1609296",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "description_acquisition": {
+          "method": "workday_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
+        }
+      },
+      "description_ref": {
+        "sha256": "2d976150eee7a5ff8787bf3f5b21f26f37f1e4e1cceab7c7d5a82f764a39f289",
+        "pack": "details/2d-289e695201df23e503e9d413ce3e0f1a544fe8108a3fa480d4e5cfe78dd85d2c.json",
+        "pack_sha256": "289e695201df23e503e9d413ce3e0f1a544fe8108a3fa480d4e5cfe78dd85d2c",
+        "status": "available"
+      }
+    },
     "53a26f433c4962b2": {
       "id": "53a26f433c4962b2",
       "company": "Palo Alto Networks",
@@ -15768,8 +15993,8 @@
       },
       "description_ref": {
         "sha256": "14548563a5871eca34feeb489d4b423937aad7c0d0381f72ff995bc4305186b1",
-        "pack": "details/14-338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1.json",
-        "pack_sha256": "338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1",
+        "pack": "details/14-dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518.json",
+        "pack_sha256": "dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518",
         "status": "stale"
       }
     },
@@ -16076,7 +16301,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -16456,8 +16681,8 @@
       },
       "description_ref": {
         "sha256": "67cdd5dec445bed71ee49e7821244fe257ed2ff80197134df73d4d6873527592",
-        "pack": "details/67-0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae.json",
-        "pack_sha256": "0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae",
+        "pack": "details/67-590a9005284ba41c9623b0941bec9ccaa7f853a66ab64b9b848fe6c118e8edbe.json",
+        "pack_sha256": "590a9005284ba41c9623b0941bec9ccaa7f853a66ab64b9b848fe6c118e8edbe",
         "status": "available"
       }
     },
@@ -16581,7 +16806,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-10T13:26:01Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -16643,7 +16868,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-05T06:53:44Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -16656,8 +16881,8 @@
       },
       "description_ref": {
         "sha256": "a6a69d334168947787507166b135d40145debf97cfd9770920b98d66054a6601",
-        "pack": "details/a6-7b68651d2dcd8f4a885dbbdd216a7b9ad9a96936840be3844f525a2ce81a05aa.json",
-        "pack_sha256": "7b68651d2dcd8f4a885dbbdd216a7b9ad9a96936840be3844f525a2ce81a05aa",
+        "pack": "details/a6-806921c1ce649ce267be50aa31f384e6af51afc31c177287b67073ca8c3ef216.json",
+        "pack_sha256": "806921c1ce649ce267be50aa31f384e6af51afc31c177287b67073ca8c3ef216",
         "status": "available"
       }
     },
@@ -16692,6 +16917,39 @@
         "pack": "details/4b-f279dd7d92291b0bfac621aa2fb048c9d04082edd750cdcc9a52194f1c78ae12.json",
         "pack_sha256": "f279dd7d92291b0bfac621aa2fb048c9d04082edd750cdcc9a52194f1c78ae12",
         "status": "stale"
+      }
+    },
+    "580cdbfb939bc53f": {
+      "id": "580cdbfb939bc53f",
+      "company": "Capital One",
+      "company_slug": "capital-one",
+      "title": "Investment Banking Summer Internship Analyst - Capital Markets, Financing - Summer 2028",
+      "location": "New York, NY",
+      "locations": [
+        "New York, NY"
+      ],
+      "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Investment-Banking-Summer-Internship-Analyst---Capital-Markets--Financing---Summer-2028_R1006805-1",
+      "source": "workday",
+      "source_job_id": "Investment-Banking-Summer-Internship-Analyst---Capital-Markets--Financing---Summer-2028_R1006805-1",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "description_acquisition": {
+          "method": "workday_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
+        }
+      },
+      "description_ref": {
+        "sha256": "bda98753ccf222b11d59bbecb4ffcd1f37e69c2e10cf7e911f396a10d6cbb054",
+        "pack": "details/bd-8bb9a600fd12648769c3fd5765b230409a5cac94b84e8e47d27ba35dc8f8e0a0.json",
+        "pack_sha256": "8bb9a600fd12648769c3fd5765b230409a5cac94b84e8e47d27ba35dc8f8e0a0",
+        "status": "available"
       }
     },
     "582200d09df25265": {
@@ -16742,7 +17000,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-03T22:18:41Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -16802,7 +17060,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-21T21:12:41Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -16948,8 +17206,8 @@
       },
       "description_ref": {
         "sha256": "fcd118c3feb23e6e597a4426cb40362d8ff274fb51e344f1646db09b50f3db0d",
-        "pack": "details/fc-bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada.json",
-        "pack_sha256": "bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada",
+        "pack": "details/fc-318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77.json",
+        "pack_sha256": "318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77",
         "status": "stale"
       }
     },
@@ -17009,7 +17267,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -17082,8 +17340,8 @@
       },
       "description_ref": {
         "sha256": "2be6cdc3793a474e58fc75f0f3f0364cd4bb268b6d3a4e3cd2bd8f3d64eace06",
-        "pack": "details/2b-0c202599626139ccf251e0389081757c1ce2f23c9d0517b338a0c1c294955460.json",
-        "pack_sha256": "0c202599626139ccf251e0389081757c1ce2f23c9d0517b338a0c1c294955460",
+        "pack": "details/2b-728cd8257086591c2d88269ccd3b5e87186bb9016cf56c88705e42114cffa1a7.json",
+        "pack_sha256": "728cd8257086591c2d88269ccd3b5e87186bb9016cf56c88705e42114cffa1a7",
         "status": "stale"
       }
     },
@@ -17189,8 +17447,8 @@
       },
       "description_ref": {
         "sha256": "c3d9f45a9f04db53825af5abc300c83e771670b0959da1e462e6e18e17afe0f5",
-        "pack": "details/c3-0eb16cb55a2cce636d436a68d236402c9327ae3178e88f567d3385f581459990.json",
-        "pack_sha256": "0eb16cb55a2cce636d436a68d236402c9327ae3178e88f567d3385f581459990",
+        "pack": "details/c3-8d4baf8c1b4dce452b17fbb46a1a40a74ff1c9dc3d65a9d0d3e1368a0d1a8ba8.json",
+        "pack_sha256": "8d4baf8c1b4dce452b17fbb46a1a40a74ff1c9dc3d65a9d0d3e1368a0d1a8ba8",
         "status": "stale"
       }
     },
@@ -17271,8 +17529,8 @@
       },
       "description_ref": {
         "sha256": "b05c2ee29af91605b9b9c3e7024d826d2d604db6d6d3e161d95c6b531c99eb98",
-        "pack": "details/b0-1ec487ba388d9c22c67d3f7c40c2dcc1cafa170133b3bb88f123eedc4669f092.json",
-        "pack_sha256": "1ec487ba388d9c22c67d3f7c40c2dcc1cafa170133b3bb88f123eedc4669f092",
+        "pack": "details/b0-4d6c0eb9cd0e554cfaf0d743d229d028e673eabd375435ffaea418f3da0a9b74.json",
+        "pack_sha256": "4d6c0eb9cd0e554cfaf0d743d229d028e673eabd375435ffaea418f3da0a9b74",
         "status": "available"
       }
     },
@@ -17472,8 +17730,8 @@
       },
       "description_ref": {
         "sha256": "f54f30ff3d952872430bb211b647ce123fb0ccd78bc12f6976295f0eb70c34ad",
-        "pack": "details/f5-7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c.json",
-        "pack_sha256": "7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c",
+        "pack": "details/f5-7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa.json",
+        "pack_sha256": "7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa",
         "status": "stale"
       }
     },
@@ -17511,7 +17769,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-12T23:01:00Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -17544,8 +17802,8 @@
       },
       "description_ref": {
         "sha256": "8f57c2b625c914fb01d55d37a2f085af16b4e867652cbe9b9f2d813f650054ca",
-        "pack": "details/8f-72f85343e83b071b8d31cbcf16a5e1f460db73e319845d27e1fa1e425ef3023a.json",
-        "pack_sha256": "72f85343e83b071b8d31cbcf16a5e1f460db73e319845d27e1fa1e425ef3023a",
+        "pack": "details/8f-e2b6adc8c7252d11295bf09a3efa5786d819481c6d39e118c4e35ac47a078926.json",
+        "pack_sha256": "e2b6adc8c7252d11295bf09a3efa5786d819481c6d39e118c4e35ac47a078926",
         "status": "stale"
       }
     },
@@ -17638,7 +17896,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-27T22:31:02Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -17903,8 +18161,8 @@
       },
       "description_ref": {
         "sha256": "6a26c3e6261ef3e6fca496798edc40685c91aa3e93cd3a5d32abba0aaceaae85",
-        "pack": "details/6a-40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc.json",
-        "pack_sha256": "40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc",
+        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
+        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
         "status": "stale"
       }
     },
@@ -17923,7 +18181,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-21T22:47:02Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -18110,8 +18368,8 @@
       },
       "description_ref": {
         "sha256": "c496bbfbb88331c679e0eab5b0a94193758dff351a4ff52ea695823f36548c8c",
-        "pack": "details/c4-21cc0ff82736ec324808c8e1c68fa4c8accf4dc40db6170eea050da38b6ee50e.json",
-        "pack_sha256": "21cc0ff82736ec324808c8e1c68fa4c8accf4dc40db6170eea050da38b6ee50e",
+        "pack": "details/c4-d0ef94aac89c20671bab09384440f7e83a842b01c954f1c69f1ca88ed1a46875.json",
+        "pack_sha256": "d0ef94aac89c20671bab09384440f7e83a842b01c954f1c69f1ca88ed1a46875",
         "status": "stale"
       }
     },
@@ -18460,8 +18718,8 @@
       },
       "description_ref": {
         "sha256": "5fa60cc60b1eab484baf79a0ab56ecbc45f0fecb1c3136151c9abbc4c4abf7f7",
-        "pack": "details/5f-88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5.json",
-        "pack_sha256": "88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5",
+        "pack": "details/5f-37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0.json",
+        "pack_sha256": "37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0",
         "status": "stale"
       }
     },
@@ -18521,7 +18779,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-21T22:47:02Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -18661,8 +18919,8 @@
       },
       "description_ref": {
         "sha256": "fc5970e84cd71bf2939eb4d0efa673baaecca576254fdef169e3d2f0629dab6d",
-        "pack": "details/fc-bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada.json",
-        "pack_sha256": "bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada",
+        "pack": "details/fc-318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77.json",
+        "pack_sha256": "318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77",
         "status": "stale"
       }
     },
@@ -18722,7 +18980,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-30T23:35:57Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -19090,7 +19348,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-03T01:49:10Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -19218,8 +19476,8 @@
       },
       "description_ref": {
         "sha256": "2b6bcd2aee070d50c2c03fcbb00b4805a5be07cd1b0a6de5c534fe75378d23ec",
-        "pack": "details/2b-0c202599626139ccf251e0389081757c1ce2f23c9d0517b338a0c1c294955460.json",
-        "pack_sha256": "0c202599626139ccf251e0389081757c1ce2f23c9d0517b338a0c1c294955460",
+        "pack": "details/2b-728cd8257086591c2d88269ccd3b5e87186bb9016cf56c88705e42114cffa1a7.json",
+        "pack_sha256": "728cd8257086591c2d88269ccd3b5e87186bb9016cf56c88705e42114cffa1a7",
         "status": "stale"
       }
     },
@@ -19251,8 +19509,8 @@
       },
       "description_ref": {
         "sha256": "35311f8ae1286bf87de24d6ddb8b0c13cd83801d4e3514362d3c003d346813af",
-        "pack": "details/35-bae22ddb5f5fb7c7ac099deaafb760cab2d296ca2405b9bf2dcdd52a61159f28.json",
-        "pack_sha256": "bae22ddb5f5fb7c7ac099deaafb760cab2d296ca2405b9bf2dcdd52a61159f28",
+        "pack": "details/35-94db29e510856f5fdcb1d2402d1104d4a7227be17d10aa78550a9d77b3ee4b27.json",
+        "pack_sha256": "94db29e510856f5fdcb1d2402d1104d4a7227be17d10aa78550a9d77b3ee4b27",
         "status": "stale"
       }
     },
@@ -19285,8 +19543,8 @@
       },
       "description_ref": {
         "sha256": "faa27fd371960b527db05606670ed99a2d9cd39316e6fddc3087ab23c9da3245",
-        "pack": "details/fa-09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d.json",
-        "pack_sha256": "09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d",
+        "pack": "details/fa-6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8.json",
+        "pack_sha256": "6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8",
         "status": "available"
       }
     },
@@ -19305,7 +19563,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -19416,7 +19674,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-03T13:12:52Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -19625,8 +19883,8 @@
       },
       "description_ref": {
         "sha256": "fc5970e84cd71bf2939eb4d0efa673baaecca576254fdef169e3d2f0629dab6d",
-        "pack": "details/fc-bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada.json",
-        "pack_sha256": "bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada",
+        "pack": "details/fc-318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77.json",
+        "pack_sha256": "318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77",
         "status": "stale"
       }
     },
@@ -19707,7 +19965,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-13T10:58:02Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -19760,7 +20018,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-28T04:37:30Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -19812,7 +20070,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-28T04:37:30Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -19954,8 +20212,8 @@
       },
       "description_ref": {
         "sha256": "a6226da5ccfaef29fd21992f21f5bc2cf8b124f8c7e28f8d52cd3b6ad522d3b0",
-        "pack": "details/a6-7b68651d2dcd8f4a885dbbdd216a7b9ad9a96936840be3844f525a2ce81a05aa.json",
-        "pack_sha256": "7b68651d2dcd8f4a885dbbdd216a7b9ad9a96936840be3844f525a2ce81a05aa",
+        "pack": "details/a6-806921c1ce649ce267be50aa31f384e6af51afc31c177287b67073ca8c3ef216.json",
+        "pack_sha256": "806921c1ce649ce267be50aa31f384e6af51afc31c177287b67073ca8c3ef216",
         "status": "stale"
       }
     },
@@ -20034,8 +20292,8 @@
       },
       "description_ref": {
         "sha256": "357429dc5d22ea7d32227cec016add57b77edb0d907795be653ae702f45f690c",
-        "pack": "details/35-bae22ddb5f5fb7c7ac099deaafb760cab2d296ca2405b9bf2dcdd52a61159f28.json",
-        "pack_sha256": "bae22ddb5f5fb7c7ac099deaafb760cab2d296ca2405b9bf2dcdd52a61159f28",
+        "pack": "details/35-94db29e510856f5fdcb1d2402d1104d4a7227be17d10aa78550a9d77b3ee4b27.json",
+        "pack_sha256": "94db29e510856f5fdcb1d2402d1104d4a7227be17d10aa78550a9d77b3ee4b27",
         "status": "stale"
       }
     },
@@ -20227,7 +20485,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -20279,7 +20537,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-28T04:37:30Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -20347,8 +20605,8 @@
       },
       "description_ref": {
         "sha256": "5f707e4d51aa65d1fa7e1b181a2cf264b29ca3a075b2d6edf6e29a55d1248553",
-        "pack": "details/5f-88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5.json",
-        "pack_sha256": "88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5",
+        "pack": "details/5f-37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0.json",
+        "pack_sha256": "37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0",
         "status": "stale"
       }
     },
@@ -20367,7 +20625,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-12T23:01:00Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -20456,8 +20714,8 @@
       },
       "description_ref": {
         "sha256": "f33bf36f14955ac7e989fccd8af176bdf059e093e16dc50fd5a4457126e37dca",
-        "pack": "details/f3-831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb.json",
-        "pack_sha256": "831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb",
+        "pack": "details/f3-f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27.json",
+        "pack_sha256": "f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27",
         "status": "stale"
       }
     },
@@ -20591,7 +20849,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-22T22:38:35Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -20677,7 +20935,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-28T04:37:30Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -20751,8 +21009,8 @@
       },
       "description_ref": {
         "sha256": "7af2da6136ffbc43b25b7cdea09f548f2554106f5f6f395f3aa5e6a832e59070",
-        "pack": "details/7a-dc7cd75e23b7aa7900824f3c1b3bbd2cef3fe3ef4f596baf08cb6a49b19fa468.json",
-        "pack_sha256": "dc7cd75e23b7aa7900824f3c1b3bbd2cef3fe3ef4f596baf08cb6a49b19fa468",
+        "pack": "details/7a-01e1c2b60180036cd42537b1bf0c6998c435b90f56f250a491550ff96fe24549.json",
+        "pack_sha256": "01e1c2b60180036cd42537b1bf0c6998c435b90f56f250a491550ff96fe24549",
         "status": "available"
       }
     },
@@ -20941,7 +21199,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-26T17:33:30Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -21024,8 +21282,8 @@
       },
       "description_ref": {
         "sha256": "31f635c24b5ecb8588188049800024d414130cfeefa51718e2f54f552029cab8",
-        "pack": "details/31-eb74c4f02eb968190b0413f5ce81296e5c840a4e0e227fffc5ee25c07b71311a.json",
-        "pack_sha256": "eb74c4f02eb968190b0413f5ce81296e5c840a4e0e227fffc5ee25c07b71311a",
+        "pack": "details/31-c0d69d2b765cc2c5b141287b54f779d4fcbed75076218aa53f9bcd80382d1094.json",
+        "pack_sha256": "c0d69d2b765cc2c5b141287b54f779d4fcbed75076218aa53f9bcd80382d1094",
         "status": "available"
       }
     },
@@ -21063,7 +21321,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-11-27T22:52:11Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -21104,7 +21362,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-19T23:44:05Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -21191,7 +21449,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-05T06:53:44Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -21306,7 +21564,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-22T16:39:40Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -21365,7 +21623,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-21T18:57:41Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -21431,8 +21689,8 @@
       },
       "description_ref": {
         "sha256": "f5dece5028cac479b37605570b22f7b4d379c3772c246559c9dc07478a94ec12",
-        "pack": "details/f5-7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c.json",
-        "pack_sha256": "7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c",
+        "pack": "details/f5-7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa.json",
+        "pack_sha256": "7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa",
         "status": "stale"
       }
     },
@@ -21472,8 +21730,8 @@
       },
       "description_ref": {
         "sha256": "355e316550997b94535c949623407b1a2c6f1215eddb476c54d1a3a3d7825569",
-        "pack": "details/35-bae22ddb5f5fb7c7ac099deaafb760cab2d296ca2405b9bf2dcdd52a61159f28.json",
-        "pack_sha256": "bae22ddb5f5fb7c7ac099deaafb760cab2d296ca2405b9bf2dcdd52a61159f28",
+        "pack": "details/35-94db29e510856f5fdcb1d2402d1104d4a7227be17d10aa78550a9d77b3ee4b27.json",
+        "pack_sha256": "94db29e510856f5fdcb1d2402d1104d4a7227be17d10aa78550a9d77b3ee4b27",
         "status": "stale"
       }
     },
@@ -21629,8 +21887,8 @@
       },
       "description_ref": {
         "sha256": "f34cf1eb87759a3e53cb33948e76b0377aef8a59662d4c2b9cb8b4af5627a3d6",
-        "pack": "details/f3-831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb.json",
-        "pack_sha256": "831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb",
+        "pack": "details/f3-f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27.json",
+        "pack_sha256": "f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27",
         "status": "stale"
       }
     },
@@ -21649,7 +21907,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-30T23:07:35Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -21856,7 +22114,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-12T00:29:56Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -22620,7 +22878,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-21T15:38:36Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -22793,7 +23051,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-11T17:56:16Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -22919,7 +23177,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-08T10:14:19Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -23011,7 +23269,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -23065,8 +23323,8 @@
       },
       "description_ref": {
         "sha256": "de8fa268962c9e96a0d761ba906a8827a596574087691ce769fdf8a0b1cbd7c9",
-        "pack": "details/de-4f99fe2304c119807b18ccc038bf7b92ffdf9bb941b586cbb757f43a99750689.json",
-        "pack_sha256": "4f99fe2304c119807b18ccc038bf7b92ffdf9bb941b586cbb757f43a99750689",
+        "pack": "details/de-5dcb020487f96b1d8983fcaaff579496af691e0e25934aaac29d811c7f8b5f8d.json",
+        "pack_sha256": "5dcb020487f96b1d8983fcaaff579496af691e0e25934aaac29d811c7f8b5f8d",
         "status": "stale"
       }
     },
@@ -23171,8 +23429,8 @@
       },
       "description_ref": {
         "sha256": "c9b2bb6593d4880362084bc3d06e31c42a2d87ea2d5ac8afb09f7235e046e888",
-        "pack": "details/c9-73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f.json",
-        "pack_sha256": "73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f",
+        "pack": "details/c9-8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f.json",
+        "pack_sha256": "8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f",
         "status": "available"
       }
     },
@@ -23204,8 +23462,8 @@
       },
       "description_ref": {
         "sha256": "570e7abe2e083b22a50723990e7d216b066c04162b21438787a97595a325f319",
-        "pack": "details/57-d67e54570f41b0152ca32881ceaa8d1d06f7c459218c65a3eb44dacaedbab8b1.json",
-        "pack_sha256": "d67e54570f41b0152ca32881ceaa8d1d06f7c459218c65a3eb44dacaedbab8b1",
+        "pack": "details/57-62003e89275f852d4c5cdaa7a457cd484ee19e5c1004887b24a55a567798537c.json",
+        "pack_sha256": "62003e89275f852d4c5cdaa7a457cd484ee19e5c1004887b24a55a567798537c",
         "status": "stale"
       }
     },
@@ -23356,7 +23614,7 @@
         "sha256": "e5d1014aa64520f7d354412af7bd44fd5c67fce9e00f6d923c39f968ec73d75a",
         "pack": "details/e5-f76d23c6e26840539947def3e23556d3a21ca4c46676b22d7275b2ae80e86d53.json",
         "pack_sha256": "f76d23c6e26840539947def3e23556d3a21ca4c46676b22d7275b2ae80e86d53",
-        "status": "available"
+        "status": "stale"
       }
     },
     "7310933ab025d490": {
@@ -23374,7 +23632,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-17T21:47:37Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -23754,7 +24012,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-10T18:07:44Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -24042,8 +24300,8 @@
       },
       "description_ref": {
         "sha256": "5f480bbd5fb148bfe9bdc59a81ad039dadf6c0bd77b5da3ea4b3242e0d2b8ef3",
-        "pack": "details/5f-88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5.json",
-        "pack_sha256": "88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5",
+        "pack": "details/5f-37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0.json",
+        "pack_sha256": "37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0",
         "status": "stale"
       }
     },
@@ -24730,7 +24988,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-28T04:37:30Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -24849,7 +25107,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-19T04:04:51Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -25057,8 +25315,8 @@
       },
       "description_ref": {
         "sha256": "c9cc53353538cc870f31c99d848f1936e218e37c02d0e950d6968031a007a9ee",
-        "pack": "details/c9-73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f.json",
-        "pack_sha256": "73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f",
+        "pack": "details/c9-8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f.json",
+        "pack_sha256": "8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f",
         "status": "stale"
       }
     },
@@ -25399,7 +25657,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-18T19:02:43Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -25546,8 +25804,8 @@
       },
       "description_ref": {
         "sha256": "7a8359c6364e2ed9c105bd473f801f2e4c9dce9ad1ff0e6d9dfd0305d3e3207c",
-        "pack": "details/7a-dc7cd75e23b7aa7900824f3c1b3bbd2cef3fe3ef4f596baf08cb6a49b19fa468.json",
-        "pack_sha256": "dc7cd75e23b7aa7900824f3c1b3bbd2cef3fe3ef4f596baf08cb6a49b19fa468",
+        "pack": "details/7a-01e1c2b60180036cd42537b1bf0c6998c435b90f56f250a491550ff96fe24549.json",
+        "pack_sha256": "01e1c2b60180036cd42537b1bf0c6998c435b90f56f250a491550ff96fe24549",
         "status": "stale"
       }
     },
@@ -25600,7 +25858,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-23T01:20:19Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -25638,8 +25896,8 @@
       },
       "description_ref": {
         "sha256": "c6395c5be2624a91ccc970d18878f746c0fadfa6e21e5ce957b823ec9f27ac17",
-        "pack": "details/c6-87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd.json",
-        "pack_sha256": "87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd",
+        "pack": "details/c6-864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9.json",
+        "pack_sha256": "864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9",
         "status": "stale"
       }
     },
@@ -25704,8 +25962,8 @@
       },
       "description_ref": {
         "sha256": "303d12504d8ab7c5c4bafbba4170e1bddd562f85dc9d1b3b3890b9f55142924d",
-        "pack": "details/30-5782c2f7373c13ad1c22b799a70ac40cb6c3741147d7a8fffe3b3680870cff8e.json",
-        "pack_sha256": "5782c2f7373c13ad1c22b799a70ac40cb6c3741147d7a8fffe3b3680870cff8e",
+        "pack": "details/30-4fede32e1b6dcf4dc5ec71ba71dd3655476d974562ee9d701ec06077ea7be933.json",
+        "pack_sha256": "4fede32e1b6dcf4dc5ec71ba71dd3655476d974562ee9d701ec06077ea7be933",
         "status": "stale"
       }
     },
@@ -25906,7 +26164,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-05T06:53:44Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -26018,8 +26276,8 @@
       },
       "description_ref": {
         "sha256": "5765aaad7d5767ddd3934ebc17feed136b3dc180701e589b6d35db83b4b6a27f",
-        "pack": "details/57-d67e54570f41b0152ca32881ceaa8d1d06f7c459218c65a3eb44dacaedbab8b1.json",
-        "pack_sha256": "d67e54570f41b0152ca32881ceaa8d1d06f7c459218c65a3eb44dacaedbab8b1",
+        "pack": "details/57-62003e89275f852d4c5cdaa7a457cd484ee19e5c1004887b24a55a567798537c.json",
+        "pack_sha256": "62003e89275f852d4c5cdaa7a457cd484ee19e5c1004887b24a55a567798537c",
         "status": "stale"
       }
     },
@@ -26038,7 +26296,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-04T02:35:39Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -26118,8 +26376,8 @@
       },
       "description_ref": {
         "sha256": "f3bde90ad2540eb0f35d3b60bbdca17183ca23ef42a92f69af1a7765565dd0a8",
-        "pack": "details/f3-831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb.json",
-        "pack_sha256": "831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb",
+        "pack": "details/f3-f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27.json",
+        "pack_sha256": "f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27",
         "status": "stale"
       }
     },
@@ -26294,7 +26552,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-04T23:56:13Z",
-      "last_seen_at": "2026-12-07T08:17:58Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -26398,8 +26656,8 @@
       },
       "description_ref": {
         "sha256": "6aa6cccfda0cdcd783d8e77f24a4884a1ae0854aa71a7398568d417ef2eecf4e",
-        "pack": "details/6a-40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc.json",
-        "pack_sha256": "40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc",
+        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
+        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
         "status": "stale"
       }
     },
@@ -27030,8 +27288,8 @@
       },
       "description_ref": {
         "sha256": "290f7b4c2e458f56eae8bcb303fc849c0a8883cb402e338f533aba78d16cdb9f",
-        "pack": "details/29-2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5.json",
-        "pack_sha256": "2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5",
+        "pack": "details/29-35a48fa7421936b663ddcfb54556fcb8631e9357a9d46ca5993ad1cb639ab551.json",
+        "pack_sha256": "35a48fa7421936b663ddcfb54556fcb8631e9357a9d46ca5993ad1cb639ab551",
         "status": "stale"
       }
     },
@@ -27085,7 +27343,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-06T06:51:00Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -27354,8 +27612,8 @@
       },
       "description_ref": {
         "sha256": "f39c1620724d4b61c481e7a6dfdffba55d84126a776595174947f41de948e716",
-        "pack": "details/f3-831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb.json",
-        "pack_sha256": "831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb",
+        "pack": "details/f3-f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27.json",
+        "pack_sha256": "f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27",
         "status": "stale"
       }
     },
@@ -27584,7 +27842,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-05T20:48:36Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -27683,7 +27941,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -27960,7 +28218,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-04T23:56:13Z",
-      "last_seen_at": "2026-12-07T08:17:58Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -28003,7 +28261,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -28024,7 +28282,13 @@
             "source": "simplify",
             "source_job_id": "4ba115ac-a103-4581-a244-f76fc0921727",
             "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Current-Master-s--AI-Engineering-Internship-Program---Summer-2027_R249109-1",
-            "discovered_at": "2026-12-07T08:17:58Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "workday",
+            "source_job_id": "Current-Master-s--AI-Engineering-Internship-Program---Summer-2027_R249109-1",
+            "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Current-Master-s--AI-Engineering-Internship-Program---Summer-2027_R249109-1",
+            "discovered_at": "2026-09-15T16:26:04Z"
           }
         ],
         "description_acquisition": {
@@ -28155,7 +28419,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -28575,7 +28839,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-12T07:37:02Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -28758,7 +29022,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-28T04:37:30Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -28791,8 +29055,8 @@
       },
       "description_ref": {
         "sha256": "ad4143705d7dacc2ab191c47cbeed3d7cd2e51c46fd35c9b87e8cad764ad710b",
-        "pack": "details/ad-95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506.json",
-        "pack_sha256": "95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506",
+        "pack": "details/ad-d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5.json",
+        "pack_sha256": "d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5",
         "status": "available"
       }
     },
@@ -28939,8 +29203,8 @@
       },
       "description_ref": {
         "sha256": "c6a6f63037d336b7958a66003e88620d1423bd2a93d89f4d7a419511e50d17bd",
-        "pack": "details/c6-87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd.json",
-        "pack_sha256": "87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd",
+        "pack": "details/c6-864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9.json",
+        "pack_sha256": "864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9",
         "status": "stale"
       }
     },
@@ -29094,7 +29358,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-24T23:19:32Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -29322,7 +29586,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -29420,7 +29684,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -29441,7 +29705,13 @@
             "source": "simplify",
             "source_job_id": "fb049a47-cda8-435c-9a40-8bc357652e68",
             "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Current-PhD--AI-Engineering-Internship-Program---Summer-2027_R249110-1",
-            "discovered_at": "2026-12-07T08:17:58Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "workday",
+            "source_job_id": "Current-PhD--AI-Engineering-Internship-Program---Summer-2027_R249110-1",
+            "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Current-PhD--AI-Engineering-Internship-Program---Summer-2027_R249110-1",
+            "discovered_at": "2026-09-15T16:26:04Z"
           }
         ],
         "description_acquisition": {
@@ -29529,7 +29799,7 @@
         "sha256": "346e9cd7d288156a5dad97019807e60fd18cb9bb9d775d07ca6148455205fd18",
         "pack": "details/34-da62fb29abb29d3f338b24d02cf1ccc3bdcb5bcae131984bdfca622f69d38985.json",
         "pack_sha256": "da62fb29abb29d3f338b24d02cf1ccc3bdcb5bcae131984bdfca622f69d38985",
-        "status": "available"
+        "status": "stale"
       }
     },
     "8f32cbdb34a34cf6": {
@@ -29712,7 +29982,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-01T21:24:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -30010,8 +30280,8 @@
       },
       "description_ref": {
         "sha256": "5fb6d7d257a96bbf5d54b3bdddee2d8f6c33787cdf23107c35e9119ff5bf458d",
-        "pack": "details/5f-88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5.json",
-        "pack_sha256": "88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5",
+        "pack": "details/5f-37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0.json",
+        "pack_sha256": "37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0",
         "status": "stale"
       }
     },
@@ -30051,8 +30321,8 @@
       },
       "description_ref": {
         "sha256": "14ba3ae5cad078f815ee5f96df620991dde5136cd82720ea7bcf5e41707efadf",
-        "pack": "details/14-338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1.json",
-        "pack_sha256": "338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1",
+        "pack": "details/14-dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518.json",
+        "pack_sha256": "dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518",
         "status": "stale"
       }
     },
@@ -30144,7 +30414,7 @@
         "sha256": "da8cf6a4a91d5a39fbf84b3a89aa77c741b74af110a5ea3d9ff8cb4cf46f5af3",
         "pack": "details/da-724d9c593bc9c27e1db83ad80aa2687611a97761a003b5facb5830f53afa71da.json",
         "pack_sha256": "724d9c593bc9c27e1db83ad80aa2687611a97761a003b5facb5830f53afa71da",
-        "status": "available"
+        "status": "stale"
       }
     },
     "92c822bddc4fc314": {
@@ -30308,7 +30578,7 @@
         "sha256": "3c4c55d8e410e30089c4173c712d3555cfbc34e9aa73193f4544a5428438c6ab",
         "pack": "details/3c-0820855936c243b220cd6109d618ca83d177ee74f9d1f26f2d69191fb06f254f.json",
         "pack_sha256": "0820855936c243b220cd6109d618ca83d177ee74f9d1f26f2d69191fb06f254f",
-        "status": "available"
+        "status": "stale"
       }
     },
     "93c1ba7e30d3b90c": {
@@ -30422,8 +30692,8 @@
       },
       "description_ref": {
         "sha256": "4232dd9b762f04a2024856a281edefc9b4dc7bf142573f1be195a91673d5d7bd",
-        "pack": "details/42-3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257.json",
-        "pack_sha256": "3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257",
+        "pack": "details/42-9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7.json",
+        "pack_sha256": "9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7",
         "status": "stale"
       }
     },
@@ -30578,7 +30848,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -30899,8 +31169,8 @@
       },
       "description_ref": {
         "sha256": "bd59ef21795cb7ad4f2bbf60e9032de94b733b4ccb2c94eba6adac6126e2c8af",
-        "pack": "details/bd-5cdb57a6d8f1d1f3a63f6237f4f7267caa87923d0b13495794b94fb99cf6ffa5.json",
-        "pack_sha256": "5cdb57a6d8f1d1f3a63f6237f4f7267caa87923d0b13495794b94fb99cf6ffa5",
+        "pack": "details/bd-8bb9a600fd12648769c3fd5765b230409a5cac94b84e8e47d27ba35dc8f8e0a0.json",
+        "pack_sha256": "8bb9a600fd12648769c3fd5765b230409a5cac94b84e8e47d27ba35dc8f8e0a0",
         "status": "stale"
       }
     },
@@ -30993,7 +31263,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-01T21:24:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -31029,6 +31299,25 @@
         "pack_sha256": "13beadcd7123ee7be41e0d027fcbf2c84514806df993f653ffe58d434e67ffcd",
         "status": "available"
       }
+    },
+    "970a43bfa531d23d": {
+      "id": "970a43bfa531d23d",
+      "company": "Bristol-Myers Squibb",
+      "company_slug": "bristol-myers-squibb",
+      "title": "Undergraduate Intern, Computational Sciences: Antibody-Antigen Structure Modeling",
+      "location": "Cambridge Crossing - MA - US",
+      "locations": [
+        "Cambridge Crossing - MA - US"
+      ],
+      "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/BMS/job/Cambridge-Crossing---MA---US/Undergraduate-Intern--Computational-Sciences--Antibody-Antigen-Structure-Modeling_R1609301",
+      "source": "workday",
+      "source_job_id": "Undergraduate-Intern--Computational-Sciences--Antibody-Antigen-Structure-Modeling_R1609301",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable"
     },
     "9711fe77ebdc4b79": {
       "id": "9711fe77ebdc4b79",
@@ -31166,8 +31455,8 @@
       },
       "description_ref": {
         "sha256": "961311eadabdb3316bf813d38813484a74941e9d1988cae99187158cf40cc983",
-        "pack": "details/96-23264098e88a3d10b1184ea478d90f8e66a636fb8df26c0f0855592004c7bbb0.json",
-        "pack_sha256": "23264098e88a3d10b1184ea478d90f8e66a636fb8df26c0f0855592004c7bbb0",
+        "pack": "details/96-46b07030b19e7d442a9b5715b95bb810294c7bab9632137f71eb8313cebc3179.json",
+        "pack_sha256": "46b07030b19e7d442a9b5715b95bb810294c7bab9632137f71eb8313cebc3179",
         "status": "available"
       }
     },
@@ -31242,7 +31531,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-02T10:59:05Z",
-      "last_seen_at": "2026-12-07T08:17:58Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -31359,8 +31648,8 @@
       },
       "description_ref": {
         "sha256": "57982e63ff36793da07adc949d91cd43806e71eae0d26b8efc7bbf7ce9e9192d",
-        "pack": "details/57-d67e54570f41b0152ca32881ceaa8d1d06f7c459218c65a3eb44dacaedbab8b1.json",
-        "pack_sha256": "d67e54570f41b0152ca32881ceaa8d1d06f7c459218c65a3eb44dacaedbab8b1",
+        "pack": "details/57-62003e89275f852d4c5cdaa7a457cd484ee19e5c1004887b24a55a567798537c.json",
+        "pack_sha256": "62003e89275f852d4c5cdaa7a457cd484ee19e5c1004887b24a55a567798537c",
         "status": "stale"
       }
     },
@@ -31400,8 +31689,8 @@
       },
       "description_ref": {
         "sha256": "fa337be499cab2f39d555a1de45219ace3fcd5405d50c75268d4bf3da38908bd",
-        "pack": "details/fa-09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d.json",
-        "pack_sha256": "09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d",
+        "pack": "details/fa-6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8.json",
+        "pack_sha256": "6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8",
         "status": "available"
       }
     },
@@ -31540,8 +31829,8 @@
       },
       "description_ref": {
         "sha256": "69613e0d8a96a13cc404095725aba3f1dbbe6dd5aba967c02e065d446091221e",
-        "pack": "details/69-6544aefa740e5522c347228d733b7b162976ff8b4bb3132f1f92e4d79261b820.json",
-        "pack_sha256": "6544aefa740e5522c347228d733b7b162976ff8b4bb3132f1f92e4d79261b820",
+        "pack": "details/69-df7ed4c65a986a15924421b230007aa9b55ae607f3eef63ef084ebd119bfd87e.json",
+        "pack_sha256": "df7ed4c65a986a15924421b230007aa9b55ae607f3eef63ef084ebd119bfd87e",
         "status": "stale"
       }
     },
@@ -31606,8 +31895,8 @@
       },
       "description_ref": {
         "sha256": "5f617d785478be7890ee62e39231e831b3f3e0386537d4a37d698c2f13cf2574",
-        "pack": "details/5f-88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5.json",
-        "pack_sha256": "88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5",
+        "pack": "details/5f-37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0.json",
+        "pack_sha256": "37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0",
         "status": "stale"
       }
     },
@@ -31791,7 +32080,7 @@
         "sha256": "c1dbd108acc95f3d74ce0bb391600307d5c90f1a643d4459381ffa3e5c88c6df",
         "pack": "details/c1-f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01.json",
         "pack_sha256": "f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01",
-        "status": "available"
+        "status": "stale"
       }
     },
     "9a67b32d0568e246": {
@@ -32041,7 +32330,8 @@
       "posted_at": null,
       "first_seen_at": "2026-12-07T11:57:43Z",
       "last_seen_at": "2026-12-07T11:57:43Z",
-      "closed_at": null
+      "closed_at": null,
+      "description_status": "unavailable"
     },
     "9b84d9eb69b2fd27": {
       "id": "9b84d9eb69b2fd27",
@@ -32190,8 +32480,8 @@
       },
       "description_ref": {
         "sha256": "7188a099dc6e4afa51296e0f27d823c5da94c2b15dbbeb0110980f1be14cffb5",
-        "pack": "details/71-9deb1f9615d8b1e2fa332ccdc67fcff9c21cbc44259323260f1f8bc4c516b1d7.json",
-        "pack_sha256": "9deb1f9615d8b1e2fa332ccdc67fcff9c21cbc44259323260f1f8bc4c516b1d7",
+        "pack": "details/71-033a683ae500963bd71faa9014e9ed346cd4e863f57057d71caee3868992b92e.json",
+        "pack_sha256": "033a683ae500963bd71faa9014e9ed346cd4e863f57057d71caee3868992b92e",
         "status": "stale"
       }
     },
@@ -32301,7 +32591,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-04T08:18:05Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -32488,8 +32778,8 @@
       },
       "description_ref": {
         "sha256": "c6c77f2720eea840e9e115d4c402fa2e21a231ceaab1a6b3be5830da88e806d8",
-        "pack": "details/c6-87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd.json",
-        "pack_sha256": "87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd",
+        "pack": "details/c6-864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9.json",
+        "pack_sha256": "864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9",
         "status": "stale"
       }
     },
@@ -32549,7 +32839,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -32731,8 +33021,8 @@
       },
       "description_ref": {
         "sha256": "5ff609c40d77c4eb2299b1b60eafd9d142dedffd77dba9e97072c414305ba0c9",
-        "pack": "details/5f-88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5.json",
-        "pack_sha256": "88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5",
+        "pack": "details/5f-37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0.json",
+        "pack_sha256": "37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0",
         "status": "stale"
       }
     },
@@ -32774,8 +33064,8 @@
       },
       "description_ref": {
         "sha256": "c358b2d3b73708bb8864b372db156dbf9ec7be694a0a80095a045bc13c73afd7",
-        "pack": "details/c3-0eb16cb55a2cce636d436a68d236402c9327ae3178e88f567d3385f581459990.json",
-        "pack_sha256": "0eb16cb55a2cce636d436a68d236402c9327ae3178e88f567d3385f581459990",
+        "pack": "details/c3-8d4baf8c1b4dce452b17fbb46a1a40a74ff1c9dc3d65a9d0d3e1368a0d1a8ba8.json",
+        "pack_sha256": "8d4baf8c1b4dce452b17fbb46a1a40a74ff1c9dc3d65a9d0d3e1368a0d1a8ba8",
         "status": "stale"
       }
     },
@@ -32827,7 +33117,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -33116,7 +33406,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-16T01:23:16Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -33389,7 +33679,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -33732,7 +34022,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -34013,7 +34303,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-01T04:14:46Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -34118,8 +34408,8 @@
       },
       "description_ref": {
         "sha256": "423e75e6070c8c5dcfb1151f6cee73f0137f41034f05d44fa37732fd22ecd005",
-        "pack": "details/42-3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257.json",
-        "pack_sha256": "3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257",
+        "pack": "details/42-9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7.json",
+        "pack_sha256": "9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7",
         "status": "stale"
       }
     },
@@ -34308,8 +34598,8 @@
       },
       "description_ref": {
         "sha256": "786be69bf5d4cfb5c7c046c913a076a997f96f1aa7b02f8a95c0bda537d5a7d7",
-        "pack": "details/78-f1ca35aba02679f63b55abb2437c7a51eb9744f642cb144380d5e94735a2b98f.json",
-        "pack_sha256": "f1ca35aba02679f63b55abb2437c7a51eb9744f642cb144380d5e94735a2b98f",
+        "pack": "details/78-936b806540857bdc88193e585e3a8f986db3eb3fe7932c857c7faa4ec2dcd0dc.json",
+        "pack_sha256": "936b806540857bdc88193e585e3a8f986db3eb3fe7932c857c7faa4ec2dcd0dc",
         "status": "stale"
       }
     },
@@ -34511,8 +34801,8 @@
       },
       "description_ref": {
         "sha256": "f53b52f292584e257771d57826070cc9d4f7c2d6dc37565851710bae408e92e1",
-        "pack": "details/f5-7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c.json",
-        "pack_sha256": "7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c",
+        "pack": "details/f5-7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa.json",
+        "pack_sha256": "7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa",
         "status": "stale"
       }
     },
@@ -34544,8 +34834,8 @@
       },
       "description_ref": {
         "sha256": "f397167efea4ebf0278156b2cdf1015365aed88cff7c6c49e5d10fa30aa6d448",
-        "pack": "details/f3-831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb.json",
-        "pack_sha256": "831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb",
+        "pack": "details/f3-f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27.json",
+        "pack_sha256": "f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27",
         "status": "stale"
       }
     },
@@ -34564,7 +34854,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-27T22:52:11Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "merged_from": [
         "83f4681d10810a37"
@@ -34624,8 +34914,8 @@
       },
       "description_ref": {
         "sha256": "5fe72e62dae73d2175e74c4894a5f9c810b7c373b8d016b8f05d929c77044fff",
-        "pack": "details/5f-88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5.json",
-        "pack_sha256": "88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5",
+        "pack": "details/5f-37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0.json",
+        "pack_sha256": "37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0",
         "status": "stale"
       }
     },
@@ -34682,6 +34972,25 @@
         "status": "stale"
       }
     },
+    "a5eeb7ad118e00bd": {
+      "id": "a5eeb7ad118e00bd",
+      "company": "Bristol-Myers Squibb",
+      "company_slug": "bristol-myers-squibb",
+      "title": "Discovery Immunology Co-op",
+      "location": "Princeton - NJ - US",
+      "locations": [
+        "Princeton - NJ - US"
+      ],
+      "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/BMS/job/Princeton---NJ---US/Discovery-Immunology-Co-op_R1609311",
+      "source": "workday",
+      "source_job_id": "Discovery-Immunology-Co-op_R1609311",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable"
+    },
     "a5f573d361e230f7": {
       "id": "a5f573d361e230f7",
       "company": "Marvell Technology",
@@ -34697,7 +35006,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-03T22:18:41Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -34803,8 +35112,8 @@
       },
       "description_ref": {
         "sha256": "2985cbeb918efd488a4db1d507ff4363095272955777ee000fee0559eed42d56",
-        "pack": "details/29-2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5.json",
-        "pack_sha256": "2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5",
+        "pack": "details/29-35a48fa7421936b663ddcfb54556fcb8631e9357a9d46ca5993ad1cb639ab551.json",
+        "pack_sha256": "35a48fa7421936b663ddcfb54556fcb8631e9357a9d46ca5993ad1cb639ab551",
         "status": "stale"
       }
     },
@@ -34943,8 +35252,8 @@
       },
       "description_ref": {
         "sha256": "de2d004a0386c118f6e6c733d78c511a366a0ff8254d89ce7f24caf0b14cf7b6",
-        "pack": "details/de-4f99fe2304c119807b18ccc038bf7b92ffdf9bb941b586cbb757f43a99750689.json",
-        "pack_sha256": "4f99fe2304c119807b18ccc038bf7b92ffdf9bb941b586cbb757f43a99750689",
+        "pack": "details/de-5dcb020487f96b1d8983fcaaff579496af691e0e25934aaac29d811c7f8b5f8d.json",
+        "pack_sha256": "5dcb020487f96b1d8983fcaaff579496af691e0e25934aaac29d811c7f8b5f8d",
         "status": "stale"
       }
     },
@@ -35091,8 +35400,8 @@
       },
       "description_ref": {
         "sha256": "c9ccb6069463bb91a96573e3b197aa902953c213ea0cc546da178f42fa16601e",
-        "pack": "details/c9-73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f.json",
-        "pack_sha256": "73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f",
+        "pack": "details/c9-8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f.json",
+        "pack_sha256": "8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f",
         "status": "available"
       }
     },
@@ -35239,8 +35548,8 @@
       },
       "description_ref": {
         "sha256": "fc6f6167e19970c5d70792dff8422a80de06a347bd0e97ef902ad8e3b5ec12a9",
-        "pack": "details/fc-bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada.json",
-        "pack_sha256": "bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada",
+        "pack": "details/fc-318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77.json",
+        "pack_sha256": "318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77",
         "status": "stale"
       }
     },
@@ -35438,7 +35747,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-16T18:48:39Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -35781,8 +36090,8 @@
       },
       "description_ref": {
         "sha256": "67d106e0eb6a2d3652adb17a189982dc60eb05acfd97bee5f32e0ab383166fe4",
-        "pack": "details/67-0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae.json",
-        "pack_sha256": "0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae",
+        "pack": "details/67-590a9005284ba41c9623b0941bec9ccaa7f853a66ab64b9b848fe6c118e8edbe.json",
+        "pack_sha256": "590a9005284ba41c9623b0941bec9ccaa7f853a66ab64b9b848fe6c118e8edbe",
         "status": "stale"
       }
     },
@@ -36008,8 +36317,8 @@
       },
       "description_ref": {
         "sha256": "420e20319181bc54177fc0f68f4053fc3331907b91346138c450bbf5a69475b5",
-        "pack": "details/42-3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257.json",
-        "pack_sha256": "3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257",
+        "pack": "details/42-9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7.json",
+        "pack_sha256": "9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7",
         "status": "stale"
       }
     },
@@ -36166,8 +36475,8 @@
       },
       "description_ref": {
         "sha256": "5fa43f1811480dc39fce8dbf321d92d8da99057da9f829307d2a461ef77a7cec",
-        "pack": "details/5f-88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5.json",
-        "pack_sha256": "88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5",
+        "pack": "details/5f-37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0.json",
+        "pack_sha256": "37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0",
         "status": "available"
       }
     },
@@ -36186,7 +36495,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-04T08:18:05Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -36277,8 +36586,8 @@
       },
       "description_ref": {
         "sha256": "145a43dfd5a22f708553e663096108d60fc223117c09b07b8b78d529e0da4d4a",
-        "pack": "details/14-338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1.json",
-        "pack_sha256": "338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1",
+        "pack": "details/14-dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518.json",
+        "pack_sha256": "dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518",
         "status": "stale"
       }
     },
@@ -36365,7 +36674,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-26T22:38:31Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -36502,8 +36811,8 @@
       },
       "description_ref": {
         "sha256": "c424fc1c3d611698468f0d75e7d7fa59996bb346c24c241b74642feafd04dc31",
-        "pack": "details/c4-21cc0ff82736ec324808c8e1c68fa4c8accf4dc40db6170eea050da38b6ee50e.json",
-        "pack_sha256": "21cc0ff82736ec324808c8e1c68fa4c8accf4dc40db6170eea050da38b6ee50e",
+        "pack": "details/c4-d0ef94aac89c20671bab09384440f7e83a842b01c954f1c69f1ca88ed1a46875.json",
+        "pack_sha256": "d0ef94aac89c20671bab09384440f7e83a842b01c954f1c69f1ca88ed1a46875",
         "status": "stale"
       }
     },
@@ -36522,7 +36831,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "merged_from": [
         "efbab398d54cae83"
@@ -36919,8 +37228,8 @@
       },
       "description_ref": {
         "sha256": "57460dd0b63e1fe3addc651cc5012de76131c31e45905c9835bf0234008cc8eb",
-        "pack": "details/57-d67e54570f41b0152ca32881ceaa8d1d06f7c459218c65a3eb44dacaedbab8b1.json",
-        "pack_sha256": "d67e54570f41b0152ca32881ceaa8d1d06f7c459218c65a3eb44dacaedbab8b1",
+        "pack": "details/57-62003e89275f852d4c5cdaa7a457cd484ee19e5c1004887b24a55a567798537c.json",
+        "pack_sha256": "62003e89275f852d4c5cdaa7a457cd484ee19e5c1004887b24a55a567798537c",
         "status": "stale"
       }
     },
@@ -36981,7 +37290,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -37274,7 +37583,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-23T16:45:31Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -37786,7 +38095,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -37881,7 +38190,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-07T05:41:38Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -38205,7 +38514,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-21T21:12:41Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -38251,8 +38560,8 @@
       },
       "description_ref": {
         "sha256": "42d91bab47a0db4fde96532f21342ea4f2abd5863892ccefb760aeb7e291ba8d",
-        "pack": "details/42-3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257.json",
-        "pack_sha256": "3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257",
+        "pack": "details/42-9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7.json",
+        "pack_sha256": "9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7",
         "status": "stale"
       }
     },
@@ -38385,8 +38694,8 @@
       },
       "description_ref": {
         "sha256": "c424fc1c3d611698468f0d75e7d7fa59996bb346c24c241b74642feafd04dc31",
-        "pack": "details/c4-21cc0ff82736ec324808c8e1c68fa4c8accf4dc40db6170eea050da38b6ee50e.json",
-        "pack_sha256": "21cc0ff82736ec324808c8e1c68fa4c8accf4dc40db6170eea050da38b6ee50e",
+        "pack": "details/c4-d0ef94aac89c20671bab09384440f7e83a842b01c954f1c69f1ca88ed1a46875.json",
+        "pack_sha256": "d0ef94aac89c20671bab09384440f7e83a842b01c954f1c69f1ca88ed1a46875",
         "status": "stale"
       }
     },
@@ -38439,7 +38748,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-05T00:05:57Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -38493,7 +38802,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-22T05:24:48Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -38728,8 +39037,8 @@
       },
       "description_ref": {
         "sha256": "fa254dc2c604bea9469b62bb8a200101cf5ba132674f57cf0b66beb98e6ffc4c",
-        "pack": "details/fa-09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d.json",
-        "pack_sha256": "09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d",
+        "pack": "details/fa-6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8.json",
+        "pack_sha256": "6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8",
         "status": "stale"
       }
     },
@@ -38763,7 +39072,7 @@
         "sha256": "6efe1248a1cee4481ef10fba5f094006085510a803ff9dff7015738db769d4d0",
         "pack": "details/6e-1ef5e179425567b56659530e407974641abb8c4765217d17c067a96684e5e477.json",
         "pack_sha256": "1ef5e179425567b56659530e407974641abb8c4765217d17c067a96684e5e477",
-        "status": "available"
+        "status": "stale"
       }
     },
     "bb33208102bc48cd": {
@@ -38847,7 +39156,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -38917,6 +39226,25 @@
         "status": "stale"
       }
     },
+    "bc027855e0079bf6": {
+      "id": "bc027855e0079bf6",
+      "company": "Bristol-Myers Squibb",
+      "company_slug": "bristol-myers-squibb",
+      "title": "Undergraduate Intern, Computational Sciences",
+      "location": "San Diego - CA - US",
+      "locations": [
+        "San Diego - CA - US"
+      ],
+      "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/BMS/job/San-Diego---CA---US/Undergraduate-Intern--Computational-Sciences_R1609307",
+      "source": "workday",
+      "source_job_id": "Undergraduate-Intern--Computational-Sciences_R1609307",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable"
+    },
     "bc8e2145e9a095ad": {
       "id": "bc8e2145e9a095ad",
       "company": "Walmart",
@@ -38953,8 +39281,8 @@
       },
       "description_ref": {
         "sha256": "ff7ac58aa6efc2d90edfe49d4e89b3d258a57bb9f6f0edcc6c3194b5bf713ceb",
-        "pack": "details/ff-8e6dceb1016772f33b76af8d2bf038f9e3292158350d52bc26e091fd1d5ff92c.json",
-        "pack_sha256": "8e6dceb1016772f33b76af8d2bf038f9e3292158350d52bc26e091fd1d5ff92c",
+        "pack": "details/ff-435de5ee60f0c9d44be0807c47620869604ccc73bf72ebc1b6ee57bc67b4968b.json",
+        "pack_sha256": "435de5ee60f0c9d44be0807c47620869604ccc73bf72ebc1b6ee57bc67b4968b",
         "status": "stale"
       }
     },
@@ -38994,8 +39322,8 @@
       },
       "description_ref": {
         "sha256": "421d977d0a08f7149dd4154de0ebe9b657453a157d13201884d108b54fe6dc9f",
-        "pack": "details/42-3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257.json",
-        "pack_sha256": "3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257",
+        "pack": "details/42-9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7.json",
+        "pack_sha256": "9bfea3f218b7626d4bf7873f6ff68f6983095ba29abac887822cce3c1c2820f7",
         "status": "stale"
       }
     },
@@ -39014,7 +39342,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-05T20:48:36Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -39361,8 +39689,8 @@
       },
       "description_ref": {
         "sha256": "f5e806512f36e115b7fbdb48a2d4599d4574e2c8f000865a9f47c1a6ceb0b482",
-        "pack": "details/f5-7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c.json",
-        "pack_sha256": "7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c",
+        "pack": "details/f5-7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa.json",
+        "pack_sha256": "7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa",
         "status": "stale"
       }
     },
@@ -39427,8 +39755,8 @@
       },
       "description_ref": {
         "sha256": "ad704a6ad46327fd2dd10a22bbf0ba7ceeafd336cfdf7bdb48f3adfbaf1f24a5",
-        "pack": "details/ad-95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506.json",
-        "pack_sha256": "95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506",
+        "pack": "details/ad-d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5.json",
+        "pack_sha256": "d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5",
         "status": "stale"
       }
     },
@@ -39591,7 +39919,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-16T05:19:36Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -40239,7 +40567,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-22T19:25:18Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -40291,7 +40619,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-30T23:07:35Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -40330,8 +40658,8 @@
       },
       "description_ref": {
         "sha256": "718f8cb9cdd60392e038712fc908c65103afa5e47347e2231afda559c0924b79",
-        "pack": "details/71-9deb1f9615d8b1e2fa332ccdc67fcff9c21cbc44259323260f1f8bc4c516b1d7.json",
-        "pack_sha256": "9deb1f9615d8b1e2fa332ccdc67fcff9c21cbc44259323260f1f8bc4c516b1d7",
+        "pack": "details/71-033a683ae500963bd71faa9014e9ed346cd4e863f57057d71caee3868992b92e.json",
+        "pack_sha256": "033a683ae500963bd71faa9014e9ed346cd4e863f57057d71caee3868992b92e",
         "status": "available"
       }
     },
@@ -40363,8 +40691,8 @@
       },
       "description_ref": {
         "sha256": "f35d00b83a095cffb1f0045aaf500f25bc91498d46816ed8fa0dea91f2f4e0e1",
-        "pack": "details/f3-831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb.json",
-        "pack_sha256": "831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb",
+        "pack": "details/f3-f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27.json",
+        "pack_sha256": "f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27",
         "status": "stale"
       }
     },
@@ -40383,7 +40711,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-27T18:20:10Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -40583,7 +40911,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-04T22:58:55Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -40849,8 +41177,8 @@
       },
       "description_ref": {
         "sha256": "c938d7e93e80e2dde7a6c985c01e6686cf1c64444405342bad5b5ebd4365cd0c",
-        "pack": "details/c9-73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f.json",
-        "pack_sha256": "73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f",
+        "pack": "details/c9-8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f.json",
+        "pack_sha256": "8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f",
         "status": "stale"
       }
     },
@@ -40964,7 +41292,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-19T20:06:44Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -41017,7 +41345,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-26T13:46:34Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "merged_from": [
         "416e634cbdb2d6c1",
@@ -41232,8 +41560,8 @@
       },
       "description_ref": {
         "sha256": "c9327f2d2357f964f92f5c20c0b8a5e825cebfa5f586dc80a0de4c9506c236db",
-        "pack": "details/c9-73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f.json",
-        "pack_sha256": "73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f",
+        "pack": "details/c9-8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f.json",
+        "pack_sha256": "8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f",
         "status": "stale"
       }
     },
@@ -41334,7 +41662,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -41611,7 +41939,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -41724,6 +42052,40 @@
         "status": "stale"
       }
     },
+    "cbece4c50638f900": {
+      "id": "cbece4c50638f900",
+      "company": "Capital One",
+      "company_slug": "capital-one",
+      "title": "Investment Banking Summer Internship Analyst - TripleTree - Summer 2028",
+      "location": "Bloomington, MN",
+      "locations": [
+        "Bloomington, MN",
+        "New York, NY"
+      ],
+      "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Bloomington-MN/Investment-Banking-Summer-Internship-Analyst---TripleTree---Summer-2028_R1006810-1",
+      "source": "workday",
+      "source_job_id": "Investment-Banking-Summer-Internship-Analyst---TripleTree---Summer-2028_R1006810-1",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "description_acquisition": {
+          "method": "workday_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
+        }
+      },
+      "description_ref": {
+        "sha256": "fcc720c3f59d00ab383fe68436125e39ba17e5be51814b91e6a578c4dec47303",
+        "pack": "details/fc-318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77.json",
+        "pack_sha256": "318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77",
+        "status": "available"
+      }
+    },
     "cc161fbfbdaad84c": {
       "id": "cc161fbfbdaad84c",
       "company": "RTX",
@@ -41752,8 +42114,8 @@
       },
       "description_ref": {
         "sha256": "2b6bcd2aee070d50c2c03fcbb00b4805a5be07cd1b0a6de5c534fe75378d23ec",
-        "pack": "details/2b-0c202599626139ccf251e0389081757c1ce2f23c9d0517b338a0c1c294955460.json",
-        "pack_sha256": "0c202599626139ccf251e0389081757c1ce2f23c9d0517b338a0c1c294955460",
+        "pack": "details/2b-728cd8257086591c2d88269ccd3b5e87186bb9016cf56c88705e42114cffa1a7.json",
+        "pack_sha256": "728cd8257086591c2d88269ccd3b5e87186bb9016cf56c88705e42114cffa1a7",
         "status": "stale"
       }
     },
@@ -41772,7 +42134,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-05T06:53:44Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -41918,8 +42280,8 @@
       },
       "description_ref": {
         "sha256": "ad24693c86c71cd5bc48aa53a5a64244a72fc9e624a05a3e931ede6007b33c0c",
-        "pack": "details/ad-95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506.json",
-        "pack_sha256": "95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506",
+        "pack": "details/ad-d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5.json",
+        "pack_sha256": "d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5",
         "status": "stale"
       }
     },
@@ -41966,6 +42328,25 @@
         "pack_sha256": "fb3262b939920482aa8580522c4ad8c5e5209e77e7ce23d0ad10d5bee1d03118",
         "status": "stale"
       }
+    },
+    "cccfd02bfacfd521": {
+      "id": "cccfd02bfacfd521",
+      "company": "Bristol-Myers Squibb",
+      "company_slug": "bristol-myers-squibb",
+      "title": "Deep Learning & Foundation Models for Drug Discovery Intern (PhD)",
+      "location": "Cambridge Crossing - MA - US",
+      "locations": [
+        "Cambridge Crossing - MA - US"
+      ],
+      "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/BMS/job/Cambridge-Crossing---MA---US/Deep-Learning---Foundation-Models-for-Drug-Discovery-Intern--PhD-_R1609297",
+      "source": "workday",
+      "source_job_id": "Deep-Learning---Foundation-Models-for-Drug-Discovery-Intern--PhD-_R1609297",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable"
     },
     "cd1ede7cd407ea78": {
       "id": "cd1ede7cd407ea78",
@@ -42150,8 +42531,8 @@
       },
       "description_ref": {
         "sha256": "f351d4445d218e4774256f66febf6a643a8053d4d21ab64c94918b30da3fd19a",
-        "pack": "details/f3-831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb.json",
-        "pack_sha256": "831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb",
+        "pack": "details/f3-f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27.json",
+        "pack_sha256": "f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27",
         "status": "available"
       }
     },
@@ -42170,7 +42551,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -42261,8 +42642,8 @@
       },
       "description_ref": {
         "sha256": "14ac99a1232dd87594cf40814cb80aec5af5209c764f23f09baef020ae8ee41b",
-        "pack": "details/14-338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1.json",
-        "pack_sha256": "338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1",
+        "pack": "details/14-dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518.json",
+        "pack_sha256": "dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518",
         "status": "stale"
       }
     },
@@ -42373,9 +42754,9 @@
       },
       "description_ref": {
         "sha256": "8f92e9b3c1ac8a86b88282647061eb5329eb93db0118bd45752c9f5ef6a10d5d",
-        "pack": "details/8f-72f85343e83b071b8d31cbcf16a5e1f460db73e319845d27e1fa1e425ef3023a.json",
-        "pack_sha256": "72f85343e83b071b8d31cbcf16a5e1f460db73e319845d27e1fa1e425ef3023a",
-        "status": "available"
+        "pack": "details/8f-e2b6adc8c7252d11295bf09a3efa5786d819481c6d39e118c4e35ac47a078926.json",
+        "pack_sha256": "e2b6adc8c7252d11295bf09a3efa5786d819481c6d39e118c4e35ac47a078926",
+        "status": "stale"
       }
     },
     "cea83fb3f9b1ac1a": {
@@ -42414,8 +42795,8 @@
       },
       "description_ref": {
         "sha256": "ad52b98c8c442347c1cd4df2d9de4af47222e699a826fc71bad8516dad237531",
-        "pack": "details/ad-95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506.json",
-        "pack_sha256": "95f3427e63986319716722b7ef312187a172fb4e952dc1f3cf31ec12c9386506",
+        "pack": "details/ad-d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5.json",
+        "pack_sha256": "d093f2174fd737447cfee16bfe1096538a8d76d7d4fdcd0e20a67b5d5d6087d5",
         "status": "stale"
       }
     },
@@ -42622,8 +43003,8 @@
       },
       "description_ref": {
         "sha256": "f5dd135eadde7737ff34f1ff0c916516fc613fd96135251ae5906488ed12c74d",
-        "pack": "details/f5-7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c.json",
-        "pack_sha256": "7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c",
+        "pack": "details/f5-7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa.json",
+        "pack_sha256": "7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa",
         "status": "stale"
       }
     },
@@ -42663,8 +43044,8 @@
       },
       "description_ref": {
         "sha256": "e9a75713d49095f1c5f89413c400c5102f3bdc3997f4ec13875c9958a88fa142",
-        "pack": "details/e9-315b908763092336ae33acb445c6b3472e80c9b6c6ff411521a5942ca267792d.json",
-        "pack_sha256": "315b908763092336ae33acb445c6b3472e80c9b6c6ff411521a5942ca267792d",
+        "pack": "details/e9-5779342e21e63c7f0705ac4349a78f563506b47f06d52d2f348a8ca0cfb26212.json",
+        "pack_sha256": "5779342e21e63c7f0705ac4349a78f563506b47f06d52d2f348a8ca0cfb26212",
         "status": "stale"
       }
     },
@@ -42729,8 +43110,8 @@
       },
       "description_ref": {
         "sha256": "bd8f537920cf88807baf4cf0a937a9705ad5cd1d78a8b4448a6b4b6a76d485a3",
-        "pack": "details/bd-5cdb57a6d8f1d1f3a63f6237f4f7267caa87923d0b13495794b94fb99cf6ffa5.json",
-        "pack_sha256": "5cdb57a6d8f1d1f3a63f6237f4f7267caa87923d0b13495794b94fb99cf6ffa5",
+        "pack": "details/bd-8bb9a600fd12648769c3fd5765b230409a5cac94b84e8e47d27ba35dc8f8e0a0.json",
+        "pack_sha256": "8bb9a600fd12648769c3fd5765b230409a5cac94b84e8e47d27ba35dc8f8e0a0",
         "status": "stale"
       }
     },
@@ -42796,8 +43177,8 @@
       },
       "description_ref": {
         "sha256": "3080b87fd1d6cd6083284bcd8bbbed79fae2eedff459bfc38cd5e72f95624381",
-        "pack": "details/30-5782c2f7373c13ad1c22b799a70ac40cb6c3741147d7a8fffe3b3680870cff8e.json",
-        "pack_sha256": "5782c2f7373c13ad1c22b799a70ac40cb6c3741147d7a8fffe3b3680870cff8e",
+        "pack": "details/30-4fede32e1b6dcf4dc5ec71ba71dd3655476d974562ee9d701ec06077ea7be933.json",
+        "pack_sha256": "4fede32e1b6dcf4dc5ec71ba71dd3655476d974562ee9d701ec06077ea7be933",
         "status": "stale"
       }
     },
@@ -42816,7 +43197,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -43209,7 +43590,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-22T19:25:18Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -43291,7 +43672,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -43397,8 +43778,8 @@
       },
       "description_ref": {
         "sha256": "8fc6e46ec5b8e50da6c1db42855feb51cf499f6942a340ea77eb5ef960fd8a9f",
-        "pack": "details/8f-72f85343e83b071b8d31cbcf16a5e1f460db73e319845d27e1fa1e425ef3023a.json",
-        "pack_sha256": "72f85343e83b071b8d31cbcf16a5e1f460db73e319845d27e1fa1e425ef3023a",
+        "pack": "details/8f-e2b6adc8c7252d11295bf09a3efa5786d819481c6d39e118c4e35ac47a078926.json",
+        "pack_sha256": "e2b6adc8c7252d11295bf09a3efa5786d819481c6d39e118c4e35ac47a078926",
         "status": "stale"
       }
     },
@@ -43471,8 +43852,8 @@
       },
       "description_ref": {
         "sha256": "fa099ca56b7719ff5de00de784adb898de189d3621dd424b643dc2377ce129f6",
-        "pack": "details/fa-09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d.json",
-        "pack_sha256": "09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d",
+        "pack": "details/fa-6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8.json",
+        "pack_sha256": "6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8",
         "status": "stale"
       }
     },
@@ -43625,7 +44006,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-05T05:44:32Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -43693,7 +44074,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-06T00:04:46Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -43800,8 +44181,8 @@
       },
       "description_ref": {
         "sha256": "fc219afd7bdae3d07cd6b5d52445f74e02e0a9648f1da0086c70847a654af788",
-        "pack": "details/fc-bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada.json",
-        "pack_sha256": "bb74ee8e48dd6f56ec174665138099e71fe05b71fbe2ababccd6d45ae64d0ada",
+        "pack": "details/fc-318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77.json",
+        "pack_sha256": "318738d64320d7ce0c3912b2908327709673deaa9f4f7a0cc6a3201483157e77",
         "status": "stale"
       }
     },
@@ -43982,8 +44363,8 @@
       },
       "description_ref": {
         "sha256": "1447585512fdee735a53c11f7a363dd69362a395a357c13969c41dbd34119542",
-        "pack": "details/14-338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1.json",
-        "pack_sha256": "338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1",
+        "pack": "details/14-dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518.json",
+        "pack_sha256": "dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518",
         "status": "available"
       }
     },
@@ -44002,7 +44383,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -44076,7 +44457,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-26T13:46:34Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -44138,8 +44519,8 @@
       },
       "description_ref": {
         "sha256": "14bc052b002117b17dd6f7a5d961d66cbdd85689217f1e0b656075475a27beae",
-        "pack": "details/14-338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1.json",
-        "pack_sha256": "338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1",
+        "pack": "details/14-dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518.json",
+        "pack_sha256": "dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518",
         "status": "available"
       }
     },
@@ -44204,8 +44585,8 @@
       },
       "description_ref": {
         "sha256": "32b3980a832b22708c616d4408977f2d77a88ed6d44d3209a1ec0e5f37629a9e",
-        "pack": "details/32-7f37cb7beada0a433118f2795096b797b5a229fdfe5797f1b19f7eda23c46651.json",
-        "pack_sha256": "7f37cb7beada0a433118f2795096b797b5a229fdfe5797f1b19f7eda23c46651",
+        "pack": "details/32-09459f86dceda6bb4a90cc5ed53b33aa486776e4c72e132f3d0557e4a434c367.json",
+        "pack_sha256": "09459f86dceda6bb4a90cc5ed53b33aa486776e4c72e132f3d0557e4a434c367",
         "status": "stale"
       }
     },
@@ -44264,7 +44645,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -44285,7 +44666,13 @@
             "source": "simplify",
             "source_job_id": "c630373c-97e1-47cf-a4b8-5348a77da451",
             "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Current-PhD---Data-Science-Internship---Summer-2027_R244287-1",
-            "discovered_at": "2026-12-07T08:17:58Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "workday",
+            "source_job_id": "Current-PhD---Data-Science-Internship---Summer-2027_R244287-1",
+            "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Current-PhD---Data-Science-Internship---Summer-2027_R244287-1",
+            "discovered_at": "2026-08-31T00:00:06Z"
           }
         ],
         "description_acquisition": {
@@ -44329,8 +44716,8 @@
       },
       "description_ref": {
         "sha256": "b0bb64f3c44d240e388801c8843c7d7993add073a17bb8ca96c09ca49b5a0c4f",
-        "pack": "details/b0-1ec487ba388d9c22c67d3f7c40c2dcc1cafa170133b3bb88f123eedc4669f092.json",
-        "pack_sha256": "1ec487ba388d9c22c67d3f7c40c2dcc1cafa170133b3bb88f123eedc4669f092",
+        "pack": "details/b0-4d6c0eb9cd0e554cfaf0d743d229d028e673eabd375435ffaea418f3da0a9b74.json",
+        "pack_sha256": "4d6c0eb9cd0e554cfaf0d743d229d028e673eabd375435ffaea418f3da0a9b74",
         "status": "stale"
       }
     },
@@ -44407,7 +44794,8 @@
       "posted_at": null,
       "first_seen_at": "2026-12-07T11:57:43Z",
       "last_seen_at": "2026-12-07T11:57:43Z",
-      "closed_at": null
+      "closed_at": null,
+      "description_status": "unavailable"
     },
     "da3126efd7748b8b": {
       "id": "da3126efd7748b8b",
@@ -44561,8 +44949,8 @@
       },
       "description_ref": {
         "sha256": "f59b5feda44bb3296965746252493fcb7cec3b3be5a1676f07d00554e9455463",
-        "pack": "details/f5-7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c.json",
-        "pack_sha256": "7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c",
+        "pack": "details/f5-7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa.json",
+        "pack_sha256": "7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa",
         "status": "stale"
       }
     },
@@ -44685,8 +45073,8 @@
       },
       "description_ref": {
         "sha256": "67fae8f36d9b115fa5462a10a09d3d0ecfd20cdfcee0c3457b5f71367184b9d1",
-        "pack": "details/67-0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae.json",
-        "pack_sha256": "0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae",
+        "pack": "details/67-590a9005284ba41c9623b0941bec9ccaa7f853a66ab64b9b848fe6c118e8edbe.json",
+        "pack_sha256": "590a9005284ba41c9623b0941bec9ccaa7f853a66ab64b9b848fe6c118e8edbe",
         "status": "stale"
       }
     },
@@ -44832,7 +45220,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-05T06:53:44Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -44963,7 +45351,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-26T13:46:34Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -45058,8 +45446,8 @@
       },
       "description_ref": {
         "sha256": "5f6c0e3f19a2d909cbd25d21052244ac9582f4650c10f51a6b5705eda844a725",
-        "pack": "details/5f-88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5.json",
-        "pack_sha256": "88100e76d66f1e407e9222c78e2e11addb475a931811475d64329290e7a988c5",
+        "pack": "details/5f-37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0.json",
+        "pack_sha256": "37f68603fbb0baa819355aa5f5894a0a5ba137ac694221dc4d16bdbbb78f97c0",
         "status": "stale"
       }
     },
@@ -45573,16 +45961,17 @@
       "description_version": 5,
       "source_metadata": {
         "description_acquisition": {
-          "method": "workday_api",
+          "method": "json_ld",
           "completeness": "available",
-          "identity": "provider_job_endpoint"
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://theirc.wd1.myworkdayjobs.com/External_Careers/job/Atlanta-GA-USA/Spring-2027-Immigration-Legal-Services-Intern---UNPAID_JR00006149"
         }
       },
       "description_ref": {
-        "sha256": "7857798aaab6f994a0af02718f03573303641b1ac2fb17e850a4df9eeb42cf60",
-        "pack": "details/78-f1ca35aba02679f63b55abb2437c7a51eb9744f642cb144380d5e94735a2b98f.json",
-        "pack_sha256": "f1ca35aba02679f63b55abb2437c7a51eb9744f642cb144380d5e94735a2b98f",
-        "status": "stale"
+        "sha256": "a629e84ea83adf4199c0cd3fffae1e2af0bfdf2b1b5be0746d3f1b2c5cd29d18",
+        "pack": "details/a6-806921c1ce649ce267be50aa31f384e6af51afc31c177287b67073ca8c3ef216.json",
+        "pack_sha256": "806921c1ce649ce267be50aa31f384e6af51afc31c177287b67073ca8c3ef216",
+        "status": "available"
       }
     },
     "e0c81200ff4f44aa": {
@@ -45613,8 +46002,8 @@
       },
       "description_ref": {
         "sha256": "14548563a5871eca34feeb489d4b423937aad7c0d0381f72ff995bc4305186b1",
-        "pack": "details/14-338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1.json",
-        "pack_sha256": "338421ba246926313944a70b8fb1926429e828b87cb19c307d2d669819ed6de1",
+        "pack": "details/14-dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518.json",
+        "pack_sha256": "dc0d3592000f9d529c4c22107ab64cb06cf0c016adefc45392abead419bb8518",
         "status": "stale"
       }
     },
@@ -45715,7 +46104,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -46046,7 +46435,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-04T23:56:13Z",
-      "last_seen_at": "2026-12-07T08:17:58Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -46117,8 +46506,8 @@
       },
       "description_ref": {
         "sha256": "328242eeaee34806fa7cc145c6dbd5dfb1762ce55e582ed432248ee652be536b",
-        "pack": "details/32-7f37cb7beada0a433118f2795096b797b5a229fdfe5797f1b19f7eda23c46651.json",
-        "pack_sha256": "7f37cb7beada0a433118f2795096b797b5a229fdfe5797f1b19f7eda23c46651",
+        "pack": "details/32-09459f86dceda6bb4a90cc5ed53b33aa486776e4c72e132f3d0557e4a434c367.json",
+        "pack_sha256": "09459f86dceda6bb4a90cc5ed53b33aa486776e4c72e132f3d0557e4a434c367",
         "status": "stale"
       }
     },
@@ -46382,8 +46771,8 @@
       },
       "description_ref": {
         "sha256": "690fb91fa6fd9bee5de658c927121e3a2c82b94fba088753be5fdebeb6f1bd84",
-        "pack": "details/69-6544aefa740e5522c347228d733b7b162976ff8b4bb3132f1f92e4d79261b820.json",
-        "pack_sha256": "6544aefa740e5522c347228d733b7b162976ff8b4bb3132f1f92e4d79261b820",
+        "pack": "details/69-df7ed4c65a986a15924421b230007aa9b55ae607f3eef63ef084ebd119bfd87e.json",
+        "pack_sha256": "df7ed4c65a986a15924421b230007aa9b55ae607f3eef63ef084ebd119bfd87e",
         "status": "stale"
       }
     },
@@ -46488,16 +46877,24 @@
       "first_seen_at": "2026-08-31T00:00:06Z",
       "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
       "merged_from": [
         "ce9713c424f0db85"
       ],
+      "source_metadata": {
+        "description_acquisition": {
+          "method": "workday_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
+        }
+      },
       "description_ref": {
         "sha256": "c9135a75edbe1b5359351597de74aa865f7932b71ff5699a55d37c454cf32b6a",
-        "pack": "details/c9-73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f.json",
-        "pack_sha256": "73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "pack": "details/c9-8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f.json",
+        "pack_sha256": "8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f",
+        "status": "available"
+      }
     },
     "e60b83ff081af017": {
       "id": "e60b83ff081af017",
@@ -46535,8 +46932,8 @@
       },
       "description_ref": {
         "sha256": "de030d42c14c2cde11ad93290910bd9b2edadf3b5ea0eda28457920492090de2",
-        "pack": "details/de-4f99fe2304c119807b18ccc038bf7b92ffdf9bb941b586cbb757f43a99750689.json",
-        "pack_sha256": "4f99fe2304c119807b18ccc038bf7b92ffdf9bb941b586cbb757f43a99750689",
+        "pack": "details/de-5dcb020487f96b1d8983fcaaff579496af691e0e25934aaac29d811c7f8b5f8d.json",
+        "pack_sha256": "5dcb020487f96b1d8983fcaaff579496af691e0e25934aaac29d811c7f8b5f8d",
         "status": "stale"
       }
     },
@@ -46650,8 +47047,8 @@
       },
       "description_ref": {
         "sha256": "faf5b3678233b0e7ecb81a4b593897c953a43b7e5e9481b4b42e28578ef61a76",
-        "pack": "details/fa-09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d.json",
-        "pack_sha256": "09e6eaab000bcb792fd42e13a171e59e50249088292c658277d93912913a433d",
+        "pack": "details/fa-6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8.json",
+        "pack_sha256": "6aba098c6dcc6094219c475e18d526e8fa613af2b3644e7e031723b2f8e5dcc8",
         "status": "stale"
       }
     },
@@ -46703,7 +47100,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-12-04T23:56:13Z",
-      "last_seen_at": "2026-12-07T08:17:58Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -46869,6 +47266,25 @@
         "status": "stale"
       }
     },
+    "e778a1713afe6c80": {
+      "id": "e778a1713afe6c80",
+      "company": "Bristol-Myers Squibb",
+      "company_slug": "bristol-myers-squibb",
+      "title": "Summer Intern, Computational Genetics of RNA-Binding Proteins & Splicing",
+      "location": "Cambridge Crossing - MA - US",
+      "locations": [
+        "Cambridge Crossing - MA - US"
+      ],
+      "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/BMS/job/Cambridge-Crossing---MA---US/Summer-Intern--Computational-Genetics-of-RNA-Binding-Proteins---Splicing_R1609295",
+      "source": "workday",
+      "source_job_id": "Summer-Intern--Computational-Genetics-of-RNA-Binding-Proteins---Splicing_R1609295",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable"
+    },
     "e7f36ada7408a7b2": {
       "id": "e7f36ada7408a7b2",
       "company": "National Renewable Energy Laboratory",
@@ -46884,7 +47300,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "merged_from": [
         "8a6cb21bedf83961"
@@ -46972,7 +47388,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-22T19:54:11Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -47071,8 +47487,8 @@
       },
       "description_ref": {
         "sha256": "de4a139ebba1ee3ca43bcf263ceeb4f5d29f7826d20724dffe3685c1960c6cf3",
-        "pack": "details/de-4f99fe2304c119807b18ccc038bf7b92ffdf9bb941b586cbb757f43a99750689.json",
-        "pack_sha256": "4f99fe2304c119807b18ccc038bf7b92ffdf9bb941b586cbb757f43a99750689",
+        "pack": "details/de-5dcb020487f96b1d8983fcaaff579496af691e0e25934aaac29d811c7f8b5f8d.json",
+        "pack_sha256": "5dcb020487f96b1d8983fcaaff579496af691e0e25934aaac29d811c7f8b5f8d",
         "status": "stale"
       }
     },
@@ -47188,7 +47604,7 @@
         "sha256": "b91101b57b72465f3df908876190c80e47129be4906fc4e62c333368be90f631",
         "pack": "details/b9-65a63ab9420ce83f1bd65e31897bfd7bc9e9be69e316d6ca336d7be8ced709bc.json",
         "pack_sha256": "65a63ab9420ce83f1bd65e31897bfd7bc9e9be69e316d6ca336d7be8ced709bc",
-        "status": "stale"
+        "status": "available"
       }
     },
     "e98f5709fcb9e1c3": {
@@ -47252,8 +47668,8 @@
       },
       "description_ref": {
         "sha256": "3153f011339efd6cdbec6e547999953c42c0b03b48822bc3cabaa7798f86ee3a",
-        "pack": "details/31-eb74c4f02eb968190b0413f5ce81296e5c840a4e0e227fffc5ee25c07b71311a.json",
-        "pack_sha256": "eb74c4f02eb968190b0413f5ce81296e5c840a4e0e227fffc5ee25c07b71311a",
+        "pack": "details/31-c0d69d2b765cc2c5b141287b54f779d4fcbed75076218aa53f9bcd80382d1094.json",
+        "pack_sha256": "c0d69d2b765cc2c5b141287b54f779d4fcbed75076218aa53f9bcd80382d1094",
         "status": "stale"
       }
     },
@@ -47279,7 +47695,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -47301,7 +47717,13 @@
             "source": "simplify",
             "source_job_id": "39789fe8-b64d-4aff-bb17-79a513e6a2e7",
             "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Current-Master-s---Data-Science-Internship---Summer-2027_R244285-1",
-            "discovered_at": "2026-12-07T08:17:58Z"
+            "discovered_at": "2026-12-07T22:08:25Z"
+          },
+          {
+            "source": "workday",
+            "source_job_id": "Current-Master-s---Data-Science-Internship---Summer-2027_R244285-1",
+            "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Current-Master-s---Data-Science-Internship---Summer-2027_R244285-1",
+            "discovered_at": "2026-08-31T00:00:06Z"
           }
         ],
         "description_acquisition": {
@@ -47365,7 +47787,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -47702,7 +48124,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -47818,7 +48240,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-21T21:12:41Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -47831,8 +48253,8 @@
       },
       "description_ref": {
         "sha256": "30dd792c78b60e11f1426d72da6f2b868aa4eb9f3c149d5cc04d5b62a96a2e8b",
-        "pack": "details/30-5782c2f7373c13ad1c22b799a70ac40cb6c3741147d7a8fffe3b3680870cff8e.json",
-        "pack_sha256": "5782c2f7373c13ad1c22b799a70ac40cb6c3741147d7a8fffe3b3680870cff8e",
+        "pack": "details/30-4fede32e1b6dcf4dc5ec71ba71dd3655476d974562ee9d701ec06077ea7be933.json",
+        "pack_sha256": "4fede32e1b6dcf4dc5ec71ba71dd3655476d974562ee9d701ec06077ea7be933",
         "status": "available"
       }
     },
@@ -48109,8 +48531,8 @@
       },
       "description_ref": {
         "sha256": "f351d4445d218e4774256f66febf6a643a8053d4d21ab64c94918b30da3fd19a",
-        "pack": "details/f3-831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb.json",
-        "pack_sha256": "831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb",
+        "pack": "details/f3-f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27.json",
+        "pack_sha256": "f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27",
         "status": "available"
       }
     },
@@ -48234,7 +48656,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-21T21:12:41Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -48380,8 +48802,8 @@
       },
       "description_ref": {
         "sha256": "6a314f5d1255db91247fe953ef2e2b4e814199b5519ac7baa7f5f9365f7c0734",
-        "pack": "details/6a-40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc.json",
-        "pack_sha256": "40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc",
+        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
+        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
         "status": "stale"
       }
     },
@@ -48400,7 +48822,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-30T08:13:00Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -48432,8 +48854,8 @@
       },
       "description_ref": {
         "sha256": "2dbf501879cb8027038860b3dbbf1f0a04f4eb7e60bf41aa76381110aed8bed1",
-        "pack": "details/2d-a46322da04a5350253a6999607b071410855ec701ad58b2dd7a13ad34c2ae8cb.json",
-        "pack_sha256": "a46322da04a5350253a6999607b071410855ec701ad58b2dd7a13ad34c2ae8cb",
+        "pack": "details/2d-289e695201df23e503e9d413ce3e0f1a544fe8108a3fa480d4e5cfe78dd85d2c.json",
+        "pack_sha256": "289e695201df23e503e9d413ce3e0f1a544fe8108a3fa480d4e5cfe78dd85d2c",
         "status": "available"
       }
     },
@@ -48673,8 +49095,8 @@
       },
       "description_ref": {
         "sha256": "f595c2176276a86eda92958f335144789097234a6121ec31ca5434a4503603aa",
-        "pack": "details/f5-7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c.json",
-        "pack_sha256": "7ff2c7c5f7645110d095db40f80fa19666485b72afa91acdc0d03ad23d098a1c",
+        "pack": "details/f5-7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa.json",
+        "pack_sha256": "7e487c091733de1984a985dd032f2f0508917a04778bd825b8d7f4612d2f67fa",
         "status": "stale"
       }
     },
@@ -49155,8 +49577,8 @@
       },
       "description_ref": {
         "sha256": "c607215b9bf699be8297ab07742c96e44ec13524a4e2c7c1a2c3d61e51a6a912",
-        "pack": "details/c6-87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd.json",
-        "pack_sha256": "87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd",
+        "pack": "details/c6-864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9.json",
+        "pack_sha256": "864c35e62fa81e4976831d92c04e5e94f22c83c713c1ae4340b687434df768f9",
         "status": "stale"
       }
     },
@@ -49175,7 +49597,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-24T23:19:32Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -49249,7 +49671,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-30T01:16:42Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -49329,8 +49751,8 @@
       },
       "description_ref": {
         "sha256": "c9b84bb76477f3f97973566fe39070359d282d0f970c71d5f50d5cf40bc3bd3d",
-        "pack": "details/c9-73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f.json",
-        "pack_sha256": "73461b42751d1a2969ccc1d4076c320697e462a7b18b048a89eed476bd79f53f",
+        "pack": "details/c9-8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f.json",
+        "pack_sha256": "8707e12aac3ae281908aa1ac38b745d639d4864ac860983a666d84c9cd98d32f",
         "status": "stale"
       }
     },
@@ -49800,7 +50222,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-13T18:06:47Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -49974,7 +50396,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-10-19T20:06:44Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -50222,8 +50644,8 @@
       },
       "description_ref": {
         "sha256": "6a910b3175838fbe1d63bbbcf9a280d0ac77732c83950a2de48839c74ea0c4c2",
-        "pack": "details/6a-40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc.json",
-        "pack_sha256": "40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc",
+        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
+        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
         "status": "stale"
       }
     },
@@ -50401,7 +50823,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-06T00:04:46Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -50461,7 +50883,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-02T19:43:54Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -50538,7 +50960,7 @@
         "sha256": "046b8d36d8cf375c344056be3bf814a9584721052948ef7fbeb84a1005dd8395",
         "pack": "details/04-6b8085e846b12be74d368e5f7dac0cb58a1ec0ee74f1d2be18eba8d61a1ea4f8.json",
         "pack_sha256": "6b8085e846b12be74d368e5f7dac0cb58a1ec0ee74f1d2be18eba8d61a1ea4f8",
-        "status": "available"
+        "status": "stale"
       }
     },
     "f912a04fbddb598f": {
@@ -50589,7 +51011,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -50629,8 +51051,8 @@
       },
       "description_ref": {
         "sha256": "31708b409568f6aff6f71300d22123b834893e93837380a5562ca142b399610d",
-        "pack": "details/31-eb74c4f02eb968190b0413f5ce81296e5c840a4e0e227fffc5ee25c07b71311a.json",
-        "pack_sha256": "eb74c4f02eb968190b0413f5ce81296e5c840a4e0e227fffc5ee25c07b71311a",
+        "pack": "details/31-c0d69d2b765cc2c5b141287b54f779d4fcbed75076218aa53f9bcd80382d1094.json",
+        "pack_sha256": "c0d69d2b765cc2c5b141287b54f779d4fcbed75076218aa53f9bcd80382d1094",
         "status": "stale"
       }
     },
@@ -50996,8 +51418,8 @@
       },
       "description_ref": {
         "sha256": "574202ed4c6803471c4b4e223983327214e717b6eb552e2c5fc5cded219714c7",
-        "pack": "details/57-d67e54570f41b0152ca32881ceaa8d1d06f7c459218c65a3eb44dacaedbab8b1.json",
-        "pack_sha256": "d67e54570f41b0152ca32881ceaa8d1d06f7c459218c65a3eb44dacaedbab8b1",
+        "pack": "details/57-62003e89275f852d4c5cdaa7a457cd484ee19e5c1004887b24a55a567798537c.json",
+        "pack_sha256": "62003e89275f852d4c5cdaa7a457cd484ee19e5c1004887b24a55a567798537c",
         "status": "stale"
       }
     },
@@ -51082,6 +51504,25 @@
         "pack_sha256": "b3649f981621854ba586ac16df97e2df845a064e8c9e9c5c0cd7c7c0fba8bcf7",
         "status": "stale"
       }
+    },
+    "fc8a22750f2b67ac": {
+      "id": "fc8a22750f2b67ac",
+      "company": "Abbott",
+      "company_slug": "abbott",
+      "title": "HVAC Apprentice",
+      "location": "United States - Illinois - Abbott Park",
+      "locations": [
+        "United States - Illinois - Abbott Park"
+      ],
+      "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-States---Illinois---Abbott-Park/HVAC-Apprentice_31165279",
+      "source": "workday",
+      "source_job_id": "HVAC-Apprentice_31165279",
+      "ats": "workday",
+      "posted_at": null,
+      "first_seen_at": "2026-12-07T22:08:25Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
+      "closed_at": null,
+      "description_status": "unavailable"
     },
     "fcba890921d4783a": {
       "id": "fcba890921d4783a",
@@ -51256,8 +51697,8 @@
       },
       "description_ref": {
         "sha256": "f3194717f92402c1b885c755c27cb406de2e0c2a3e65adc7cd48314c97197470",
-        "pack": "details/f3-831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb.json",
-        "pack_sha256": "831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb",
+        "pack": "details/f3-f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27.json",
+        "pack_sha256": "f28731d1d33d52021fdaab01e948cd4c4c7fbe25a3c156a74c0d984722c19d27",
         "status": "stale"
       }
     },
@@ -51312,7 +51753,7 @@
       "ats": "workday",
       "posted_at": null,
       "first_seen_at": "2026-11-26T13:46:34Z",
-      "last_seen_at": "2026-12-07T11:57:43Z",
+      "last_seen_at": "2026-12-07T22:08:25Z",
       "closed_at": null
     },
     "fdf3e36969cbbee5": {

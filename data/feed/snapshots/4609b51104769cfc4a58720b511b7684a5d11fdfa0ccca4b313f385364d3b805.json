@@ -1,7 +1,7 @@
 {
   "shard_id": "lever",
-  "updated_at": "2026-12-04T08:18:05Z",
-  "count": 132,
+  "updated_at": "2026-12-07T11:57:43Z",
+  "count": 130,
   "postings": {
     "05c9719f6ca3e7f8": {
       "id": "05c9719f6ca3e7f8",
@@ -18,7 +18,7 @@
       "ats": "lever",
       "posted_at": "2026-09-01T15:30:22Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -42,12 +42,17 @@
           "board": "hermeus",
           "job_id": "d87ed913-affc-475e-b721-c5b5f11c3c7b",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "dcdd062d27caeabd28986bd21f92518ff85aa7cad9f7c443a5c748604e724e40",
-        "pack": "details/dc-f7be10f138e7393ea76b6041fe84fc04a50957a1ce365164a9cbf9a8a313d329.json",
-        "pack_sha256": "f7be10f138e7393ea76b6041fe84fc04a50957a1ce365164a9cbf9a8a313d329",
+        "pack": "details/dc-2647f19df83ef5dd62b73c1e8361565de4597a738fc97fbe582a75163c874fbb.json",
+        "pack_sha256": "2647f19df83ef5dd62b73c1e8361565de4597a738fc97fbe582a75163c874fbb",
         "status": "available"
       }
     },
@@ -66,7 +71,7 @@
       "ats": "lever",
       "posted_at": "2025-06-26T01:01:09Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -102,7 +107,7 @@
       "ats": "lever",
       "posted_at": "2025-08-19T09:48:43Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -118,8 +123,8 @@
       },
       "description_ref": {
         "sha256": "2a5ea772095cc2d52689127a71d7ebd7f76ab9657540a705cd4ca21085d68d79",
-        "pack": "details/2a-a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35.json",
-        "pack_sha256": "a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35",
+        "pack": "details/2a-c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2.json",
+        "pack_sha256": "c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2",
         "status": "available"
       }
     },
@@ -138,7 +143,7 @@
       "ats": "lever",
       "posted_at": "2025-06-19T01:36:20Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -174,7 +179,7 @@
       "ats": "lever",
       "posted_at": "2026-10-30T22:54:57Z",
       "first_seen_at": "2026-11-06T00:04:46Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -191,8 +196,8 @@
       },
       "description_ref": {
         "sha256": "8931ee49c5cec1b9982d3cec70ab8a20eb26fdaf5512537be7427ff1c7785b00",
-        "pack": "details/89-f23fc1cebd1918df35911eaf1dd95b60cc07fd75bc6e8f9d41aec3e86601f3e3.json",
-        "pack_sha256": "f23fc1cebd1918df35911eaf1dd95b60cc07fd75bc6e8f9d41aec3e86601f3e3",
+        "pack": "details/89-cdfd50630a8a9dd290402a8c814ac47b347e638c7d3e8d17c161cc3011f0a961.json",
+        "pack_sha256": "cdfd50630a8a9dd290402a8c814ac47b347e638c7d3e8d17c161cc3011f0a961",
         "status": "available"
       }
     },
@@ -211,7 +216,7 @@
       "ats": "lever",
       "posted_at": "2026-09-03T02:07:59Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -235,12 +240,17 @@
           "board": "hermeus",
           "job_id": "5b08e2df-c9db-4831-aece-67d89e744796",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "985c94947d5c13c3f27f25a323ed15b935ce02faf2f437d996bc14d8dbf728c6",
-        "pack": "details/98-e2236fe34e283f190785b5154317d7c6e05bf85967471f6b8f3b24db3348772b.json",
-        "pack_sha256": "e2236fe34e283f190785b5154317d7c6e05bf85967471f6b8f3b24db3348772b",
+        "pack": "details/98-c81e80fce1b8279b9aea96d07ce02b219635300bb1585c605e9735ad4daca443.json",
+        "pack_sha256": "c81e80fce1b8279b9aea96d07ce02b219635300bb1585c605e9735ad4daca443",
         "status": "available"
       }
     },
@@ -259,7 +269,7 @@
       "ats": "lever",
       "posted_at": "2026-11-17T01:59:51Z",
       "first_seen_at": "2026-11-17T08:20:24Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -276,8 +286,8 @@
       },
       "description_ref": {
         "sha256": "df66c606f10f8ecf1a919baabcd6966f742dad797b96763177826b05ddb4fcb9",
-        "pack": "details/df-1a8dbdd21a5636c59b90f3334767040ca232042e213d895de81856e6e48cc2d9.json",
-        "pack_sha256": "1a8dbdd21a5636c59b90f3334767040ca232042e213d895de81856e6e48cc2d9",
+        "pack": "details/df-195a8d780d4509b60664e3159c2e5a0b41f49115fa3e8ff45d7be2621e15ae0b.json",
+        "pack_sha256": "195a8d780d4509b60664e3159c2e5a0b41f49115fa3e8ff45d7be2621e15ae0b",
         "status": "available"
       }
     },
@@ -296,7 +306,7 @@
       "ats": "lever",
       "posted_at": "2026-06-25T19:00:58Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -312,8 +322,8 @@
       },
       "description_ref": {
         "sha256": "5e151eb688d33f90362cfa6c98d5998076aa7d8f31cc34c5a15d13a30fd37635",
-        "pack": "details/5e-3b8a09926606e2c47471375a37d59afaeeef23f0edc8e5d741f7f9c5e9daaaf0.json",
-        "pack_sha256": "3b8a09926606e2c47471375a37d59afaeeef23f0edc8e5d741f7f9c5e9daaaf0",
+        "pack": "details/5e-0dc93febd1b7dd4e45c01d50b30b1ef361b49b7dc30898f4988738b66a915bb5.json",
+        "pack_sha256": "0dc93febd1b7dd4e45c01d50b30b1ef361b49b7dc30898f4988738b66a915bb5",
         "status": "available"
       }
     },
@@ -332,7 +342,7 @@
       "ats": "lever",
       "posted_at": "2026-11-14T01:16:04Z",
       "first_seen_at": "2026-11-14T03:36:49Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -369,7 +379,7 @@
       "ats": "lever",
       "posted_at": "2025-06-19T01:34:22Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -405,7 +415,7 @@
       "ats": "lever",
       "posted_at": "2026-10-22T21:34:28Z",
       "first_seen_at": "2026-10-22T22:38:35Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "onsite",
@@ -421,8 +431,8 @@
       },
       "description_ref": {
         "sha256": "af21aa8754127b64affc72676b0c49e360c1de4133060bc4ebbbe37f29614410",
-        "pack": "details/af-f79a320a52f87d8de8941580b102114b291bce326ecc9a4e367338362382bf3c.json",
-        "pack_sha256": "f79a320a52f87d8de8941580b102114b291bce326ecc9a4e367338362382bf3c",
+        "pack": "details/af-cffcd98a91d8c12a333211ba4951fc3ab80579b7c837fdf93e82b64578bdcfc5.json",
+        "pack_sha256": "cffcd98a91d8c12a333211ba4951fc3ab80579b7c837fdf93e82b64578bdcfc5",
         "status": "available"
       }
     },
@@ -443,8 +453,8 @@
       "ats": "lever",
       "posted_at": "2026-04-15T20:18:14Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
-      "closed_at": null,
+      "last_seen_at": "2026-12-04T17:07:23Z",
+      "closed_at": "2026-12-04T23:56:13Z",
       "employment_type": "Contract",
       "department": "Software",
       "workplace_type": "hybrid",
@@ -460,8 +470,8 @@
       },
       "description_ref": {
         "sha256": "acb6ba75991ce761e6e44da83e82375d4e8bf0103b62c54a762960d4ee9bed0d",
-        "pack": "details/ac-9a1e854178973bde2e94a0ca23daa2901fd07463c85d610eef886da61e754f98.json",
-        "pack_sha256": "9a1e854178973bde2e94a0ca23daa2901fd07463c85d610eef886da61e754f98",
+        "pack": "details/ac-14ce1657bc87d404f2da643bcc9f92515f2549c2c7905a524eb1ca72e2bd02e7.json",
+        "pack_sha256": "14ce1657bc87d404f2da643bcc9f92515f2549c2c7905a524eb1ca72e2bd02e7",
         "status": "available"
       }
     },
@@ -480,7 +490,7 @@
       "ats": "lever",
       "posted_at": "2026-09-27T14:50:32Z",
       "first_seen_at": "2026-09-27T19:39:14Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T02:21:23Z",
       "closed_at": null,
       "employment_type": "Internship",
       "department": "Internships",
@@ -504,12 +514,17 @@
           "board": "field-ai",
           "job_id": "ada8184d-153b-4172-8f55-2b0ae74c6820",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "0e974a7cf2723ec1dde222ab6d020357459a6cb03edec0b4246547b7d6940c19",
-        "pack": "details/0e-50ecd44c549e2d2e12afe4e75c5a80b2b8f7f665d3a84a6d0881fd78183deb2e.json",
-        "pack_sha256": "50ecd44c549e2d2e12afe4e75c5a80b2b8f7f665d3a84a6d0881fd78183deb2e",
+        "pack": "details/0e-f798fe1a55bbdd931f756f10b58a6ae79a26178b439269dadfb366fa9a28605f.json",
+        "pack_sha256": "f798fe1a55bbdd931f756f10b58a6ae79a26178b439269dadfb366fa9a28605f",
         "status": "available"
       }
     },
@@ -528,7 +543,7 @@
       "ats": "lever",
       "posted_at": "2022-06-30T22:50:16Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "onsite",
@@ -544,8 +559,8 @@
       },
       "description_ref": {
         "sha256": "297e81b7a1775b74fdce1a69b8aff9a8335be7d8b29513f7e94d1e8268d010d0",
-        "pack": "details/29-558c197afb0a1f4d5eb27fd2f737f35145e428435c0a654140f8ef678f798e34.json",
-        "pack_sha256": "558c197afb0a1f4d5eb27fd2f737f35145e428435c0a654140f8ef678f798e34",
+        "pack": "details/29-2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5.json",
+        "pack_sha256": "2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5",
         "status": "available"
       }
     },
@@ -564,7 +579,7 @@
       "ats": "lever",
       "posted_at": "2017-08-10T19:39:38Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -580,8 +595,8 @@
       },
       "description_ref": {
         "sha256": "f3c7fe1c168ee590883e08dedac8e375c80a836fb48eaabc164fe1c02c2f3e00",
-        "pack": "details/f3-710d717a2f1b0fe6145805706c2abe99534fbf3ead9ee4de2b9d2de6019719bd.json",
-        "pack_sha256": "710d717a2f1b0fe6145805706c2abe99534fbf3ead9ee4de2b9d2de6019719bd",
+        "pack": "details/f3-831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb.json",
+        "pack_sha256": "831fa024501edafb8387e718d8cfbc46ab96614a22b889b99a7846c9e5f193bb",
         "status": "available"
       }
     },
@@ -601,7 +616,7 @@
       "ats": "lever",
       "posted_at": "2026-10-14T19:04:59Z",
       "first_seen_at": "2026-12-02T10:59:05Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "onsite",
@@ -641,14 +656,14 @@
             "source": "simplify",
             "source_job_id": "f720e544-0a87-4ef0-abb7-449a568af42d",
             "url": "https://jobs.lever.co/atomcomputing/f17f16bc-d448-4a24-8449-281d660fdbfc/apply",
-            "discovered_at": "2026-12-04T08:18:05Z"
+            "discovered_at": "2026-12-07T08:17:58Z"
           }
         ]
       },
       "description_ref": {
         "sha256": "64aeb73ee497f75795f1fbe1e21b17779e7dc9ba8871ac3ffe5abd1fbca7f822",
-        "pack": "details/64-6d22932aff9ba67eb0048bafbef9469a67e58f07a0f0eb8008354356cdd6f0c9.json",
-        "pack_sha256": "6d22932aff9ba67eb0048bafbef9469a67e58f07a0f0eb8008354356cdd6f0c9",
+        "pack": "details/64-97cd34f923fa4d22e0cf191a2036407f412a254fffbd14bef51e225b5aa05763.json",
+        "pack_sha256": "97cd34f923fa4d22e0cf191a2036407f412a254fffbd14bef51e225b5aa05763",
         "status": "available"
       }
     },
@@ -667,7 +682,7 @@
       "ats": "lever",
       "posted_at": "2026-03-20T19:05:22Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -683,8 +698,8 @@
       },
       "description_ref": {
         "sha256": "2af35b6a3d1b8240d8e2886c36ad319c14bd3c6ed20ee32607646215a7091633",
-        "pack": "details/2a-a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35.json",
-        "pack_sha256": "a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35",
+        "pack": "details/2a-c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2.json",
+        "pack_sha256": "c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2",
         "status": "available"
       }
     },
@@ -703,7 +718,7 @@
       "ats": "lever",
       "posted_at": "2025-06-26T19:53:39Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -719,8 +734,8 @@
       },
       "description_ref": {
         "sha256": "ba9bd874a781b5520c9a9ece3c2d997bed973001062d6a358e27e8e1257380b9",
-        "pack": "details/ba-e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f.json",
-        "pack_sha256": "e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f",
+        "pack": "details/ba-67c11ae3c041b676c3665d7530a80ba5373ccfebaac2044f1f56e29ade6bafd4.json",
+        "pack_sha256": "67c11ae3c041b676c3665d7530a80ba5373ccfebaac2044f1f56e29ade6bafd4",
         "status": "available"
       }
     },
@@ -739,7 +754,7 @@
       "ats": "lever",
       "posted_at": "2025-06-13T23:45:06Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -775,7 +790,7 @@
       "ats": "lever",
       "posted_at": "2026-11-02T18:22:48Z",
       "first_seen_at": "2026-11-06T00:04:46Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -792,8 +807,8 @@
       },
       "description_ref": {
         "sha256": "5714eebae5486679f0be46305aeaa39c5147bc6d78b192601d262938de9812f9",
-        "pack": "details/57-62003e89275f852d4c5cdaa7a457cd484ee19e5c1004887b24a55a567798537c.json",
-        "pack_sha256": "62003e89275f852d4c5cdaa7a457cd484ee19e5c1004887b24a55a567798537c",
+        "pack": "details/57-d67e54570f41b0152ca32881ceaa8d1d06f7c459218c65a3eb44dacaedbab8b1.json",
+        "pack_sha256": "d67e54570f41b0152ca32881ceaa8d1d06f7c459218c65a3eb44dacaedbab8b1",
         "status": "available"
       }
     },
@@ -812,7 +827,7 @@
       "ats": "lever",
       "posted_at": "2026-07-31T21:35:37Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -828,44 +843,8 @@
       },
       "description_ref": {
         "sha256": "bcb1a0481a6d0acd200216f26c6677085b866c547439fcd43d0566528d7e9a20",
-        "pack": "details/bc-f3577e44577ce71745e1040c84d15afc4694abaaef885861f0f3f4e7ad9c17b8.json",
-        "pack_sha256": "f3577e44577ce71745e1040c84d15afc4694abaaef885861f0f3f4e7ad9c17b8",
-        "status": "available"
-      }
-    },
-    "251efbd24562fa58": {
-      "id": "251efbd24562fa58",
-      "company": "Palantir",
-      "company_slug": "palantir",
-      "title": "Forward Deployed Infrastructure Engineer, New Grad - US Government",
-      "location": "Honolulu, HI",
-      "locations": [
-        "Honolulu, HI"
-      ],
-      "url": "https://jobs.lever.co/palantir/701a9307-0619-45d3-b077-cabe9897cd12",
-      "source": "lever",
-      "source_job_id": "701a9307-0619-45d3-b077-cabe9897cd12",
-      "ats": "lever",
-      "posted_at": "2026-08-31T16:27:36Z",
-      "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-29T20:55:08Z",
-      "closed_at": "2026-11-30T02:42:54Z",
-      "employment_type": "Full-time",
-      "workplace_type": "hybrid",
-      "description_status": "unavailable",
-      "description_version": 5,
-      "source_metadata": {
-        "ats_identity": {
-          "provider": "lever",
-          "board": "palantir",
-          "job_id": "701a9307-0619-45d3-b077-cabe9897cd12",
-          "eu": "false"
-        }
-      },
-      "description_ref": {
-        "sha256": "25d3c11451dbd71aa12b2d0f37ca9460456851c9550559a88d8b003648928e05",
-        "pack": "details/25-765f60f84887b440b961e60b6083692fef22a5760aa451b5962f60db86205dbe.json",
-        "pack_sha256": "765f60f84887b440b961e60b6083692fef22a5760aa451b5962f60db86205dbe",
+        "pack": "details/bc-8edf9cff3f531b178946c6be364f3b9dd83e24f2ed41da44500c373a6998a5da.json",
+        "pack_sha256": "8edf9cff3f531b178946c6be364f3b9dd83e24f2ed41da44500c373a6998a5da",
         "status": "available"
       }
     },
@@ -884,7 +863,7 @@
       "ats": "lever",
       "posted_at": "2026-11-12T19:19:06Z",
       "first_seen_at": "2026-11-13T02:49:56Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -974,7 +953,7 @@
       "ats": "lever",
       "posted_at": "2025-08-19T09:45:38Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -1010,7 +989,7 @@
       "ats": "lever",
       "posted_at": "2021-07-01T20:24:57Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -1031,42 +1010,6 @@
         "status": "available"
       }
     },
-    "30e97c1e0cbb6f46": {
-      "id": "30e97c1e0cbb6f46",
-      "company": "Palantir",
-      "company_slug": "palantir",
-      "title": "Forward Deployed Infrastructure Engineer, New Grad - US Government",
-      "location": "New York, NY",
-      "locations": [
-        "New York, NY"
-      ],
-      "url": "https://jobs.lever.co/palantir/91117724-9389-48dc-912f-98e48d4d45d8",
-      "source": "lever",
-      "source_job_id": "91117724-9389-48dc-912f-98e48d4d45d8",
-      "ats": "lever",
-      "posted_at": "2025-10-29T18:27:22Z",
-      "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-29T20:55:08Z",
-      "closed_at": "2026-11-30T02:42:54Z",
-      "employment_type": "Full-time",
-      "workplace_type": "hybrid",
-      "description_status": "unavailable",
-      "description_version": 5,
-      "source_metadata": {
-        "ats_identity": {
-          "provider": "lever",
-          "board": "palantir",
-          "job_id": "91117724-9389-48dc-912f-98e48d4d45d8",
-          "eu": "false"
-        }
-      },
-      "description_ref": {
-        "sha256": "25d3c11451dbd71aa12b2d0f37ca9460456851c9550559a88d8b003648928e05",
-        "pack": "details/25-765f60f84887b440b961e60b6083692fef22a5760aa451b5962f60db86205dbe.json",
-        "pack_sha256": "765f60f84887b440b961e60b6083692fef22a5760aa451b5962f60db86205dbe",
-        "status": "available"
-      }
-    },
     "338eb528a18d4d9c": {
       "id": "338eb528a18d4d9c",
       "company": "Waabi",
@@ -1084,7 +1027,7 @@
       "ats": "lever",
       "posted_at": "2025-12-18T21:59:13Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T02:21:23Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships / Co-ops",
@@ -1097,6 +1040,11 @@
           "board": "waabi",
           "job_id": "62700386-b9db-4c78-aec3-5ef59cbe841e",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -1122,7 +1070,7 @@
       "ats": "lever",
       "posted_at": "2026-09-08T16:13:08Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -1146,12 +1094,17 @@
           "board": "hermeus",
           "job_id": "d40446ee-40a9-4bb0-a3a8-a4a189b74630",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "2ded7be017741e6726c03a3611b0ca0028cbb56eeb6c6e2848faf8805eec3722",
-        "pack": "details/2d-3ead3f0290af789e62771c54b03ab8ec72c483f4ce96e7bc7066aef1f2748f2e.json",
-        "pack_sha256": "3ead3f0290af789e62771c54b03ab8ec72c483f4ce96e7bc7066aef1f2748f2e",
+        "pack": "details/2d-a46322da04a5350253a6999607b071410855ec701ad58b2dd7a13ad34c2ae8cb.json",
+        "pack_sha256": "a46322da04a5350253a6999607b071410855ec701ad58b2dd7a13ad34c2ae8cb",
         "status": "available"
       }
     },
@@ -1170,7 +1123,7 @@
       "ats": "lever",
       "posted_at": "2026-11-11T21:48:33Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Contract",
       "department": "Software",
@@ -1207,7 +1160,7 @@
       "ats": "lever",
       "posted_at": "2026-10-13T23:45:55Z",
       "first_seen_at": "2026-10-14T01:26:32Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T02:21:23Z",
       "closed_at": null,
       "employment_type": "Internship",
       "department": "Internships",
@@ -1220,12 +1173,17 @@
           "board": "field-ai",
           "job_id": "ef35c537-b864-479f-9dbe-b30429ac7704",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "521bbc75c35824bfe7d96869e152c43431837ba3f91516f40c4556e9eea29fab",
-        "pack": "details/52-fc48eadc38cb0db030c265a70f7d3ed41152939fb5f025f8cd6b505795778a71.json",
-        "pack_sha256": "fc48eadc38cb0db030c265a70f7d3ed41152939fb5f025f8cd6b505795778a71",
+        "pack": "details/52-70ef9720b5e9c7c1fb91e070730f8a7998de180be5d7fc33540645a84c47658c.json",
+        "pack_sha256": "70ef9720b5e9c7c1fb91e070730f8a7998de180be5d7fc33540645a84c47658c",
         "status": "available"
       }
     },
@@ -1244,7 +1202,7 @@
       "ats": "lever",
       "posted_at": "2026-06-12T18:24:33Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T02:21:23Z",
       "closed_at": null,
       "employment_type": "Intern | Summer",
       "workplace_type": "onsite",
@@ -1267,6 +1225,11 @@
           "board": "ifm-us",
           "job_id": "3eec355c-6dde-4a3e-8cdf-b2a8930d5678",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -1291,7 +1254,7 @@
       "ats": "lever",
       "posted_at": "2026-09-23T01:00:25Z",
       "first_seen_at": "2026-09-23T06:29:02Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -1319,8 +1282,8 @@
       },
       "description_ref": {
         "sha256": "4712f919d74a2b2d668405c9482aacc094c03e85897199100aee122fe3cc51e4",
-        "pack": "details/47-bc0b0bc5ef72538697e5c808680503663cf31daa26200ea7d5d2973d1feeeebf.json",
-        "pack_sha256": "bc0b0bc5ef72538697e5c808680503663cf31daa26200ea7d5d2973d1feeeebf",
+        "pack": "details/47-c483369a52bd321c43595354ef3392d84d21dd8f98429c59dd242c22a9462a2a.json",
+        "pack_sha256": "c483369a52bd321c43595354ef3392d84d21dd8f98429c59dd242c22a9462a2a",
         "status": "available"
       }
     },
@@ -1340,7 +1303,7 @@
       "ats": "lever",
       "posted_at": "2026-11-30T21:31:15Z",
       "first_seen_at": "2026-12-01T04:14:46Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -1357,8 +1320,8 @@
       },
       "description_ref": {
         "sha256": "bfe999c46009ec172c13aabce6438e6b482d175699e39c5b444571f84d8aab53",
-        "pack": "details/bf-e3790c15deef132c20f9bca188812d29d84510c49434566b594abca5004d138f.json",
-        "pack_sha256": "e3790c15deef132c20f9bca188812d29d84510c49434566b594abca5004d138f",
+        "pack": "details/bf-6633c53646a67dcfc94ff517c7da37d14bc9d95c86b31fb31211f25d612889bf.json",
+        "pack_sha256": "6633c53646a67dcfc94ff517c7da37d14bc9d95c86b31fb31211f25d612889bf",
         "status": "available"
       }
     },
@@ -1377,7 +1340,7 @@
       "ats": "lever",
       "posted_at": "2026-10-22T18:25:05Z",
       "first_seen_at": "2026-10-22T19:25:18Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Intern",
       "workplace_type": "onsite",
@@ -1393,8 +1356,8 @@
       },
       "description_ref": {
         "sha256": "af4281c4fe9b99ecace3bc75b4ca54c24095026647d5594a8526e417356740c4",
-        "pack": "details/af-f79a320a52f87d8de8941580b102114b291bce326ecc9a4e367338362382bf3c.json",
-        "pack_sha256": "f79a320a52f87d8de8941580b102114b291bce326ecc9a4e367338362382bf3c",
+        "pack": "details/af-cffcd98a91d8c12a333211ba4951fc3ab80579b7c837fdf93e82b64578bdcfc5.json",
+        "pack_sha256": "cffcd98a91d8c12a333211ba4951fc3ab80579b7c837fdf93e82b64578bdcfc5",
         "status": "available"
       }
     },
@@ -1413,7 +1376,7 @@
       "ats": "lever",
       "posted_at": "2026-07-23T23:21:38Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -1437,48 +1400,17 @@
           "board": "hermeus",
           "job_id": "943f51e4-5b26-432c-ae85-de5f43cadb86",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "d50b392195e35fffb7cb50e4115b9c6494be2295d6feb9d891f0f67ba94a5ce9",
-        "pack": "details/d5-67af49ae8e2a5b3ccc8a17516a1cd1f09a92b4c800681a8fbbc8411c30b43e2d.json",
-        "pack_sha256": "67af49ae8e2a5b3ccc8a17516a1cd1f09a92b4c800681a8fbbc8411c30b43e2d",
-        "status": "available"
-      }
-    },
-    "4ccb52502cd9117b": {
-      "id": "4ccb52502cd9117b",
-      "company": "Palantir",
-      "company_slug": "palantir",
-      "title": "Forward Deployed Infrastructure Engineer, New Grad - US Government",
-      "location": "Palo Alto, CA",
-      "locations": [
-        "Palo Alto, CA"
-      ],
-      "url": "https://jobs.lever.co/palantir/33243fb5-6907-40c7-930c-968b25d825d0",
-      "source": "lever",
-      "source_job_id": "33243fb5-6907-40c7-930c-968b25d825d0",
-      "ats": "lever",
-      "posted_at": "2025-10-29T20:26:17Z",
-      "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-29T20:55:08Z",
-      "closed_at": "2026-11-30T02:42:54Z",
-      "employment_type": "Full-time",
-      "workplace_type": "hybrid",
-      "description_status": "unavailable",
-      "description_version": 5,
-      "source_metadata": {
-        "ats_identity": {
-          "provider": "lever",
-          "board": "palantir",
-          "job_id": "33243fb5-6907-40c7-930c-968b25d825d0",
-          "eu": "false"
-        }
-      },
-      "description_ref": {
-        "sha256": "25d3c11451dbd71aa12b2d0f37ca9460456851c9550559a88d8b003648928e05",
-        "pack": "details/25-765f60f84887b440b961e60b6083692fef22a5760aa451b5962f60db86205dbe.json",
-        "pack_sha256": "765f60f84887b440b961e60b6083692fef22a5760aa451b5962f60db86205dbe",
+        "pack": "details/d5-a3735449eab22d91da990c4411692b500d586eb1ad97c85f5149959695531521.json",
+        "pack_sha256": "a3735449eab22d91da990c4411692b500d586eb1ad97c85f5149959695531521",
         "status": "available"
       }
     },
@@ -1498,7 +1430,7 @@
       "ats": "lever",
       "posted_at": "2026-09-03T16:35:01Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -1522,12 +1454,17 @@
           "board": "hermeus",
           "job_id": "9229aa88-f54d-4ecd-85ee-b31f53b4207d",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "1f455fdfd8b27a1df75e5ecfe128ded59d5895b6b721ea794bd2b6e7c58eb5d6",
-        "pack": "details/1f-713ad6bdd20a8c8db7626581a666e911e67ad263bd8b451bb19a8047a92a3287.json",
-        "pack_sha256": "713ad6bdd20a8c8db7626581a666e911e67ad263bd8b451bb19a8047a92a3287",
+        "pack": "details/1f-b843641b879cbcca08127f148fb4219564cf09c0a15692e486fb5e5676b713bd.json",
+        "pack_sha256": "b843641b879cbcca08127f148fb4219564cf09c0a15692e486fb5e5676b713bd",
         "status": "available"
       }
     },
@@ -1548,7 +1485,7 @@
       "ats": "lever",
       "posted_at": "2026-09-10T00:02:10Z",
       "first_seen_at": "2026-10-16T18:56:18Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T02:21:23Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships / Co-ops",
@@ -1565,8 +1502,8 @@
       },
       "description_ref": {
         "sha256": "92e320231ce8491a175d31754de32c1fca7c6ef875d2c39f451db3923ac274da",
-        "pack": "details/92-47c027ee6490d688169518cd463428e41f522fe4d61b7226d85098d182543c38.json",
-        "pack_sha256": "47c027ee6490d688169518cd463428e41f522fe4d61b7226d85098d182543c38",
+        "pack": "details/92-b93d3df8e9f36945472064d56f03302a62648d0a7278ac5ced7ab24d68121fce.json",
+        "pack_sha256": "b93d3df8e9f36945472064d56f03302a62648d0a7278ac5ced7ab24d68121fce",
         "status": "available"
       }
     },
@@ -1585,7 +1522,7 @@
       "ats": "lever",
       "posted_at": "2026-09-29T02:51:15Z",
       "first_seen_at": "2026-09-29T06:48:01Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -1609,12 +1546,17 @@
           "board": "hermeus",
           "job_id": "78008094-ca81-4a0c-9a18-93b30f932acd",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "0ebbaf2cb1f9372c4f396f44fb2005eb6e09ac4fd99c4f4b06f8ca1717d13a21",
-        "pack": "details/0e-50ecd44c549e2d2e12afe4e75c5a80b2b8f7f665d3a84a6d0881fd78183deb2e.json",
-        "pack_sha256": "50ecd44c549e2d2e12afe4e75c5a80b2b8f7f665d3a84a6d0881fd78183deb2e",
+        "pack": "details/0e-f798fe1a55bbdd931f756f10b58a6ae79a26178b439269dadfb366fa9a28605f.json",
+        "pack_sha256": "f798fe1a55bbdd931f756f10b58a6ae79a26178b439269dadfb366fa9a28605f",
         "status": "available"
       }
     },
@@ -1633,7 +1575,7 @@
       "ats": "lever",
       "posted_at": "2024-11-21T19:29:33Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -1649,8 +1591,8 @@
       },
       "description_ref": {
         "sha256": "6f616a97915ab6751c40af95e10af9d05f3a8d9056dcf59a6c5bfe7e8b19f04e",
-        "pack": "details/6f-0b71bd31816265ad80d9616c1b53695dc471d18af4592129a6d25f8d1f43e51f.json",
-        "pack_sha256": "0b71bd31816265ad80d9616c1b53695dc471d18af4592129a6d25f8d1f43e51f",
+        "pack": "details/6f-994d6ba2e781c577241f8407f3b64cc44686dcc453118837a2e2b51d17ba3937.json",
+        "pack_sha256": "994d6ba2e781c577241f8407f3b64cc44686dcc453118837a2e2b51d17ba3937",
         "status": "available"
       }
     },
@@ -1669,7 +1611,7 @@
       "ats": "lever",
       "posted_at": "2025-12-11T22:31:15Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -1685,8 +1627,8 @@
       },
       "description_ref": {
         "sha256": "c63e8d623f0a328f091ab4ef2d20bbb21dcb0b66503be6c57553c58d07e25102",
-        "pack": "details/c6-c978e96b9035ee7d95d6625e0b698d2706542c2e2d66371205edb0e11b1ce78d.json",
-        "pack_sha256": "c978e96b9035ee7d95d6625e0b698d2706542c2e2d66371205edb0e11b1ce78d",
+        "pack": "details/c6-87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd.json",
+        "pack_sha256": "87ed1781a704a8f9141314816115e60c2762c269d19b8012705e5b48d87423cd",
         "status": "available"
       }
     },
@@ -1705,7 +1647,7 @@
       "ats": "lever",
       "posted_at": "2026-03-20T19:07:35Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -1721,8 +1663,8 @@
       },
       "description_ref": {
         "sha256": "2af35b6a3d1b8240d8e2886c36ad319c14bd3c6ed20ee32607646215a7091633",
-        "pack": "details/2a-a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35.json",
-        "pack_sha256": "a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35",
+        "pack": "details/2a-c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2.json",
+        "pack_sha256": "c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2",
         "status": "available"
       }
     },
@@ -1741,7 +1683,7 @@
       "ats": "lever",
       "posted_at": "2019-10-10T01:00:30Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -1757,8 +1699,8 @@
       },
       "description_ref": {
         "sha256": "2aa4d0551f1eb10ad670089985438542c7b8021000c984cb1d5ea74bd3286f7b",
-        "pack": "details/2a-a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35.json",
-        "pack_sha256": "a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35",
+        "pack": "details/2a-c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2.json",
+        "pack_sha256": "c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2",
         "status": "available"
       }
     },
@@ -1779,7 +1721,7 @@
       "ats": "lever",
       "posted_at": "2026-11-11T21:53:31Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Contract",
       "department": "Software",
@@ -1796,8 +1738,8 @@
       },
       "description_ref": {
         "sha256": "f6cb7f71ee79062912ee70b61548e5f5ce707ed4a9ca4bba29a4950208372295",
-        "pack": "details/f6-fa664addd34cc7854d0bb23e4a9e2ffe13002429cf26c4c8192d9debfd9143fe.json",
-        "pack_sha256": "fa664addd34cc7854d0bb23e4a9e2ffe13002429cf26c4c8192d9debfd9143fe",
+        "pack": "details/f6-ff9962124b70de73ab4f959fcce1b974c2f05bf71bd0eaf6d297b55b01c4c150.json",
+        "pack_sha256": "ff9962124b70de73ab4f959fcce1b974c2f05bf71bd0eaf6d297b55b01c4c150",
         "status": "available"
       }
     },
@@ -1816,7 +1758,7 @@
       "ats": "lever",
       "posted_at": "2026-09-02T01:22:55Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -1840,12 +1782,17 @@
           "board": "hermeus",
           "job_id": "1bdf3754-5649-4a50-913e-b05140cb004f",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "af832b07899c3a48993d8444adbe79853d19820ca820b3f486d05197921e1279",
-        "pack": "details/af-f79a320a52f87d8de8941580b102114b291bce326ecc9a4e367338362382bf3c.json",
-        "pack_sha256": "f79a320a52f87d8de8941580b102114b291bce326ecc9a4e367338362382bf3c",
+        "pack": "details/af-cffcd98a91d8c12a333211ba4951fc3ab80579b7c837fdf93e82b64578bdcfc5.json",
+        "pack_sha256": "cffcd98a91d8c12a333211ba4951fc3ab80579b7c837fdf93e82b64578bdcfc5",
         "status": "available"
       }
     },
@@ -1864,7 +1811,7 @@
       "ats": "lever",
       "posted_at": "2026-11-13T20:12:09Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Contract",
       "department": "Software",
@@ -1881,8 +1828,8 @@
       },
       "description_ref": {
         "sha256": "de6905c5ff6f6e7c949c639521052707ceb9e61b119164ad45734e3315ea46aa",
-        "pack": "details/de-fbb79811465b4188bd3a488a53d90364d473bbd3cad2fbe58e843aaa3a6fd3b4.json",
-        "pack_sha256": "fbb79811465b4188bd3a488a53d90364d473bbd3cad2fbe58e843aaa3a6fd3b4",
+        "pack": "details/de-4f99fe2304c119807b18ccc038bf7b92ffdf9bb941b586cbb757f43a99750689.json",
+        "pack_sha256": "4f99fe2304c119807b18ccc038bf7b92ffdf9bb941b586cbb757f43a99750689",
         "status": "available"
       }
     },
@@ -1929,8 +1876,8 @@
       },
       "description_ref": {
         "sha256": "2a1f8dad55ea5a63d504f6b3fa5818545e9b50d78aaae890f202bda82d634327",
-        "pack": "details/2a-a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35.json",
-        "pack_sha256": "a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35",
+        "pack": "details/2a-c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2.json",
+        "pack_sha256": "c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2",
         "status": "available"
       }
     },
@@ -1950,7 +1897,7 @@
       "ats": "lever",
       "posted_at": "2026-09-01T15:46:08Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -1974,12 +1921,17 @@
           "board": "hermeus",
           "job_id": "643fd7b7-9015-43a1-aa2b-a54f117b403c",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "658bc480f026190df1bde29624ecc4e9c5fc51eed2dfd1ef2905fbb7abe3c162",
-        "pack": "details/65-2c5a7978b48b2d84b36b10db365f66e346b8aaf01d1b1dfe95aa22af285d47e0.json",
-        "pack_sha256": "2c5a7978b48b2d84b36b10db365f66e346b8aaf01d1b1dfe95aa22af285d47e0",
+        "pack": "details/65-ea1af2f99faefbdc9c00df8aa0cd31df49073d110275f70b1950d45d644970e7.json",
+        "pack_sha256": "ea1af2f99faefbdc9c00df8aa0cd31df49073d110275f70b1950d45d644970e7",
         "status": "available"
       }
     },
@@ -1998,7 +1950,7 @@
       "ats": "lever",
       "posted_at": "2026-10-13T23:54:36Z",
       "first_seen_at": "2026-10-14T01:26:32Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T02:21:23Z",
       "closed_at": null,
       "employment_type": "Internship",
       "department": "Internships",
@@ -2011,12 +1963,17 @@
           "board": "field-ai",
           "job_id": "b37569c3-d07f-4968-82dc-44020f34e54e",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "dd74356aef98194c67950998aa6486de62da321184c17214aee722440f6d1453",
-        "pack": "details/dd-4d5f1fc29cd3ed6e80696458e94ab3a0255a0ab7055d8426786ee5b1783d24ef.json",
-        "pack_sha256": "4d5f1fc29cd3ed6e80696458e94ab3a0255a0ab7055d8426786ee5b1783d24ef",
+        "pack": "details/dd-3b2b846f9eeb280ad2ccae011564bf526a74ca88c59f60cefe54de85eb4dec41.json",
+        "pack_sha256": "3b2b846f9eeb280ad2ccae011564bf526a74ca88c59f60cefe54de85eb4dec41",
         "status": "available"
       }
     },
@@ -2037,7 +1994,7 @@
       "ats": "lever",
       "posted_at": "2025-12-18T22:08:55Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T02:21:23Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships / Co-ops",
@@ -2050,6 +2007,11 @@
           "board": "waabi",
           "job_id": "0fd4e30b-9bd1-4b53-9043-6088457363cb",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -2074,7 +2036,7 @@
       "ats": "lever",
       "posted_at": "2026-09-09T14:07:12Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -2098,12 +2060,54 @@
           "board": "hermeus",
           "job_id": "b7babdb5-64ee-49ad-a193-918d6a31c462",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "c0d1332559a96448d56e689d34fbd02f7baba90441d8a018a1cab3d60b7799ba",
         "pack": "details/c0-fcd0a54c8abf8a3b2ac10f5caa8d8881cb7a9071061a198f22d0ce9dc5ed2b8b.json",
         "pack_sha256": "fcd0a54c8abf8a3b2ac10f5caa8d8881cb7a9071061a198f22d0ce9dc5ed2b8b",
+        "status": "available"
+      }
+    },
+    "5f586b12549d5240": {
+      "id": "5f586b12549d5240",
+      "company": "Spotify",
+      "company_slug": "spotify",
+      "title": "2027 Summer Internship, Research Scientist - PhD, Content Platform (New York City)",
+      "location": "New York, NY",
+      "locations": [
+        "New York, NY"
+      ],
+      "url": "https://jobs.lever.co/spotify/c71bde83-3569-4602-95ef-8bd438f24e56",
+      "source": "lever",
+      "source_job_id": "c71bde83-3569-4602-95ef-8bd438f24e56",
+      "ats": "lever",
+      "posted_at": "2026-11-30T20:54:57Z",
+      "first_seen_at": "2026-12-04T19:27:18Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
+      "closed_at": null,
+      "employment_type": "Internship",
+      "department": "Students",
+      "workplace_type": "hybrid",
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "ats_identity": {
+          "provider": "lever",
+          "board": "spotify",
+          "job_id": "c71bde83-3569-4602-95ef-8bd438f24e56",
+          "eu": "false"
+        }
+      },
+      "description_ref": {
+        "sha256": "1087c4c369fbd28f78b7301d4ad423d7a476abfea2ae1479bab073ea125e8259",
+        "pack": "details/10-2c7c85b9133cf35f564915f87adfbf6e0624175d29a6c87972202e759367ea29.json",
+        "pack_sha256": "2c7c85b9133cf35f564915f87adfbf6e0624175d29a6c87972202e759367ea29",
         "status": "available"
       }
     },
@@ -2122,7 +2126,7 @@
       "ats": "lever",
       "posted_at": "2024-08-15T22:43:39Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -2138,8 +2142,8 @@
       },
       "description_ref": {
         "sha256": "6f616a97915ab6751c40af95e10af9d05f3a8d9056dcf59a6c5bfe7e8b19f04e",
-        "pack": "details/6f-0b71bd31816265ad80d9616c1b53695dc471d18af4592129a6d25f8d1f43e51f.json",
-        "pack_sha256": "0b71bd31816265ad80d9616c1b53695dc471d18af4592129a6d25f8d1f43e51f",
+        "pack": "details/6f-994d6ba2e781c577241f8407f3b64cc44686dcc453118837a2e2b51d17ba3937.json",
+        "pack_sha256": "994d6ba2e781c577241f8407f3b64cc44686dcc453118837a2e2b51d17ba3937",
         "status": "available"
       }
     },
@@ -2158,7 +2162,7 @@
       "ats": "lever",
       "posted_at": "2026-09-03T19:19:21Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -2182,6 +2186,11 @@
           "board": "hermeus",
           "job_id": "555263f6-c5ec-4489-ab07-1aea546b70e7",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -2206,7 +2215,7 @@
       "ats": "lever",
       "posted_at": "2021-07-01T22:00:40Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -2222,8 +2231,8 @@
       },
       "description_ref": {
         "sha256": "cf09cc51a8939c730e6c1d5484d6a8821db969f3109040fbe3172a0a089feb3b",
-        "pack": "details/cf-0c52661a3fbed85bbd52d18a109c18dc2fcb0de9529d92527440bffeeb5d4485.json",
-        "pack_sha256": "0c52661a3fbed85bbd52d18a109c18dc2fcb0de9529d92527440bffeeb5d4485",
+        "pack": "details/cf-7c0cb7bbf29bb0d48dffcb865151421c5d8f856a288aa6b1a8acc9eb4d054aa8.json",
+        "pack_sha256": "7c0cb7bbf29bb0d48dffcb865151421c5d8f856a288aa6b1a8acc9eb4d054aa8",
         "status": "available"
       }
     },
@@ -2242,7 +2251,7 @@
       "ats": "lever",
       "posted_at": "2024-08-05T23:27:08Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -2258,8 +2267,8 @@
       },
       "description_ref": {
         "sha256": "729883ca9873bff812e150ba9034d0c3e037be5948fcac05c216cafb95699bce",
-        "pack": "details/72-609aecde5555ee8a138bc6391421dfedb70e62933719d34ce65a4831ecce3392.json",
-        "pack_sha256": "609aecde5555ee8a138bc6391421dfedb70e62933719d34ce65a4831ecce3392",
+        "pack": "details/72-427e5c4eb3fad45960458b14341f7ef1f1c164eaab41d158a3408a12eb85b4af.json",
+        "pack_sha256": "427e5c4eb3fad45960458b14341f7ef1f1c164eaab41d158a3408a12eb85b4af",
         "status": "available"
       }
     },
@@ -2278,7 +2287,7 @@
       "ats": "lever",
       "posted_at": "2026-09-01T18:28:54Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -2302,12 +2311,17 @@
           "board": "hermeus",
           "job_id": "445db430-6f81-41cf-847a-56a947afb936",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "0cd523427bfc55a500af458019243dde842fe40d2759b7d30363f19ce7c43814",
-        "pack": "details/0c-40deaea7d61a89d4adb7c07f57f0d4ad39823156ba7877642f8577fe3ec80c8b.json",
-        "pack_sha256": "40deaea7d61a89d4adb7c07f57f0d4ad39823156ba7877642f8577fe3ec80c8b",
+        "pack": "details/0c-fa43209146b09e0d60122f60cb279f461fd26fc1161ca488c4b1584cd67095e1.json",
+        "pack_sha256": "fa43209146b09e0d60122f60cb279f461fd26fc1161ca488c4b1584cd67095e1",
         "status": "available"
       }
     },
@@ -2326,7 +2340,7 @@
       "ats": "lever",
       "posted_at": "2026-11-02T18:28:35Z",
       "first_seen_at": "2026-11-06T00:04:46Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -2343,8 +2357,8 @@
       },
       "description_ref": {
         "sha256": "d2b227c60eac697c807148739aac9bc68c4fb905f7732ea8638e7cf9ce607452",
-        "pack": "details/d2-a241ee041fe475c9758c7d75fe8559bbd4b1c1d35ab7e930e0a0ff51f8994566.json",
-        "pack_sha256": "a241ee041fe475c9758c7d75fe8559bbd4b1c1d35ab7e930e0a0ff51f8994566",
+        "pack": "details/d2-773fbb04a44d592a7e71b1ea972ff9abe1802d27d09497d2ed780524bdc966cf.json",
+        "pack_sha256": "773fbb04a44d592a7e71b1ea972ff9abe1802d27d09497d2ed780524bdc966cf",
         "status": "available"
       }
     },
@@ -2363,7 +2377,7 @@
       "ats": "lever",
       "posted_at": "2026-09-02T00:50:49Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -2387,12 +2401,17 @@
           "board": "hermeus",
           "job_id": "6b65768c-a8b2-4c77-8d5f-f407e32bb878",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "8e87fb1bb1369b4ca4b1aa115b13e976408190c0274fcb433cdab70ecf73513b",
-        "pack": "details/8e-19313d9d8aa12ee7f16af0ff88179a245d8d80948026614d13e74f9dcdbc0514.json",
-        "pack_sha256": "19313d9d8aa12ee7f16af0ff88179a245d8d80948026614d13e74f9dcdbc0514",
+        "pack": "details/8e-bdb5e8a71ae532072ccbe6b41a127aad5161da9bff61ecb4ac020a4074aec68e.json",
+        "pack_sha256": "bdb5e8a71ae532072ccbe6b41a127aad5161da9bff61ecb4ac020a4074aec68e",
         "status": "available"
       }
     },
@@ -2411,7 +2430,7 @@
       "ats": "lever",
       "posted_at": "2026-08-31T15:21:07Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -2435,6 +2454,11 @@
           "board": "hermeus",
           "job_id": "1bc5c858-1b04-4093-80a0-2ba3491afc60",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
@@ -2459,7 +2483,7 @@
       "ats": "lever",
       "posted_at": "2026-11-02T19:46:32Z",
       "first_seen_at": "2026-11-06T00:04:46Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -2476,8 +2500,8 @@
       },
       "description_ref": {
         "sha256": "67ee91997f473544fafa4a38b4ec959f58d53df22fd77fe93913d3c3ec09d0f6",
-        "pack": "details/67-43ec8fd6c05098ed2e5fed157a53d0f2d7ff8f03c789f46467d892d84074b4bc.json",
-        "pack_sha256": "43ec8fd6c05098ed2e5fed157a53d0f2d7ff8f03c789f46467d892d84074b4bc",
+        "pack": "details/67-0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae.json",
+        "pack_sha256": "0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae",
         "status": "available"
       }
     },
@@ -2496,7 +2520,7 @@
       "ats": "lever",
       "posted_at": "2026-04-23T21:17:05Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -2512,8 +2536,8 @@
       },
       "description_ref": {
         "sha256": "2af35b6a3d1b8240d8e2886c36ad319c14bd3c6ed20ee32607646215a7091633",
-        "pack": "details/2a-a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35.json",
-        "pack_sha256": "a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35",
+        "pack": "details/2a-c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2.json",
+        "pack_sha256": "c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2",
         "status": "available"
       }
     },
@@ -2585,7 +2609,7 @@
       "ats": "lever",
       "posted_at": "2026-11-12T18:58:54Z",
       "first_seen_at": "2026-11-17T00:24:41Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -2602,8 +2626,8 @@
       },
       "description_ref": {
         "sha256": "da5f8f314547a08f6a10ed8d959d4c50ac3b500b861716ca29ed17808e56b44d",
-        "pack": "details/da-2895a96d0f05de1c901d29abfc18f70dc7e8e196571689e81eaf96c8ea8e2e36.json",
-        "pack_sha256": "2895a96d0f05de1c901d29abfc18f70dc7e8e196571689e81eaf96c8ea8e2e36",
+        "pack": "details/da-724d9c593bc9c27e1db83ad80aa2687611a97761a003b5facb5830f53afa71da.json",
+        "pack_sha256": "724d9c593bc9c27e1db83ad80aa2687611a97761a003b5facb5830f53afa71da",
         "status": "available"
       }
     },
@@ -2622,7 +2646,7 @@
       "ats": "lever",
       "posted_at": "2026-09-01T18:40:48Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -2646,12 +2670,17 @@
           "board": "hermeus",
           "job_id": "7a0408e7-700c-4206-85d6-62f71f625652",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "lever_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "108b2c17ee55e0854e4a23d59a026494f0c50c40b96b31a52b7b90353dab1128",
-        "pack": "details/10-56d8cd6f0111adf546ebdc9323097f18267378d20f513732ae4902ae8c54de40.json",
-        "pack_sha256": "56d8cd6f0111adf546ebdc9323097f18267378d20f513732ae4902ae8c54de40",
+        "pack": "details/10-2c7c85b9133cf35f564915f87adfbf6e0624175d29a6c87972202e759367ea29.json",
+        "pack_sha256": "2c7c85b9133cf35f564915f87adfbf6e0624175d29a6c87972202e759367ea29",
         "status": "available"
       }
     },
@@ -2670,7 +2699,7 @@
       "ats": "lever",
       "posted_at": "2021-07-01T21:52:15Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -2686,8 +2715,8 @@
       },
       "description_ref": {
         "sha256": "cf09cc51a8939c730e6c1d5484d6a8821db969f3109040fbe3172a0a089feb3b",
-        "pack": "details/cf-0c52661a3fbed85bbd52d18a109c18dc2fcb0de9529d92527440bffeeb5d4485.json",
-        "pack_sha256": "0c52661a3fbed85bbd52d18a109c18dc2fcb0de9529d92527440bffeeb5d4485",
+        "pack": "details/cf-7c0cb7bbf29bb0d48dffcb865151421c5d8f856a288aa6b1a8acc9eb4d054aa8.json",
+        "pack_sha256": "7c0cb7bbf29bb0d48dffcb865151421c5d8f856a288aa6b1a8acc9eb4d054aa8",
         "status": "available"
       }
     },
@@ -2706,7 +2735,7 @@
       "ats": "lever",
       "posted_at": "2026-02-19T23:48:35Z",
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Intern",
       "workplace_type": "onsite",
@@ -2733,8 +2762,8 @@
       },
       "description_ref": {
         "sha256": "2e03f67affcf7ee7a7998eb8432fcd94c3ada3b579fa7be81ec9adf638292c08",
-        "pack": "details/2e-ca92570491b91a8aceee158dc783c6ef18081a24e5c475eb331f8777d1ef4e44.json",
-        "pack_sha256": "ca92570491b91a8aceee158dc783c6ef18081a24e5c475eb331f8777d1ef4e44",
+        "pack": "details/2e-0cbb0d76411692d055cd4d9d1d4f2a06b4a5180cebcfb0b5ded8e8c5fdf7e8b1.json",
+        "pack_sha256": "0cbb0d76411692d055cd4d9d1d4f2a06b4a5180cebcfb0b5ded8e8c5fdf7e8b1",
         "status": "available"
       }
     },
@@ -2753,7 +2782,7 @@
       "ats": "lever",
       "posted_at": "2016-10-06T22:34:11Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -2789,7 +2818,7 @@
       "ats": "lever",
       "posted_at": "2026-11-10T16:40:40Z",
       "first_seen_at": "2026-11-10T18:07:44Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -2805,8 +2834,8 @@
       },
       "description_ref": {
         "sha256": "182c34e00ed3cff1cfbf5e9c37d8c0c970ca176a65748b0641cdb57f084d8bd5",
-        "pack": "details/18-3e079ba5158c448488fc4a277a6327069e12f1aece7405711ef5c7bc449cb56b.json",
-        "pack_sha256": "3e079ba5158c448488fc4a277a6327069e12f1aece7405711ef5c7bc449cb56b",
+        "pack": "details/18-bd392c409607d9b4fbf95278867d9464aaa50a2010da2209b4c1fe1c9542f305.json",
+        "pack_sha256": "bd392c409607d9b4fbf95278867d9464aaa50a2010da2209b4c1fe1c9542f305",
         "status": "available"
       }
     },
@@ -2825,7 +2854,7 @@
       "ats": "lever",
       "posted_at": "2026-10-30T23:06:05Z",
       "first_seen_at": "2026-11-06T00:04:46Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -2862,7 +2891,7 @@
       "ats": "lever",
       "posted_at": "2026-11-12T20:45:48Z",
       "first_seen_at": "2026-11-13T02:49:56Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -2879,8 +2908,45 @@
       },
       "description_ref": {
         "sha256": "b73c74ca9aa9e1f170ad192f5d02f5a5ce5819dadff4311b11074fdacebed616",
-        "pack": "details/b7-b67a120b075a1be2c799c6f83d770e9fd3304d1e74f8322886b6b5dc2eed0200.json",
-        "pack_sha256": "b67a120b075a1be2c799c6f83d770e9fd3304d1e74f8322886b6b5dc2eed0200",
+        "pack": "details/b7-ed5d42ed9938233db6df0f5d1d05fe0f0b161e5c25e022033e05f4b15b82c98a.json",
+        "pack_sha256": "ed5d42ed9938233db6df0f5d1d05fe0f0b161e5c25e022033e05f4b15b82c98a",
+        "status": "available"
+      }
+    },
+    "85d143757f41f2c9": {
+      "id": "85d143757f41f2c9",
+      "company": "Spotify",
+      "company_slug": "spotify",
+      "title": "2027 Summer Internship, Research Scientist - PhD, Personalization (New York City)",
+      "location": "New York, NY",
+      "locations": [
+        "New York, NY"
+      ],
+      "url": "https://jobs.lever.co/spotify/47c5651e-c37c-4bcd-bee5-2a1e701b0c94",
+      "source": "lever",
+      "source_job_id": "47c5651e-c37c-4bcd-bee5-2a1e701b0c94",
+      "ats": "lever",
+      "posted_at": "2026-11-30T20:53:05Z",
+      "first_seen_at": "2026-12-04T19:27:18Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
+      "closed_at": null,
+      "employment_type": "Internship",
+      "department": "Students",
+      "workplace_type": "hybrid",
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "ats_identity": {
+          "provider": "lever",
+          "board": "spotify",
+          "job_id": "47c5651e-c37c-4bcd-bee5-2a1e701b0c94",
+          "eu": "false"
+        }
+      },
+      "description_ref": {
+        "sha256": "a248b59cb3f7b6e6228833cb78bcbd86dfe693d8f6e667f1d11e995652961ff3",
+        "pack": "details/a2-1a216108ab2c96c1f1007d04d23f07163442cc75f20c32fbf9e960715a574a48.json",
+        "pack_sha256": "1a216108ab2c96c1f1007d04d23f07163442cc75f20c32fbf9e960715a574a48",
         "status": "available"
       }
     },
@@ -2899,7 +2965,7 @@
       "ats": "lever",
       "posted_at": "2026-06-24T19:13:14Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -2915,8 +2981,8 @@
       },
       "description_ref": {
         "sha256": "2af35b6a3d1b8240d8e2886c36ad319c14bd3c6ed20ee32607646215a7091633",
-        "pack": "details/2a-a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35.json",
-        "pack_sha256": "a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35",
+        "pack": "details/2a-c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2.json",
+        "pack_sha256": "c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2",
         "status": "available"
       }
     },
@@ -2935,7 +3001,7 @@
       "ats": "lever",
       "posted_at": "2026-11-04T20:38:35Z",
       "first_seen_at": "2026-11-10T18:07:44Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -2951,8 +3017,8 @@
       },
       "description_ref": {
         "sha256": "344590511465503ac0c3eaa4b87406a85c02eda71986c3954411279277c8f0f8",
-        "pack": "details/34-3f7df11a72974d38f987fd0746caaf1b39123dd8049f3ec12fd991061b276386.json",
-        "pack_sha256": "3f7df11a72974d38f987fd0746caaf1b39123dd8049f3ec12fd991061b276386",
+        "pack": "details/34-da62fb29abb29d3f338b24d02cf1ccc3bdcb5bcae131984bdfca622f69d38985.json",
+        "pack_sha256": "da62fb29abb29d3f338b24d02cf1ccc3bdcb5bcae131984bdfca622f69d38985",
         "status": "available"
       }
     },
@@ -2971,7 +3037,7 @@
       "ats": "lever",
       "posted_at": "2022-08-03T19:25:24Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "hybrid",
@@ -2987,8 +3053,8 @@
       },
       "description_ref": {
         "sha256": "8b433a3b7a57f6ca82a7e9b977d8b517254b070358e7127e10ada4543899ef43",
-        "pack": "details/8b-3a80e34180dc69402dfbbd4c87e68b11f0ee6d106deeff3d891c21c55d7b772e.json",
-        "pack_sha256": "3a80e34180dc69402dfbbd4c87e68b11f0ee6d106deeff3d891c21c55d7b772e",
+        "pack": "details/8b-f7d8793f0bbbe78b1e6fa907ffb5b1db99bc23d52f3f8b45823240582d8fa44b.json",
+        "pack_sha256": "f7d8793f0bbbe78b1e6fa907ffb5b1db99bc23d52f3f8b45823240582d8fa44b",
         "status": "available"
       }
     },
@@ -3007,7 +3073,7 @@
       "ats": "lever",
       "posted_at": "2026-10-22T21:37:49Z",
       "first_seen_at": "2026-10-22T22:38:35Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -3033,14 +3099,14 @@
             "source": "simplify",
             "source_job_id": "033a2dce-7821-4e99-b6e1-138c6671f830",
             "url": "https://jobs.lever.co/palantir/b3d81928-6c26-432f-8a0a-36602c2eefcb/apply",
-            "discovered_at": "2026-12-04T08:18:05Z"
+            "discovered_at": "2026-12-07T11:57:43Z"
           }
         ]
       },
       "description_ref": {
         "sha256": "287f0b8460b4d61cee477dd14adedc7c687e4ded31f221f038f6d52ef259906a",
-        "pack": "details/28-612fa7a5fd8e943a590d4e131778b0fe5d359523f2a274b21267ab41ab2d7e4e.json",
-        "pack_sha256": "612fa7a5fd8e943a590d4e131778b0fe5d359523f2a274b21267ab41ab2d7e4e",
+        "pack": "details/28-9f59ff68c6b7af52a804a9e455c5dc844c8991dc5e3210317100990a69016182.json",
+        "pack_sha256": "9f59ff68c6b7af52a804a9e455c5dc844c8991dc5e3210317100990a69016182",
         "status": "available"
       }
     },
@@ -3059,7 +3125,7 @@
       "ats": "lever",
       "posted_at": "2021-07-01T22:12:43Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -3075,8 +3141,8 @@
       },
       "description_ref": {
         "sha256": "71a7c1d3d728069dfffef9a9d3911533053998cce92379758d349d0d48e2f9fd",
-        "pack": "details/71-dad059d5c01ca29003d92bd1e2b6d7edcafeb67991bdd4695d891aba5d403be3.json",
-        "pack_sha256": "dad059d5c01ca29003d92bd1e2b6d7edcafeb67991bdd4695d891aba5d403be3",
+        "pack": "details/71-9deb1f9615d8b1e2fa332ccdc67fcff9c21cbc44259323260f1f8bc4c516b1d7.json",
+        "pack_sha256": "9deb1f9615d8b1e2fa332ccdc67fcff9c21cbc44259323260f1f8bc4c516b1d7",
         "status": "available"
       }
     },
@@ -3095,7 +3161,7 @@
       "ats": "lever",
       "posted_at": "2026-11-07T00:20:36Z",
       "first_seen_at": "2026-11-07T00:23:51Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -3112,8 +3178,8 @@
       },
       "description_ref": {
         "sha256": "e32afd50c12b1b798c484aee4aa2f1bf0ba5b2604e54cad6f56179b93eb3713a",
-        "pack": "details/e3-e63d76b893931fe61fd29cfb0b4b49844fabe457e853bdf7ee5424003f91ff3e.json",
-        "pack_sha256": "e63d76b893931fe61fd29cfb0b4b49844fabe457e853bdf7ee5424003f91ff3e",
+        "pack": "details/e3-b0a9e3cd0520765c3c66a27cd0219af230175cf7265ea27ee51473d7441116fc.json",
+        "pack_sha256": "b0a9e3cd0520765c3c66a27cd0219af230175cf7265ea27ee51473d7441116fc",
         "status": "available"
       }
     },
@@ -3132,7 +3198,7 @@
       "ats": "lever",
       "posted_at": "2025-06-26T19:54:49Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -3148,8 +3214,8 @@
       },
       "description_ref": {
         "sha256": "ba9bd874a781b5520c9a9ece3c2d997bed973001062d6a358e27e8e1257380b9",
-        "pack": "details/ba-e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f.json",
-        "pack_sha256": "e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f",
+        "pack": "details/ba-67c11ae3c041b676c3665d7530a80ba5373ccfebaac2044f1f56e29ade6bafd4.json",
+        "pack_sha256": "67c11ae3c041b676c3665d7530a80ba5373ccfebaac2044f1f56e29ade6bafd4",
         "status": "available"
       }
     },
@@ -3168,7 +3234,7 @@
       "ats": "lever",
       "posted_at": "2025-04-09T13:05:08Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -3204,7 +3270,7 @@
       "ats": "lever",
       "posted_at": "2026-06-15T16:08:02Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "onsite",
@@ -3220,8 +3286,8 @@
       },
       "description_ref": {
         "sha256": "a7037787e7a8d944c82b4a50fac0a1f71505475f04f32b7b086a4eb79a6848af",
-        "pack": "details/a7-129984370612ba52556cb4ace67c2e5915d09cb6c247a1cc779f672d12228fa6.json",
-        "pack_sha256": "129984370612ba52556cb4ace67c2e5915d09cb6c247a1cc779f672d12228fa6",
+        "pack": "details/a7-92b6e527494b2ffa69b57327160f246f2e82d59b8bdcac243ea87a0a184ffa0c.json",
+        "pack_sha256": "92b6e527494b2ffa69b57327160f246f2e82d59b8bdcac243ea87a0a184ffa0c",
         "status": "available"
       }
     },
@@ -3240,7 +3306,7 @@
       "ats": "lever",
       "posted_at": "2025-08-12T18:31:27Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -3256,8 +3322,8 @@
       },
       "description_ref": {
         "sha256": "bcb1a0481a6d0acd200216f26c6677085b866c547439fcd43d0566528d7e9a20",
-        "pack": "details/bc-f3577e44577ce71745e1040c84d15afc4694abaaef885861f0f3f4e7ad9c17b8.json",
-        "pack_sha256": "f3577e44577ce71745e1040c84d15afc4694abaaef885861f0f3f4e7ad9c17b8",
+        "pack": "details/bc-8edf9cff3f531b178946c6be364f3b9dd83e24f2ed41da44500c373a6998a5da.json",
+        "pack_sha256": "8edf9cff3f531b178946c6be364f3b9dd83e24f2ed41da44500c373a6998a5da",
         "status": "available"
       }
     },
@@ -3276,7 +3342,7 @@
       "ats": "lever",
       "posted_at": "2026-03-10T12:26:55Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "hybrid",
@@ -3292,8 +3358,8 @@
       },
       "description_ref": {
         "sha256": "673b7e1c8fad76e9475b223416f5d235ecec32774ad3a31626a5a6abd9e100ed",
-        "pack": "details/67-43ec8fd6c05098ed2e5fed157a53d0f2d7ff8f03c789f46467d892d84074b4bc.json",
-        "pack_sha256": "43ec8fd6c05098ed2e5fed157a53d0f2d7ff8f03c789f46467d892d84074b4bc",
+        "pack": "details/67-0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae.json",
+        "pack_sha256": "0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae",
         "status": "available"
       }
     },
@@ -3312,7 +3378,7 @@
       "ats": "lever",
       "posted_at": "2026-11-13T19:58:48Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Contract",
       "department": "Software",
@@ -3329,8 +3395,8 @@
       },
       "description_ref": {
         "sha256": "2cf70b46e90c76d704811dc1ef91673b718bdae5046ac05e229901a7c6ae1331",
-        "pack": "details/2c-c6a6aa5747fab613c3520a8e4c8b5af3deca9564d3ce76e17053b25988083e9f.json",
-        "pack_sha256": "c6a6aa5747fab613c3520a8e4c8b5af3deca9564d3ce76e17053b25988083e9f",
+        "pack": "details/2c-142980b9105450d518233b7d04c8353b8d1a72abc1875972e409651f7c940dd0.json",
+        "pack_sha256": "142980b9105450d518233b7d04c8353b8d1a72abc1875972e409651f7c940dd0",
         "status": "available"
       }
     },
@@ -3349,7 +3415,7 @@
       "ats": "lever",
       "posted_at": "2026-09-02T14:59:45Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -3377,9 +3443,9 @@
       },
       "description_ref": {
         "sha256": "359227a7b37ba73f439fe78c5fe55bf07784145dd67dc1b2f43788911ea1fa93",
-        "pack": "details/35-de5ebf406dab79e7b9e0e4ac4c473681ef95e1f1b65654995de140d578bac0e0.json",
-        "pack_sha256": "de5ebf406dab79e7b9e0e4ac4c473681ef95e1f1b65654995de140d578bac0e0",
-        "status": "available"
+        "pack": "details/35-bae22ddb5f5fb7c7ac099deaafb760cab2d296ca2405b9bf2dcdd52a61159f28.json",
+        "pack_sha256": "bae22ddb5f5fb7c7ac099deaafb760cab2d296ca2405b9bf2dcdd52a61159f28",
+        "status": "stale"
       }
     },
     "a8925a5eb048a5f4": {
@@ -3397,7 +3463,7 @@
       "ats": "lever",
       "posted_at": "2025-06-26T20:05:13Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -3413,8 +3479,8 @@
       },
       "description_ref": {
         "sha256": "be5591a7e91a99f8b2e91bd0ffa4cfd91301eee60344ee439496df4f1b128a3f",
-        "pack": "details/be-198660647f0050715aa1c5bd805113ee5a3ddb3f8bed621f16ae5f4a69957529.json",
-        "pack_sha256": "198660647f0050715aa1c5bd805113ee5a3ddb3f8bed621f16ae5f4a69957529",
+        "pack": "details/be-84b7d0080a7c41d64303b6d604bc33fe1ba84734a479025475a4e6014f60ac7b.json",
+        "pack_sha256": "84b7d0080a7c41d64303b6d604bc33fe1ba84734a479025475a4e6014f60ac7b",
         "status": "available"
       }
     },
@@ -3434,7 +3500,7 @@
       "ats": "lever",
       "posted_at": "2026-11-06T23:14:17Z",
       "first_seen_at": "2026-11-07T00:23:51Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -3451,44 +3517,8 @@
       },
       "description_ref": {
         "sha256": "13859e47fb537a8e7c6e423517a7af2862e74434234e07385a6e8adca4775267",
-        "pack": "details/13-54405d85af8fa9809c6074cf59e914ef66a65e2ed0313f0fa4883c301c1be1b6.json",
-        "pack_sha256": "54405d85af8fa9809c6074cf59e914ef66a65e2ed0313f0fa4883c301c1be1b6",
-        "status": "available"
-      }
-    },
-    "adf700701baa54a9": {
-      "id": "adf700701baa54a9",
-      "company": "Palantir",
-      "company_slug": "palantir",
-      "title": "Forward Deployed Infrastructure Engineer, New Grad - US Government",
-      "location": "Washington, DC",
-      "locations": [
-        "Washington, DC"
-      ],
-      "url": "https://jobs.lever.co/palantir/5a28f3a5-8655-47f2-ab19-a79b8a319da8",
-      "source": "lever",
-      "source_job_id": "5a28f3a5-8655-47f2-ab19-a79b8a319da8",
-      "ats": "lever",
-      "posted_at": "2025-10-29T20:27:12Z",
-      "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-11-29T20:55:08Z",
-      "closed_at": "2026-11-30T02:42:54Z",
-      "employment_type": "Full-time",
-      "workplace_type": "hybrid",
-      "description_status": "unavailable",
-      "description_version": 5,
-      "source_metadata": {
-        "ats_identity": {
-          "provider": "lever",
-          "board": "palantir",
-          "job_id": "5a28f3a5-8655-47f2-ab19-a79b8a319da8",
-          "eu": "false"
-        }
-      },
-      "description_ref": {
-        "sha256": "25d3c11451dbd71aa12b2d0f37ca9460456851c9550559a88d8b003648928e05",
-        "pack": "details/25-765f60f84887b440b961e60b6083692fef22a5760aa451b5962f60db86205dbe.json",
-        "pack_sha256": "765f60f84887b440b961e60b6083692fef22a5760aa451b5962f60db86205dbe",
+        "pack": "details/13-fda6eee46fd54b02a25e5ccaf0ad004011349851a54d721c1b2c045f9618ed0f.json",
+        "pack_sha256": "fda6eee46fd54b02a25e5ccaf0ad004011349851a54d721c1b2c045f9618ed0f",
         "status": "available"
       }
     },
@@ -3507,7 +3537,7 @@
       "ats": "lever",
       "posted_at": "2025-06-26T20:04:34Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -3523,8 +3553,8 @@
       },
       "description_ref": {
         "sha256": "be5591a7e91a99f8b2e91bd0ffa4cfd91301eee60344ee439496df4f1b128a3f",
-        "pack": "details/be-198660647f0050715aa1c5bd805113ee5a3ddb3f8bed621f16ae5f4a69957529.json",
-        "pack_sha256": "198660647f0050715aa1c5bd805113ee5a3ddb3f8bed621f16ae5f4a69957529",
+        "pack": "details/be-84b7d0080a7c41d64303b6d604bc33fe1ba84734a479025475a4e6014f60ac7b.json",
+        "pack_sha256": "84b7d0080a7c41d64303b6d604bc33fe1ba84734a479025475a4e6014f60ac7b",
         "status": "available"
       }
     },
@@ -3543,7 +3573,7 @@
       "ats": "lever",
       "posted_at": "2025-07-24T22:40:17Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T02:21:23Z",
       "closed_at": null,
       "employment_type": "Intern | Summer",
       "workplace_type": "onsite",
@@ -3572,7 +3602,7 @@
         "sha256": "44284733885f942ec5c69acbf720f775b1f3a724ae8631a553afb45d6417703b",
         "pack": "details/44-612514b87c1f4abacb78ed3f1446635838cebe3a2146178ee1a6d8f9c56c3819.json",
         "pack_sha256": "612514b87c1f4abacb78ed3f1446635838cebe3a2146178ee1a6d8f9c56c3819",
-        "status": "available"
+        "status": "stale"
       }
     },
     "b2746b147da5d78f": {
@@ -3590,7 +3620,7 @@
       "ats": "lever",
       "posted_at": "2026-11-07T00:27:55Z",
       "first_seen_at": "2026-11-24T18:45:07Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -3607,8 +3637,8 @@
       },
       "description_ref": {
         "sha256": "31ad7bdff08556e27e8b39aeeaa7b6d769e968a12d60ae2fecd462de952a93dd",
-        "pack": "details/31-e8f2731601b9bb9121eee6d36d7c028b37fbc214ab4a8314310612be29acee0a.json",
-        "pack_sha256": "e8f2731601b9bb9121eee6d36d7c028b37fbc214ab4a8314310612be29acee0a",
+        "pack": "details/31-eb74c4f02eb968190b0413f5ce81296e5c840a4e0e227fffc5ee25c07b71311a.json",
+        "pack_sha256": "eb74c4f02eb968190b0413f5ce81296e5c840a4e0e227fffc5ee25c07b71311a",
         "status": "available"
       }
     },
@@ -3627,7 +3657,7 @@
       "ats": "lever",
       "posted_at": "2024-01-02T22:21:00Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -3643,8 +3673,8 @@
       },
       "description_ref": {
         "sha256": "6f616a97915ab6751c40af95e10af9d05f3a8d9056dcf59a6c5bfe7e8b19f04e",
-        "pack": "details/6f-0b71bd31816265ad80d9616c1b53695dc471d18af4592129a6d25f8d1f43e51f.json",
-        "pack_sha256": "0b71bd31816265ad80d9616c1b53695dc471d18af4592129a6d25f8d1f43e51f",
+        "pack": "details/6f-994d6ba2e781c577241f8407f3b64cc44686dcc453118837a2e2b51d17ba3937.json",
+        "pack_sha256": "994d6ba2e781c577241f8407f3b64cc44686dcc453118837a2e2b51d17ba3937",
         "status": "available"
       }
     },
@@ -3663,7 +3693,7 @@
       "ats": "lever",
       "posted_at": "2026-06-15T16:42:57Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "onsite",
@@ -3679,8 +3709,8 @@
       },
       "description_ref": {
         "sha256": "6a7ce493af10894c60f2fdc6460b46b906006cc8c682327d1c4ae1701d8cb632",
-        "pack": "details/6a-8b1aaeb76d85e1f40111ac4221d9fcf1276c090b2f43b7f060c6fa88e1837a20.json",
-        "pack_sha256": "8b1aaeb76d85e1f40111ac4221d9fcf1276c090b2f43b7f060c6fa88e1837a20",
+        "pack": "details/6a-40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc.json",
+        "pack_sha256": "40d6a8985ba9466acd04eb343c1651976dfb9b10c4dba93a25ad69d58f0cb6bc",
         "status": "available"
       }
     },
@@ -3699,7 +3729,7 @@
       "ats": "lever",
       "posted_at": "2024-08-05T23:26:16Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -3715,8 +3745,8 @@
       },
       "description_ref": {
         "sha256": "729883ca9873bff812e150ba9034d0c3e037be5948fcac05c216cafb95699bce",
-        "pack": "details/72-609aecde5555ee8a138bc6391421dfedb70e62933719d34ce65a4831ecce3392.json",
-        "pack_sha256": "609aecde5555ee8a138bc6391421dfedb70e62933719d34ce65a4831ecce3392",
+        "pack": "details/72-427e5c4eb3fad45960458b14341f7ef1f1c164eaab41d158a3408a12eb85b4af.json",
+        "pack_sha256": "427e5c4eb3fad45960458b14341f7ef1f1c164eaab41d158a3408a12eb85b4af",
         "status": "available"
       }
     },
@@ -3735,7 +3765,7 @@
       "ats": "lever",
       "posted_at": "2026-11-04T20:41:30Z",
       "first_seen_at": "2026-11-10T18:07:44Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -3766,14 +3796,14 @@
             "source": "simplify",
             "source_job_id": "dda69a41-7bb7-4af7-8916-fb802635f0bb",
             "url": "https://jobs.lever.co/palantir/130ee501-bd22-4d44-b651-39581ef97743/apply",
-            "discovered_at": "2026-12-04T08:18:05Z"
+            "discovered_at": "2026-12-07T11:57:43Z"
           }
         ]
       },
       "description_ref": {
         "sha256": "32ea288da4b30b65c28459f1d0262d63a6318089a0f80091b1842ee833b518f6",
-        "pack": "details/32-f8be7bd14738b59273918b05a4506262e20b193e1a3184cc8c8320ea3027ca84.json",
-        "pack_sha256": "f8be7bd14738b59273918b05a4506262e20b193e1a3184cc8c8320ea3027ca84",
+        "pack": "details/32-7f37cb7beada0a433118f2795096b797b5a229fdfe5797f1b19f7eda23c46651.json",
+        "pack_sha256": "7f37cb7beada0a433118f2795096b797b5a229fdfe5797f1b19f7eda23c46651",
         "status": "available"
       }
     },
@@ -3792,7 +3822,7 @@
       "ats": "lever",
       "posted_at": "2025-06-19T01:37:46Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -3845,8 +3875,8 @@
       },
       "description_ref": {
         "sha256": "908a824efac2d3d425796c91d318dd32ca497dc0f36d6bd0b00a4fbd574030ab",
-        "pack": "details/90-f3668057d09ed890a0b10be664794422d301e1998f41b728077cd9119c689910.json",
-        "pack_sha256": "f3668057d09ed890a0b10be664794422d301e1998f41b728077cd9119c689910",
+        "pack": "details/90-2e885503706227754fc6b610bbf140a708b0a8fa3496b095200fe52fb7841dd9.json",
+        "pack_sha256": "2e885503706227754fc6b610bbf140a708b0a8fa3496b095200fe52fb7841dd9",
         "status": "available"
       }
     },
@@ -3865,7 +3895,7 @@
       "ats": "lever",
       "posted_at": "2026-11-13T00:09:39Z",
       "first_seen_at": "2026-11-14T03:36:49Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -3882,8 +3912,8 @@
       },
       "description_ref": {
         "sha256": "675c4c58d35f5781599e33b0909423aaeae66e27c48d064510f8b4d4847332b3",
-        "pack": "details/67-43ec8fd6c05098ed2e5fed157a53d0f2d7ff8f03c789f46467d892d84074b4bc.json",
-        "pack_sha256": "43ec8fd6c05098ed2e5fed157a53d0f2d7ff8f03c789f46467d892d84074b4bc",
+        "pack": "details/67-0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae.json",
+        "pack_sha256": "0d9ecbf32b3efcdf37cf9a1f81557467cddc6efcf16fbf2ac9a371b3699b5cae",
         "status": "available"
       }
     },
@@ -3902,7 +3932,7 @@
       "ats": "lever",
       "posted_at": "2026-11-02T18:17:36Z",
       "first_seen_at": "2026-11-06T00:04:46Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -3919,8 +3949,8 @@
       },
       "description_ref": {
         "sha256": "32be95546a985a90e3ee3710a29da0d984ccf2826ec9e2cba2164677c62816ad",
-        "pack": "details/32-f8be7bd14738b59273918b05a4506262e20b193e1a3184cc8c8320ea3027ca84.json",
-        "pack_sha256": "f8be7bd14738b59273918b05a4506262e20b193e1a3184cc8c8320ea3027ca84",
+        "pack": "details/32-7f37cb7beada0a433118f2795096b797b5a229fdfe5797f1b19f7eda23c46651.json",
+        "pack_sha256": "7f37cb7beada0a433118f2795096b797b5a229fdfe5797f1b19f7eda23c46651",
         "status": "available"
       }
     },
@@ -3939,7 +3969,7 @@
       "ats": "lever",
       "posted_at": "2026-10-19T23:45:22Z",
       "first_seen_at": "2026-10-20T02:08:10Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -3975,7 +4005,7 @@
       "ats": "lever",
       "posted_at": "2026-10-31T00:15:34Z",
       "first_seen_at": "2026-10-31T18:50:05Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "hybrid",
@@ -3991,8 +4021,8 @@
       },
       "description_ref": {
         "sha256": "e89f4bfd929c748f417f3a53e51e13bf9235e1d8f5e66167c397c18a6839274e",
-        "pack": "details/e8-1acde74a072ebb143769bcb1e7b2b9ce008e5ba9e8310a45076ccf775ab8d5d4.json",
-        "pack_sha256": "1acde74a072ebb143769bcb1e7b2b9ce008e5ba9e8310a45076ccf775ab8d5d4",
+        "pack": "details/e8-9551e4a52fa3535c6bc1c9e3330fccd4cfb6460d0a101a97c73207816d43460d.json",
+        "pack_sha256": "9551e4a52fa3535c6bc1c9e3330fccd4cfb6460d0a101a97c73207816d43460d",
         "status": "available"
       }
     },
@@ -4011,7 +4041,7 @@
       "ats": "lever",
       "posted_at": "2026-09-27T14:49:13Z",
       "first_seen_at": "2026-09-27T19:39:14Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T02:21:23Z",
       "closed_at": null,
       "employment_type": "Internship",
       "department": "Internships",
@@ -4039,9 +4069,9 @@
       },
       "description_ref": {
         "sha256": "0e974a7cf2723ec1dde222ab6d020357459a6cb03edec0b4246547b7d6940c19",
-        "pack": "details/0e-50ecd44c549e2d2e12afe4e75c5a80b2b8f7f665d3a84a6d0881fd78183deb2e.json",
-        "pack_sha256": "50ecd44c549e2d2e12afe4e75c5a80b2b8f7f665d3a84a6d0881fd78183deb2e",
-        "status": "available"
+        "pack": "details/0e-f798fe1a55bbdd931f756f10b58a6ae79a26178b439269dadfb366fa9a28605f.json",
+        "pack_sha256": "f798fe1a55bbdd931f756f10b58a6ae79a26178b439269dadfb366fa9a28605f",
+        "status": "stale"
       }
     },
     "cec484a30a8e2721": {
@@ -4060,7 +4090,7 @@
       "ats": "lever",
       "posted_at": "2026-09-01T16:33:58Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -4088,9 +4118,9 @@
       },
       "description_ref": {
         "sha256": "ae76c6a30b842f52f3acdbed1185b961d53ab503f39541acd150c35d5cb6d03c",
-        "pack": "details/ae-8f2fa6f4a7d1b5b89c95d029bafebca3bbabe58b8eec8c4a5757ff61774e5dfa.json",
-        "pack_sha256": "8f2fa6f4a7d1b5b89c95d029bafebca3bbabe58b8eec8c4a5757ff61774e5dfa",
-        "status": "available"
+        "pack": "details/ae-768c68d8969714e1569702e9c40342f922588f8acae710207d8990b7f0004f64.json",
+        "pack_sha256": "768c68d8969714e1569702e9c40342f922588f8acae710207d8990b7f0004f64",
+        "status": "stale"
       }
     },
     "cee7c59e0fd6fb77": {
@@ -4108,7 +4138,7 @@
       "ats": "lever",
       "posted_at": "2026-09-30T20:04:52Z",
       "first_seen_at": "2026-09-30T23:35:05Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -4136,9 +4166,9 @@
       },
       "description_ref": {
         "sha256": "64c539ce32d55666b237d394f1b2921c518e9939b2b31c72d584430400021801",
-        "pack": "details/64-6d22932aff9ba67eb0048bafbef9469a67e58f07a0f0eb8008354356cdd6f0c9.json",
-        "pack_sha256": "6d22932aff9ba67eb0048bafbef9469a67e58f07a0f0eb8008354356cdd6f0c9",
-        "status": "available"
+        "pack": "details/64-97cd34f923fa4d22e0cf191a2036407f412a254fffbd14bef51e225b5aa05763.json",
+        "pack_sha256": "97cd34f923fa4d22e0cf191a2036407f412a254fffbd14bef51e225b5aa05763",
+        "status": "stale"
       }
     },
     "cf3e2d404abc981a": {
@@ -4156,7 +4186,7 @@
       "ats": "lever",
       "posted_at": "2026-11-06T23:11:55Z",
       "first_seen_at": "2026-11-07T00:23:51Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -4193,7 +4223,7 @@
       "ats": "lever",
       "posted_at": "2026-03-20T19:02:47Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -4209,8 +4239,8 @@
       },
       "description_ref": {
         "sha256": "2af35b6a3d1b8240d8e2886c36ad319c14bd3c6ed20ee32607646215a7091633",
-        "pack": "details/2a-a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35.json",
-        "pack_sha256": "a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35",
+        "pack": "details/2a-c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2.json",
+        "pack_sha256": "c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2",
         "status": "available"
       }
     },
@@ -4229,7 +4259,7 @@
       "ats": "lever",
       "posted_at": "2024-08-19T09:22:15Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -4245,8 +4275,8 @@
       },
       "description_ref": {
         "sha256": "bcb1a0481a6d0acd200216f26c6677085b866c547439fcd43d0566528d7e9a20",
-        "pack": "details/bc-f3577e44577ce71745e1040c84d15afc4694abaaef885861f0f3f4e7ad9c17b8.json",
-        "pack_sha256": "f3577e44577ce71745e1040c84d15afc4694abaaef885861f0f3f4e7ad9c17b8",
+        "pack": "details/bc-8edf9cff3f531b178946c6be364f3b9dd83e24f2ed41da44500c373a6998a5da.json",
+        "pack_sha256": "8edf9cff3f531b178946c6be364f3b9dd83e24f2ed41da44500c373a6998a5da",
         "status": "available"
       }
     },
@@ -4265,7 +4295,7 @@
       "ats": "lever",
       "posted_at": "2026-11-05T18:29:35Z",
       "first_seen_at": "2026-11-05T19:01:45Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -4281,8 +4311,8 @@
       },
       "description_ref": {
         "sha256": "1399eb441d1b75df458fa815b29a34ccc3b2b09fba563022c8b9d6e72aaacc33",
-        "pack": "details/13-54405d85af8fa9809c6074cf59e914ef66a65e2ed0313f0fa4883c301c1be1b6.json",
-        "pack_sha256": "54405d85af8fa9809c6074cf59e914ef66a65e2ed0313f0fa4883c301c1be1b6",
+        "pack": "details/13-fda6eee46fd54b02a25e5ccaf0ad004011349851a54d721c1b2c045f9618ed0f.json",
+        "pack_sha256": "fda6eee46fd54b02a25e5ccaf0ad004011349851a54d721c1b2c045f9618ed0f",
         "status": "available"
       }
     },
@@ -4301,7 +4331,7 @@
       "ats": "lever",
       "posted_at": "2020-10-27T18:32:40Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -4317,8 +4347,8 @@
       },
       "description_ref": {
         "sha256": "37b3f73361aea1d340d7a4fe632e4c5826d5bedb8af783a1b05168fba591928b",
-        "pack": "details/37-92f50e5a758ce0b12f2848891fb88d589e8fd2c063edbe83a7905fcd4491de8e.json",
-        "pack_sha256": "92f50e5a758ce0b12f2848891fb88d589e8fd2c063edbe83a7905fcd4491de8e",
+        "pack": "details/37-239689fd1eccdc0cfdef32248e5c5bda15e67151cfc6ca7cc34568c213efc144.json",
+        "pack_sha256": "239689fd1eccdc0cfdef32248e5c5bda15e67151cfc6ca7cc34568c213efc144",
         "status": "available"
       }
     },
@@ -4337,7 +4367,7 @@
       "ats": "lever",
       "posted_at": "2026-03-10T23:12:32Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "workplace_type": "onsite",
       "description_status": "unavailable",
@@ -4352,8 +4382,8 @@
       },
       "description_ref": {
         "sha256": "1cd1ec1c56d3a707913d2f27bef972c17dac1e4c059727c966e4be48de67e18a",
-        "pack": "details/1c-7fcb984763227c8304b5141145aa9cc35a45cb68ebc5e9887131dca116fcef23.json",
-        "pack_sha256": "7fcb984763227c8304b5141145aa9cc35a45cb68ebc5e9887131dca116fcef23",
+        "pack": "details/1c-4c744d518e6cc09a60cee7c463388d263971e243eb724708bfdc101c438d6570.json",
+        "pack_sha256": "4c744d518e6cc09a60cee7c463388d263971e243eb724708bfdc101c438d6570",
         "status": "available"
       }
     },
@@ -4372,7 +4402,7 @@
       "ats": "lever",
       "posted_at": "2026-11-18T21:21:08Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Contract",
       "department": "Data Science",
@@ -4389,8 +4419,8 @@
       },
       "description_ref": {
         "sha256": "a303e5171a2e5a8d0eab79147f1f7fcaf9a84f347e2c2d694ae9c34a7ede7b94",
-        "pack": "details/a3-a8d5c595ef89ae72c6140fa888ffd73041b7e9029d71b3a6917aa10e293d7684.json",
-        "pack_sha256": "a8d5c595ef89ae72c6140fa888ffd73041b7e9029d71b3a6917aa10e293d7684",
+        "pack": "details/a3-d9ed761f1d8fa49d1c37ac3499ac547d900af09925cecf5c59b0e1755809080a.json",
+        "pack_sha256": "d9ed761f1d8fa49d1c37ac3499ac547d900af09925cecf5c59b0e1755809080a",
         "status": "available"
       }
     },
@@ -4409,7 +4439,7 @@
       "ats": "lever",
       "posted_at": "2026-02-19T23:42:37Z",
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Intern",
       "workplace_type": "onsite",
@@ -4436,8 +4466,8 @@
       },
       "description_ref": {
         "sha256": "0c4bad77e542dcac639dd144597406002c0b485ac110b7e9a628a713f5b8b8eb",
-        "pack": "details/0c-40deaea7d61a89d4adb7c07f57f0d4ad39823156ba7877642f8577fe3ec80c8b.json",
-        "pack_sha256": "40deaea7d61a89d4adb7c07f57f0d4ad39823156ba7877642f8577fe3ec80c8b",
+        "pack": "details/0c-fa43209146b09e0d60122f60cb279f461fd26fc1161ca488c4b1584cd67095e1.json",
+        "pack_sha256": "fa43209146b09e0d60122f60cb279f461fd26fc1161ca488c4b1584cd67095e1",
         "status": "available"
       }
     },
@@ -4473,8 +4503,8 @@
       },
       "description_ref": {
         "sha256": "d8fa3618f071db9f3213033212b08c5b5bbaa854f36392ed52cd7e555ffb903f",
-        "pack": "details/d8-c1f96e5646dd9559b2a774eaaa619b03a98a12f3bd984e4c643729e5373f09c6.json",
-        "pack_sha256": "c1f96e5646dd9559b2a774eaaa619b03a98a12f3bd984e4c643729e5373f09c6",
+        "pack": "details/d8-5616cf1944e94a82d4e479a9d8dc223e91c4a46db95f2af64b9bbd96755a573e.json",
+        "pack_sha256": "5616cf1944e94a82d4e479a9d8dc223e91c4a46db95f2af64b9bbd96755a573e",
         "status": "available"
       }
     },
@@ -4493,7 +4523,7 @@
       "ats": "lever",
       "posted_at": "2026-10-19T23:47:38Z",
       "first_seen_at": "2026-10-20T02:08:10Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -4509,8 +4539,8 @@
       },
       "description_ref": {
         "sha256": "29e2350f1cad649e01182c9bb1324cc93bafdc916cd46725cdb3f2b442fa7b70",
-        "pack": "details/29-558c197afb0a1f4d5eb27fd2f737f35145e428435c0a654140f8ef678f798e34.json",
-        "pack_sha256": "558c197afb0a1f4d5eb27fd2f737f35145e428435c0a654140f8ef678f798e34",
+        "pack": "details/29-2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5.json",
+        "pack_sha256": "2e5a3baca26096a5ca48df40843841467f26f25f55cb10a631cd52e90a1069e5",
         "status": "available"
       }
     },
@@ -4529,7 +4559,7 @@
       "ats": "lever",
       "posted_at": "2025-12-11T22:26:14Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -4565,7 +4595,7 @@
       "ats": "lever",
       "posted_at": "2022-06-30T21:20:50Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -4581,8 +4611,8 @@
       },
       "description_ref": {
         "sha256": "71a7c1d3d728069dfffef9a9d3911533053998cce92379758d349d0d48e2f9fd",
-        "pack": "details/71-dad059d5c01ca29003d92bd1e2b6d7edcafeb67991bdd4695d891aba5d403be3.json",
-        "pack_sha256": "dad059d5c01ca29003d92bd1e2b6d7edcafeb67991bdd4695d891aba5d403be3",
+        "pack": "details/71-9deb1f9615d8b1e2fa332ccdc67fcff9c21cbc44259323260f1f8bc4c516b1d7.json",
+        "pack_sha256": "9deb1f9615d8b1e2fa332ccdc67fcff9c21cbc44259323260f1f8bc4c516b1d7",
         "status": "available"
       }
     },
@@ -4601,7 +4631,7 @@
       "ats": "lever",
       "posted_at": "2026-09-08T14:55:19Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -4629,9 +4659,9 @@
       },
       "description_ref": {
         "sha256": "998565340fc4f8c1f4d9c9916b247d683493798b6b87256d0cc524dbaf344076",
-        "pack": "details/99-e7360f8edd6827851f65a4324b96dd6e107a897bffab35a89e2513d59b24e676.json",
-        "pack_sha256": "e7360f8edd6827851f65a4324b96dd6e107a897bffab35a89e2513d59b24e676",
-        "status": "available"
+        "pack": "details/99-80ad6a0d3762406754d98b2432cb45f26ec3d59b94bdc32db617b53d09f709a6.json",
+        "pack_sha256": "80ad6a0d3762406754d98b2432cb45f26ec3d59b94bdc32db617b53d09f709a6",
+        "status": "stale"
       }
     },
     "e4f6ff513f87d1ad": {
@@ -4649,7 +4679,7 @@
       "ats": "lever",
       "posted_at": "2026-09-29T15:49:23Z",
       "first_seen_at": "2026-10-26T17:33:30Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T02:21:23Z",
       "closed_at": null,
       "department": "Internships",
       "workplace_type": "onsite",
@@ -4671,8 +4701,8 @@
       },
       "description_ref": {
         "sha256": "470a26ea11dac5a3a4eaecb180608922c2e93cbf99f319d399c034778e0917b8",
-        "pack": "details/47-bc0b0bc5ef72538697e5c808680503663cf31daa26200ea7d5d2973d1feeeebf.json",
-        "pack_sha256": "bc0b0bc5ef72538697e5c808680503663cf31daa26200ea7d5d2973d1feeeebf",
+        "pack": "details/47-c483369a52bd321c43595354ef3392d84d21dd8f98429c59dd242c22a9462a2a.json",
+        "pack_sha256": "c483369a52bd321c43595354ef3392d84d21dd8f98429c59dd242c22a9462a2a",
         "status": "stale"
       }
     },
@@ -4691,7 +4721,7 @@
       "ats": "lever",
       "posted_at": "2022-06-30T21:19:00Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -4707,8 +4737,8 @@
       },
       "description_ref": {
         "sha256": "cf09cc51a8939c730e6c1d5484d6a8821db969f3109040fbe3172a0a089feb3b",
-        "pack": "details/cf-0c52661a3fbed85bbd52d18a109c18dc2fcb0de9529d92527440bffeeb5d4485.json",
-        "pack_sha256": "0c52661a3fbed85bbd52d18a109c18dc2fcb0de9529d92527440bffeeb5d4485",
+        "pack": "details/cf-7c0cb7bbf29bb0d48dffcb865151421c5d8f856a288aa6b1a8acc9eb4d054aa8.json",
+        "pack_sha256": "7c0cb7bbf29bb0d48dffcb865151421c5d8f856a288aa6b1a8acc9eb4d054aa8",
         "status": "available"
       }
     },
@@ -4727,7 +4757,7 @@
       "ats": "lever",
       "posted_at": "2026-06-04T14:51:23Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Contract",
       "department": "Software",
@@ -4744,8 +4774,8 @@
       },
       "description_ref": {
         "sha256": "b6328857e32d582572936b2b620aa0c21e87913c9646a251ba8241dab9159b47",
-        "pack": "details/b6-bec2cd9e5a8e94f3a2b69b46f84ac52b0ef3d1c21217b5a345811ec78464311f.json",
-        "pack_sha256": "bec2cd9e5a8e94f3a2b69b46f84ac52b0ef3d1c21217b5a345811ec78464311f",
+        "pack": "details/b6-6a924826bf1e40e62159a0645527a9884290bf766d1308d8caa308b19cf16734.json",
+        "pack_sha256": "6a924826bf1e40e62159a0645527a9884290bf766d1308d8caa308b19cf16734",
         "status": "available"
       }
     },
@@ -4764,7 +4794,7 @@
       "ats": "lever",
       "posted_at": "2022-06-30T22:59:08Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "onsite",
@@ -4800,7 +4830,7 @@
       "ats": "lever",
       "posted_at": "2026-11-07T00:13:23Z",
       "first_seen_at": "2026-11-07T00:23:51Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -4837,7 +4867,7 @@
       "ats": "lever",
       "posted_at": "2025-06-26T15:01:02Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -4853,8 +4883,8 @@
       },
       "description_ref": {
         "sha256": "2a5ea772095cc2d52689127a71d7ebd7f76ab9657540a705cd4ca21085d68d79",
-        "pack": "details/2a-a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35.json",
-        "pack_sha256": "a0c7e5e6ec9b4559bac030fef933e6327d413a701b34d3a51d324d044ea73c35",
+        "pack": "details/2a-c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2.json",
+        "pack_sha256": "c848be8d1d0a612c04504229fad4138122d648a56f253914e1b22e8831e817e2",
         "status": "available"
       }
     },
@@ -4873,7 +4903,7 @@
       "ats": "lever",
       "posted_at": "2026-10-30T22:36:55Z",
       "first_seen_at": "2026-11-06T00:04:46Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -4910,7 +4940,7 @@
       "ats": "lever",
       "posted_at": "2026-06-29T14:44:20Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -4946,7 +4976,7 @@
       "ats": "lever",
       "posted_at": "2024-08-29T04:34:48Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -4962,8 +4992,8 @@
       },
       "description_ref": {
         "sha256": "9cefcedfbc00e86352273f031d9365b48444671d42723a700859a1dd3de23611",
-        "pack": "details/9c-e4804c06073612044ab0683cde46ac168e25dc9657facccd3775007049a48189.json",
-        "pack_sha256": "e4804c06073612044ab0683cde46ac168e25dc9657facccd3775007049a48189",
+        "pack": "details/9c-77e5aab570a41cff83f6dd8e203bbca22856dfd764201851814016bef11e8676.json",
+        "pack_sha256": "77e5aab570a41cff83f6dd8e203bbca22856dfd764201851814016bef11e8676",
         "status": "available"
       }
     },
@@ -4982,7 +5012,7 @@
       "ats": "lever",
       "posted_at": "2026-11-18T22:27:14Z",
       "first_seen_at": "2026-11-19T21:37:56Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -4999,8 +5029,8 @@
       },
       "description_ref": {
         "sha256": "a5314c9dd324b34ba46b62aa48520ff65d02ad15e16ae1919609810e3e8025af",
-        "pack": "details/a5-dee3401f3410dfcdd692ae3667ef44a6193e64648ddf6f14e0e4ec4692a11343.json",
-        "pack_sha256": "dee3401f3410dfcdd692ae3667ef44a6193e64648ddf6f14e0e4ec4692a11343",
+        "pack": "details/a5-c6b6e975076236bf6810cff003b667be5127bb690a1c32dd721ac35deab3f7cb.json",
+        "pack_sha256": "c6b6e975076236bf6810cff003b667be5127bb690a1c32dd721ac35deab3f7cb",
         "status": "available"
       }
     },
@@ -5019,7 +5049,7 @@
       "ats": "lever",
       "posted_at": "2025-08-19T09:37:18Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "workplace_type": "hybrid",
@@ -5035,8 +5065,8 @@
       },
       "description_ref": {
         "sha256": "ba9bd874a781b5520c9a9ece3c2d997bed973001062d6a358e27e8e1257380b9",
-        "pack": "details/ba-e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f.json",
-        "pack_sha256": "e1c0c2b84eae430e0deae4acc1dce47c08c1308b24400edcd34ea534ad23349f",
+        "pack": "details/ba-67c11ae3c041b676c3665d7530a80ba5373ccfebaac2044f1f56e29ade6bafd4.json",
+        "pack_sha256": "67c11ae3c041b676c3665d7530a80ba5373ccfebaac2044f1f56e29ade6bafd4",
         "status": "available"
       }
     },
@@ -5055,7 +5085,7 @@
       "ats": "lever",
       "posted_at": "2025-08-19T09:41:27Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -5071,8 +5101,8 @@
       },
       "description_ref": {
         "sha256": "be5591a7e91a99f8b2e91bd0ffa4cfd91301eee60344ee439496df4f1b128a3f",
-        "pack": "details/be-198660647f0050715aa1c5bd805113ee5a3ddb3f8bed621f16ae5f4a69957529.json",
-        "pack_sha256": "198660647f0050715aa1c5bd805113ee5a3ddb3f8bed621f16ae5f4a69957529",
+        "pack": "details/be-84b7d0080a7c41d64303b6d604bc33fe1ba84734a479025475a4e6014f60ac7b.json",
+        "pack_sha256": "84b7d0080a7c41d64303b6d604bc33fe1ba84734a479025475a4e6014f60ac7b",
         "status": "available"
       }
     },
@@ -5091,7 +5121,7 @@
       "ats": "lever",
       "posted_at": "2026-09-02T01:04:36Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T08:17:58Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Internships",
@@ -5119,9 +5149,9 @@
       },
       "description_ref": {
         "sha256": "4284490c9adcf064614e7c55b50d68f91c65bd675ef6ec0a1b776e3f7d47aed6",
-        "pack": "details/42-d63756b27897fa118479aa1ba4cb583020eb96845904f01b37eb670b10e69577.json",
-        "pack_sha256": "d63756b27897fa118479aa1ba4cb583020eb96845904f01b37eb670b10e69577",
-        "status": "available"
+        "pack": "details/42-3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257.json",
+        "pack_sha256": "3daa3a29b9bce316cbed42f4ecb04dc6c4bc0696ce2799875e943f7b553ac257",
+        "status": "stale"
       }
     },
     "fbdac0f154e3e608": {
@@ -5139,7 +5169,7 @@
       "ats": "lever",
       "posted_at": "2026-11-20T23:15:03Z",
       "first_seen_at": "2026-11-25T21:56:11Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship/Co-op",
       "department": "Zoox Internships",
@@ -5156,8 +5186,8 @@
       },
       "description_ref": {
         "sha256": "a2d4a0f9ee6cbed37cf596d07fd7e31b1cffeb1121f4421472c0fc96dda78910",
-        "pack": "details/a2-cabdaca416b2941ccca113a8832dc02544c225996f4cf46400911d323b125016.json",
-        "pack_sha256": "cabdaca416b2941ccca113a8832dc02544c225996f4cf46400911d323b125016",
+        "pack": "details/a2-1a216108ab2c96c1f1007d04d23f07163442cc75f20c32fbf9e960715a574a48.json",
+        "pack_sha256": "1a216108ab2c96c1f1007d04d23f07163442cc75f20c32fbf9e960715a574a48",
         "status": "available"
       }
     },
@@ -5176,7 +5206,7 @@
       "ats": "lever",
       "posted_at": "2024-08-05T23:26:42Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-04T08:18:05Z",
+      "last_seen_at": "2026-12-07T11:57:43Z",
       "closed_at": null,
       "employment_type": "Internship",
       "workplace_type": "onsite",
@@ -5192,8 +5222,8 @@
       },
       "description_ref": {
         "sha256": "729883ca9873bff812e150ba9034d0c3e037be5948fcac05c216cafb95699bce",
-        "pack": "details/72-609aecde5555ee8a138bc6391421dfedb70e62933719d34ce65a4831ecce3392.json",
-        "pack_sha256": "609aecde5555ee8a138bc6391421dfedb70e62933719d34ce65a4831ecce3392",
+        "pack": "details/72-427e5c4eb3fad45960458b14341f7ef1f1c164eaab41d158a3408a12eb85b4af.json",
+        "pack_sha256": "427e5c4eb3fad45960458b14341f7ef1f1c164eaab41d158a3408a12eb85b4af",
         "status": "available"
       }
     },
@@ -5248,8 +5278,8 @@
       },
       "description_ref": {
         "sha256": "a399c0abb4f8387706a2459f43c3cff35c26a547f4a783278d9456e8a44d4390",
-        "pack": "details/a3-a8d5c595ef89ae72c6140fa888ffd73041b7e9029d71b3a6917aa10e293d7684.json",
-        "pack_sha256": "a8d5c595ef89ae72c6140fa888ffd73041b7e9029d71b3a6917aa10e293d7684",
+        "pack": "details/a3-d9ed761f1d8fa49d1c37ac3499ac547d900af09925cecf5c59b0e1755809080a.json",
+        "pack_sha256": "d9ed761f1d8fa49d1c37ac3499ac547d900af09925cecf5c59b0e1755809080a",
         "status": "stale"
       }
     }

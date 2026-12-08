@@ -1,7 +1,7 @@
 {
   "shard_id": "public_careers",
-  "updated_at": "2026-12-08T12:23:39Z",
-  "count": 143,
+  "updated_at": "2026-12-08T19:49:26Z",
+  "count": 146,
   "postings": {
     "02370dc5bd75db75": {
       "id": "02370dc5bd75db75",
@@ -18,7 +18,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -48,11 +48,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10575256",
+            "url": "https://www.amazon.jobs/en/jobs/10575256/general-marketing-specialist-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "c78dc39c97a69a1992747d1728c4b74f02d56b9abda4fafb68922fc419d44499",
@@ -77,7 +85,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -105,7 +113,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -164,7 +172,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -185,7 +193,7 @@
             "source": "simplify",
             "source_job_id": "0bd3b5e2-7522-4160-93d9-aa94c49da2cd",
             "url": "https://www.google.com/about/careers/applications/jobs/results/97352132356645574",
-            "discovered_at": "2026-12-08T12:23:39Z"
+            "discovered_at": "2026-12-08T19:49:26Z"
           }
         ]
       },
@@ -212,11 +220,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10621262",
+            "url": "https://www.amazon.jobs/en/jobs/10621262/software-engineering-intern",
+            "discovered_at": "2026-12-04T19:27:18Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "1069a71443f985f22969bbe929006a5562ee731dff47e9da82e4ff41451b32fb",
@@ -244,11 +260,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10567914",
+            "url": "https://www.amazon.jobs/en/jobs/10567914/software-development-engineer-intern-embedded-systems-summer-2027-usa",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "c388891105911fb8621ca3b9dc39e37a79b0e93fd9df3db97ec84b15d4de97ff",
@@ -279,11 +303,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10593569",
+            "url": "https://www.amazon.jobs/en/jobs/10593569/graduate-pharmacist-intern-amazon-pharmacy",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "5e858d2ab6d612e7a6ec14bc7fdddac4482a01585e63471ba706654ec0466db7",
@@ -313,16 +345,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-25T21:56:11Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10614085",
+            "url": "https://www.amazon.jobs/en/jobs/10614085/area-manager-intern-summer-2027-colorado-university-recruiting",
+            "discovered_at": "2026-11-25T21:56:11Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "135944b7127d2f364de6744fa7f4459c1ea8c36d83e84276ed133d6e7d376546",
-        "pack": "details/13-fda6eee46fd54b02a25e5ccaf0ad004011349851a54d721c1b2c045f9618ed0f.json",
-        "pack_sha256": "fda6eee46fd54b02a25e5ccaf0ad004011349851a54d721c1b2c045f9618ed0f",
+        "pack": "details/13-c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf.json",
+        "pack_sha256": "c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf",
         "status": "stale"
       }
     },
@@ -342,11 +382,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10557133",
+            "url": "https://www.amazon.jobs/en/jobs/10557133/security-engineer-internship-2027-us",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "2577010721fd875460390662fbd0c4dd799687e8b6b3307d5ca8909cb07b0593",
@@ -399,7 +447,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -420,7 +468,7 @@
             "source": "simplify",
             "source_job_id": "cd7682b8-7722-4a26-9813-42ece290a387",
             "url": "https://www.google.com/about/careers/applications/jobs/results/91436104816698054",
-            "discovered_at": "2026-12-08T12:23:39Z"
+            "discovered_at": "2026-12-08T19:49:26Z"
           }
         ]
       },
@@ -446,7 +494,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -485,11 +533,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10494789",
+            "url": "https://www.amazon.jobs/en/jobs/10494789/area-manager-intern-summer-2027-california-university-recruiting",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "e97322bc84bdb6d231588451052006ebca461d4ec1d45aacd83beb3d4502aaf3",
@@ -514,11 +570,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10394156",
+            "url": "https://www.amazon.jobs/en/jobs/10394156/2026-fall-applied-science-internship-automated-reasoning-united-states-phd-student-science-recruiting",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "6820350d169bad41e62827270f5704304a9ffd1a8d0887d242eb67fd2d6f8626",
@@ -542,7 +606,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -571,7 +635,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -603,11 +667,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10536817",
+            "url": "https://www.amazon.jobs/en/jobs/10536817/industrial-development-engineer-intern-co-op-robotics-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "d6fb2295efabaa745ca5ed98c59acc6b03da110b6bc213cfc02a87a5cf122590",
@@ -631,7 +703,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -670,11 +742,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10501526",
+            "url": "https://www.amazon.jobs/en/jobs/10501526/automation-engineer-intern-nationwide-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "faeb894bc6863050aea90239540a729d0e7af27b21daf19adbf8eb219feabaa6",
@@ -699,11 +779,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10564598",
+            "url": "https://www.amazon.jobs/en/jobs/10564598/2027-applied-science-internship-recommender-systems-information-retrieval-machine-learning-united-states-phd-student-science-recruiting",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "f4fc23dcfd234467dda9e589fe431a763900141db2a7502f5044624fe28880a8",
@@ -734,11 +822,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10503471",
+            "url": "https://www.amazon.jobs/en/jobs/10503471/injury-prevention-specialist-intern",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "9849ba30c92ddd38ce7042785d0479a6134eea0c5d80b5486d56ff52baae5c6e",
@@ -828,11 +924,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10621267",
+            "url": "https://www.amazon.jobs/en/jobs/10621267/software-engineering-intern",
+            "discovered_at": "2026-12-04T19:27:18Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
@@ -857,11 +961,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10575291",
+            "url": "https://www.amazon.jobs/en/jobs/10575291/supply-chain-manager-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "df2659f405b30ceae8474ab10871f7a231fb241c7ba6371bb39a02dbc52564ee",
@@ -915,7 +1027,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -936,14 +1048,14 @@
             "source": "simplify",
             "source_job_id": "0a3f57fc-708c-4b77-9a27-a3fcff485267",
             "url": "https://www.google.com/about/careers/applications/jobs/results/89965613241246406",
-            "discovered_at": "2026-12-08T12:23:39Z"
+            "discovered_at": "2026-12-08T19:49:26Z"
           }
         ]
       },
       "description_ref": {
         "sha256": "1600ddc72f1eacbce0d0ef0b0e8308106bff9910b4d503504a70701642ff61d4",
-        "pack": "details/16-75a5322fa9d25ad9ccb0966cbf88ccec23b5bcebc6f8d144d79af5081dad63a7.json",
-        "pack_sha256": "75a5322fa9d25ad9ccb0966cbf88ccec23b5bcebc6f8d144d79af5081dad63a7",
+        "pack": "details/16-b88c99181a154388530d3adea19f2d6bd7b5cee5343825654123e422a746a883.json",
+        "pack_sha256": "b88c99181a154388530d3adea19f2d6bd7b5cee5343825654123e422a746a883",
         "status": "stale"
       }
     },
@@ -962,7 +1074,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1001,11 +1113,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10510811",
+            "url": "https://www.amazon.jobs/en/jobs/10510811/workplace-health-and-safety-specialist-intern-summer-2027-nationwide",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "1bde6075a728b4ec93f1ee540c1475f87a78b853555143f11f8796f2b7ec6b37",
@@ -1030,11 +1150,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10585775",
+            "url": "https://www.amazon.jobs/en/jobs/10585775/associate-delivery-consultant-intern-national-security-aws-professional-services",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "982ba46a86ffbaa5f8dfa88aa90c71073156476b32c509908f5e558a46dc9580",
@@ -1059,11 +1187,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10584122",
+            "url": "https://www.amazon.jobs/en/jobs/10584122/industrial-design-engineer-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "1f699301dac00457188ac8c8d8da75dcfb0442b8cd18c1d2ca71bf5617a28242",
@@ -1088,16 +1224,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10564585",
+            "url": "https://www.amazon.jobs/en/jobs/10564585/2027-summer-applied-science-internship-information-knowledge-management-machine-learning-united-states-phd-student-science-recruiting",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "be0cdace42ff9d5a6b6444bd00bf7a8f7e3f3f2ffafda2b7656df0a374d9ae04",
-        "pack": "details/be-84b7d0080a7c41d64303b6d604bc33fe1ba84734a479025475a4e6014f60ac7b.json",
-        "pack_sha256": "84b7d0080a7c41d64303b6d604bc33fe1ba84734a479025475a4e6014f60ac7b",
+        "pack": "details/be-e5abe67e545d4133c4fabf1226be97253b9d6c56fd82afbe5f0632e8be8cd7d0.json",
+        "pack_sha256": "e5abe67e545d4133c4fabf1226be97253b9d6c56fd82afbe5f0632e8be8cd7d0",
         "status": "stale"
       }
     },
@@ -1145,7 +1289,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1174,7 +1318,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1203,7 +1347,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1242,11 +1386,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10493329",
+            "url": "https://www.amazon.jobs/en/jobs/10493329/area-manager-intern-summer-2027-mo-oh-ky",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "5d401097c9a34008fd12df660a973c71916bdf59b4840d033fc81e5fd83088a8",
@@ -1274,11 +1426,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10590600",
+            "url": "https://www.amazon.jobs/en/jobs/10590600/phd-economics-intern-finance-macroeconomics-and-forecasting-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "122606717aecda5de204657a895618556b1a0bb3e607ce947a427e56fe421020",
@@ -1305,11 +1465,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10578090",
+            "url": "https://www.amazon.jobs/en/jobs/10578090/hardware-development-engineer-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "e5d88290490e434006b4e641eb8f09589cc0b346372efbf7ab711951ec0c3cf3",
@@ -1335,11 +1503,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10585774",
+            "url": "https://www.amazon.jobs/en/jobs/10585774/associate-delivery-consultant-intern-aws-professional-services",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "4ae04240fd47d17a69dcf53bcc6a8cdf397bbec8d049200bb9469052c56276fc",
@@ -1364,16 +1540,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10580807",
+            "url": "https://www.amazon.jobs/en/jobs/10580807/customer-acquisition-representative-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "1d44a319641f9fe16f24573acb53c1ae97f1c492e5e0848adfee16dccd1bc464",
-        "pack": "details/1d-af89e4a42e84d338fd8432dbae07cf7213b3fd6dbd1a634187fd56ec064ab31a.json",
-        "pack_sha256": "af89e4a42e84d338fd8432dbae07cf7213b3fd6dbd1a634187fd56ec064ab31a",
+        "pack": "details/1d-a14da5eac52ce276ebf693171080fe3decde3fd105d59b3f8fbc2337bb2dd1a7.json",
+        "pack_sha256": "a14da5eac52ce276ebf693171080fe3decde3fd105d59b3f8fbc2337bb2dd1a7",
         "status": "stale"
       }
     },
@@ -1398,11 +1582,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10604778",
+            "url": "https://www.amazon.jobs/en/jobs/10604778/2027-applied-science-internship-robotics-united-states",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "f01316a7e743117e9a6bf7bbc0c8916cf6598574a184aea72955c01f7b48450c",
@@ -1434,11 +1626,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10502807",
+            "url": "https://www.amazon.jobs/en/jobs/10502807/loss-prevention-specialist-intern-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "04fbcb83e48473df3406006ede33f7426517e41c1c1243f844c83b8e7b8d071c",
@@ -1472,11 +1672,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10495055",
+            "url": "https://www.amazon.jobs/en/jobs/10495055/area-maintenance-manager-intern-summer-2027-nationwide",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "96420faa8c30e09483426fe73aca18b926a0da49435bb5abe8ab8becb4d39773",
@@ -1500,7 +1708,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1530,11 +1738,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10610836",
+            "url": "https://www.amazon.jobs/en/jobs/10610836/design-technologist-intern-fy2027-summer",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "294d07bfbb3c691dbceee41a5d99085c4606bd48380842d1d166809660cc1de0",
@@ -1560,11 +1776,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10517649",
+            "url": "https://www.amazon.jobs/en/jobs/10517649/cloud-hardware-development-engineer-intern-annapurna-labs-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "5deefdeea93a813befab8b86e44684296f30f61a909b59fd6db93033eb5c92b5",
@@ -1589,11 +1813,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10575252",
+            "url": "https://www.amazon.jobs/en/jobs/10575252/sourcing-recruiter-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "233a8a5dd90a31eb39e8dd75f2cf6047ab961190e736ec142480f6f084ebb979",
@@ -1618,11 +1850,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10552930",
+            "url": "https://www.amazon.jobs/en/jobs/10552930/2027-applied-science-internship-automated-reasoning-united-states-phd-student-science-recruiting-automated-reasoning",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "4c262ed2cce2d2ff5e0b1cc2e60887cc84d6593ef63746678675b537382287ef",
@@ -1648,11 +1888,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10535282",
+            "url": "https://www.amazon.jobs/en/jobs/10535282/hardware-development-engineer-intern-co-op-robotics-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "26dff0a191a1ccbe34065cdf35f3ac22c72877e2e8989ef9b944ec22f3e07c17",
@@ -1682,11 +1930,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10493331",
+            "url": "https://www.amazon.jobs/en/jobs/10493331/area-manager-intern-summer-2027-texas",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "6accb2211815313310db85e5e121991ed17aa59ec611262ddf72ae07425f29b2",
@@ -1712,7 +1968,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -1733,7 +1989,7 @@
             "source": "simplify",
             "source_job_id": "ec5c4c16-d094-43ba-bd78-5d3ad61ff729",
             "url": "https://www.google.com/about/careers/applications/jobs/results/136529930677560006",
-            "discovered_at": "2026-12-08T12:23:39Z"
+            "discovered_at": "2026-12-08T19:49:26Z"
           }
         ]
       },
@@ -1760,11 +2016,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10564599",
+            "url": "https://www.amazon.jobs/en/jobs/10564599/2027-frontier-ai-robotics-internship-undergraduate-united-states-frontier-ai-robotics-frontier-ai-robotics",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "72f8898237bb49359023af0aede420333648448621cc4d4db2c3c2b9339d7dcf",
@@ -1789,16 +2053,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10588969",
+            "url": "https://www.amazon.jobs/en/jobs/10588969/tech-ops-engineer-intern-2027-tech-ops-intern",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "0a6cccdff3bd2e9d54a1915aeae81b59f3b0f8e66abf93ec2a337e3f5c0c48b1",
-        "pack": "details/0a-0f15d462f6739e3bf81ac34e52d4f9582498996e9e7f61356ca987dbe5b5955f.json",
-        "pack_sha256": "0f15d462f6739e3bf81ac34e52d4f9582498996e9e7f61356ca987dbe5b5955f",
+        "pack": "details/0a-550a62a53ed7e575087998995bbaab763a34c8e4b48c2fe81905474bfc821ed1.json",
+        "pack_sha256": "550a62a53ed7e575087998995bbaab763a34c8e4b48c2fe81905474bfc821ed1",
         "status": "stale"
       }
     },
@@ -1818,11 +2090,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10594714",
+            "url": "https://www.amazon.jobs/en/jobs/10594714/associate-engagement-manager-intern-national-security-aws-professional-services",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "4cc1f14cf33f45a8348b73cc66f89e2cec177e390e1e5117e5a072449167ae3f",
@@ -1847,11 +2127,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10592767",
+            "url": "https://www.amazon.jobs/en/jobs/10592767/ux-researcher-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "397ac96b9200801a4fbd0bc072010a95836f5742ee7d7ed8cb761bcd3c62fc69",
@@ -1875,7 +2163,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1904,7 +2192,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1960,7 +2248,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-01T12:47:04Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -1981,7 +2269,7 @@
             "source": "simplify",
             "source_job_id": "e3dc5e7f-9828-4121-8b6f-6d45091a92a4",
             "url": "https://www.google.com/about/careers/applications/jobs/results/86701057991680710",
-            "discovered_at": "2026-12-08T12:23:39Z"
+            "discovered_at": "2026-12-08T19:49:26Z"
           }
         ]
       },
@@ -2012,11 +2300,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "3145033",
+            "url": "https://www.amazon.jobs/en/jobs/3145033/robotics-hardware-development-engineer-intern-co-op-2026-robotics-mechanical-electrical-hardware-test-reliability-failure-analysis-operations-and-more",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "26a2086e9445eaa648c35970123ea55df1083edc180b8a5f99dfc66dca5e0c9d",
@@ -2044,11 +2340,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10606968",
+            "url": "https://www.amazon.jobs/en/jobs/10606968/software-development-engineer-intern-artificial-general-intelligence-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "8c973096e0a5ddfa2f15903413d82a99e1b9a36ba2a17c83b054f2cf5ab1f0a0",
@@ -2073,11 +2377,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10587855",
+            "url": "https://www.amazon.jobs/en/jobs/10587855/2027-amazon-air-network-control-center-supply-chain-manager-intern",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "f383647d234420334c969bc3e08869823e29a72a8fc17b7db8e1c2b38e83ec0d",
@@ -2106,11 +2418,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10532282",
+            "url": "https://www.amazon.jobs/en/jobs/10532282/operations-engineering-field-execution-intern-spring-and-summer-2027-ca-ct-fl-tx",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "40a8a605d23753969b384b7c0c32978aab443f9f78fe540a9454e39049b32b09",
@@ -2136,11 +2456,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10594729",
+            "url": "https://www.amazon.jobs/en/jobs/10594729/amazon-finance-rotational-program-afrp-accounting-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "90b186551cdca970cd0da42e61e4b1aac3d2ed216fd25afd5da83dc01c132d6c",
@@ -2188,7 +2516,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2225,9 +2553,45 @@
       },
       "description_ref": {
         "sha256": "1317a552b1d7abe1c3aefcecef0973e5ed55aef5ca117aac9ad22ba18ecbcc5d",
-        "pack": "details/13-fda6eee46fd54b02a25e5ccaf0ad004011349851a54d721c1b2c045f9618ed0f.json",
-        "pack_sha256": "fda6eee46fd54b02a25e5ccaf0ad004011349851a54d721c1b2c045f9618ed0f",
+        "pack": "details/13-c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf.json",
+        "pack_sha256": "c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf",
         "status": "stale"
+      }
+    },
+    "6ac92c887bfd7513": {
+      "id": "6ac92c887bfd7513",
+      "company": "Amazon",
+      "company_slug": "amazon",
+      "title": "Software Engineering Intern",
+      "location": "San Francisco, CA, USA",
+      "locations": [
+        "San Francisco, CA, USA",
+        "San Francisco, California, USA, United States"
+      ],
+      "url": "https://www.amazon.jobs/en/jobs/10622148/software-engineering-intern",
+      "source": "public_careers",
+      "source_job_id": "10622148",
+      "ats": "other",
+      "posted_at": null,
+      "first_seen_at": "2026-12-08T19:49:26Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10622148/software-engineering-intern"
+        }
+      },
+      "description_ref": {
+        "sha256": "2ace48cebafff4272b39f530d5adbfd97b1ca09ca0dd9de48f8f6feedc53b235",
+        "pack": "details/2a-4f41c3be0b369798b64b2d8cb7c1b37736b0d0ef679dde7e350700cc5cb29615.json",
+        "pack_sha256": "4f41c3be0b369798b64b2d8cb7c1b37736b0d0ef679dde7e350700cc5cb29615",
+        "status": "partial"
       }
     },
     "6b6319835dd0b34e": {
@@ -2249,11 +2613,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10590368",
+            "url": "https://www.amazon.jobs/en/jobs/10590368/network-development-engineer-intern-2027-summer",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "37329117040abef4b0b9d2b812f1ab789023b7352451e92e2c2ee2d4d4cdfd0e",
@@ -2281,11 +2653,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10559746",
+            "url": "https://www.amazon.jobs/en/jobs/10559746/software-development-engineer-intern-summer-2027-usa-amazon-dedicated-cloud-adc",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "f868d745483d3ed53438b723f0148f9128bbfc70f781c9fb3cf81c2f9050215d",
@@ -2310,11 +2690,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T08:18:05Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10619681",
+            "url": "https://www.amazon.jobs/en/jobs/10619681/software-engineering-intern",
+            "discovered_at": "2026-12-04T08:18:05Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "1069a71443f985f22969bbe929006a5562ee731dff47e9da82e4ff41451b32fb",
@@ -2339,11 +2727,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10532299",
+            "url": "https://www.amazon.jobs/en/jobs/10532299/pre-construction-manager-lifecycle-intern-spring-and-summer-2027-bellevue-wa",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "afd5e5e647dfea54ad9ee454302182150e606805bbb75167fa7296045fdee7f0",
@@ -2370,11 +2766,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10609992",
+            "url": "https://www.amazon.jobs/en/jobs/10609992/front-end-engineer-internship-2027-us",
+            "discovered_at": "2026-11-25T02:47:25Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "37f207fe9a346f43e7d5b2303f71a34b9fddecaa9664fdd7517c28ebd2ad1846",
@@ -2399,11 +2803,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10578771",
+            "url": "https://www.amazon.jobs/en/jobs/10578771/communications-assistant-summer-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "503aa3f6febc6260c00026eb9729905d15bbfe4a3357eb0bd1fb7a0d03a64807",
@@ -2458,11 +2870,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10584152",
+            "url": "https://www.amazon.jobs/en/jobs/10584152/pde-intern-summer-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "64897ea2fd4df86a46bba74040a87750f41cd570f5da5d5a317a600470d63ace",
@@ -2493,11 +2913,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10529525",
+            "url": "https://www.amazon.jobs/en/jobs/10529525/software-development-engineer-intern-co-op-robotics-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "721dc1c5b1563146eb47be99caa88bb069f0d69e04ae1b4b7e02cffa57a95e88",
@@ -2525,16 +2953,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10564111",
+            "url": "https://www.amazon.jobs/en/jobs/10564111/phd-economics-intern-reduced-form-causal-inference-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "bfb81716e851fa0efa5668c9ad02041267a0e7dfcd11db8f8ccb5cfe0ba15766",
-        "pack": "details/bf-2bd8c1170f5697f43e11f0b011e1d2ecf0cdd28bbec845e934e772bc1581835c.json",
-        "pack_sha256": "2bd8c1170f5697f43e11f0b011e1d2ecf0cdd28bbec845e934e772bc1581835c",
+        "pack": "details/bf-56e5bc6c99ae76ffd40c5fe7bd205125d09c88b2db5f03ad9b4152595151ff05.json",
+        "pack_sha256": "56e5bc6c99ae76ffd40c5fe7bd205125d09c88b2db5f03ad9b4152595151ff05",
         "status": "stale"
       }
     },
@@ -2553,7 +2989,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2582,7 +3018,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2640,7 +3076,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2698,7 +3134,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2728,11 +3164,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10571374",
+            "url": "https://www.amazon.jobs/en/jobs/10571374/software-development-engineer-embedded-systems-intern-amazon-leo-summer-2027-usa",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "a60ddfbb0523c38e7d203c872c8e676c747a2d74dcc5eb4770193c57f4cd96b7",
@@ -2760,11 +3204,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10564110",
+            "url": "https://www.amazon.jobs/en/jobs/10564110/phd-economics-intern-structural-io-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "d546c12881f6e7170babdd989fb820498390b84edd341d0d41578b344302359e",
@@ -2812,7 +3264,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -2833,7 +3285,7 @@
             "source": "simplify",
             "source_job_id": "05b3642e-a1c8-4a0a-b252-24530e109900",
             "url": "https://www.google.com/about/careers/applications/jobs/results/117572151191446214",
-            "discovered_at": "2026-12-08T12:23:39Z"
+            "discovered_at": "2026-12-08T19:49:26Z"
           }
         ]
       },
@@ -2860,11 +3312,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10509639",
+            "url": "https://www.amazon.jobs/en/jobs/10509639/product-manager-technical-pmt-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "0faaaa04f16270dfb3067c383c586146c3a1dfaf8a0c7722ac28cb5efea5122e",
@@ -2918,7 +3378,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -2939,7 +3399,7 @@
             "source": "simplify",
             "source_job_id": "747b784e-260a-408e-9aaa-b44aae10b4e9",
             "url": "https://www.google.com/about/careers/applications/jobs/results/134577198026629830",
-            "discovered_at": "2026-12-08T12:23:39Z"
+            "discovered_at": "2026-12-08T19:49:26Z"
           }
         ]
       },
@@ -2965,7 +3425,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3003,11 +3463,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10593521",
+            "url": "https://www.amazon.jobs/en/jobs/10593521/software-development-engineer-intern-machine-learning-automated-reasoning-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "5111a9c890b96ed8868f639050cf13b1691b7d29981908eed98ba89ed6c20f43",
@@ -3055,7 +3523,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -3076,14 +3544,14 @@
             "source": "simplify",
             "source_job_id": "9850b5dd-6e6b-4fb0-81b2-240f12f59dd7",
             "url": "https://www.google.com/about/careers/applications/jobs/results/134313315235963590",
-            "discovered_at": "2026-12-08T12:23:39Z"
+            "discovered_at": "2026-12-08T19:49:26Z"
           }
         ]
       },
       "description_ref": {
         "sha256": "b97120d4efa1893f22ffe4bbc83eff6abd602cc5b8f3e0a58dc1c0e41b765886",
-        "pack": "details/b9-65a63ab9420ce83f1bd65e31897bfd7bc9e9be69e316d6ca336d7be8ced709bc.json",
-        "pack_sha256": "65a63ab9420ce83f1bd65e31897bfd7bc9e9be69e316d6ca336d7be8ced709bc",
+        "pack": "details/b9-4299ffcdb960a1e62a02187fcccaf4455618f9739880602b59a7e74ba489124f.json",
+        "pack_sha256": "4299ffcdb960a1e62a02187fcccaf4455618f9739880602b59a7e74ba489124f",
         "status": "stale"
       }
     },
@@ -3102,7 +3570,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3132,11 +3600,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10553765",
+            "url": "https://www.amazon.jobs/en/jobs/10553765/business-intelligence-engineer-internship-2027-us",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "c020441d7f85c34f6557f7d0beea97ee61cacb30c5b7bd6de1fdba51e9665920",
@@ -3170,16 +3646,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10493095",
+            "url": "https://www.amazon.jobs/en/jobs/10493095/area-manager-intern-summer-2027-al-fl-ga-nc-sc-university-recruiting",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "a8e05f940994e1b0b38c7a101acb9230c2b9e8cc0db36c033c047e94bfa3316d",
-        "pack": "details/a8-32f9517386ddc398303d5512538cf9ad5990e45b4a21c55b218db09bc3ed79e7.json",
-        "pack_sha256": "32f9517386ddc398303d5512538cf9ad5990e45b4a21c55b218db09bc3ed79e7",
+        "pack": "details/a8-c76980999ca14a9faab542819e3b2b32457f9e8da95f44779ec90a47846db58a.json",
+        "pack_sha256": "c76980999ca14a9faab542819e3b2b32457f9e8da95f44779ec90a47846db58a",
         "status": "stale"
       }
     },
@@ -3199,11 +3683,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10491075",
+            "url": "https://www.amazon.jobs/en/jobs/10491075/pathways-operations-manager-intern-summer-2027-nationwide-opportunities",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "d0886a345a6e1ee19172198eea2c879febd471ef9293d84ac0939712216ead9d",
@@ -3228,11 +3720,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10575250",
+            "url": "https://www.amazon.jobs/en/jobs/10575250/business-analyst-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "bb7f7610bc46a6c468140ef91c3522c290f1c376a29c1c31c4da28c0e8640780",
@@ -3257,11 +3757,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10587999",
+            "url": "https://www.amazon.jobs/en/jobs/10587999/software-development-engineer-intern-amazon-leo-summer-2027-usa",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "f8c914cda7f8739a51ef37394cb58ce23df398b7d84be6563408ec3fbed4941a",
@@ -3289,7 +3797,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-18T16:28:34Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -3310,7 +3818,7 @@
             "source": "simplify",
             "source_job_id": "3c660071-514f-4ae0-933a-05082c35f633",
             "url": "https://www.google.com/about/careers/applications/jobs/results/81809776362562246",
-            "discovered_at": "2026-12-08T12:23:39Z"
+            "discovered_at": "2026-12-08T19:49:26Z"
           }
         ]
       },
@@ -3337,11 +3845,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10587854",
+            "url": "https://www.amazon.jobs/en/jobs/10587854/2027-amazon-air-supply-chain-manager-intern",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "459169ac5055d0c159b7b8d3597b63c717827a3991c39e5d5d321f0be2a05109",
@@ -3366,11 +3882,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10621263",
+            "url": "https://www.amazon.jobs/en/jobs/10621263/software-engineering-intern",
+            "discovered_at": "2026-12-04T19:27:18Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "1069a71443f985f22969bbe929006a5562ee731dff47e9da82e4ff41451b32fb",
@@ -3395,11 +3919,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10621266",
+            "url": "https://www.amazon.jobs/en/jobs/10621266/software-engineering-intern",
+            "discovered_at": "2026-12-04T19:27:18Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "1069a71443f985f22969bbe929006a5562ee731dff47e9da82e4ff41451b32fb",
@@ -3424,11 +3956,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10621265",
+            "url": "https://www.amazon.jobs/en/jobs/10621265/software-engineering-intern",
+            "discovered_at": "2026-12-04T19:27:18Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
@@ -3453,11 +3993,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10584130",
+            "url": "https://www.amazon.jobs/en/jobs/10584130/creative-marketing-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "2ee21ec234e6db02bf176022e3e27c85834defaeb5707af8605ddf34b1c9a454",
@@ -3490,11 +4038,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10552937",
+            "url": "https://www.amazon.jobs/en/jobs/10552937/software-development-engineer-intern-summer-2027-usa",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "980f1c189fbb7247d10a3ddda3bb87cc848065eae55dfc0d6d0ec3b0f973546f",
@@ -3519,11 +4075,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10532293",
+            "url": "https://www.amazon.jobs/en/jobs/10532293/construction-manager-intern-spring-and-summer-2027-bellevue-wa",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "3e495ddc952e11b75e8707174c3409c514b8a56a3b60d5b995390538154dd27b",
@@ -3553,11 +4117,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10612193",
+            "url": "https://www.amazon.jobs/en/jobs/10612193/human-resources-partner-intern-nationwide-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "02e57e3d43787d15bee899b48e5cc8d5f20b881686107482805d5dddfaed3c1c",
@@ -3591,16 +4163,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10493586",
+            "url": "https://www.amazon.jobs/en/jobs/10493586/area-manager-intern-summer-2027-nd-sd-ne-ks-mn-ia-wi-il-mi-in",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "3a39ea7c130252aaa56653d7382e526d631d4dcd759fd21fc3123e741f041461",
-        "pack": "details/3a-731248d0033356c86698c5fdfb1c555a2e10e6f232419d855181339783b0f55f.json",
-        "pack_sha256": "731248d0033356c86698c5fdfb1c555a2e10e6f232419d855181339783b0f55f",
+        "pack": "details/3a-73790866c685349eab1904b4f33a80bfb4d9358440e780682708e5651d1fdcf8.json",
+        "pack_sha256": "73790866c685349eab1904b4f33a80bfb4d9358440e780682708e5651d1fdcf8",
         "status": "stale"
       }
     },
@@ -3620,11 +4200,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10553907",
+            "url": "https://www.amazon.jobs/en/jobs/10553907/data-engineer-internship-2027-us",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "a5ed58be98e71ed17b6538c0e4cd24c815dbb7861cd1df86dcd94a58862a5aff",
@@ -3656,11 +4244,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10493126",
+            "url": "https://www.amazon.jobs/en/jobs/10493126/area-manager-intern-summer-2027-wa-or-id-mt-wy-nv-ut-co-az-nm-university-recruiting",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "879f135ca8f2a89884709c098a951a4bb4729b405c00bb94ea91e2b620acdd7d",
@@ -3685,11 +4281,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10575248",
+            "url": "https://www.amazon.jobs/en/jobs/10575248/program-manager-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "0e6af2758eb17f71af815cdbd2f462101810240cf6ea96b8afeadeb015aa3279",
@@ -3721,11 +4325,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10593054",
+            "url": "https://www.amazon.jobs/en/jobs/10593054/data-center-infrastructure-engineer-intern-summer-2027-midwest-southeast",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "c86699251485f753ea8ac8eacb97455036c3897013e85c53bfeaa1a26944fb66",
@@ -3795,7 +4407,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3827,11 +4439,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10565667",
+            "url": "https://www.amazon.jobs/en/jobs/10565667/software-development-engineer-intern-aws-database-2027-us",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "a761e84ea16ac12e945f7af7d405a749fd3eedb322311e8c5dc555d72acf5ae1",
@@ -3856,11 +4476,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10575251",
+            "url": "https://www.amazon.jobs/en/jobs/10575251/risk-specialist-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "ca63028c863cf825e2d52581e1b927f08e330adf84d5f3058be772054fda0a8b",
@@ -3884,7 +4512,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3893,8 +4521,8 @@
       },
       "description_ref": {
         "sha256": "6139a85df13c1e88c91def0529ab08413370ee9bb16c184715bd52a07f6ae377",
-        "pack": "details/61-39ae5dbffa0d61975ff8b8d528f780c018e1ef72badeb6d368b250b21f8641dc.json",
-        "pack_sha256": "39ae5dbffa0d61975ff8b8d528f780c018e1ef72badeb6d368b250b21f8641dc",
+        "pack": "details/61-12f916c7145fa858ac461140aaa7eba914fa86563350ac302bb62532f8efc961.json",
+        "pack_sha256": "12f916c7145fa858ac461140aaa7eba914fa86563350ac302bb62532f8efc961",
         "status": "stale"
       }
     },
@@ -3913,7 +4541,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3943,11 +4571,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10564602",
+            "url": "https://www.amazon.jobs/en/jobs/10564602/2027-research-science-internship-united-states-phd-student-science-recruiting",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "6899dddefe5102b403e3cf4dfa0ed13502a4aab60f85beb9a07799a5a6fb0086",
@@ -3971,7 +4607,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4001,16 +4637,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10491603",
+            "url": "https://www.amazon.jobs/en/jobs/10491603/2027-mba-leadership-development-program-mldp-intern",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "b9166e78a035d6cc0a07657a9374f9f01de31fdfbe4ed9b26fd21cde5fbcb562",
-        "pack": "details/b9-65a63ab9420ce83f1bd65e31897bfd7bc9e9be69e316d6ca336d7be8ced709bc.json",
-        "pack_sha256": "65a63ab9420ce83f1bd65e31897bfd7bc9e9be69e316d6ca336d7be8ced709bc",
+        "pack": "details/b9-4299ffcdb960a1e62a02187fcccaf4455618f9739880602b59a7e74ba489124f.json",
+        "pack_sha256": "4299ffcdb960a1e62a02187fcccaf4455618f9739880602b59a7e74ba489124f",
         "status": "stale"
       }
     },
@@ -4030,17 +4674,61 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T08:18:05Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10620592",
+            "url": "https://www.amazon.jobs/en/jobs/10620592/robotics-system-admin-engineer-intern-2027",
+            "discovered_at": "2026-12-04T08:18:05Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "af9d0286e647fbf51fbe5bb6a4f84c74865c5ca2733fefccd0150d8bca7138a3",
         "pack": "details/af-cffcd98a91d8c12a333211ba4951fc3ab80579b7c837fdf93e82b64578bdcfc5.json",
         "pack_sha256": "cffcd98a91d8c12a333211ba4951fc3ab80579b7c837fdf93e82b64578bdcfc5",
         "status": "stale"
+      }
+    },
+    "d3af17a98a99bdaf": {
+      "id": "d3af17a98a99bdaf",
+      "company": "Amazon",
+      "company_slug": "amazon",
+      "title": "Software Engineering Intern",
+      "location": "San Francisco, CA, USA",
+      "locations": [
+        "San Francisco, CA, USA",
+        "San Francisco, California, USA, United States"
+      ],
+      "url": "https://www.amazon.jobs/en/jobs/10622153/software-engineering-intern",
+      "source": "public_careers",
+      "source_job_id": "10622153",
+      "ats": "other",
+      "posted_at": null,
+      "first_seen_at": "2026-12-08T19:49:26Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10622153/software-engineering-intern"
+        }
+      },
+      "description_ref": {
+        "sha256": "9d87c355d0dff2572c56a288ed69a2721c5231919b5ca56917869ab1eca48d8f",
+        "pack": "details/9d-fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480.json",
+        "pack_sha256": "fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480",
+        "status": "partial"
       }
     },
     "d51062ffbe8877bf": {
@@ -4059,17 +4747,61 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10532296",
+            "url": "https://www.amazon.jobs/en/jobs/10532296/operations-engineering-mhe-lifecycle-intern-spring-and-summer-2027-bellevue-wa",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "13e5c3704835bb4f6035c56e22d3cfdac42a76e4526aa5cbaf8c81576ec32785",
-        "pack": "details/13-fda6eee46fd54b02a25e5ccaf0ad004011349851a54d721c1b2c045f9618ed0f.json",
-        "pack_sha256": "fda6eee46fd54b02a25e5ccaf0ad004011349851a54d721c1b2c045f9618ed0f",
+        "pack": "details/13-c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf.json",
+        "pack_sha256": "c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf",
         "status": "stale"
+      }
+    },
+    "d63e2001660a262f": {
+      "id": "d63e2001660a262f",
+      "company": "Amazon",
+      "company_slug": "amazon",
+      "title": "Software Engineering Intern",
+      "location": "San Francisco, CA, USA",
+      "locations": [
+        "San Francisco, CA, USA",
+        "San Francisco, California, USA, United States"
+      ],
+      "url": "https://www.amazon.jobs/en/jobs/10622149/software-engineering-intern",
+      "source": "public_careers",
+      "source_job_id": "10622149",
+      "ats": "other",
+      "posted_at": null,
+      "first_seen_at": "2026-12-08T19:49:26Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
+      "closed_at": null,
+      "description_status": "unavailable",
+      "description_version": 5,
+      "source_metadata": {
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10622149/software-engineering-intern"
+        }
+      },
+      "description_ref": {
+        "sha256": "9d87c355d0dff2572c56a288ed69a2721c5231919b5ca56917869ab1eca48d8f",
+        "pack": "details/9d-fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480.json",
+        "pack_sha256": "fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480",
+        "status": "partial"
       }
     },
     "d661ec30271a769a": {
@@ -4090,11 +4822,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10587087",
+            "url": "https://www.amazon.jobs/en/jobs/10587087/system-development-engineer-intern-co-op-robotics-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "fe4319ea06724b69a13cb5d5e5b8bb33a9006d57de183f02bc1c7833ec8ac075",
@@ -4128,16 +4868,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10493373",
+            "url": "https://www.amazon.jobs/en/jobs/10493373/area-manager-intern-summer-2027-ny-nj-pa-de-md-ct-ma-nh-ri-vt-me",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "c58f44b1e0a2c9f57af86ffdfb7d62d48e577296ec1d17a7dd92c61fc521f3fd",
-        "pack": "details/c5-e6ad0b1189bc4a78cf22db9d39547e91c6f38b80242457e92e3d0e1170f1f31a.json",
-        "pack_sha256": "e6ad0b1189bc4a78cf22db9d39547e91c6f38b80242457e92e3d0e1170f1f31a",
+        "pack": "details/c5-8e07a923dab64d2753e6e1a81902c2cc93ef1d71d32060ce4bbc77739793cbac.json",
+        "pack_sha256": "8e07a923dab64d2753e6e1a81902c2cc93ef1d71d32060ce4bbc77739793cbac",
         "status": "stale"
       }
     },
@@ -4157,7 +4905,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4189,11 +4937,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10605132",
+            "url": "https://www.amazon.jobs/en/jobs/10605132/data-center-infrastructure-engineer-intern-summer-2027-west-coast",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "c8174a8b9162073a50f521442d535ace537a9cb9d7679264c6d0da8c1c002582",
@@ -4246,7 +5002,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4276,16 +5032,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10492198",
+            "url": "https://www.amazon.jobs/en/jobs/10492198/2027-mba-finance-leadership-development-program-fldp-internship",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "e85a08313abca5f5d378b3244063deeff48c4e29fc0ed5a427a1a08f10f0388c",
-        "pack": "details/e8-9551e4a52fa3535c6bc1c9e3330fccd4cfb6460d0a101a97c73207816d43460d.json",
-        "pack_sha256": "9551e4a52fa3535c6bc1c9e3330fccd4cfb6460d0a101a97c73207816d43460d",
+        "pack": "details/e8-2cdf2842a6a482e2ec0b628ac12424c8414084ff3a980ed223d782ac60331dbd.json",
+        "pack_sha256": "2cdf2842a6a482e2ec0b628ac12424c8414084ff3a980ed223d782ac60331dbd",
         "status": "stale"
       }
     },
@@ -4305,11 +5069,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10564601",
+            "url": "https://www.amazon.jobs/en/jobs/10564601/2027-applied-science-internship-computer-vision-united-states-phd-student-science-recruiting",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "f0d609fb4533843694ec9014867a674bd74e25b02990c50ade1efc7f443f5894",
@@ -4334,11 +5106,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10576619",
+            "url": "https://www.amazon.jobs/en/jobs/10576619/asic-engineer-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "421473795950ed37ef49f37ad2c2b7ec567b74c848188d9f7adb82bb04e96710",
@@ -4366,16 +5146,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10517567",
+            "url": "https://www.amazon.jobs/en/jobs/10517567/software-development-engineer-intern-annapurna-labs-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "61cf470f6758f3d7c3f78c3ba316c6773609ac521dab3351a516e9af25f16ad7",
-        "pack": "details/61-39ae5dbffa0d61975ff8b8d528f780c018e1ef72badeb6d368b250b21f8641dc.json",
-        "pack_sha256": "39ae5dbffa0d61975ff8b8d528f780c018e1ef72badeb6d368b250b21f8641dc",
+        "pack": "details/61-12f916c7145fa858ac461140aaa7eba914fa86563350ac302bb62532f8efc961.json",
+        "pack_sha256": "12f916c7145fa858ac461140aaa7eba914fa86563350ac302bb62532f8efc961",
         "status": "stale"
       }
     },
@@ -4404,16 +5192,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10493330",
+            "url": "https://www.amazon.jobs/en/jobs/10493330/area-manager-intern-summer-2027-tn-la-ok-ms-ar-university-recruiting",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "13ed74c04fd87a80eab604b54e6b3f09138b8c3c6047385e68e9714c058dc1d1",
-        "pack": "details/13-fda6eee46fd54b02a25e5ccaf0ad004011349851a54d721c1b2c045f9618ed0f.json",
-        "pack_sha256": "fda6eee46fd54b02a25e5ccaf0ad004011349851a54d721c1b2c045f9618ed0f",
+        "pack": "details/13-c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf.json",
+        "pack_sha256": "c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf",
         "status": "stale"
       }
     },
@@ -4441,11 +5237,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10493325",
+            "url": "https://www.amazon.jobs/en/jobs/10493325/area-manager-intern-summer-2027-pa-wv-va",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "8744bd703779f3090aa3fd166762e16e6b4f4efcf2ebbd3982a46596e97af74f",
@@ -4470,11 +5274,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10564586",
+            "url": "https://www.amazon.jobs/en/jobs/10564586/2027-applied-science-internship-united-states-master-s-student-science-recruiting",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "f5846cc01433c060b8531d06287d0c43fd68b948d780aadb4c46f7c913eb66c7",
@@ -4499,11 +5311,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10532290",
+            "url": "https://www.amazon.jobs/en/jobs/10532290/operations-engineering-business-strategy-execution-intern-spring-and-summer-2027-bellevue-wa",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "04d7f934abb399550469adbf5d4162372d073a9156b2d8e9e420ff4d5066e407",
@@ -4529,11 +5349,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10535281",
+            "url": "https://www.amazon.jobs/en/jobs/10535281/supply-chain-manager-intern-co-op-robotics-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "632b408e0014c8a2830a5477284158b540ec27ffa4b0c90c5b5dedfe14713972",
@@ -4557,7 +5385,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4592,11 +5420,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10564589",
+            "url": "https://www.amazon.jobs/en/jobs/10564589/2027-applied-science-internship-gen-ai-large-language-models-united-states-phd-student-science-recruiting",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "0d8727a01d0cfbe45e0e49509c2b0677b029a5b570836e5ed17d1d43380590eb",
@@ -4620,7 +5456,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4651,11 +5487,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10594713",
+            "url": "https://www.amazon.jobs/en/jobs/10594713/associate-engagement-manager-intern-aws-professional-services",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "c62118f5447f56ff1a300bee080fcda397c042cd63579a0637aaa7d529b68fd2",
@@ -4680,11 +5524,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10605141",
+            "url": "https://www.amazon.jobs/en/jobs/10605141/data-center-infrastructure-engineer-intern-summer-2027-east",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "7aabfcbffd745b901744d3e156ecffcdd35c917b6d992868eaf0fde711dbf27a",
@@ -4709,11 +5561,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10592766",
+            "url": "https://www.amazon.jobs/en/jobs/10592766/ux-designer-intern-summer-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "9a3e91737e40b3b4871cefb64ad5998e550107d8d68ebe2e71ef2e7f6c6bd98b",
@@ -4738,11 +5598,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10564600",
+            "url": "https://www.amazon.jobs/en/jobs/10564600/2027-applied-science-internship-united-states-phd-student-science-recruiting-frontier-ai-robotics-frontier-ai-robotics",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "ed8f98a2094591dc7cdae210d587da81e3e78f9c99c318880ac7f6fa5a2175b3",
@@ -4756,12 +5624,12 @@
       "company": "Amazon",
       "company_slug": "amazon",
       "title": "Startup Project Manager (Execution) Intern Spring and Summer 2027 (CA, CT, FL,TX)",
-      "location": "Cleburne, TX, USA",
+      "location": "Fort Myers, FL, USA",
       "locations": [
-        "Cleburne, TX, USA",
+        "Fort Myers, FL, USA",
         "Cleburne, Texas, USA, United States",
         "Fort Myers, Florida, USA, United States",
-        "Waterbury, Connecticut, USA, United States",
+        "Cottage Grove, Wisconsin, USA, United States",
         "Salinas, California, USA, United States"
       ],
       "url": "https://www.amazon.jobs/en/jobs/10534584/startup-project-manager-execution-intern-spring-and-summer-2027-ca-ct-fl-tx",
@@ -4770,16 +5638,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10534584",
+            "url": "https://www.amazon.jobs/en/jobs/10534584/startup-project-manager-execution-intern-spring-and-summer-2027-ca-ct-fl-tx",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
-        "sha256": "2ddfe3445bc8b12b391fe02590cfe5cd7e12804d058c3770f37f16b91a9cabfb",
-        "pack": "details/2d-a163fa01410c6f31ba59832477181b521614086391612b7bfdd1aae92cb11f11.json",
-        "pack_sha256": "a163fa01410c6f31ba59832477181b521614086391612b7bfdd1aae92cb11f11",
+        "sha256": "d129443e56488b0ac5299113c150bcded3a2c50b093241eae9f64af7ef43896a",
+        "pack": "details/d1-82b57c8f041c17f0db2ef2d7b935441b965bc17f440dad106cc63e8426de99fc.json",
+        "pack_sha256": "82b57c8f041c17f0db2ef2d7b935441b965bc17f440dad106cc63e8426de99fc",
         "status": "stale"
       }
     },
@@ -4799,11 +5675,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10621264",
+            "url": "https://www.amazon.jobs/en/jobs/10621264/software-engineering-intern",
+            "discovered_at": "2026-12-04T19:27:18Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
@@ -4830,11 +5714,19 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T12:23:39Z",
+      "last_seen_at": "2026-12-08T19:49:26Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "provenance": [
+          {
+            "source": "public_careers",
+            "source_job_id": "10517535",
+            "url": "https://www.amazon.jobs/en/jobs/10517535/asic-engineer-intern-annapurna-labs-2027",
+            "discovered_at": "2026-11-24T06:51:27Z"
+          }
+        ]
       },
       "description_ref": {
         "sha256": "4f2a3394b9cc4d879af0fa6fc2c0f85534bc53fdac4bb12a590bb25608e9886e",

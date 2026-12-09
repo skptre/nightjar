@@ -1,7 +1,7 @@
 {
   "shard_id": "public_careers",
-  "updated_at": "2026-12-08T23:42:58Z",
-  "count": 150,
+  "updated_at": "2026-12-09T04:46:42Z",
+  "count": 151,
   "postings": {
     "02370dc5bd75db75": {
       "id": "02370dc5bd75db75",
@@ -18,7 +18,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -48,25 +48,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10575256/general-marketing-specialist-intern-summer-2027"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "dcc12df2ff6f90f8b05930d0f1b7f56f564c51979bf87e5eb12e6df52f0b1f3b",
-        "pack": "details/dc-e831d11a1bf24ee3f0ef7f5a682088a7506c95156024241c29eaeea68b992284.json",
-        "pack_sha256": "e831d11a1bf24ee3f0ef7f5a682088a7506c95156024241c29eaeea68b992284",
-        "status": "partial"
-      }
+        "sha256": "c78dc39c97a69a1992747d1728c4b74f02d56b9abda4fafb68922fc419d44499",
+        "pack": "details/c7-8a0bb3f5faad349faa16b2fc85d241396eb15db161a1faf52b88df28c41d9263.json",
+        "pack_sha256": "8a0bb3f5faad349faa16b2fc85d241396eb15db161a1faf52b88df28c41d9263",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "047f6e2e26995f4c": {
       "id": "047f6e2e26995f4c",
@@ -85,25 +78,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10534582/startup-project-manager-support-intern-spring-and-summer-2027-bellevue-wa-and-detroit-mi"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "e1a0da908c34a238e1805504d069438077c8a612c41413de495f887d357c51c9",
-        "pack": "details/e1-5201ab911f31d99d47ed17126a92b9b24559ed2824f0afc69b9bc91578db969b.json",
-        "pack_sha256": "5201ab911f31d99d47ed17126a92b9b24559ed2824f0afc69b9bc91578db969b",
-        "status": "partial"
-      }
+        "sha256": "50bae8abab32d6933e39c20618df106fada23f1c20eaf47401ff10e351c5088a",
+        "pack": "details/50-3f92b5b3a96849ad5f0fd3f1cbca3b724c3ae1306da81ab87a99b8d40b12ea92.json",
+        "pack_sha256": "3f92b5b3a96849ad5f0fd3f1cbca3b724c3ae1306da81ab87a99b8d40b12ea92",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "04ab70529236906c": {
       "id": "04ab70529236906c",
@@ -120,7 +106,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -129,8 +115,8 @@
       },
       "description_ref": {
         "sha256": "74301834511c1e133a491b71922663405b62eed9c55fc8533ca66bc942b6d83a",
-        "pack": "details/74-e3dd3a416941fd4fc05d61ec835f5a6c247bc15bf3edd6312d48f735bb3d47d8.json",
-        "pack_sha256": "e3dd3a416941fd4fc05d61ec835f5a6c247bc15bf3edd6312d48f735bb3d47d8",
+        "pack": "details/74-84df6fbaed968172f6f41eea31a30ea0f1d0fae3c35331ef26af3f9edae5b1f4.json",
+        "pack_sha256": "84df6fbaed968172f6f41eea31a30ea0f1d0fae3c35331ef26af3f9edae5b1f4",
         "status": "stale"
       }
     },
@@ -179,7 +165,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -200,7 +186,7 @@
             "source": "simplify",
             "source_job_id": "0bd3b5e2-7522-4160-93d9-aa94c49da2cd",
             "url": "https://www.google.com/about/careers/applications/jobs/results/97352132356645574",
-            "discovered_at": "2026-12-08T23:42:58Z"
+            "discovered_at": "2026-12-09T04:46:42Z"
           }
         ]
       },
@@ -227,7 +213,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -259,25 +245,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10567914/software-development-engineer-intern-embedded-systems-summer-2027-usa"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "26dfd01ba8dd9b5824c4e6a55691e5ae2733f9c5d4782ac494b4c00a2a9f845b",
-        "pack": "details/26-b1bab446be45580ad7bfcddca36e745ed2ae2bde37abe9971a1016a298d7c705.json",
-        "pack_sha256": "b1bab446be45580ad7bfcddca36e745ed2ae2bde37abe9971a1016a298d7c705",
-        "status": "partial"
-      }
+        "sha256": "c388891105911fb8621ca3b9dc39e37a79b0e93fd9df3db97ec84b15d4de97ff",
+        "pack": "details/c3-4848fdca94742c54525280c5f5653513c59543a166b376e988fca017bc22c25c.json",
+        "pack_sha256": "4848fdca94742c54525280c5f5653513c59543a166b376e988fca017bc22c25c",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "0aaa2052a664d6ef": {
       "id": "0aaa2052a664d6ef",
@@ -301,25 +280,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10593569/graduate-pharmacist-intern-amazon-pharmacy"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "6c8c6e196b154cbdfa9de2d35fb17f01322c8131b2b6c8c417d0a097a17bfdef",
-        "pack": "details/6c-3a41ca75110f77298e599b4148b861f1b2c9b6679ddaf8264052ff1ebb375883.json",
-        "pack_sha256": "3a41ca75110f77298e599b4148b861f1b2c9b6679ddaf8264052ff1ebb375883",
-        "status": "partial"
-      }
+        "sha256": "5e858d2ab6d612e7a6ec14bc7fdddac4482a01585e63471ba706654ec0466db7",
+        "pack": "details/5e-5227e664c4cce727ce74766d1078a1f0316ac941d0b1129bc846e1ede2e32adc.json",
+        "pack_sha256": "5227e664c4cce727ce74766d1078a1f0316ac941d0b1129bc846e1ede2e32adc",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "0b27376f5a4ddc80": {
       "id": "0b27376f5a4ddc80",
@@ -342,7 +314,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-25T21:56:11Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -350,8 +322,8 @@
       },
       "description_ref": {
         "sha256": "135944b7127d2f364de6744fa7f4459c1ea8c36d83e84276ed133d6e7d376546",
-        "pack": "details/13-1bd43a221eaffa2251b2f8b5e50e1e1986071c4ffa7ddb5cc6ab3552ab0b262d.json",
-        "pack_sha256": "1bd43a221eaffa2251b2f8b5e50e1e1986071c4ffa7ddb5cc6ab3552ab0b262d",
+        "pack": "details/13-c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf.json",
+        "pack_sha256": "c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf",
         "status": "stale"
       }
     },
@@ -371,25 +343,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10557133/security-engineer-internship-2027-us"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "d05a7707f209faee37ee7d969188d0a9da12f2353f86663d0c39b84378df8362",
-        "pack": "details/d0-e3ab15335abb74ae70fd978f5fe254e0ec853736a42db612e3b19a2c03f08932.json",
-        "pack_sha256": "e3ab15335abb74ae70fd978f5fe254e0ec853736a42db612e3b19a2c03f08932",
-        "status": "partial"
-      }
+        "sha256": "2577010721fd875460390662fbd0c4dd799687e8b6b3307d5ca8909cb07b0593",
+        "pack": "details/25-daa8931a92f6cc3a839e9f72e602daec435a5872aff43150b5e9f82a2f445a53.json",
+        "pack_sha256": "daa8931a92f6cc3a839e9f72e602daec435a5872aff43150b5e9f82a2f445a53",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "0ed7803eded87a08": {
       "id": "0ed7803eded87a08",
@@ -435,7 +400,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-08-31T00:00:06Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -456,7 +421,7 @@
             "source": "simplify",
             "source_job_id": "cd7682b8-7722-4a26-9813-42ece290a387",
             "url": "https://www.google.com/about/careers/applications/jobs/results/91436104816698054",
-            "discovered_at": "2026-12-08T23:42:58Z"
+            "discovered_at": "2026-12-09T04:46:42Z"
           }
         ]
       },
@@ -482,7 +447,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -521,25 +486,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10494789/area-manager-intern-summer-2027-california-university-recruiting"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "13326f56ab1b1c265ae4a50d665e8afb1d06816a0832c37bf615dbaf9e45e2c3",
-        "pack": "details/13-1bd43a221eaffa2251b2f8b5e50e1e1986071c4ffa7ddb5cc6ab3552ab0b262d.json",
-        "pack_sha256": "1bd43a221eaffa2251b2f8b5e50e1e1986071c4ffa7ddb5cc6ab3552ab0b262d",
-        "status": "partial"
-      }
+        "sha256": "e97322bc84bdb6d231588451052006ebca461d4ec1d45aacd83beb3d4502aaf3",
+        "pack": "details/e9-5779342e21e63c7f0705ac4349a78f563506b47f06d52d2f348a8ca0cfb26212.json",
+        "pack_sha256": "5779342e21e63c7f0705ac4349a78f563506b47f06d52d2f348a8ca0cfb26212",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "115365803f4c02bd": {
       "id": "115365803f4c02bd",
@@ -557,25 +515,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10394156/2026-fall-applied-science-internship-automated-reasoning-united-states-phd-student-science-recruiting"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "18b222ea6e8bb229ff197adbf7ec8b11315428043e04c4bef60b400213418232",
-        "pack": "details/18-15df56a4eb885302d7ab784a6cc64c9bf28013cb1a58a86394ca25b3c4da4afb.json",
-        "pack_sha256": "15df56a4eb885302d7ab784a6cc64c9bf28013cb1a58a86394ca25b3c4da4afb",
-        "status": "partial"
-      }
+        "sha256": "6820350d169bad41e62827270f5704304a9ffd1a8d0887d242eb67fd2d6f8626",
+        "pack": "details/68-6dfeb678f8a345bb08b1c16a8583d6610ba4db04451a71578b17359732b022c5.json",
+        "pack_sha256": "6dfeb678f8a345bb08b1c16a8583d6610ba4db04451a71578b17359732b022c5",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "12c68d1acb8ec865": {
       "id": "12c68d1acb8ec865",
@@ -592,7 +543,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -621,7 +572,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -653,25 +604,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10536817/industrial-development-engineer-intern-co-op-robotics-2027"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "8bb29a9918fbba2b23cd40fbc57c7083da0780a0254f171b07f331a12d665531",
-        "pack": "details/8b-801ca16d844b8fa876b065b86ba9663571515e3934726d735214263df5285252.json",
-        "pack_sha256": "801ca16d844b8fa876b065b86ba9663571515e3934726d735214263df5285252",
-        "status": "partial"
-      }
+        "sha256": "d6fb2295efabaa745ca5ed98c59acc6b03da110b6bc213cfc02a87a5cf122590",
+        "pack": "details/d6-7b64277728d95a0446a443d33a91938d75dd478c4ef191f976242174dd30c87a.json",
+        "pack_sha256": "7b64277728d95a0446a443d33a91938d75dd478c4ef191f976242174dd30c87a",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "131d7ae0993cf314": {
       "id": "131d7ae0993cf314",
@@ -689,25 +633,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-08T23:42:58Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10622155/software-engineering-intern"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "2ace48cebafff4272b39f530d5adbfd97b1ca09ca0dd9de48f8f6feedc53b235",
-        "pack": "details/2a-4f41c3be0b369798b64b2d8cb7c1b37736b0d0ef679dde7e350700cc5cb29615.json",
-        "pack_sha256": "4f41c3be0b369798b64b2d8cb7c1b37736b0d0ef679dde7e350700cc5cb29615",
-        "status": "partial"
-      }
+        "sha256": "1069a71443f985f22969bbe929006a5562ee731dff47e9da82e4ff41451b32fb",
+        "pack": "details/10-600e64d836d5c19cc8f42089dc5bc440a1633f151dcc50d2569185bc0d3e97d8.json",
+        "pack_sha256": "600e64d836d5c19cc8f42089dc5bc440a1633f151dcc50d2569185bc0d3e97d8",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "1367fee7ac134bc6": {
       "id": "1367fee7ac134bc6",
@@ -724,7 +661,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -763,25 +700,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10501526/automation-engineer-intern-nationwide-summer-2027"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "74e8e7be9d172c5ce351e4fa829b98743c63c647c9542708fc9951aba4ed5d74",
-        "pack": "details/74-e3dd3a416941fd4fc05d61ec835f5a6c247bc15bf3edd6312d48f735bb3d47d8.json",
-        "pack_sha256": "e3dd3a416941fd4fc05d61ec835f5a6c247bc15bf3edd6312d48f735bb3d47d8",
-        "status": "partial"
-      }
+        "sha256": "faeb894bc6863050aea90239540a729d0e7af27b21daf19adbf8eb219feabaa6",
+        "pack": "details/fa-dac672eecd24ee0f0c668c3873a508026b36060df8cd57206110ac24f0e0bf61.json",
+        "pack_sha256": "dac672eecd24ee0f0c668c3873a508026b36060df8cd57206110ac24f0e0bf61",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "1542a9fe915fabef": {
       "id": "1542a9fe915fabef",
@@ -799,25 +729,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10564598/2027-applied-science-internship-recommender-systems-information-retrieval-machine-learning-united-states-phd-student-science-recruiting"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "0604886c5fd0ca9faab8b04b898719c119c9839463ce9f94bc55029e677e86ca",
-        "pack": "details/06-e86fd622653e2f84f3d5fa7701914a7987b4844d0cfdd37f5384df88128a39cc.json",
-        "pack_sha256": "e86fd622653e2f84f3d5fa7701914a7987b4844d0cfdd37f5384df88128a39cc",
-        "status": "partial"
-      }
+        "sha256": "f4fc23dcfd234467dda9e589fe431a763900141db2a7502f5044624fe28880a8",
+        "pack": "details/f4-413bdeedb0a1d071a4856dfb25d024c91d72473a40282f297973499cf9a6a4f6.json",
+        "pack_sha256": "413bdeedb0a1d071a4856dfb25d024c91d72473a40282f297973499cf9a6a4f6",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "1925affda4ef0e9e": {
       "id": "1925affda4ef0e9e",
@@ -841,25 +764,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10503471/injury-prevention-specialist-intern"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "820d41b69ef0698089e5934afa44a29ce1183bd9431d504af5bcce654ce8c87d",
-        "pack": "details/82-565253992a50dceffb91c0688e03084eb581fddd3a5ab96660116db0f0916d36.json",
-        "pack_sha256": "565253992a50dceffb91c0688e03084eb581fddd3a5ab96660116db0f0916d36",
-        "status": "partial"
-      }
+        "sha256": "9849ba30c92ddd38ce7042785d0479a6134eea0c5d80b5486d56ff52baae5c6e",
+        "pack": "details/98-34ed265745c1e9d4194b9f3369805c65af1813cf7d8dd663fa0f6ff5296ab598.json",
+        "pack_sha256": "34ed265745c1e9d4194b9f3369805c65af1813cf7d8dd663fa0f6ff5296ab598",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "1a71e94ce9417e80": {
       "id": "1a71e94ce9417e80",
@@ -921,8 +837,8 @@
       },
       "description_ref": {
         "sha256": "a607fc645c1734c226d3adb06a2b9fff290c71a6ce9f25e0e4b63583fa62605e",
-        "pack": "details/a6-e7a15a1ed616c120bc31ca93995bf51d198612f70870adfb8f8c007a826dfb90.json",
-        "pack_sha256": "e7a15a1ed616c120bc31ca93995bf51d198612f70870adfb8f8c007a826dfb90",
+        "pack": "details/a6-f28137745ef6fcd7681163d999f364355c2f887e8554807998ecd6b720d92635.json",
+        "pack_sha256": "f28137745ef6fcd7681163d999f364355c2f887e8554807998ecd6b720d92635",
         "status": "stale"
       }
     },
@@ -942,7 +858,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -950,8 +866,8 @@
       },
       "description_ref": {
         "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
-        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
-        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
+        "pack": "details/6a-08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159.json",
+        "pack_sha256": "08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159",
         "status": "stale"
       }
     },
@@ -971,25 +887,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10575291/supply-chain-manager-intern-summer-2027"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "6dd841802dacc848f1c98e2562cd75abe19fc2bf55f4cf3f0c1b7f29d62dec57",
-        "pack": "details/6d-c53e3e8a6f706788582941a1590d76c2a8ea23419f43934dd4b2e73ba547b6f2.json",
-        "pack_sha256": "c53e3e8a6f706788582941a1590d76c2a8ea23419f43934dd4b2e73ba547b6f2",
-        "status": "partial"
-      }
+        "sha256": "df2659f405b30ceae8474ab10871f7a231fb241c7ba6371bb39a02dbc52564ee",
+        "pack": "details/df-195a8d780d4509b60664e3159c2e5a0b41f49115fa3e8ff45d7be2621e15ae0b.json",
+        "pack_sha256": "195a8d780d4509b60664e3159c2e5a0b41f49115fa3e8ff45d7be2621e15ae0b",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "1cde963a11ba3c23": {
       "id": "1cde963a11ba3c23",
@@ -1036,7 +945,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -1057,7 +966,7 @@
             "source": "simplify",
             "source_job_id": "0a3f57fc-708c-4b77-9a27-a3fcff485267",
             "url": "https://www.google.com/about/careers/applications/jobs/results/89965613241246406",
-            "discovered_at": "2026-12-08T23:42:58Z"
+            "discovered_at": "2026-12-09T04:46:42Z"
           }
         ]
       },
@@ -1083,7 +992,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1092,8 +1001,8 @@
       },
       "description_ref": {
         "sha256": "1b2c497efcceebe3111da90f305fed5ac89dd936e13cb43131f719b3941c2048",
-        "pack": "details/1b-7572a4597d3a515f248008a19716ffa0b270eb192777985d69c5fa58dfcc376a.json",
-        "pack_sha256": "7572a4597d3a515f248008a19716ffa0b270eb192777985d69c5fa58dfcc376a",
+        "pack": "details/1b-6b53f93bdd4dcd4aa1f7d9633ae01d833a57f587e989e6c41b0419f03b50147b.json",
+        "pack_sha256": "6b53f93bdd4dcd4aa1f7d9633ae01d833a57f587e989e6c41b0419f03b50147b",
         "status": "stale"
       }
     },
@@ -1122,17 +1031,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10510811/workplace-health-and-safety-specialist-intern-summer-2027-nationwide"
+        }
       },
       "description_ref": {
-        "sha256": "1bde6075a728b4ec93f1ee540c1475f87a78b853555143f11f8796f2b7ec6b37",
-        "pack": "details/1b-7572a4597d3a515f248008a19716ffa0b270eb192777985d69c5fa58dfcc376a.json",
-        "pack_sha256": "7572a4597d3a515f248008a19716ffa0b270eb192777985d69c5fa58dfcc376a",
-        "status": "stale"
+        "sha256": "cd73d65e1bd5860268c1e00f57eed0955130e62d5ec63a749f8bb7a0422886ff",
+        "pack": "details/cd-36212387a9bfee83f4c726150e562b4d26b3222c52332ba10b7f297a14f78ab0.json",
+        "pack_sha256": "36212387a9bfee83f4c726150e562b4d26b3222c52332ba10b7f297a14f78ab0",
+        "status": "partial"
       }
     },
     "2a073a4a3c2f6b44": {
@@ -1151,17 +1067,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10585775/associate-delivery-consultant-intern-national-security-aws-professional-services"
+        }
       },
       "description_ref": {
-        "sha256": "982ba46a86ffbaa5f8dfa88aa90c71073156476b32c509908f5e558a46dc9580",
-        "pack": "details/98-b6f7e307c92a0daaa23e0014ebb3090871fc3a9bcd02c7740d80792e04b4beb2.json",
-        "pack_sha256": "b6f7e307c92a0daaa23e0014ebb3090871fc3a9bcd02c7740d80792e04b4beb2",
-        "status": "stale"
+        "sha256": "d110b3a7cd402ebe26de44e686cb2257242fdcc7d9d46510638abcdf1b718eaf",
+        "pack": "details/d1-88bcf34035212f4ee3a510b909e4e869dc2e99b0401180d3be725ff1d41a54a9.json",
+        "pack_sha256": "88bcf34035212f4ee3a510b909e4e869dc2e99b0401180d3be725ff1d41a54a9",
+        "status": "partial"
       }
     },
     "2a82986c02c65b0b": {
@@ -1180,17 +1103,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10584122/industrial-design-engineer-intern-summer-2027"
+        }
       },
       "description_ref": {
-        "sha256": "1f699301dac00457188ac8c8d8da75dcfb0442b8cd18c1d2ca71bf5617a28242",
-        "pack": "details/1f-b843641b879cbcca08127f148fb4219564cf09c0a15692e486fb5e5676b713bd.json",
-        "pack_sha256": "b843641b879cbcca08127f148fb4219564cf09c0a15692e486fb5e5676b713bd",
-        "status": "stale"
+        "sha256": "ba6b4e2a73dddf422bc137c7275c76828c014a7b9cd598ab6cb3f7719700c6d3",
+        "pack": "details/ba-92cf798725b4fa4d06d1ce915a88a2a3919b6c41efa14edba6a9b00335b44fed.json",
+        "pack_sha256": "92cf798725b4fa4d06d1ce915a88a2a3919b6c41efa14edba6a9b00335b44fed",
+        "status": "partial"
       }
     },
     "2b4565b04c291f63": {
@@ -1209,17 +1139,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10564585/2027-summer-applied-science-internship-information-knowledge-management-machine-learning-united-states-phd-student-science-recruiting"
+        }
       },
       "description_ref": {
-        "sha256": "be0cdace42ff9d5a6b6444bd00bf7a8f7e3f3f2ffafda2b7656df0a374d9ae04",
-        "pack": "details/be-e5abe67e545d4133c4fabf1226be97253b9d6c56fd82afbe5f0632e8be8cd7d0.json",
-        "pack_sha256": "e5abe67e545d4133c4fabf1226be97253b9d6c56fd82afbe5f0632e8be8cd7d0",
-        "status": "stale"
+        "sha256": "095724c22939b0e783fedbfbddaffa2b9c11934fb7653e8395d880bdb6d34ff4",
+        "pack": "details/09-bca35b160fe724505fe2cd8ca44e86cb13aba2a8e0eaa4df105b550ca9ffd514.json",
+        "pack_sha256": "bca35b160fe724505fe2cd8ca44e86cb13aba2a8e0eaa4df105b550ca9ffd514",
+        "status": "partial"
       }
     },
     "2dfdf89083c240d9": {
@@ -1246,8 +1183,8 @@
       },
       "description_ref": {
         "sha256": "8bf93fb0144ed80d958869e7971ef642d2233db9e8a0e3e9f654d303d8a69cb3",
-        "pack": "details/8b-801ca16d844b8fa876b065b86ba9663571515e3934726d735214263df5285252.json",
-        "pack_sha256": "801ca16d844b8fa876b065b86ba9663571515e3934726d735214263df5285252",
+        "pack": "details/8b-f7d8793f0bbbe78b1e6fa907ffb5b1db99bc23d52f3f8b45823240582d8fa44b.json",
+        "pack_sha256": "f7d8793f0bbbe78b1e6fa907ffb5b1db99bc23d52f3f8b45823240582d8fa44b",
         "status": "stale"
       }
     },
@@ -1266,7 +1203,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1275,8 +1212,8 @@
       },
       "description_ref": {
         "sha256": "1b2c497efcceebe3111da90f305fed5ac89dd936e13cb43131f719b3941c2048",
-        "pack": "details/1b-7572a4597d3a515f248008a19716ffa0b270eb192777985d69c5fa58dfcc376a.json",
-        "pack_sha256": "7572a4597d3a515f248008a19716ffa0b270eb192777985d69c5fa58dfcc376a",
+        "pack": "details/1b-6b53f93bdd4dcd4aa1f7d9633ae01d833a57f587e989e6c41b0419f03b50147b.json",
+        "pack_sha256": "6b53f93bdd4dcd4aa1f7d9633ae01d833a57f587e989e6c41b0419f03b50147b",
         "status": "stale"
       }
     },
@@ -1295,7 +1232,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1324,7 +1261,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1363,17 +1300,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10493329/area-manager-intern-summer-2027-mo-oh-ky"
+        }
       },
       "description_ref": {
-        "sha256": "5d401097c9a34008fd12df660a973c71916bdf59b4840d033fc81e5fd83088a8",
-        "pack": "details/5d-39722bb03efd03765f1ca922c92129c548d6ba87138cdda4557e7329f2e9f6a3.json",
-        "pack_sha256": "39722bb03efd03765f1ca922c92129c548d6ba87138cdda4557e7329f2e9f6a3",
-        "status": "stale"
+        "sha256": "7059016867217ab3b242d1bca57412eadf8b56a8c16b78352e6e5842de20e7cb",
+        "pack": "details/70-5f52a74a80202e74906d330fa2ba01384501127e303ed98ee0241dfe9d99ba72.json",
+        "pack_sha256": "5f52a74a80202e74906d330fa2ba01384501127e303ed98ee0241dfe9d99ba72",
+        "status": "partial"
       }
     },
     "341dfed7b9910178": {
@@ -1395,17 +1339,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10590600/phd-economics-intern-finance-macroeconomics-and-forecasting-summer-2027"
+        }
       },
       "description_ref": {
-        "sha256": "122606717aecda5de204657a895618556b1a0bb3e607ce947a427e56fe421020",
-        "pack": "details/12-e6860cb3b368226937e32eb6dae24a9976560bb028cc22752b5adf095634dfc4.json",
-        "pack_sha256": "e6860cb3b368226937e32eb6dae24a9976560bb028cc22752b5adf095634dfc4",
-        "status": "stale"
+        "sha256": "015bd7087546dad33cfcf4f658c24b2b15104901dcf5ffcc491b5c16730cb218",
+        "pack": "details/01-472efb1bee8cbaa2d8154828a92e51fec0d9fa20d2f8af794dab0bb34ed08836.json",
+        "pack_sha256": "472efb1bee8cbaa2d8154828a92e51fec0d9fa20d2f8af794dab0bb34ed08836",
+        "status": "partial"
       }
     },
     "35cd240c64a16375": {
@@ -1426,17 +1377,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10578090/hardware-development-engineer-intern-summer-2027"
+        }
       },
       "description_ref": {
-        "sha256": "e5d88290490e434006b4e641eb8f09589cc0b346372efbf7ab711951ec0c3cf3",
-        "pack": "details/e5-e3e26fb00c4fe0fe4c19a32b73955877287edfd5568dd9ada8403ddc36b7e56a.json",
-        "pack_sha256": "e3e26fb00c4fe0fe4c19a32b73955877287edfd5568dd9ada8403ddc36b7e56a",
-        "status": "stale"
+        "sha256": "243cb2f412b1b266e584340673cea0c2f7a97a3f317b889a8392250e1f0983f9",
+        "pack": "details/24-4e8b77aeff0982b0f62077936589b3f7e950517a2fca618b44b0533e9dd3bf8e.json",
+        "pack_sha256": "4e8b77aeff0982b0f62077936589b3f7e950517a2fca618b44b0533e9dd3bf8e",
+        "status": "partial"
       }
     },
     "35ec0fcd96528e54": {
@@ -1456,17 +1414,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10585774/associate-delivery-consultant-intern-aws-professional-services"
+        }
       },
       "description_ref": {
-        "sha256": "4ae04240fd47d17a69dcf53bcc6a8cdf397bbec8d049200bb9469052c56276fc",
-        "pack": "details/4a-c61087f4bda5ed0be8b4f11d6732b6000dd3d05fe0cb6f4be59d57636e4f8b3a.json",
-        "pack_sha256": "c61087f4bda5ed0be8b4f11d6732b6000dd3d05fe0cb6f4be59d57636e4f8b3a",
-        "status": "stale"
+        "sha256": "8b0dd076aabfd5ad42762e27dbeb6457ad96a9e4c6c2ef9717ec59585f772c8d",
+        "pack": "details/8b-f7d8793f0bbbe78b1e6fa907ffb5b1db99bc23d52f3f8b45823240582d8fa44b.json",
+        "pack_sha256": "f7d8793f0bbbe78b1e6fa907ffb5b1db99bc23d52f3f8b45823240582d8fa44b",
+        "status": "partial"
       }
     },
     "38e3e7cf45e89d82": {
@@ -1485,17 +1450,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10580807/customer-acquisition-representative-intern-summer-2027"
+        }
       },
       "description_ref": {
-        "sha256": "1d44a319641f9fe16f24573acb53c1ae97f1c492e5e0848adfee16dccd1bc464",
-        "pack": "details/1d-a14da5eac52ce276ebf693171080fe3decde3fd105d59b3f8fbc2337bb2dd1a7.json",
-        "pack_sha256": "a14da5eac52ce276ebf693171080fe3decde3fd105d59b3f8fbc2337bb2dd1a7",
-        "status": "stale"
+        "sha256": "e5ffd2f6c3bcfe76ab2cd5bb331a27119c044d5160ad9abfcc4416efb089f175",
+        "pack": "details/e5-3f7ff0028cd1ff2272d84cdd03ef82bf206ec59ef8635bda2bf204e52544be5f.json",
+        "pack_sha256": "3f7ff0028cd1ff2272d84cdd03ef82bf206ec59ef8635bda2bf204e52544be5f",
+        "status": "partial"
       }
     },
     "3a59c669a1bf740c": {
@@ -1519,17 +1491,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10604778/2027-applied-science-internship-robotics-united-states"
+        }
       },
       "description_ref": {
-        "sha256": "f01316a7e743117e9a6bf7bbc0c8916cf6598574a184aea72955c01f7b48450c",
-        "pack": "details/f0-fab7373bb60096ff567efb3fb60fb1f610290245f88a9ccc11a4fb61fdf05edb.json",
-        "pack_sha256": "fab7373bb60096ff567efb3fb60fb1f610290245f88a9ccc11a4fb61fdf05edb",
-        "status": "stale"
+        "sha256": "0fed8186a303a2925387503f4640991f7dc3b242439b70504252324d09e17381",
+        "pack": "details/0f-0ac45ec8aa4ae341b161aa1281b3b40f085a59a3568cb7ecee61b03fbf183e95.json",
+        "pack_sha256": "0ac45ec8aa4ae341b161aa1281b3b40f085a59a3568cb7ecee61b03fbf183e95",
+        "status": "partial"
       }
     },
     "3c5ed4151ab2c90c": {
@@ -1555,17 +1534,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10502807/loss-prevention-specialist-intern-2027"
+        }
       },
       "description_ref": {
-        "sha256": "04fbcb83e48473df3406006ede33f7426517e41c1c1243f844c83b8e7b8d071c",
-        "pack": "details/04-7fbcc7af4c7804bffec788e7611d21dd5606448a9324f6e297dab66129aa50c0.json",
-        "pack_sha256": "7fbcc7af4c7804bffec788e7611d21dd5606448a9324f6e297dab66129aa50c0",
-        "status": "stale"
+        "sha256": "5efa664fafa131027d37044eae0d1393de9584867f848fddf1efe5141c21c739",
+        "pack": "details/5e-5227e664c4cce727ce74766d1078a1f0316ac941d0b1129bc846e1ede2e32adc.json",
+        "pack_sha256": "5227e664c4cce727ce74766d1078a1f0316ac941d0b1129bc846e1ede2e32adc",
+        "status": "partial"
       }
     },
     "3e717a5c81f8b607": {
@@ -1593,17 +1579,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10495055/area-maintenance-manager-intern-summer-2027-nationwide"
+        }
       },
       "description_ref": {
-        "sha256": "96420faa8c30e09483426fe73aca18b926a0da49435bb5abe8ab8becb4d39773",
-        "pack": "details/96-46b07030b19e7d442a9b5715b95bb810294c7bab9632137f71eb8313cebc3179.json",
-        "pack_sha256": "46b07030b19e7d442a9b5715b95bb810294c7bab9632137f71eb8313cebc3179",
-        "status": "stale"
+        "sha256": "50a97054b56c812b1effb17b613fe32c8373e7181985e933ce31875f9f0fdd87",
+        "pack": "details/50-3f92b5b3a96849ad5f0fd3f1cbca3b724c3ae1306da81ab87a99b8d40b12ea92.json",
+        "pack_sha256": "3f92b5b3a96849ad5f0fd3f1cbca3b724c3ae1306da81ab87a99b8d40b12ea92",
+        "status": "partial"
       }
     },
     "3fd7bacb8f431904": {
@@ -1621,7 +1614,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -1630,8 +1623,8 @@
       },
       "description_ref": {
         "sha256": "4fb1f364bef544ed36706f6960b3d18a602b9561c3abc4a9411d3ad0a85fcda9",
-        "pack": "details/4f-9de60025a68658fdb993fc6452d49a2d3f2133f8612a43ad7fda843589ffcec6.json",
-        "pack_sha256": "9de60025a68658fdb993fc6452d49a2d3f2133f8612a43ad7fda843589ffcec6",
+        "pack": "details/4f-6924e0b2c49f001a92113f53b880951128584116a20ac0c54420409d8c77ebf0.json",
+        "pack_sha256": "6924e0b2c49f001a92113f53b880951128584116a20ac0c54420409d8c77ebf0",
         "status": "stale"
       }
     },
@@ -1651,25 +1644,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-08T23:42:58Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10622152/software-engineering-intern"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "9d87c355d0dff2572c56a288ed69a2721c5231919b5ca56917869ab1eca48d8f",
-        "pack": "details/9d-fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480.json",
-        "pack_sha256": "fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480",
-        "status": "partial"
-      }
+        "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
+        "pack": "details/6a-08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159.json",
+        "pack_sha256": "08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "436aeb960a21c786": {
       "id": "436aeb960a21c786",
@@ -1687,17 +1673,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10610836/design-technologist-intern-fy2027-summer"
+        }
       },
       "description_ref": {
-        "sha256": "294d07bfbb3c691dbceee41a5d99085c4606bd48380842d1d166809660cc1de0",
-        "pack": "details/29-e4ae6004c178574f2e42c4a006959c12ee4190bdfdd3834d318e73b8c8851129.json",
-        "pack_sha256": "e4ae6004c178574f2e42c4a006959c12ee4190bdfdd3834d318e73b8c8851129",
-        "status": "stale"
+        "sha256": "e8d9587af37da547eea1ea291b00b5781671f7f56da415961a69a11fdf399fdf",
+        "pack": "details/e8-df361226f6f87b341fb119f9bff7366682b58eb7a944f46aa53dd5579c2fcac9.json",
+        "pack_sha256": "df361226f6f87b341fb119f9bff7366682b58eb7a944f46aa53dd5579c2fcac9",
+        "status": "partial"
       }
     },
     "442f3cea39565fe9": {
@@ -1717,17 +1710,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10517649/cloud-hardware-development-engineer-intern-annapurna-labs-2027"
+        }
       },
       "description_ref": {
-        "sha256": "5deefdeea93a813befab8b86e44684296f30f61a909b59fd6db93033eb5c92b5",
-        "pack": "details/5d-39722bb03efd03765f1ca922c92129c548d6ba87138cdda4557e7329f2e9f6a3.json",
-        "pack_sha256": "39722bb03efd03765f1ca922c92129c548d6ba87138cdda4557e7329f2e9f6a3",
-        "status": "stale"
+        "sha256": "668d647048b7ad331c5d67c6d8d6b2dbb6635feede071048052952c7a70b928e",
+        "pack": "details/66-5a5a2dc4c0a9bab6114f7fa0c8f76f57325ef3f6deb6eb3a2e20318fd693d0f6.json",
+        "pack_sha256": "5a5a2dc4c0a9bab6114f7fa0c8f76f57325ef3f6deb6eb3a2e20318fd693d0f6",
+        "status": "partial"
       }
     },
     "4456b71c6e76d125": {
@@ -1746,17 +1746,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10575252/sourcing-recruiter-intern-summer-2027"
+        }
       },
       "description_ref": {
-        "sha256": "233a8a5dd90a31eb39e8dd75f2cf6047ab961190e736ec142480f6f084ebb979",
-        "pack": "details/23-ab361b88718bd4adae3a1562033720e37bb1e7cc943f7f6d782fbe0e973accb8.json",
-        "pack_sha256": "ab361b88718bd4adae3a1562033720e37bb1e7cc943f7f6d782fbe0e973accb8",
-        "status": "stale"
+        "sha256": "db3e95fc505d2e08abadb89a0556f91a5493247eb8d91b661569d87dbad21e0a",
+        "pack": "details/db-8d7a4f44a926f1c33164d398bab6c8aae52d9716ee54b7ba881a8d268fb8a56e.json",
+        "pack_sha256": "8d7a4f44a926f1c33164d398bab6c8aae52d9716ee54b7ba881a8d268fb8a56e",
+        "status": "partial"
       }
     },
     "47ed6742ba294911": {
@@ -1775,17 +1782,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10552930/2027-applied-science-internship-automated-reasoning-united-states-phd-student-science-recruiting-automated-reasoning"
+        }
       },
       "description_ref": {
-        "sha256": "4c262ed2cce2d2ff5e0b1cc2e60887cc84d6593ef63746678675b537382287ef",
-        "pack": "details/4c-436e9adcdf6e80151b9b97fa62d56c55133ea9fdb5d55929d6f5b16b0b6fba82.json",
-        "pack_sha256": "436e9adcdf6e80151b9b97fa62d56c55133ea9fdb5d55929d6f5b16b0b6fba82",
-        "status": "stale"
+        "sha256": "8492c3db74ee12c8b4da5ac1377f72c9103f1bfc2d048d228f7b7567d409899f",
+        "pack": "details/84-63b1a0e88bb39b7d33cc58ecdc67f215ca7bde3334d5ab17d26faa42f9233a87.json",
+        "pack_sha256": "63b1a0e88bb39b7d33cc58ecdc67f215ca7bde3334d5ab17d26faa42f9233a87",
+        "status": "partial"
       }
     },
     "4d9d01f3d8a0fdf6": {
@@ -1805,17 +1819,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10535282/hardware-development-engineer-intern-co-op-robotics-2027"
+        }
       },
       "description_ref": {
-        "sha256": "26dff0a191a1ccbe34065cdf35f3ac22c72877e2e8989ef9b944ec22f3e07c17",
-        "pack": "details/26-b1bab446be45580ad7bfcddca36e745ed2ae2bde37abe9971a1016a298d7c705.json",
-        "pack_sha256": "b1bab446be45580ad7bfcddca36e745ed2ae2bde37abe9971a1016a298d7c705",
-        "status": "stale"
+        "sha256": "a6206c55b8593bc4857d92c8c24af9de7d132add59e8a71acde54d91d4040c9a",
+        "pack": "details/a6-f28137745ef6fcd7681163d999f364355c2f887e8554807998ecd6b720d92635.json",
+        "pack_sha256": "f28137745ef6fcd7681163d999f364355c2f887e8554807998ecd6b720d92635",
+        "status": "partial"
       }
     },
     "520b5170e88970e5": {
@@ -1839,17 +1860,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10493331/area-manager-intern-summer-2027-texas"
+        }
       },
       "description_ref": {
-        "sha256": "6accb2211815313310db85e5e121991ed17aa59ec611262ddf72ae07425f29b2",
-        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
-        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
-        "status": "stale"
+        "sha256": "66e133d8a0fe35f83ccf1a4c0486bc3e41075035652c0dd90b02963db1c24881",
+        "pack": "details/66-5a5a2dc4c0a9bab6114f7fa0c8f76f57325ef3f6deb6eb3a2e20318fd693d0f6.json",
+        "pack_sha256": "5a5a2dc4c0a9bab6114f7fa0c8f76f57325ef3f6deb6eb3a2e20318fd693d0f6",
+        "status": "partial"
       }
     },
     "59969e412f4bee6f": {
@@ -1869,7 +1897,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -1890,14 +1918,14 @@
             "source": "simplify",
             "source_job_id": "ec5c4c16-d094-43ba-bd78-5d3ad61ff729",
             "url": "https://www.google.com/about/careers/applications/jobs/results/136529930677560006",
-            "discovered_at": "2026-12-08T23:42:58Z"
+            "discovered_at": "2026-12-09T04:46:42Z"
           }
         ]
       },
       "description_ref": {
         "sha256": "e5362aecf3f69e8fb2bf1626679f9ce5cb3be5c57f4f6ba5f055a8701b72054c",
-        "pack": "details/e5-e3e26fb00c4fe0fe4c19a32b73955877287edfd5568dd9ada8403ddc36b7e56a.json",
-        "pack_sha256": "e3e26fb00c4fe0fe4c19a32b73955877287edfd5568dd9ada8403ddc36b7e56a",
+        "pack": "details/e5-3f7ff0028cd1ff2272d84cdd03ef82bf206ec59ef8635bda2bf204e52544be5f.json",
+        "pack_sha256": "3f7ff0028cd1ff2272d84cdd03ef82bf206ec59ef8635bda2bf204e52544be5f",
         "status": "stale"
       }
     },
@@ -1917,17 +1945,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10564599/2027-frontier-ai-robotics-internship-undergraduate-united-states-frontier-ai-robotics-frontier-ai-robotics"
+        }
       },
       "description_ref": {
-        "sha256": "72f8898237bb49359023af0aede420333648448621cc4d4db2c3c2b9339d7dcf",
-        "pack": "details/72-427e5c4eb3fad45960458b14341f7ef1f1c164eaab41d158a3408a12eb85b4af.json",
-        "pack_sha256": "427e5c4eb3fad45960458b14341f7ef1f1c164eaab41d158a3408a12eb85b4af",
-        "status": "stale"
+        "sha256": "700ceddb13e89b7662349f34e9488e9c7990fed7f635f2047ad2365c047f5e94",
+        "pack": "details/70-5f52a74a80202e74906d330fa2ba01384501127e303ed98ee0241dfe9d99ba72.json",
+        "pack_sha256": "5f52a74a80202e74906d330fa2ba01384501127e303ed98ee0241dfe9d99ba72",
+        "status": "partial"
       }
     },
     "5b86d5f20ce493ea": {
@@ -1946,17 +1981,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10588969/tech-ops-engineer-intern-2027-tech-ops-intern"
+        }
       },
       "description_ref": {
-        "sha256": "0a6cccdff3bd2e9d54a1915aeae81b59f3b0f8e66abf93ec2a337e3f5c0c48b1",
-        "pack": "details/0a-550a62a53ed7e575087998995bbaab763a34c8e4b48c2fe81905474bfc821ed1.json",
-        "pack_sha256": "550a62a53ed7e575087998995bbaab763a34c8e4b48c2fe81905474bfc821ed1",
-        "status": "stale"
+        "sha256": "4ee0b4f0338113055a10fb5ce8dc49d2016940ac138c0c226392c1752211d64c",
+        "pack": "details/4e-46d08620fd8e39c1ca99514bd5a220131852409ad719bbee76d4bb42f5dba216.json",
+        "pack_sha256": "46d08620fd8e39c1ca99514bd5a220131852409ad719bbee76d4bb42f5dba216",
+        "status": "partial"
       }
     },
     "5c8492b3b2e86dc7": {
@@ -1975,17 +2017,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10594714/associate-engagement-manager-intern-national-security-aws-professional-services"
+        }
       },
       "description_ref": {
-        "sha256": "4cc1f14cf33f45a8348b73cc66f89e2cec177e390e1e5117e5a072449167ae3f",
-        "pack": "details/4c-436e9adcdf6e80151b9b97fa62d56c55133ea9fdb5d55929d6f5b16b0b6fba82.json",
-        "pack_sha256": "436e9adcdf6e80151b9b97fa62d56c55133ea9fdb5d55929d6f5b16b0b6fba82",
-        "status": "stale"
+        "sha256": "ae594c9ee1a004d71926a8481246a4c2283ffc0149a673994a84f246fc6d725c",
+        "pack": "details/ae-c3385bc35bf5aaedfd009f4a6bbd23095932d562bd8fd72939a7c55962d95deb.json",
+        "pack_sha256": "c3385bc35bf5aaedfd009f4a6bbd23095932d562bd8fd72939a7c55962d95deb",
+        "status": "partial"
       }
     },
     "5d54f7b068191bb0": {
@@ -2004,17 +2053,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10592767/ux-researcher-intern-summer-2027"
+        }
       },
       "description_ref": {
-        "sha256": "397ac96b9200801a4fbd0bc072010a95836f5742ee7d7ed8cb761bcd3c62fc69",
-        "pack": "details/39-d3e9acd80f8ff03a89d14accd70994991450787053399cbfd7df4e58e0c7740b.json",
-        "pack_sha256": "d3e9acd80f8ff03a89d14accd70994991450787053399cbfd7df4e58e0c7740b",
-        "status": "stale"
+        "sha256": "14bc92b6cba1643c00ba5faf39b767395587b738d7ed65e5485ae559ff65ea35",
+        "pack": "details/14-54259068826f499faa0398c4db6c7995d16961605191449e95589cc7d2a5a93a.json",
+        "pack_sha256": "54259068826f499faa0398c4db6c7995d16961605191449e95589cc7d2a5a93a",
+        "status": "partial"
       }
     },
     "6016c33ba9f2f3d0": {
@@ -2032,7 +2088,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2061,7 +2117,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2117,7 +2173,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-01T12:47:04Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -2138,7 +2194,7 @@
             "source": "simplify",
             "source_job_id": "e3dc5e7f-9828-4121-8b6f-6d45091a92a4",
             "url": "https://www.google.com/about/careers/applications/jobs/results/86701057991680710",
-            "discovered_at": "2026-12-08T23:42:58Z"
+            "discovered_at": "2026-12-09T04:46:42Z"
           }
         ]
       },
@@ -2169,17 +2225,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/3145033/robotics-hardware-development-engineer-intern-co-op-2026-robotics-mechanical-electrical-hardware-test-reliability-failure-analysis-operations-and-more"
+        }
       },
       "description_ref": {
-        "sha256": "26a2086e9445eaa648c35970123ea55df1083edc180b8a5f99dfc66dca5e0c9d",
-        "pack": "details/26-b1bab446be45580ad7bfcddca36e745ed2ae2bde37abe9971a1016a298d7c705.json",
-        "pack_sha256": "b1bab446be45580ad7bfcddca36e745ed2ae2bde37abe9971a1016a298d7c705",
-        "status": "stale"
+        "sha256": "c49dcb9a2c7770a2bcd1a5117959a926b27c118d4a4545554617e4baad7a12b2",
+        "pack": "details/c4-0823359ef7de8f495cd8717bbde784c9040b4ba547919554242562e4c2b38742.json",
+        "pack_sha256": "0823359ef7de8f495cd8717bbde784c9040b4ba547919554242562e4c2b38742",
+        "status": "partial"
       }
     },
     "6353c44a6f0d3da4": {
@@ -2201,17 +2264,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10606968/software-development-engineer-intern-artificial-general-intelligence-summer-2027"
+        }
       },
       "description_ref": {
-        "sha256": "8c973096e0a5ddfa2f15903413d82a99e1b9a36ba2a17c83b054f2cf5ab1f0a0",
-        "pack": "details/8c-5588390114fb8c39c82e81a7e20a8a1c5162b5e16e6d845e1e60c4cad29ca2c5.json",
-        "pack_sha256": "5588390114fb8c39c82e81a7e20a8a1c5162b5e16e6d845e1e60c4cad29ca2c5",
-        "status": "stale"
+        "sha256": "8e5298584b6b8abc5088acded6ace16e58f3c0ab76018f3ba808dbce15ea468b",
+        "pack": "details/8e-432675da1bdecbd1a9f5a3054d2fb318afad24ec8b5f69e8101a3e6125004e69.json",
+        "pack_sha256": "432675da1bdecbd1a9f5a3054d2fb318afad24ec8b5f69e8101a3e6125004e69",
+        "status": "partial"
       }
     },
     "668b9c071e0ed964": {
@@ -2230,17 +2300,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10587855/2027-amazon-air-network-control-center-supply-chain-manager-intern"
+        }
       },
       "description_ref": {
-        "sha256": "f383647d234420334c969bc3e08869823e29a72a8fc17b7db8e1c2b38e83ec0d",
-        "pack": "details/f3-1d58960d17aa065a0bddcd0bcb3b319ccbb107a49019b8d2519af8a5c7a4ba86.json",
-        "pack_sha256": "1d58960d17aa065a0bddcd0bcb3b319ccbb107a49019b8d2519af8a5c7a4ba86",
-        "status": "stale"
+        "sha256": "b6a23a2426db415e22a1d3759479018df8f18f73f40306efafe6efe619572769",
+        "pack": "details/b6-a1a40938856eafc5bce97b22835bf73fc94bfcb5279c76c8ca7f16d4181f2bd8.json",
+        "pack_sha256": "a1a40938856eafc5bce97b22835bf73fc94bfcb5279c76c8ca7f16d4181f2bd8",
+        "status": "partial"
       }
     },
     "6781f2e21ef83f64": {
@@ -2263,17 +2340,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10532282/operations-engineering-field-execution-intern-spring-and-summer-2027-ca-ct-fl-tx"
+        }
       },
       "description_ref": {
-        "sha256": "40a8a605d23753969b384b7c0c32978aab443f9f78fe540a9454e39049b32b09",
-        "pack": "details/40-bdf312f1d5e012b4f9d011911f504cdacd8b03701d2d6d9ce0239697859d4974.json",
-        "pack_sha256": "bdf312f1d5e012b4f9d011911f504cdacd8b03701d2d6d9ce0239697859d4974",
-        "status": "stale"
+        "sha256": "e0518b9c506d33bdd54f7253f88932fbce12f6970b6f8bf026ba5802ebba3a59",
+        "pack": "details/e0-24987d2ba881aec6d3210c88f4ddc62f9a6d5e4ba9fc0088652597efa9106e81.json",
+        "pack_sha256": "24987d2ba881aec6d3210c88f4ddc62f9a6d5e4ba9fc0088652597efa9106e81",
+        "status": "partial"
       }
     },
     "686c035b57f0a72a": {
@@ -2293,17 +2377,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10594729/amazon-finance-rotational-program-afrp-accounting-intern-summer-2027"
+        }
       },
       "description_ref": {
-        "sha256": "90b186551cdca970cd0da42e61e4b1aac3d2ed216fd25afd5da83dc01c132d6c",
-        "pack": "details/90-2e885503706227754fc6b610bbf140a708b0a8fa3496b095200fe52fb7841dd9.json",
-        "pack_sha256": "2e885503706227754fc6b610bbf140a708b0a8fa3496b095200fe52fb7841dd9",
-        "status": "stale"
+        "sha256": "6505ee1bc0c97c5fa7b92e7020eb5c76b598d884e6426bfe0ba6fefcf42cb12d",
+        "pack": "details/65-a6b7a64ad2e46557e49804c3d59d4dd19e8a90bbda6d5b6d411bf164dcdf183d.json",
+        "pack_sha256": "a6b7a64ad2e46557e49804c3d59d4dd19e8a90bbda6d5b6d411bf164dcdf183d",
+        "status": "partial"
       }
     },
     "69bc7082f67329c5": {
@@ -2345,7 +2436,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2353,8 +2444,8 @@
       },
       "description_ref": {
         "sha256": "e5f3a2f4019511c0929939672ee7e8462a7b825cd267685ec0b223df6f4c64a0",
-        "pack": "details/e5-e3e26fb00c4fe0fe4c19a32b73955877287edfd5568dd9ada8403ddc36b7e56a.json",
-        "pack_sha256": "e3e26fb00c4fe0fe4c19a32b73955877287edfd5568dd9ada8403ddc36b7e56a",
+        "pack": "details/e5-3f7ff0028cd1ff2272d84cdd03ef82bf206ec59ef8635bda2bf204e52544be5f.json",
+        "pack_sha256": "3f7ff0028cd1ff2272d84cdd03ef82bf206ec59ef8635bda2bf204e52544be5f",
         "status": "stale"
       }
     },
@@ -2382,8 +2473,8 @@
       },
       "description_ref": {
         "sha256": "1317a552b1d7abe1c3aefcecef0973e5ed55aef5ca117aac9ad22ba18ecbcc5d",
-        "pack": "details/13-1bd43a221eaffa2251b2f8b5e50e1e1986071c4ffa7ddb5cc6ab3552ab0b262d.json",
-        "pack_sha256": "1bd43a221eaffa2251b2f8b5e50e1e1986071c4ffa7ddb5cc6ab3552ab0b262d",
+        "pack": "details/13-c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf.json",
+        "pack_sha256": "c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf",
         "status": "stale"
       }
     },
@@ -2403,7 +2494,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-08T19:49:26Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "source_metadata": {
         "public_contract": "amazon_json"
@@ -2435,17 +2526,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10590368/network-development-engineer-intern-2027-summer"
+        }
       },
       "description_ref": {
-        "sha256": "37329117040abef4b0b9d2b812f1ab789023b7352451e92e2c2ee2d4d4cdfd0e",
-        "pack": "details/37-96b8b23331f71e6d772a275f9b657dc82611619761c40b41c667b5f375b73478.json",
-        "pack_sha256": "96b8b23331f71e6d772a275f9b657dc82611619761c40b41c667b5f375b73478",
-        "status": "stale"
+        "sha256": "4f3127a165adf251d22b3e40f27930f9a7dedfbee59817997eb73a24e12cd70f",
+        "pack": "details/4f-6924e0b2c49f001a92113f53b880951128584116a20ac0c54420409d8c77ebf0.json",
+        "pack_sha256": "6924e0b2c49f001a92113f53b880951128584116a20ac0c54420409d8c77ebf0",
+        "status": "partial"
       }
     },
     "6cf149397c9dd26f": {
@@ -2467,17 +2565,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10559746/software-development-engineer-intern-summer-2027-usa-amazon-dedicated-cloud-adc"
+        }
       },
       "description_ref": {
-        "sha256": "f868d745483d3ed53438b723f0148f9128bbfc70f781c9fb3cf81c2f9050215d",
-        "pack": "details/f8-6f71f4c554a5e4d8020e53943d9ce915d9ae3805247765071d175351021d1bbb.json",
-        "pack_sha256": "6f71f4c554a5e4d8020e53943d9ce915d9ae3805247765071d175351021d1bbb",
-        "status": "stale"
+        "sha256": "46ebb71f9b1959b1ec82e58e908614ab1af50bb2c67a3b31778e20c9bb24b923",
+        "pack": "details/46-839e639a17be943736070c09888ba30d8f8b457c765244c34d1a9aec9d1499ae.json",
+        "pack_sha256": "839e639a17be943736070c09888ba30d8f8b457c765244c34d1a9aec9d1499ae",
+        "status": "partial"
       }
     },
     "6f17d9423ae4723c": {
@@ -2496,7 +2601,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T08:18:05Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2525,17 +2630,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10532299/pre-construction-manager-lifecycle-intern-spring-and-summer-2027-bellevue-wa"
+        }
       },
       "description_ref": {
-        "sha256": "afd5e5e647dfea54ad9ee454302182150e606805bbb75167fa7296045fdee7f0",
-        "pack": "details/af-cffcd98a91d8c12a333211ba4951fc3ab80579b7c837fdf93e82b64578bdcfc5.json",
-        "pack_sha256": "cffcd98a91d8c12a333211ba4951fc3ab80579b7c837fdf93e82b64578bdcfc5",
-        "status": "stale"
+        "sha256": "e68ce0a95653a4af6cf69528b7301f6daa181e04fbfe4f245f49e47475be795e",
+        "pack": "details/e6-8cfe7a2e3d8e659338fb64862d73afa872168e679dad08de18126544d501d9c2.json",
+        "pack_sha256": "8cfe7a2e3d8e659338fb64862d73afa872168e679dad08de18126544d501d9c2",
+        "status": "partial"
       }
     },
     "6fe610432c9dc0ff": {
@@ -2556,7 +2668,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-25T02:47:25Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2564,8 +2676,8 @@
       },
       "description_ref": {
         "sha256": "37f207fe9a346f43e7d5b2303f71a34b9fddecaa9664fdd7517c28ebd2ad1846",
-        "pack": "details/37-96b8b23331f71e6d772a275f9b657dc82611619761c40b41c667b5f375b73478.json",
-        "pack_sha256": "96b8b23331f71e6d772a275f9b657dc82611619761c40b41c667b5f375b73478",
+        "pack": "details/37-0d8ba5313b74f17573a36f73da2a872ef1b90afd8ce28d369015e70712714354.json",
+        "pack_sha256": "0d8ba5313b74f17573a36f73da2a872ef1b90afd8ce28d369015e70712714354",
         "status": "stale"
       }
     },
@@ -2585,17 +2697,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10578771/communications-assistant-summer-intern-summer-2027"
+        }
       },
       "description_ref": {
-        "sha256": "503aa3f6febc6260c00026eb9729905d15bbfe4a3357eb0bd1fb7a0d03a64807",
-        "pack": "details/50-a9212afe247c45a1dd88cf8ad2e1304b4fc27c98ff12564ea0f154d191cb45de.json",
-        "pack_sha256": "a9212afe247c45a1dd88cf8ad2e1304b4fc27c98ff12564ea0f154d191cb45de",
-        "status": "stale"
+        "sha256": "b75c9139f9f8853b8dd843a7f3c209ef1c92bbe6e51b9d14831fc4c40cdd7272",
+        "pack": "details/b7-8ea28c3313943cb11f04394be31de1e1b0051d7b6c059b9285178858acdb95cd.json",
+        "pack_sha256": "8ea28c3313943cb11f04394be31de1e1b0051d7b6c059b9285178858acdb95cd",
+        "status": "partial"
       }
     },
     "74d112400658fdc3": {
@@ -2644,17 +2763,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10584152/pde-intern-summer-summer-2027"
+        }
       },
       "description_ref": {
-        "sha256": "4b241a86f2f4ce61259c9c0b42850f6e076c60e064a3a55a147ee68d23ae0510",
-        "pack": "details/4b-d18c4c8f0ff075421a16ee0b8833fd128b459683262d94d2f8905eee258a1ad5.json",
-        "pack_sha256": "d18c4c8f0ff075421a16ee0b8833fd128b459683262d94d2f8905eee258a1ad5",
-        "status": "stale"
+        "sha256": "ff478d5dbefabb8a9799142c7188b75b454ab28b469fd788a6723bc51872f8bc",
+        "pack": "details/ff-f6bd654b1afcddffb02fdd6561d101a0463a2808a0cc46e47815879adb8ff7c4.json",
+        "pack_sha256": "f6bd654b1afcddffb02fdd6561d101a0463a2808a0cc46e47815879adb8ff7c4",
+        "status": "partial"
       }
     },
     "75989a5d198eaeaf": {
@@ -2679,17 +2805,24 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
+      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json"
+        "public_contract": "amazon_json",
+        "description_acquisition": {
+          "method": "html_container",
+          "completeness": "partial",
+          "identity": "matched_url_and_title",
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10529525/software-development-engineer-intern-co-op-robotics-2027"
+        }
       },
       "description_ref": {
-        "sha256": "721dc1c5b1563146eb47be99caa88bb069f0d69e04ae1b4b7e02cffa57a95e88",
-        "pack": "details/72-427e5c4eb3fad45960458b14341f7ef1f1c164eaab41d158a3408a12eb85b4af.json",
-        "pack_sha256": "427e5c4eb3fad45960458b14341f7ef1f1c164eaab41d158a3408a12eb85b4af",
-        "status": "stale"
+        "sha256": "c171a21e9f076f46530639b702e51f7027094f5cb0d72e35a3eb083fd3c5f6ee",
+        "pack": "details/c1-c1eaf33440c665a488fcc8c3324c69c91f3765afa52d157b9a0ac575f55e8748.json",
+        "pack_sha256": "c1eaf33440c665a488fcc8c3324c69c91f3765afa52d157b9a0ac575f55e8748",
+        "status": "partial"
       }
     },
     "75e3390a41f681b3": {
@@ -2711,7 +2844,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2739,7 +2872,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2768,7 +2901,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2777,8 +2910,8 @@
       },
       "description_ref": {
         "sha256": "f87a4ca043c05964135f49b2fa905fdf27860edfa8531a35c02bee30bb630fdc",
-        "pack": "details/f8-6f71f4c554a5e4d8020e53943d9ce915d9ae3805247765071d175351021d1bbb.json",
-        "pack_sha256": "6f71f4c554a5e4d8020e53943d9ce915d9ae3805247765071d175351021d1bbb",
+        "pack": "details/f8-1b49379c5bd37369aba9061c73dfa0c20a648cca047fa21c345f48e217bdc37a.json",
+        "pack_sha256": "1b49379c5bd37369aba9061c73dfa0c20a648cca047fa21c345f48e217bdc37a",
         "status": "stale"
       }
     },
@@ -2826,7 +2959,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -2835,8 +2968,8 @@
       },
       "description_ref": {
         "sha256": "f87a4ca043c05964135f49b2fa905fdf27860edfa8531a35c02bee30bb630fdc",
-        "pack": "details/f8-6f71f4c554a5e4d8020e53943d9ce915d9ae3805247765071d175351021d1bbb.json",
-        "pack_sha256": "6f71f4c554a5e4d8020e53943d9ce915d9ae3805247765071d175351021d1bbb",
+        "pack": "details/f8-1b49379c5bd37369aba9061c73dfa0c20a648cca047fa21c345f48e217bdc37a.json",
+        "pack_sha256": "1b49379c5bd37369aba9061c73dfa0c20a648cca047fa21c345f48e217bdc37a",
         "status": "stale"
       }
     },
@@ -2884,7 +3017,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2892,8 +3025,8 @@
       },
       "description_ref": {
         "sha256": "fa05ffadb6f181d22a4e43539b554dd1f658a779eabbb376261defb8c99e3433",
-        "pack": "details/fa-c03c04e73fdfa1d845a07cd0047038f4546d2105ced6601c502a10cc207e4339.json",
-        "pack_sha256": "c03c04e73fdfa1d845a07cd0047038f4546d2105ced6601c502a10cc207e4339",
+        "pack": "details/fa-dac672eecd24ee0f0c668c3873a508026b36060df8cd57206110ac24f0e0bf61.json",
+        "pack_sha256": "dac672eecd24ee0f0c668c3873a508026b36060df8cd57206110ac24f0e0bf61",
         "status": "stale"
       }
     },
@@ -2913,25 +3046,18 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-08T23:42:58Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
-      "description_status": "unavailable",
-      "description_version": 5,
       "source_metadata": {
-        "public_contract": "amazon_json",
-        "description_acquisition": {
-          "method": "html_container",
-          "completeness": "partial",
-          "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10622150/software-engineering-intern"
-        }
+        "public_contract": "amazon_json"
       },
       "description_ref": {
-        "sha256": "9d87c355d0dff2572c56a288ed69a2721c5231919b5ca56917869ab1eca48d8f",
-        "pack": "details/9d-fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480.json",
-        "pack_sha256": "fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480",
-        "status": "partial"
-      }
+        "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
+        "pack": "details/6a-08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159.json",
+        "pack_sha256": "08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159",
+        "status": null
+      },
+      "description_status": "unavailable"
     },
     "876392aa40966c3a": {
       "id": "876392aa40966c3a",
@@ -2950,7 +3076,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -2958,8 +3084,8 @@
       },
       "description_ref": {
         "sha256": "a60ddfbb0523c38e7d203c872c8e676c747a2d74dcc5eb4770193c57f4cd96b7",
-        "pack": "details/a6-e7a15a1ed616c120bc31ca93995bf51d198612f70870adfb8f8c007a826dfb90.json",
-        "pack_sha256": "e7a15a1ed616c120bc31ca93995bf51d198612f70870adfb8f8c007a826dfb90",
+        "pack": "details/a6-f28137745ef6fcd7681163d999f364355c2f887e8554807998ecd6b720d92635.json",
+        "pack_sha256": "f28137745ef6fcd7681163d999f364355c2f887e8554807998ecd6b720d92635",
         "status": "stale"
       }
     },
@@ -2982,7 +3108,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3034,7 +3160,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -3055,7 +3181,7 @@
             "source": "simplify",
             "source_job_id": "05b3642e-a1c8-4a0a-b252-24530e109900",
             "url": "https://www.google.com/about/careers/applications/jobs/results/117572151191446214",
-            "discovered_at": "2026-12-08T23:42:58Z"
+            "discovered_at": "2026-12-09T04:46:42Z"
           }
         ]
       },
@@ -3082,7 +3208,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3090,8 +3216,8 @@
       },
       "description_ref": {
         "sha256": "0faaaa04f16270dfb3067c383c586146c3a1dfaf8a0c7722ac28cb5efea5122e",
-        "pack": "details/0f-907b2c7e38aadfb58fd76dc829064c75be4f108b7d0df83f103d104323ae0644.json",
-        "pack_sha256": "907b2c7e38aadfb58fd76dc829064c75be4f108b7d0df83f103d104323ae0644",
+        "pack": "details/0f-0ac45ec8aa4ae341b161aa1281b3b40f085a59a3568cb7ecee61b03fbf183e95.json",
+        "pack_sha256": "0ac45ec8aa4ae341b161aa1281b3b40f085a59a3568cb7ecee61b03fbf183e95",
         "status": "stale"
       }
     },
@@ -3111,7 +3237,36 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-08T23:42:58Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
+      "closed_at": null,
+      "source_metadata": {
+        "public_contract": "amazon_json"
+      },
+      "description_ref": {
+        "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
+        "pack": "details/6a-08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159.json",
+        "pack_sha256": "08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159",
+        "status": null
+      },
+      "description_status": "unavailable"
+    },
+    "8bcb23b408b19221": {
+      "id": "8bcb23b408b19221",
+      "company": "Amazon",
+      "company_slug": "amazon",
+      "title": "Applied Scientist Intern, Prime Air Flight Sciences - Vehicle Design, Modeling, & Test, Vehicle Design & Test, Prime Air-Dev",
+      "location": "Seattle, WA, USA",
+      "locations": [
+        "Seattle, WA, USA",
+        "Seattle, Washington, USA, United States"
+      ],
+      "url": "https://www.amazon.jobs/en/jobs/10623992/applied-scientist-intern-prime-air-flight-sciences-vehicle-design-modeling-test-vehicle-design-test-prime-air-dev",
+      "source": "public_careers",
+      "source_job_id": "10623992",
+      "ats": "other",
+      "posted_at": null,
+      "first_seen_at": "2026-12-09T04:46:42Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "description_version": 5,
@@ -3121,13 +3276,13 @@
           "method": "html_container",
           "completeness": "partial",
           "identity": "matched_url_and_title",
-          "resolved_url": "https://www.amazon.jobs/en/jobs/10622151/software-engineering-intern"
+          "resolved_url": "https://www.amazon.jobs/en/jobs/10623992/applied-scientist-intern-prime-air-flight-sciences-vehicle-design-modeling-test-vehicle-design-test-prime-air-dev"
         }
       },
       "description_ref": {
-        "sha256": "9d87c355d0dff2572c56a288ed69a2721c5231919b5ca56917869ab1eca48d8f",
-        "pack": "details/9d-fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480.json",
-        "pack_sha256": "fec7358b35f87f559282db58191ac19a0250d925348cd35cf1eaf7ba929aa480",
+        "sha256": "1d62e6d5e3e8282dbb04dcab5782111d549b9ff8c66206123245ded235e69a14",
+        "pack": "details/1d-76743f4a941a458293b0eca4583c79afb6ed2bba0e39c113b4790caaa44ba2e9.json",
+        "pack_sha256": "76743f4a941a458293b0eca4583c79afb6ed2bba0e39c113b4790caaa44ba2e9",
         "status": "partial"
       }
     },
@@ -3176,7 +3331,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -3197,14 +3352,14 @@
             "source": "simplify",
             "source_job_id": "747b784e-260a-408e-9aaa-b44aae10b4e9",
             "url": "https://www.google.com/about/careers/applications/jobs/results/134577198026629830",
-            "discovered_at": "2026-12-08T23:42:58Z"
+            "discovered_at": "2026-12-09T04:46:42Z"
           }
         ]
       },
       "description_ref": {
         "sha256": "6d8e8658ed4cb87803e4c404ebaac3940415774534edd22ae32dc6b3262dcf62",
-        "pack": "details/6d-c53e3e8a6f706788582941a1590d76c2a8ea23419f43934dd4b2e73ba547b6f2.json",
-        "pack_sha256": "c53e3e8a6f706788582941a1590d76c2a8ea23419f43934dd4b2e73ba547b6f2",
+        "pack": "details/6d-11fb8c6f773cfcafbb4555f1787d23d0c1c2d2e9bfce03d03011d5d868043028.json",
+        "pack_sha256": "11fb8c6f773cfcafbb4555f1787d23d0c1c2d2e9bfce03d03011d5d868043028",
         "status": "stale"
       }
     },
@@ -3223,7 +3378,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3232,8 +3387,8 @@
       },
       "description_ref": {
         "sha256": "1b2c497efcceebe3111da90f305fed5ac89dd936e13cb43131f719b3941c2048",
-        "pack": "details/1b-7572a4597d3a515f248008a19716ffa0b270eb192777985d69c5fa58dfcc376a.json",
-        "pack_sha256": "7572a4597d3a515f248008a19716ffa0b270eb192777985d69c5fa58dfcc376a",
+        "pack": "details/1b-6b53f93bdd4dcd4aa1f7d9633ae01d833a57f587e989e6c41b0419f03b50147b.json",
+        "pack_sha256": "6b53f93bdd4dcd4aa1f7d9633ae01d833a57f587e989e6c41b0419f03b50147b",
         "status": "stale"
       }
     },
@@ -3261,7 +3416,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3313,7 +3468,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -3334,7 +3489,7 @@
             "source": "simplify",
             "source_job_id": "9850b5dd-6e6b-4fb0-81b2-240f12f59dd7",
             "url": "https://www.google.com/about/careers/applications/jobs/results/134313315235963590",
-            "discovered_at": "2026-12-08T23:42:58Z"
+            "discovered_at": "2026-12-09T04:46:42Z"
           }
         ]
       },
@@ -3360,7 +3515,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -3390,7 +3545,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3428,7 +3583,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3457,7 +3612,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3465,8 +3620,8 @@
       },
       "description_ref": {
         "sha256": "d0886a345a6e1ee19172198eea2c879febd471ef9293d84ac0939712216ead9d",
-        "pack": "details/d0-e3ab15335abb74ae70fd978f5fe254e0ec853736a42db612e3b19a2c03f08932.json",
-        "pack_sha256": "e3ab15335abb74ae70fd978f5fe254e0ec853736a42db612e3b19a2c03f08932",
+        "pack": "details/d0-085215cefd891bbae0e060f64888697e845494face6f5aa467ad67df6dcddc58.json",
+        "pack_sha256": "085215cefd891bbae0e060f64888697e845494face6f5aa467ad67df6dcddc58",
         "status": "stale"
       }
     },
@@ -3486,7 +3641,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3494,8 +3649,8 @@
       },
       "description_ref": {
         "sha256": "bb7f7610bc46a6c468140ef91c3522c290f1c376a29c1c31c4da28c0e8640780",
-        "pack": "details/bb-cc411f88b32298994a517db648bf15607c71efd56d59bcc0e6a53dabb1dd36c0.json",
-        "pack_sha256": "cc411f88b32298994a517db648bf15607c71efd56d59bcc0e6a53dabb1dd36c0",
+        "pack": "details/bb-91ac050c5a93cff863c8a55d3c45a0332fdb3518afbfb3a874010a85d764c2b4.json",
+        "pack_sha256": "91ac050c5a93cff863c8a55d3c45a0332fdb3518afbfb3a874010a85d764c2b4",
         "status": "stale"
       }
     },
@@ -3515,7 +3670,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3523,8 +3678,8 @@
       },
       "description_ref": {
         "sha256": "f8c914cda7f8739a51ef37394cb58ce23df398b7d84be6563408ec3fbed4941a",
-        "pack": "details/f8-6f71f4c554a5e4d8020e53943d9ce915d9ae3805247765071d175351021d1bbb.json",
-        "pack_sha256": "6f71f4c554a5e4d8020e53943d9ce915d9ae3805247765071d175351021d1bbb",
+        "pack": "details/f8-1b49379c5bd37369aba9061c73dfa0c20a648cca047fa21c345f48e217bdc37a.json",
+        "pack_sha256": "1b49379c5bd37369aba9061c73dfa0c20a648cca047fa21c345f48e217bdc37a",
         "status": "stale"
       }
     },
@@ -3547,7 +3702,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-18T16:28:34Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "merged_from": [
@@ -3568,14 +3723,14 @@
             "source": "simplify",
             "source_job_id": "3c660071-514f-4ae0-933a-05082c35f633",
             "url": "https://www.google.com/about/careers/applications/jobs/results/81809776362562246",
-            "discovered_at": "2026-12-08T23:42:58Z"
+            "discovered_at": "2026-12-09T04:46:42Z"
           }
         ]
       },
       "description_ref": {
         "sha256": "e5c7f5ca37c5e9db5ae6eab25edbb38fea27ca4057732530d7273168da097eb2",
-        "pack": "details/e5-e3e26fb00c4fe0fe4c19a32b73955877287edfd5568dd9ada8403ddc36b7e56a.json",
-        "pack_sha256": "e3e26fb00c4fe0fe4c19a32b73955877287edfd5568dd9ada8403ddc36b7e56a",
+        "pack": "details/e5-3f7ff0028cd1ff2272d84cdd03ef82bf206ec59ef8635bda2bf204e52544be5f.json",
+        "pack_sha256": "3f7ff0028cd1ff2272d84cdd03ef82bf206ec59ef8635bda2bf204e52544be5f",
         "status": "stale"
       }
     },
@@ -3595,7 +3750,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3624,7 +3779,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3653,7 +3808,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3682,7 +3837,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3690,8 +3845,8 @@
       },
       "description_ref": {
         "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
-        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
-        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
+        "pack": "details/6a-08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159.json",
+        "pack_sha256": "08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159",
         "status": "stale"
       }
     },
@@ -3711,7 +3866,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3748,7 +3903,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3756,8 +3911,8 @@
       },
       "description_ref": {
         "sha256": "980f1c189fbb7247d10a3ddda3bb87cc848065eae55dfc0d6d0ec3b0f973546f",
-        "pack": "details/98-b6f7e307c92a0daaa23e0014ebb3090871fc3a9bcd02c7740d80792e04b4beb2.json",
-        "pack_sha256": "b6f7e307c92a0daaa23e0014ebb3090871fc3a9bcd02c7740d80792e04b4beb2",
+        "pack": "details/98-34ed265745c1e9d4194b9f3369805c65af1813cf7d8dd663fa0f6ff5296ab598.json",
+        "pack_sha256": "34ed265745c1e9d4194b9f3369805c65af1813cf7d8dd663fa0f6ff5296ab598",
         "status": "stale"
       }
     },
@@ -3777,7 +3932,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3785,8 +3940,8 @@
       },
       "description_ref": {
         "sha256": "3e495ddc952e11b75e8707174c3409c514b8a56a3b60d5b995390538154dd27b",
-        "pack": "details/3e-8e2fcf1ea7aff024b97aa405b84f9817e11bfe04fd85c27438f35490aab2ac47.json",
-        "pack_sha256": "8e2fcf1ea7aff024b97aa405b84f9817e11bfe04fd85c27438f35490aab2ac47",
+        "pack": "details/3e-3b03a2581abdb0cc24a688dcd99f1d4abb8ba7e95a5ec92d5e56226912ae49a8.json",
+        "pack_sha256": "3b03a2581abdb0cc24a688dcd99f1d4abb8ba7e95a5ec92d5e56226912ae49a8",
         "status": "stale"
       }
     },
@@ -3811,7 +3966,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3849,7 +4004,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3878,7 +4033,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3914,7 +4069,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3943,7 +4098,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -3951,8 +4106,8 @@
       },
       "description_ref": {
         "sha256": "0e6af2758eb17f71af815cdbd2f462101810240cf6ea96b8afeadeb015aa3279",
-        "pack": "details/0e-f798fe1a55bbdd931f756f10b58a6ae79a26178b439269dadfb366fa9a28605f.json",
-        "pack_sha256": "f798fe1a55bbdd931f756f10b58a6ae79a26178b439269dadfb366fa9a28605f",
+        "pack": "details/0e-abe4c098118315284d802be92d0ba8ecf512bf11373c6e672079e2711a0b08c7.json",
+        "pack_sha256": "abe4c098118315284d802be92d0ba8ecf512bf11373c6e672079e2711a0b08c7",
         "status": "stale"
       }
     },
@@ -3979,7 +4134,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4033,8 +4188,8 @@
       },
       "description_ref": {
         "sha256": "4f058db09cdd70b421acf74d602174fbd1602bd792e66012c535804b362e87c0",
-        "pack": "details/4f-9de60025a68658fdb993fc6452d49a2d3f2133f8612a43ad7fda843589ffcec6.json",
-        "pack_sha256": "9de60025a68658fdb993fc6452d49a2d3f2133f8612a43ad7fda843589ffcec6",
+        "pack": "details/4f-6924e0b2c49f001a92113f53b880951128584116a20ac0c54420409d8c77ebf0.json",
+        "pack_sha256": "6924e0b2c49f001a92113f53b880951128584116a20ac0c54420409d8c77ebf0",
         "status": "stale"
       }
     },
@@ -4053,7 +4208,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4085,7 +4240,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4114,7 +4269,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4142,7 +4297,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4171,7 +4326,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4180,8 +4335,8 @@
       },
       "description_ref": {
         "sha256": "4fb1f364bef544ed36706f6960b3d18a602b9561c3abc4a9411d3ad0a85fcda9",
-        "pack": "details/4f-9de60025a68658fdb993fc6452d49a2d3f2133f8612a43ad7fda843589ffcec6.json",
-        "pack_sha256": "9de60025a68658fdb993fc6452d49a2d3f2133f8612a43ad7fda843589ffcec6",
+        "pack": "details/4f-6924e0b2c49f001a92113f53b880951128584116a20ac0c54420409d8c77ebf0.json",
+        "pack_sha256": "6924e0b2c49f001a92113f53b880951128584116a20ac0c54420409d8c77ebf0",
         "status": "stale"
       }
     },
@@ -4201,7 +4356,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4209,8 +4364,8 @@
       },
       "description_ref": {
         "sha256": "6899dddefe5102b403e3cf4dfa0ed13502a4aab60f85beb9a07799a5a6fb0086",
-        "pack": "details/68-1beb4d7132a97959e6c546d54701f8ce562882f3092aad96fcc0da7cf5fa8119.json",
-        "pack_sha256": "1beb4d7132a97959e6c546d54701f8ce562882f3092aad96fcc0da7cf5fa8119",
+        "pack": "details/68-6dfeb678f8a345bb08b1c16a8583d6610ba4db04451a71578b17359732b022c5.json",
+        "pack_sha256": "6dfeb678f8a345bb08b1c16a8583d6610ba4db04451a71578b17359732b022c5",
         "status": "stale"
       }
     },
@@ -4229,7 +4384,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4238,8 +4393,8 @@
       },
       "description_ref": {
         "sha256": "4fb1f364bef544ed36706f6960b3d18a602b9561c3abc4a9411d3ad0a85fcda9",
-        "pack": "details/4f-9de60025a68658fdb993fc6452d49a2d3f2133f8612a43ad7fda843589ffcec6.json",
-        "pack_sha256": "9de60025a68658fdb993fc6452d49a2d3f2133f8612a43ad7fda843589ffcec6",
+        "pack": "details/4f-6924e0b2c49f001a92113f53b880951128584116a20ac0c54420409d8c77ebf0.json",
+        "pack_sha256": "6924e0b2c49f001a92113f53b880951128584116a20ac0c54420409d8c77ebf0",
         "status": "stale"
       }
     },
@@ -4259,7 +4414,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4288,7 +4443,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T08:18:05Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4296,8 +4451,8 @@
       },
       "description_ref": {
         "sha256": "af9d0286e647fbf51fbe5bb6a4f84c74865c5ca2733fefccd0150d8bca7138a3",
-        "pack": "details/af-cffcd98a91d8c12a333211ba4951fc3ab80579b7c837fdf93e82b64578bdcfc5.json",
-        "pack_sha256": "cffcd98a91d8c12a333211ba4951fc3ab80579b7c837fdf93e82b64578bdcfc5",
+        "pack": "details/af-fbd17a9630d8bd55d95307a5dcf280067ffb25a1d88b3c43d2823750ffe71212.json",
+        "pack_sha256": "fbd17a9630d8bd55d95307a5dcf280067ffb25a1d88b3c43d2823750ffe71212",
         "status": "stale"
       }
     },
@@ -4317,15 +4472,15 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-08T19:49:26Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "source_metadata": {
         "public_contract": "amazon_json"
       },
       "description_ref": {
         "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
-        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
-        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
+        "pack": "details/6a-08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159.json",
+        "pack_sha256": "08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159",
         "status": null
       },
       "description_status": "unavailable"
@@ -4346,7 +4501,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4354,8 +4509,8 @@
       },
       "description_ref": {
         "sha256": "13e5c3704835bb4f6035c56e22d3cfdac42a76e4526aa5cbaf8c81576ec32785",
-        "pack": "details/13-1bd43a221eaffa2251b2f8b5e50e1e1986071c4ffa7ddb5cc6ab3552ab0b262d.json",
-        "pack_sha256": "1bd43a221eaffa2251b2f8b5e50e1e1986071c4ffa7ddb5cc6ab3552ab0b262d",
+        "pack": "details/13-c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf.json",
+        "pack_sha256": "c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf",
         "status": "stale"
       }
     },
@@ -4375,15 +4530,15 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-08T19:49:26Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "source_metadata": {
         "public_contract": "amazon_json"
       },
       "description_ref": {
         "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
-        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
-        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
+        "pack": "details/6a-08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159.json",
+        "pack_sha256": "08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159",
         "status": null
       },
       "description_status": "unavailable"
@@ -4406,7 +4561,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4444,7 +4599,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4473,7 +4628,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4481,8 +4636,8 @@
       },
       "description_ref": {
         "sha256": "bbf8597fcdab8b064790c69a57950bb5637198b338958c460604b898acc1e5d1",
-        "pack": "details/bb-cc411f88b32298994a517db648bf15607c71efd56d59bcc0e6a53dabb1dd36c0.json",
-        "pack_sha256": "cc411f88b32298994a517db648bf15607c71efd56d59bcc0e6a53dabb1dd36c0",
+        "pack": "details/bb-91ac050c5a93cff863c8a55d3c45a0332fdb3518afbfb3a874010a85d764c2b4.json",
+        "pack_sha256": "91ac050c5a93cff863c8a55d3c45a0332fdb3518afbfb3a874010a85d764c2b4",
         "status": "stale"
       }
     },
@@ -4505,7 +4660,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4535,15 +4690,15 @@
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
       "last_seen_at": "2026-12-08T12:23:39Z",
-      "closed_at": null,
+      "closed_at": "2026-12-09T04:46:42Z",
       "description_status": "unavailable",
       "source_metadata": {
         "public_contract": "amazon_json"
       },
       "description_ref": {
         "sha256": "c1ecd7d5bcbebf254d4785a4407ef2de95d0b94d29741e62014e082e6f3410fe",
-        "pack": "details/c1-f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01.json",
-        "pack_sha256": "f0170d19ec28160322db25d8d9a47745f001e9503fc667c84fdb7eda9a832f01",
+        "pack": "details/c1-c1eaf33440c665a488fcc8c3324c69c91f3765afa52d157b9a0ac575f55e8748.json",
+        "pack_sha256": "c1eaf33440c665a488fcc8c3324c69c91f3765afa52d157b9a0ac575f55e8748",
         "status": "stale"
       }
     },
@@ -4562,7 +4717,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4592,7 +4747,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4600,8 +4755,8 @@
       },
       "description_ref": {
         "sha256": "e85a08313abca5f5d378b3244063deeff48c4e29fc0ed5a427a1a08f10f0388c",
-        "pack": "details/e8-2cdf2842a6a482e2ec0b628ac12424c8414084ff3a980ed223d782ac60331dbd.json",
-        "pack_sha256": "2cdf2842a6a482e2ec0b628ac12424c8414084ff3a980ed223d782ac60331dbd",
+        "pack": "details/e8-df361226f6f87b341fb119f9bff7366682b58eb7a944f46aa53dd5579c2fcac9.json",
+        "pack_sha256": "df361226f6f87b341fb119f9bff7366682b58eb7a944f46aa53dd5579c2fcac9",
         "status": "stale"
       }
     },
@@ -4621,7 +4776,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4629,8 +4784,8 @@
       },
       "description_ref": {
         "sha256": "f0d609fb4533843694ec9014867a674bd74e25b02990c50ade1efc7f443f5894",
-        "pack": "details/f0-fab7373bb60096ff567efb3fb60fb1f610290245f88a9ccc11a4fb61fdf05edb.json",
-        "pack_sha256": "fab7373bb60096ff567efb3fb60fb1f610290245f88a9ccc11a4fb61fdf05edb",
+        "pack": "details/f0-53720581f3e8b11bad80d6e047938f361761cc30da68c7364019676721c90985.json",
+        "pack_sha256": "53720581f3e8b11bad80d6e047938f361761cc30da68c7364019676721c90985",
         "status": "stale"
       }
     },
@@ -4650,7 +4805,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4682,7 +4837,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4720,7 +4875,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4728,8 +4883,8 @@
       },
       "description_ref": {
         "sha256": "13ed74c04fd87a80eab604b54e6b3f09138b8c3c6047385e68e9714c058dc1d1",
-        "pack": "details/13-1bd43a221eaffa2251b2f8b5e50e1e1986071c4ffa7ddb5cc6ab3552ab0b262d.json",
-        "pack_sha256": "1bd43a221eaffa2251b2f8b5e50e1e1986071c4ffa7ddb5cc6ab3552ab0b262d",
+        "pack": "details/13-c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf.json",
+        "pack_sha256": "c238bb41476f44d6a22d9356ccf1fe1008efcb8428abfc77686d0404f79e0ecf",
         "status": "stale"
       }
     },
@@ -4757,7 +4912,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4786,7 +4941,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4815,7 +4970,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4823,8 +4978,8 @@
       },
       "description_ref": {
         "sha256": "04d7f934abb399550469adbf5d4162372d073a9156b2d8e9e420ff4d5066e407",
-        "pack": "details/04-7fbcc7af4c7804bffec788e7611d21dd5606448a9324f6e297dab66129aa50c0.json",
-        "pack_sha256": "7fbcc7af4c7804bffec788e7611d21dd5606448a9324f6e297dab66129aa50c0",
+        "pack": "details/04-4530d9bc388479248fc8b9323bc65f9768bd43ee22a17f41f494707fb23f5457.json",
+        "pack_sha256": "4530d9bc388479248fc8b9323bc65f9768bd43ee22a17f41f494707fb23f5457",
         "status": "stale"
       }
     },
@@ -4845,7 +5000,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4873,7 +5028,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4908,7 +5063,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4936,7 +5091,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "employment_type": "Internship",
       "description_status": "unavailable",
@@ -4967,7 +5122,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -4996,7 +5151,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -5025,7 +5180,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -5054,7 +5209,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -5062,8 +5217,8 @@
       },
       "description_ref": {
         "sha256": "ed8f98a2094591dc7cdae210d587da81e3e78f9c99c318880ac7f6fa5a2175b3",
-        "pack": "details/ed-8d7266717523d18ccbfc6a4be9a803f23ffb51894504533ce6f8df7d829efd81.json",
-        "pack_sha256": "8d7266717523d18ccbfc6a4be9a803f23ffb51894504533ce6f8df7d829efd81",
+        "pack": "details/ed-cfe8214b289a045b6e89015022d8cfa3aeb4629c5915d9f748ceef4d2e744e97.json",
+        "pack_sha256": "cfe8214b289a045b6e89015022d8cfa3aeb4629c5915d9f748ceef4d2e744e97",
         "status": "stale"
       }
     },
@@ -5086,7 +5241,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -5094,8 +5249,8 @@
       },
       "description_ref": {
         "sha256": "d129443e56488b0ac5299113c150bcded3a2c50b093241eae9f64af7ef43896a",
-        "pack": "details/d1-82b57c8f041c17f0db2ef2d7b935441b965bc17f440dad106cc63e8426de99fc.json",
-        "pack_sha256": "82b57c8f041c17f0db2ef2d7b935441b965bc17f440dad106cc63e8426de99fc",
+        "pack": "details/d1-88bcf34035212f4ee3a510b909e4e869dc2e99b0401180d3be725ff1d41a54a9.json",
+        "pack_sha256": "88bcf34035212f4ee3a510b909e4e869dc2e99b0401180d3be725ff1d41a54a9",
         "status": "stale"
       }
     },
@@ -5115,7 +5270,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-12-04T19:27:18Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -5123,8 +5278,8 @@
       },
       "description_ref": {
         "sha256": "6a6b2e79135a3c211a11255a93bd359983b2f19fd467bc24be9f70a2ea79a5f7",
-        "pack": "details/6a-6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d.json",
-        "pack_sha256": "6e48dda606b801dc6b166bd5d295c5455315d13628e35e9e976af5553e43e34d",
+        "pack": "details/6a-08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159.json",
+        "pack_sha256": "08234c95582fa9d401412f31236f7024373678efec9bd85aa2576ac3dd2d3159",
         "status": "stale"
       }
     },
@@ -5146,7 +5301,7 @@
       "ats": "other",
       "posted_at": null,
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-08T23:42:58Z",
+      "last_seen_at": "2026-12-09T04:46:42Z",
       "closed_at": null,
       "description_status": "unavailable",
       "source_metadata": {
@@ -5154,8 +5309,8 @@
       },
       "description_ref": {
         "sha256": "4f2a3394b9cc4d879af0fa6fc2c0f85534bc53fdac4bb12a590bb25608e9886e",
-        "pack": "details/4f-9de60025a68658fdb993fc6452d49a2d3f2133f8612a43ad7fda843589ffcec6.json",
-        "pack_sha256": "9de60025a68658fdb993fc6452d49a2d3f2133f8612a43ad7fda843589ffcec6",
+        "pack": "details/4f-6924e0b2c49f001a92113f53b880951128584116a20ac0c54420409d8c77ebf0.json",
+        "pack_sha256": "6924e0b2c49f001a92113f53b880951128584116a20ac0c54420409d8c77ebf0",
         "status": "stale"
       }
     }

@@ -1,6 +1,6 @@
 {
   "shard_id": "smartrecruiters",
-  "updated_at": "2026-12-11T02:01:16Z",
+  "updated_at": "2026-12-11T04:37:51Z",
   "count": 185,
   "postings": {
     "008753f37c9dcd7a": {
@@ -18,7 +18,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-08T14:13:17.488Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -59,7 +59,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:12:19.305Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -80,8 +80,8 @@
       },
       "description_ref": {
         "sha256": "c3b3aabb4dbf47a4e6abae509de03a4273ff77559973d6b3a1beb1be6f0afbe8",
-        "pack": "details/c3-f06dad78d15ac4d98ca1a481093fc90753b2c5b6b681627cce2a6e53a101742e.json",
-        "pack_sha256": "f06dad78d15ac4d98ca1a481093fc90753b2c5b6b681627cce2a6e53a101742e",
+        "pack": "details/c3-1d264186107c88555c1e8b228750b50bd734f713c54007321e473204a98a110c.json",
+        "pack_sha256": "1d264186107c88555c1e8b228750b50bd734f713c54007321e473204a98a110c",
         "status": "stale"
       }
     },
@@ -159,7 +159,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-04T03:37:51.976Z",
       "first_seen_at": "2026-11-04T09:54:07Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -200,7 +200,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-10T21:53:00.115Z",
       "first_seen_at": "2026-11-10T23:24:47Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -244,6 +244,8 @@
       "last_seen_at": "2026-12-11T02:01:16Z",
       "closed_at": null,
       "employment_type": "Intern",
+      "description_status": "unavailable",
+      "description_version": 5,
       "merged_from": [
         "8528281892607508"
       ],
@@ -254,15 +256,19 @@
           "board": "Mapjectscom",
           "job_id": "78665247",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "smartrecruiters_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "653b79275e27f89cc7bdcbc5c9cf5bad31e8f97e66815b8110b6b73ffd203a43",
         "pack": "details/65-743619f6ded08358e83ff28fb2e30a1e71b198effdcb8456e28172ade70bf0cd.json",
         "pack_sha256": "743619f6ded08358e83ff28fb2e30a1e71b198effdcb8456e28172ade70bf0cd",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "available"
+      }
     },
     "0beb4c4ceed4c33e": {
       "id": "0beb4c4ceed4c33e",
@@ -279,7 +285,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:21:34.036Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -410,7 +416,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-09T16:11:27.863Z",
       "first_seen_at": "2026-12-09T18:55:47Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -473,8 +479,8 @@
       },
       "description_ref": {
         "sha256": "f09ec2213d7dd2242e5521ddd469df287a82f1d89f3666aadd8d641ad68eb5f1",
-        "pack": "details/f0-66bcf8a63c5e4b9c9f2f12c47cec14ce35c9a924e9fbe9d6fda3fd56ddd444b8.json",
-        "pack_sha256": "66bcf8a63c5e4b9c9f2f12c47cec14ce35c9a924e9fbe9d6fda3fd56ddd444b8",
+        "pack": "details/f0-462b34d4d6246e84abb1dc02515cb155210887c6ca5043088b32d3b8d532a537.json",
+        "pack_sha256": "462b34d4d6246e84abb1dc02515cb155210887c6ca5043088b32d3b8d532a537",
         "status": "available"
       }
     },
@@ -514,8 +520,8 @@
       },
       "description_ref": {
         "sha256": "f64ab0ab7626d7058e295d5ef9e797210110a3300add4b11a55f49b34dad4573",
-        "pack": "details/f6-e6348660f4a0fc1073827cda49efd52b070be09e23e6945f74497d1d8dc01854.json",
-        "pack_sha256": "e6348660f4a0fc1073827cda49efd52b070be09e23e6945f74497d1d8dc01854",
+        "pack": "details/f6-d2a511885ff7ea981795d1e11f0325007445dee82a1c24c810812459159e3899.json",
+        "pack_sha256": "d2a511885ff7ea981795d1e11f0325007445dee82a1c24c810812459159e3899",
         "status": "stale"
       }
     },
@@ -534,7 +540,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-19T23:58:46.299Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -575,7 +581,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2025-12-16T15:36:13.216Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -616,7 +622,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:15:24.856Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -657,7 +663,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-29T12:59:38.319Z",
       "first_seen_at": "2026-09-29T13:23:59Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Club - Personal Training - Internship",
@@ -740,7 +746,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-22T14:23:23.122Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -781,7 +787,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-04T02:31:51.329Z",
       "first_seen_at": "2026-11-04T02:35:39Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -822,7 +828,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-29T13:04:32.158Z",
       "first_seen_at": "2026-09-29T13:23:59Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Club - Personal Training - Internship",
@@ -864,7 +870,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-19T21:56:20.866Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -905,7 +911,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-19T23:23:44.901Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -1070,7 +1076,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-29T13:01:30.342Z",
       "first_seen_at": "2026-09-29T13:23:59Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Club - Personal Training - Internship",
@@ -1112,7 +1118,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-01T18:18:13.847Z",
       "first_seen_at": "2026-12-01T23:11:47Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -1153,7 +1159,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-08T18:57:13.761Z",
       "first_seen_at": "2026-12-08T19:49:26Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -1215,8 +1221,8 @@
       },
       "description_ref": {
         "sha256": "5b8f7fcd4e3f02cdd8e3fa60833d26471de9529c2d00755a950139228a718450",
-        "pack": "details/5b-32045c8f8b2eb9fae5fc34054b2c57222df8fe1e63ea560d52c9cff786ffc127.json",
-        "pack_sha256": "32045c8f8b2eb9fae5fc34054b2c57222df8fe1e63ea560d52c9cff786ffc127",
+        "pack": "details/5b-6da22a1983a761efae3365d7fe34c36c4eff571c4e3361fe37a4f537125da82d.json",
+        "pack_sha256": "6da22a1983a761efae3365d7fe34c36c4eff571c4e3361fe37a4f537125da82d",
         "status": "stale"
       }
     },
@@ -1235,7 +1241,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-28T18:07:57.292Z",
       "first_seen_at": "2026-09-28T21:14:54Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -1276,7 +1282,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-19T23:47:35.115Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -1317,7 +1323,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-04T03:33:23.267Z",
       "first_seen_at": "2026-11-04T09:54:07Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -1379,8 +1385,8 @@
       },
       "description_ref": {
         "sha256": "2aa272b1f5c3c01838ada2fb53ed64f65462d0861b6dc4bbd13551b1f970380f",
-        "pack": "details/2a-3b8fd3910845f134b495288baee7d5fd376a2b3a6dc4a1ce895191e115bfbd4f.json",
-        "pack_sha256": "3b8fd3910845f134b495288baee7d5fd376a2b3a6dc4a1ce895191e115bfbd4f",
+        "pack": "details/2a-16337c716955e22776ac92030976cd42b1b2d8b6fa4823a999228f341421aa88.json",
+        "pack_sha256": "16337c716955e22776ac92030976cd42b1b2d8b6fa4823a999228f341421aa88",
         "status": "available"
       }
     },
@@ -1399,7 +1405,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-08T18:51:04.573Z",
       "first_seen_at": "2026-12-08T19:49:26Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -1440,7 +1446,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-10T21:58:27.850Z",
       "first_seen_at": "2026-11-10T23:24:47Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -1481,7 +1487,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-09T15:26:55.932Z",
       "first_seen_at": "2026-12-09T18:55:47Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -1522,7 +1528,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-05-26T10:18:56.010Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -1563,7 +1569,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-02T13:49:45.252Z",
       "first_seen_at": "2026-10-02T18:42:49Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -1604,7 +1610,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-08T13:55:18.881Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -1656,6 +1662,8 @@
       "last_seen_at": "2026-12-11T02:01:16Z",
       "closed_at": null,
       "employment_type": "Intern",
+      "description_status": "unavailable",
+      "description_version": 5,
       "merged_from": [
         "866458a37e1bd471"
       ],
@@ -1666,15 +1674,19 @@
           "board": "FannieMae1SB",
           "job_id": "743999731568800",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "smartrecruiters_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "ad60d7edd7d1c3fc4fbb26426b80d6b29cd5d0aac25be4e2db800d173848d04a",
         "pack": "details/ad-b490c4035d2b9e02c81e960cd7590aca6c18a09da1562cbce6022bd4176212bd.json",
         "pack_sha256": "b490c4035d2b9e02c81e960cd7590aca6c18a09da1562cbce6022bd4176212bd",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "available"
+      }
     },
     "4350467a3e3b09f4": {
       "id": "4350467a3e3b09f4",
@@ -1691,7 +1703,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-03T19:19:19.900Z",
       "first_seen_at": "2026-12-03T19:59:51Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Engineering & Product",
@@ -1733,7 +1745,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-04T02:41:48.624Z",
       "first_seen_at": "2026-11-04T09:54:07Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -1767,7 +1779,7 @@
             "source": "simplify",
             "source_job_id": "e0cf8e4d-5b4b-471a-b7ae-fb2a0930de16",
             "url": "https://jobs.smartrecruiters.com/LLNL/3743990016610216",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ]
       },
@@ -1793,7 +1805,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-03T17:06:50.765Z",
       "first_seen_at": "2026-12-03T19:59:51Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Engineering & Product",
@@ -1835,7 +1847,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-04T19:52:36.521Z",
       "first_seen_at": "2026-12-05T02:05:11Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -1876,7 +1888,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:06:23.760Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -1958,7 +1970,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-19T13:39:35.798Z",
       "first_seen_at": "2026-10-19T14:28:22Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -1984,7 +1996,7 @@
             "source": "simplify",
             "source_job_id": "b5bb6e1a-1206-4c9a-aea9-5df782a0e67c",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000156323136",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ],
         "description_acquisition": {
@@ -2015,7 +2027,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:28:40.044Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -2036,8 +2048,8 @@
       },
       "description_ref": {
         "sha256": "a6ffa5a03d5efd012f2d565128c72c633a467d3103562ab8bda848e30c16d373",
-        "pack": "details/a6-a89d7ab159721388cb13a56e837ed4a514663a8ea6d950b3c5d516f8b9bc6730.json",
-        "pack_sha256": "a89d7ab159721388cb13a56e837ed4a514663a8ea6d950b3c5d516f8b9bc6730",
+        "pack": "details/a6-ddff74c615c4bf87afda2bc93ba423a9fa9546ae83653910fa18169112c2c596.json",
+        "pack_sha256": "ddff74c615c4bf87afda2bc93ba423a9fa9546ae83653910fa18169112c2c596",
         "status": "stale"
       }
     },
@@ -2056,7 +2068,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-08T19:53:57.390Z",
       "first_seen_at": "2026-10-08T22:19:28Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -2097,7 +2109,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-08T21:56:19.510Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Finance",
@@ -2140,7 +2152,7 @@
       "posted_at": "2026-11-30T15:49:31.967Z",
       "first_seen_at": "2026-11-30T23:35:57Z",
       "last_seen_at": "2026-12-10T11:20:19Z",
-      "closed_at": null,
+      "closed_at": "2026-12-11T04:37:51Z",
       "employment_type": "Full-time",
       "description_status": "unavailable",
       "description_version": 5,
@@ -2180,7 +2192,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-08T18:37:51.014Z",
       "first_seen_at": "2026-12-08T19:49:26Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -2221,7 +2233,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-30T16:20:25.576Z",
       "first_seen_at": "2026-11-30T23:35:57Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -2262,7 +2274,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-08T14:11:58.228Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -2283,8 +2295,8 @@
       },
       "description_ref": {
         "sha256": "d10df3a9dca15679815614a8efe5561da6fc92e8e9addd95bcef1e23f52d12aa",
-        "pack": "details/d1-82b57c8f041c17f0db2ef2d7b935441b965bc17f440dad106cc63e8426de99fc.json",
-        "pack_sha256": "82b57c8f041c17f0db2ef2d7b935441b965bc17f440dad106cc63e8426de99fc",
+        "pack": "details/d1-bbd0bfbbd064e93b88da560e261c498f807cef32fe958fb61986ba5581c06b78.json",
+        "pack_sha256": "bbd0bfbbd064e93b88da560e261c498f807cef32fe958fb61986ba5581c06b78",
         "status": "stale"
       }
     },
@@ -2303,7 +2315,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-08T13:21:51.256Z",
       "first_seen_at": "2026-12-08T19:49:26Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -2344,7 +2356,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:26:35.940Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -2427,7 +2439,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-08T14:15:05.169Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -2468,7 +2480,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-08T17:10:06.266Z",
       "first_seen_at": "2026-12-08T19:49:26Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -2509,7 +2521,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-28T18:07:28.384Z",
       "first_seen_at": "2026-09-28T21:14:54Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -2543,7 +2555,7 @@
             "source": "simplify",
             "source_job_id": "f3d3f266-8dd3-4d3a-b387-6431187b5e2a",
             "url": "https://jobs.smartrecruiters.com/LLNL/3743990015740565",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ]
       },
@@ -2569,7 +2581,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-19T23:33:10.177Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -2610,7 +2622,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:03:37.394Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -2651,7 +2663,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-10T17:52:00.499Z",
       "first_seen_at": "2026-11-10T18:07:44Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -2692,7 +2704,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-07T19:28:42.576Z",
       "first_seen_at": "2026-12-07T22:08:25Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -2729,7 +2741,7 @@
             "source": "simplify",
             "source_job_id": "ac6203c3-ae2f-4c31-b236-a8eef5c53df6",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000165828909",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ]
       },
@@ -2755,7 +2767,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-08T14:13:44.624Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -2776,8 +2788,8 @@
       },
       "description_ref": {
         "sha256": "a6bed9eb42b9c19e51a72e22d4b30b75c1ca6dbf714c9d7556503ffebe14087e",
-        "pack": "details/a6-a89d7ab159721388cb13a56e837ed4a514663a8ea6d950b3c5d516f8b9bc6730.json",
-        "pack_sha256": "a89d7ab159721388cb13a56e837ed4a514663a8ea6d950b3c5d516f8b9bc6730",
+        "pack": "details/a6-ddff74c615c4bf87afda2bc93ba423a9fa9546ae83653910fa18169112c2c596.json",
+        "pack_sha256": "ddff74c615c4bf87afda2bc93ba423a9fa9546ae83653910fa18169112c2c596",
         "status": "stale"
       }
     },
@@ -2796,7 +2808,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-11T20:38:53.098Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Engineering & Product",
@@ -2828,7 +2840,7 @@
             "source": "simplify",
             "source_job_id": "9d16dec0-7e09-4419-b3a9-25b6cb8beb7b",
             "url": "https://jobs.smartrecruiters.com/WesternDigital/744000149106240",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ],
         "description_acquisition": {
@@ -2859,7 +2871,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-08T14:15:38.013Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -2900,7 +2912,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:31:23.446Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -2941,7 +2953,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-08-18T17:27:51.535Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -2982,7 +2994,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-10T17:54:47.537Z",
       "first_seen_at": "2026-11-10T18:07:44Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -3081,7 +3093,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-16T15:28:53.371Z",
       "first_seen_at": "2026-11-16T16:29:28Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -3110,7 +3122,7 @@
             "source": "simplify",
             "source_job_id": "76493083-8144-4671-8730-436be1cbd186",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000161841434",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ],
         "description_acquisition": {
@@ -3183,7 +3195,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-05-19T14:47:49.142Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -3265,7 +3277,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-16T00:04:13.256Z",
       "first_seen_at": "2026-09-16T05:19:36Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -3294,7 +3306,7 @@
             "source": "simplify",
             "source_job_id": "5d9f6eaa-a78b-4ea6-adcb-8168b145206f",
             "url": "https://jobs.smartrecruiters.com/LLNL/3743990015289136",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ],
         "description_acquisition": {
@@ -3325,7 +3337,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-13T16:46:48.974Z",
       "first_seen_at": "2026-10-13T18:03:23Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -3425,7 +3437,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-08T19:55:08.653Z",
       "first_seen_at": "2026-10-08T22:19:28Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -3466,7 +3478,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-02T16:55:13.293Z",
       "first_seen_at": "2026-12-02T18:16:40Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -3501,7 +3513,7 @@
             "source": "simplify",
             "source_job_id": "c0aed789-49bb-4850-9de6-09203a4e1a7a",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000164843655",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ]
       },
@@ -3568,7 +3580,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-03T23:39:48.736Z",
       "first_seen_at": "2026-12-04T08:18:05Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Global Operations & Supply Chain",
@@ -3610,7 +3622,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2025-03-07T12:51:55.670Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -3651,7 +3663,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:03:06.070Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -3692,7 +3704,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-06T00:42:42.903Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -3733,7 +3745,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-09T14:52:32.339Z",
       "first_seen_at": "2026-12-09T18:55:47Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -3774,7 +3786,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:26:14.252Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -3815,7 +3827,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-28T03:21:34.357Z",
       "first_seen_at": "2026-10-28T07:29:24Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Part-time",
       "description_status": "unavailable",
@@ -3844,7 +3856,7 @@
             "source": "simplify",
             "source_job_id": "be409c15-d7f8-4de9-a9eb-56f6fd1af705",
             "url": "https://jobs.smartrecruiters.com/Wabtec/3743990016452226",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ],
         "description_acquisition": {
@@ -3919,6 +3931,8 @@
       "last_seen_at": "2026-12-11T02:01:16Z",
       "closed_at": null,
       "employment_type": "Intern",
+      "description_status": "unavailable",
+      "description_version": 5,
       "merged_from": [
         "c553316d0e0765b0"
       ],
@@ -3929,15 +3943,19 @@
           "board": "Mapjectscom",
           "job_id": "79400823",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "smartrecruiters_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "c37fc5e1dda2613c25024508df1e2e5e4d4ffd563d3e06aeeb6d82ddabc51cc3",
-        "pack": "details/c3-f06dad78d15ac4d98ca1a481093fc90753b2c5b6b681627cce2a6e53a101742e.json",
-        "pack_sha256": "f06dad78d15ac4d98ca1a481093fc90753b2c5b6b681627cce2a6e53a101742e",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "pack": "details/c3-1d264186107c88555c1e8b228750b50bd734f713c54007321e473204a98a110c.json",
+        "pack_sha256": "1d264186107c88555c1e8b228750b50bd734f713c54007321e473204a98a110c",
+        "status": "available"
+      }
     },
     "833d24dffbd0c5e3": {
       "id": "833d24dffbd0c5e3",
@@ -3954,7 +3972,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-04T03:35:35.335Z",
       "first_seen_at": "2026-11-04T09:54:07Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -3975,8 +3993,8 @@
       },
       "description_ref": {
         "sha256": "ca6ea50dccabf7797ffcc2397b30a1619f4aa00015a9c9081aaa52d4abfeb9dc",
-        "pack": "details/ca-b9f94e527d5892190e1025b2988028b43b68be3ed899e2b9e0e3f656ab156f9b.json",
-        "pack_sha256": "b9f94e527d5892190e1025b2988028b43b68be3ed899e2b9e0e3f656ab156f9b",
+        "pack": "details/ca-cf39da6e2eda06a39dce2cd47982c933348fdd78b431ea93450925bdf5a2869c.json",
+        "pack_sha256": "cf39da6e2eda06a39dce2cd47982c933348fdd78b431ea93450925bdf5a2869c",
         "status": "stale"
       }
     },
@@ -3998,6 +4016,8 @@
       "last_seen_at": "2026-12-11T02:01:16Z",
       "closed_at": null,
       "employment_type": "Intern",
+      "description_status": "unavailable",
+      "description_version": 5,
       "merged_from": [
         "363fb74906d2e834"
       ],
@@ -4008,15 +4028,19 @@
           "board": "Mapjectscom",
           "job_id": "79183345",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "smartrecruiters_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "6d78646dfc443392584e0bc7a68dcfa7c38a234c2d6c3f01c8a6089fe59f095c",
         "pack": "details/6d-11fb8c6f773cfcafbb4555f1787d23d0c1c2d2e9bfce03d03011d5d868043028.json",
         "pack_sha256": "11fb8c6f773cfcafbb4555f1787d23d0c1c2d2e9bfce03d03011d5d868043028",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "available"
+      }
     },
     "84cb4727122d7dd4": {
       "id": "84cb4727122d7dd4",
@@ -4033,7 +4057,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-29T17:09:20.142Z",
       "first_seen_at": "2026-10-29T21:20:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -4074,7 +4098,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:19:08.831Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -4116,7 +4140,7 @@
       "posted_at": "2026-11-11T14:45:57.463Z",
       "first_seen_at": "2026-11-11T18:00:32Z",
       "last_seen_at": "2026-12-10T11:20:19Z",
-      "closed_at": null,
+      "closed_at": "2026-12-11T04:37:51Z",
       "employment_type": "Full-time",
       "description_status": "unavailable",
       "description_version": 5,
@@ -4156,7 +4180,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-09T22:25:38.092Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Sales & Marketing",
@@ -4198,7 +4222,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-18T19:28:56.065Z",
       "first_seen_at": "2026-11-18T23:01:30Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -4239,7 +4263,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-23T19:59:48.618Z",
       "first_seen_at": "2026-11-23T22:51:38Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -4260,8 +4284,8 @@
       },
       "description_ref": {
         "sha256": "5bd0f670f79f71f2a39d4696f9bfd4299eb56160578cb8d2122c4ed55d6e0e5e",
-        "pack": "details/5b-32045c8f8b2eb9fae5fc34054b2c57222df8fe1e63ea560d52c9cff786ffc127.json",
-        "pack_sha256": "32045c8f8b2eb9fae5fc34054b2c57222df8fe1e63ea560d52c9cff786ffc127",
+        "pack": "details/5b-6da22a1983a761efae3365d7fe34c36c4eff571c4e3361fe37a4f537125da82d.json",
+        "pack_sha256": "6da22a1983a761efae3365d7fe34c36c4eff571c4e3361fe37a4f537125da82d",
         "status": "available"
       }
     },
@@ -4280,7 +4304,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-12T01:41:55.284Z",
       "first_seen_at": "2026-10-12T06:36:06Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -4310,7 +4334,7 @@
             "source": "simplify",
             "source_job_id": "ba7ed36a-7da0-4b9e-bed8-8f369041684d",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000154911489",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ],
         "description_acquisition": {
@@ -4341,7 +4365,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:24:20.702Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -4371,7 +4395,7 @@
             "source": "simplify",
             "source_job_id": "c1b6a336-1f07-4e77-9682-cdb74fad5b71",
             "url": "https://jobs.smartrecruiters.com/LLNL/3743990016986011",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ],
         "description_acquisition": {
@@ -4402,7 +4426,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-07T15:48:32.609Z",
       "first_seen_at": "2026-12-07T22:08:25Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -4443,7 +4467,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:13:54.506Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -4484,7 +4508,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-10T21:05:23.413Z",
       "first_seen_at": "2026-12-11T02:01:16Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -4510,7 +4534,7 @@
             "source": "simplify",
             "source_job_id": "70e11cf6-be53-4c1f-8e95-190ba3f5a91d",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000166533729",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ],
         "description_acquisition": {
@@ -4541,7 +4565,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:12:17.356Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -4624,7 +4648,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-10T01:00:51.930Z",
       "first_seen_at": "2026-11-10T02:45:19Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -4665,7 +4689,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2025-03-31T14:52:39.125Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -4686,8 +4710,8 @@
       },
       "description_ref": {
         "sha256": "592e67950a3270585df96200414b93bc90e993addc2351570a246190a08d8f85",
-        "pack": "details/59-30674eac7e07af929b28280d2819edec3c59de42f32b0c3f251ad2b886aeb109.json",
-        "pack_sha256": "30674eac7e07af929b28280d2819edec3c59de42f32b0c3f251ad2b886aeb109",
+        "pack": "details/59-46a31c54f775888c4d536ff234695c03cf894839f8c0c09206c5b0532e85c224.json",
+        "pack_sha256": "46a31c54f775888c4d536ff234695c03cf894839f8c0c09206c5b0532e85c224",
         "status": "available"
       }
     },
@@ -4706,7 +4730,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:09:34.886Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -4747,7 +4771,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-10T21:22:52.824Z",
       "first_seen_at": "2026-12-11T02:01:16Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -4776,7 +4800,7 @@
             "source": "simplify",
             "source_job_id": "9068769a-1b47-4a29-843c-351d2d4267f6",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000166537239",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ],
         "description_acquisition": {
@@ -4787,8 +4811,8 @@
       },
       "description_ref": {
         "sha256": "f01462077ebd643cec3cb2cba7306345b3dafba5a998ca05e2dcca1fff28ca38",
-        "pack": "details/f0-66bcf8a63c5e4b9c9f2f12c47cec14ce35c9a924e9fbe9d6fda3fd56ddd444b8.json",
-        "pack_sha256": "66bcf8a63c5e4b9c9f2f12c47cec14ce35c9a924e9fbe9d6fda3fd56ddd444b8",
+        "pack": "details/f0-462b34d4d6246e84abb1dc02515cb155210887c6ca5043088b32d3b8d532a537.json",
+        "pack_sha256": "462b34d4d6246e84abb1dc02515cb155210887c6ca5043088b32d3b8d532a537",
         "status": "available"
       }
     },
@@ -4807,7 +4831,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-28T18:09:29.855Z",
       "first_seen_at": "2026-09-28T21:14:54Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -4848,7 +4872,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-15T15:50:54.600Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -4889,7 +4913,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:27:25.465Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -4930,7 +4954,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-28T08:21:51.863Z",
       "first_seen_at": "2026-09-28T15:08:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -4971,7 +4995,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-30T15:13:20.260Z",
       "first_seen_at": "2026-10-30T19:27:51Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -5012,7 +5036,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-29T13:00:35.944Z",
       "first_seen_at": "2026-09-29T13:23:59Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Club - Personal Training - Internship",
@@ -5054,7 +5078,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2025-12-16T15:34:35.740Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -5075,8 +5099,8 @@
       },
       "description_ref": {
         "sha256": "dcffad1ecb4dad8763fe5bbcb4c02f86d4797e141fe6670653ecac3cc53296c0",
-        "pack": "details/dc-56dbd4a44bdc77a3caba04fbf6b2f4669efb0e154f04152b572108f86f185a63.json",
-        "pack_sha256": "56dbd4a44bdc77a3caba04fbf6b2f4669efb0e154f04152b572108f86f185a63",
+        "pack": "details/dc-c8dcc5604ab76194aeb48c91f7a4b000e61a8d8d8d9c44856805f1319783ceba.json",
+        "pack_sha256": "c8dcc5604ab76194aeb48c91f7a4b000e61a8d8d8d9c44856805f1319783ceba",
         "status": "available"
       }
     },
@@ -5098,6 +5122,8 @@
       "last_seen_at": "2026-12-11T02:01:16Z",
       "closed_at": null,
       "employment_type": "Intern",
+      "description_status": "unavailable",
+      "description_version": 5,
       "merged_from": [
         "62aa5c4918942eed"
       ],
@@ -5108,15 +5134,19 @@
           "board": "Mapjectscom",
           "job_id": "79253426",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "smartrecruiters_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "a89d788e870a429d4efb4935b6be7a9b821c76701cf0a982430e30d37215cd38",
         "pack": "details/a8-c76980999ca14a9faab542819e3b2b32457f9e8da95f44779ec90a47846db58a.json",
         "pack_sha256": "c76980999ca14a9faab542819e3b2b32457f9e8da95f44779ec90a47846db58a",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "available"
+      }
     },
     "aa487be89d611ffe": {
       "id": "aa487be89d611ffe",
@@ -5133,7 +5163,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-12T16:12:36.849Z",
       "first_seen_at": "2026-11-12T16:18:49Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -5167,7 +5197,7 @@
             "source": "simplify",
             "source_job_id": "c9cd8a2c-b2a1-4fdc-8da8-ac6280af7873",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000161339309",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ]
       },
@@ -5193,7 +5223,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2025-12-16T15:32:53.219Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -5255,8 +5285,8 @@
       },
       "description_ref": {
         "sha256": "2aa272b1f5c3c01838ada2fb53ed64f65462d0861b6dc4bbd13551b1f970380f",
-        "pack": "details/2a-3b8fd3910845f134b495288baee7d5fd376a2b3a6dc4a1ce895191e115bfbd4f.json",
-        "pack_sha256": "3b8fd3910845f134b495288baee7d5fd376a2b3a6dc4a1ce895191e115bfbd4f",
+        "pack": "details/2a-16337c716955e22776ac92030976cd42b1b2d8b6fa4823a999228f341421aa88.json",
+        "pack_sha256": "16337c716955e22776ac92030976cd42b1b2d8b6fa4823a999228f341421aa88",
         "status": "available"
       }
     },
@@ -5275,7 +5305,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-08-18T17:24:32.753Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -5316,7 +5346,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-02T14:53:20.996Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -5357,7 +5387,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-18T17:08:17.451Z",
       "first_seen_at": "2026-11-18T23:01:30Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -5398,7 +5428,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-09T18:27:01.312Z",
       "first_seen_at": "2026-10-09T21:09:20Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -5433,7 +5463,7 @@
             "source": "simplify",
             "source_job_id": "16b61d0f-fc3f-4be6-91dc-7dbdb0ba1a21",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000154759734",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ]
       },
@@ -5459,7 +5489,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-08-18T17:30:30.712Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -5500,7 +5530,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-01T17:03:57.438Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -5582,7 +5612,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-07T12:44:55.828Z",
       "first_seen_at": "2026-12-07T22:08:25Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -5623,7 +5653,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-08-18T18:30:56.836Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -5664,7 +5694,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-16T15:29:09.642Z",
       "first_seen_at": "2026-11-16T16:29:28Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -5693,7 +5723,7 @@
             "source": "simplify",
             "source_job_id": "5d8b5a71-c3cc-4f5f-b6ca-c6784175532c",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000161844052",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ],
         "description_acquisition": {
@@ -5724,7 +5754,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-28T17:07:42.006Z",
       "first_seen_at": "2026-09-28T21:14:54Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -5786,8 +5816,8 @@
       },
       "description_ref": {
         "sha256": "2aa272b1f5c3c01838ada2fb53ed64f65462d0861b6dc4bbd13551b1f970380f",
-        "pack": "details/2a-3b8fd3910845f134b495288baee7d5fd376a2b3a6dc4a1ce895191e115bfbd4f.json",
-        "pack_sha256": "3b8fd3910845f134b495288baee7d5fd376a2b3a6dc4a1ce895191e115bfbd4f",
+        "pack": "details/2a-16337c716955e22776ac92030976cd42b1b2d8b6fa4823a999228f341421aa88.json",
+        "pack_sha256": "16337c716955e22776ac92030976cd42b1b2d8b6fa4823a999228f341421aa88",
         "status": "available"
       }
     },
@@ -5806,7 +5836,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-01T02:44:59.277Z",
       "first_seen_at": "2026-12-01T04:14:46Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -5827,8 +5857,8 @@
       },
       "description_ref": {
         "sha256": "2701958cec571df807ec5a1c5fa8a91c038f7a37bb315cb51ff086641a2348b1",
-        "pack": "details/27-d8fed2049bbea5c4a8464c268f562ae6926060f5801d7c4028659608031be244.json",
-        "pack_sha256": "d8fed2049bbea5c4a8464c268f562ae6926060f5801d7c4028659608031be244",
+        "pack": "details/27-2a4e7871db50c56189fbfa8c6f75199ed6793e88b9a394b7e7456c321e5ddb85.json",
+        "pack_sha256": "2a4e7871db50c56189fbfa8c6f75199ed6793e88b9a394b7e7456c321e5ddb85",
         "status": "stale"
       }
     },
@@ -5847,7 +5877,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-09T17:36:48.354Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -5878,7 +5908,7 @@
             "source": "simplify",
             "source_job_id": "9ad24c3c-3daf-41ba-a2f7-83ac94fb4d92",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000148575999",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ],
         "description_acquisition": {
@@ -5909,7 +5939,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:10:50.439Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -5991,7 +6021,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-08T14:11:26.686Z",
       "first_seen_at": "2026-09-15T16:26:04Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -6032,7 +6062,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-23T14:02:35.070Z",
       "first_seen_at": "2026-10-23T15:46:26Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6067,7 +6097,7 @@
             "source": "simplify",
             "source_job_id": "167db85e-f882-442a-a140-67ddb1c5b800",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000157483412",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ]
       },
@@ -6093,7 +6123,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-01T18:18:46.828Z",
       "first_seen_at": "2026-12-01T23:11:47Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6134,7 +6164,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-28T10:52:25.580Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6175,7 +6205,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2025-12-16T15:36:42.658Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6216,7 +6246,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-15T22:00:20.123Z",
       "first_seen_at": "2026-10-15T23:12:44Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6257,7 +6287,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-20T19:53:19.645Z",
       "first_seen_at": "2026-10-20T21:24:59Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6292,7 +6322,7 @@
             "source": "simplify",
             "source_job_id": "7cbcd7b6-0d36-4f4e-b474-5a37bdb49090",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000156648989",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ]
       },
@@ -6318,7 +6348,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-29T13:01:03.851Z",
       "first_seen_at": "2026-09-29T13:23:59Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "department": "Club - Personal Training - Internship",
@@ -6360,7 +6390,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-29T23:59:43.459Z",
       "first_seen_at": "2026-10-30T01:16:42Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Part-time",
       "description_status": "unavailable",
@@ -6401,7 +6431,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2025-04-10T09:25:45.658Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6445,6 +6475,8 @@
       "last_seen_at": "2026-12-11T02:01:16Z",
       "closed_at": null,
       "employment_type": "Intern",
+      "description_status": "unavailable",
+      "description_version": 5,
       "merged_from": [
         "99312cde39f7972d"
       ],
@@ -6455,15 +6487,19 @@
           "board": "Mapjectscom",
           "job_id": "79183538",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "smartrecruiters_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "6af525727d673cf746cb8118e35736ec5509e3080d65503474759666588702c1",
         "pack": "details/6a-414c3a353476d5cd347e9bb4f3d6ec896803adf3cc4232f2e9baa2b072761269.json",
         "pack_sha256": "414c3a353476d5cd347e9bb4f3d6ec896803adf3cc4232f2e9baa2b072761269",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "available"
+      }
     },
     "cbfeaab7c664de18": {
       "id": "cbfeaab7c664de18",
@@ -6480,7 +6516,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:04:40.039Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6521,7 +6557,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:23:45.306Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -6562,7 +6598,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-06T13:56:59.298Z",
       "first_seen_at": "2026-11-06T14:52:35Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6597,7 +6633,7 @@
             "source": "simplify",
             "source_job_id": "5ef8daf8-ad4f-4cea-b963-be50d5d118f4",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000160208440",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ]
       },
@@ -6626,6 +6662,8 @@
       "last_seen_at": "2026-12-11T02:01:16Z",
       "closed_at": null,
       "employment_type": "Intern",
+      "description_status": "unavailable",
+      "description_version": 5,
       "merged_from": [
         "1fc3b3365f2af28f"
       ],
@@ -6636,15 +6674,19 @@
           "board": "Mapjectscom",
           "job_id": "78913939",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "smartrecruiters_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "01f911a137b5192316f7059b3eaaee9c0e6e7534eb600398e4cb81429a3d85c2",
         "pack": "details/01-ca432d64ae9d22e3d97ee56ad01cbdda6f92b15b54ea7858dd3b31290ceeedff.json",
         "pack_sha256": "ca432d64ae9d22e3d97ee56ad01cbdda6f92b15b54ea7858dd3b31290ceeedff",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "available"
+      }
     },
     "d335bedd286fff07": {
       "id": "d335bedd286fff07",
@@ -6661,7 +6703,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2025-03-10T15:03:09.854Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6702,7 +6744,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-17T16:58:48.047Z",
       "first_seen_at": "2026-11-17T17:47:45Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6723,8 +6765,8 @@
       },
       "description_ref": {
         "sha256": "d141b75a0298c39aeac8122946499de5b75f3a7fa0b2395c363cb0c917c04efc",
-        "pack": "details/d1-82b57c8f041c17f0db2ef2d7b935441b965bc17f440dad106cc63e8426de99fc.json",
-        "pack_sha256": "82b57c8f041c17f0db2ef2d7b935441b965bc17f440dad106cc63e8426de99fc",
+        "pack": "details/d1-bbd0bfbbd064e93b88da560e261c498f807cef32fe958fb61986ba5581c06b78.json",
+        "pack_sha256": "bbd0bfbbd064e93b88da560e261c498f807cef32fe958fb61986ba5581c06b78",
         "status": "stale"
       }
     },
@@ -6743,7 +6785,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:01:50.797Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6784,7 +6826,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-30T15:10:16.840Z",
       "first_seen_at": "2026-10-30T19:27:51Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6825,7 +6867,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-12T21:48:51.415Z",
       "first_seen_at": "2026-10-12T23:01:00Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -6866,7 +6908,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-18T01:47:31.939Z",
       "first_seen_at": "2026-11-18T07:08:01Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6895,7 +6937,7 @@
             "source": "simplify",
             "source_job_id": "0a6bcf68-1dac-49d0-a6da-1adca0fd22c3",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000162212029",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ],
         "description_acquisition": {
@@ -6926,7 +6968,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-13T16:45:21.991Z",
       "first_seen_at": "2026-10-13T18:03:23Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -6967,7 +7009,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-30T16:29:30.500Z",
       "first_seen_at": "2026-11-30T23:35:57Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -7008,7 +7050,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-19T14:46:11.051Z",
       "first_seen_at": "2026-10-19T20:06:44Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -7042,7 +7084,7 @@
             "source": "simplify",
             "source_job_id": "2ad246b5-cec8-494e-8ed3-f7165ae5ea88",
             "url": "https://jobs.smartrecruiters.com/LLNL/3743990016225626",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ]
       },
@@ -7068,7 +7110,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-05-26T12:55:49.230Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -7109,7 +7151,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T19:52:12.630Z",
       "first_seen_at": "2026-11-21T00:41:26Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -7210,7 +7252,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2025-12-16T15:35:49.761Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -7251,7 +7293,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-02T20:07:45.295Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -7292,7 +7334,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-02T16:43:51.336Z",
       "first_seen_at": "2026-12-02T18:16:40Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -7333,7 +7375,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-08-18T17:15:19.133Z",
       "first_seen_at": "2026-09-05T00:50:25Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -7374,7 +7416,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-30T13:32:37.376Z",
       "first_seen_at": "2026-11-30T23:35:57Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -7415,7 +7457,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-10-08T19:55:56.698Z",
       "first_seen_at": "2026-10-08T22:19:28Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -7497,7 +7539,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2023-04-24T15:18:16.417Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -7518,8 +7560,8 @@
       },
       "description_ref": {
         "sha256": "c341bc73c5065e842cb405cae7d710f8ad114290c23fd9d5479d2cc33e0b2712",
-        "pack": "details/c3-f06dad78d15ac4d98ca1a481093fc90753b2c5b6b681627cce2a6e53a101742e.json",
-        "pack_sha256": "f06dad78d15ac4d98ca1a481093fc90753b2c5b6b681627cce2a6e53a101742e",
+        "pack": "details/c3-1d264186107c88555c1e8b228750b50bd734f713c54007321e473204a98a110c.json",
+        "pack_sha256": "1d264186107c88555c1e8b228750b50bd734f713c54007321e473204a98a110c",
         "status": "available"
       }
     },
@@ -7538,7 +7580,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-19T23:32:26.460Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -7623,6 +7665,8 @@
       "last_seen_at": "2026-12-11T02:01:16Z",
       "closed_at": null,
       "employment_type": "Intern",
+      "description_status": "unavailable",
+      "description_version": 5,
       "merged_from": [
         "994d51af7fe98e04"
       ],
@@ -7633,15 +7677,19 @@
           "board": "Mapjectscom",
           "job_id": "79770294",
           "eu": "false"
+        },
+        "description_acquisition": {
+          "method": "smartrecruiters_api",
+          "completeness": "available",
+          "identity": "provider_job_endpoint"
         }
       },
       "description_ref": {
         "sha256": "6af525727d673cf746cb8118e35736ec5509e3080d65503474759666588702c1",
         "pack": "details/6a-414c3a353476d5cd347e9bb4f3d6ec896803adf3cc4232f2e9baa2b072761269.json",
         "pack_sha256": "414c3a353476d5cd347e9bb4f3d6ec896803adf3cc4232f2e9baa2b072761269",
-        "status": null
-      },
-      "description_status": "unavailable"
+        "status": "available"
+      }
     },
     "f504f8873fec6e3b": {
       "id": "f504f8873fec6e3b",
@@ -7658,7 +7706,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-19T23:27:56.645Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -7699,7 +7747,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-09-28T19:47:06.751Z",
       "first_seen_at": "2026-09-28T21:14:54Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -7733,7 +7781,7 @@
             "source": "simplify",
             "source_job_id": "0c761c45-7bbc-4508-bc5d-a8fc400dfe37",
             "url": "https://jobs.smartrecruiters.com/WesternDigital/744000152261929",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ]
       },
@@ -7759,7 +7807,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-12-10T13:24:12.489Z",
       "first_seen_at": "2026-12-11T02:01:16Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Full-time",
       "description_status": "unavailable",
@@ -7800,7 +7848,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-20T00:24:12.495Z",
       "first_seen_at": "2026-11-20T02:38:50Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -7924,7 +7972,7 @@
       "posted_at": "2026-10-02T14:47:26.357Z",
       "first_seen_at": "2026-10-02T18:42:49Z",
       "last_seen_at": "2026-12-10T11:20:19Z",
-      "closed_at": null,
+      "closed_at": "2026-12-11T04:37:51Z",
       "employment_type": "Full-time",
       "description_status": "unavailable",
       "description_version": 5,
@@ -7964,7 +8012,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2026-11-04T14:36:10.784Z",
       "first_seen_at": "2026-11-04T17:51:43Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",
@@ -7994,7 +8042,7 @@
             "source": "simplify",
             "source_job_id": "ce532e1e-900b-4395-b485-90b14f6687f5",
             "url": "https://jobs.smartrecruiters.com/BoschGroup/744000159649749",
-            "discovered_at": "2026-12-11T02:01:16Z"
+            "discovered_at": "2026-12-11T04:37:51Z"
           }
         ],
         "description_acquisition": {
@@ -8005,8 +8053,8 @@
       },
       "description_ref": {
         "sha256": "f02e7632f9905fcc9779a05c3b95b0349e3fdde7a7ab74c557ea1cbecb0ad654",
-        "pack": "details/f0-66bcf8a63c5e4b9c9f2f12c47cec14ce35c9a924e9fbe9d6fda3fd56ddd444b8.json",
-        "pack_sha256": "66bcf8a63c5e4b9c9f2f12c47cec14ce35c9a924e9fbe9d6fda3fd56ddd444b8",
+        "pack": "details/f0-462b34d4d6246e84abb1dc02515cb155210887c6ca5043088b32d3b8d532a537.json",
+        "pack_sha256": "462b34d4d6246e84abb1dc02515cb155210887c6ca5043088b32d3b8d532a537",
         "status": "stale"
       }
     },
@@ -8025,7 +8073,7 @@
       "ats": "smartrecruiters",
       "posted_at": "2025-01-23T11:57:21.519Z",
       "first_seen_at": "2026-11-24T06:51:27Z",
-      "last_seen_at": "2026-12-11T02:01:16Z",
+      "last_seen_at": "2026-12-11T04:37:51Z",
       "closed_at": null,
       "employment_type": "Intern",
       "description_status": "unavailable",

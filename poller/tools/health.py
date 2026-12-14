@@ -43,15 +43,17 @@ def build_health_report(
             "age_minutes": age(health.last_polled_at),
             "incomplete": health.potentially_truncated,
             "needs_review": bool(health.error and "Suspicious result drop" in health.error),
+            "needs_approval": bool(health.error and "until approved" in health.error),
         }
         for key, health in sorted(active.items())
     }
     # A collection of hundreds of boards always has a few rate-limited or briefly
     # stale ones, so the overall verdict tolerates a small share of them. Sources
     # marked incomplete already have closures blocked, which is the safe outcome,
-    # so they are counted but do not fail the collection. A suspicious drop needs
-    # a person to approve it, so it always does.
+    # so they are counted but do not fail the collection. A drop that confirms
+    # itself over a few runs is a warning; one that needs a person fails.
     needs_review = sorted(k for k, s in sources.items() if s["needs_review"])
+    needs_approval = sorted(k for k, s in sources.items() if s["needs_approval"])
     failing = sorted(
         k
         for k, s in sources.items()
@@ -63,11 +65,12 @@ def build_health_report(
         "checked_at": now.isoformat(),
         "last_collection_at": state.last_run_at,
         "collection_age_minutes": age(state.last_run_at),
-        "healthy": bool(sources) and failing_share <= MAX_FAILING_SHARE and not needs_review,
+        "healthy": bool(sources) and failing_share <= MAX_FAILING_SHARE and not needs_approval,
         "failing_sources": len(failing),
         "failing_share": round(failing_share, 3),
         "incomplete_sources": len(incomplete),
         "needs_review": needs_review,
+        "needs_approval": needs_approval,
         "sources": sources,
     }
 

@@ -1,4 +1,6 @@
-# Nightjar handoff (moving to a Mac, Nov 2026)
+# Nightjar handoff (moving to a Mac, updated Dec 14 2026)
+
+> **Latest context first:** sections 10 (poller fire-fighting, early Dec) and 11 (poller rehaul research and plan) are the most recent conversation. The user's current goal is the **poller rehaul** in section 11. No rehaul code has been written yet; the user asked for research and explanation first.
 
 Paste or point a new Claude Code chat at this file. It covers who the user is, the house rules, what exists, the design canvas, the current code state, and the agreed plan for what Nightjar becomes next.
 
@@ -141,16 +143,18 @@ The full canvas was ported into the app, except the web landing page. Commits on
 
 ---
 
-## 4. Uncommitted work on the Windows PC (watch out)
+## 4. Git state at handoff (updated Dec 14)
 
-The Windows checkout has **about 382 uncommitted changes**, from other sessions:
-- poller sources: eightfold, oracle_careers, public_careers, recruitpro
-- `poller/pagination.py`, `redaction.py`, tools/health and validate_publication, plus tests
-- `data/feed/details/*` and snapshots, and `data/health.json`
-- edits to workflows (`discover.yml`, `poll.yml`)
-- many app files: sync, backup, db, classify, motion and others
-
-**None of that is on the Mac unless it was committed and pushed.** Last pushed commit: `3afb885` (Oct 10). Check `git log` on the Mac against this.
+- The big batch of poller and app work ("bunch of changes", then "fixed minor poller bug" and "more fixes") was committed and pushed in early December.
+- **One fix was still uncommitted on the Windows PC at handoff:** the self-confirming drop guard (section 10.3). These 6 files:
+  - `poller/main.py`
+  - `poller/models.py`
+  - `poller/store.py`
+  - `poller/tools/health.py`
+  - `poller/tests/test_pipeline.py`
+  - `poller/tests/test_resilience_regressions.py`
+- If `git log` on the Mac doesn't show a commit containing them, the Poll ATS feeds workflow is still red for the reason in 10.3.
+- The bot keeps pushing `poll:` commits, so always pull right before committing (see 10.5).
 
 ---
 
@@ -339,3 +343,152 @@ The `.claude/launch.json` config `nightjar-web` runs the dev server on port 5173
 - **Persistence Fix (Sep 10):** local persistence was restored. The live feed returned 404s while the repo was private.
 - **Feed Perf (Sep 15):** navigation retention, a slim query, chunked recompute. A Web Worker was deferred.
 - **Coverage strategy:** Common Crawl discovery, new ATS adapters, seasonal polling, a JSON-LD fallback.
+
+---
+
+## 10. Poller fire-fighting (Dec 1–5): what broke and what was fixed
+
+### 10.1 Merge conflicts during the move
+- `git pull --rebase` conflicted only in generated feed files (`data/feed*.json`, `meta.json`, `state.json`), because the poll bot commits them every run.
+- Resolved by keeping GitHub's version. During a rebase that's `git checkout --ours`, because `--ours` means upstream in a rebase.
+- Root cause: generated data lives in git (see 11.2).
+
+### 10.2 "Every poll is red" (fixed, pushed in "fixed minor poller bug")
+- **The feed was still publishing.** Two alarm steps were turning runs red:
+  1. `--fail-on-degraded` failed the run if ANY of about 436 sources was imperfect. 259 were always flagged: 96 Workday boards marked "incomplete" plus about 154 "stale" boards.
+  2. The freshness watchdog (`poll-watchdog.yml`) exited 1 even after successfully dispatching a recovery poll.
+- **The real bug found:** `prioritize_due_sources` (`poller/registry.py`) sums per-source durations as if sources ran one after another, but they run in parallel. Slow Workday boards ate the 900s budget, and 177 cheap quiet boards (Greenhouse, Ashby, Lever) were deferred every run, up to the 48h starvation cap.
+- **Fixes:**
+  - `MAX_STARVATION_HOURS` 48 → 12.
+  - `build_health_report` (`poller/tools/health.py`) now fails only when more than 15% of sources are failing (`MAX_FAILING_SHARE`). "Incomplete" sources (closures already blocked) don't count. Also added `failing_sources`, `failing_share`, `incomplete_sources` and `needs_review` to the report.
+  - `main.py` exits 2 only on the report verdict.
+  - The watchdog succeeds with a warning after dispatching.
+- **CI fix** (pushed in "more fixes"): `app/scripts/bundle-public-feed.test.mjs` assumed the gitignored `.tmp/` existed. It now creates it.
+
+### 10.3 Drop guard stuck forever (fixed, NOT pushed at handoff; see section 4)
+- After 10.2 the only red cause was two "suspicious drops":
+  - Simplify 9,844 → 4,096. Simplify's own list really did shrink: 5,154 active of 17,742.
+  - `workday:fti-consulting` 61 → 20.
+- **Why it stuck:** while a drop is blocked, closures are blocked, so the previous feed count never moves and the guard re-fires every run. Meanwhile about 5.7k closed Simplify jobs kept showing as open.
+- **Fix:** self-confirming drops, in `poller/main.py`:
+  - New `_review_drop` and constants `DROP_CONFIRM_RUNS=3`, `DROP_AUTO_ACCEPT_SHARE=0.2`, `DROP_STEADY_TOLERANCE=0.1`.
+  - A drop that holds within 10% for 3 runs is accepted automatically. Closures then follow the usual rule of two absent runs.
+  - A collapse to under 20% of baseline still says "until approved" and fails the run.
+- **Supporting changes:**
+  - `SourceHealth` gained `pending_drop_count`, `pending_drop_runs` and `pending_drop_run` (persisted in `state.json` only while a drop is being confirmed).
+  - The health report gained `needs_approval`.
+  - A drop being confirmed is a warning, not a failure.
+- **Tests:** an end-to-end pipeline test (40 → 18 jobs: open, open, open, open, then 18 closes) plus unit tests. Ruff, mypy (strict) and 1,284 tests passed.
+- **Manual override still exists:** `gh workflow run poll.yml -f approve_drop=simplify:__meta__`.
+
+### 10.4 Remaining known poller issues
+- 96 Workday boards are usually "incomplete": one rate-limited (429) detail request or an ambiguous location flags the whole board.
+- The budget accounting is still wrong for parallel polling.
+- Node 20 actions are deprecated: bump `actions/checkout@v5` and the rest.
+
+### 10.5 Workflow tips given to the user
+- Pull right before committing.
+- Git opens Vim for rebase messages: `Esc`, then `:wq`, then Enter. To use VS Code instead: `git config --global core.editor "code --wait"`.
+
+---
+
+## 11. POLLER REHAUL: the current focus (research done; no code written yet)
+
+**The user's ask:**
+- They never liked the poller design.
+- Keep the essence: one central place holds all posting data. Every Nightjar app fetches from it into its own local database, loads progressively (fast first start), and afterwards only fetches small additions and cleanups instead of redoing everything.
+- Everything must stay **free** (open source, no revenue). Where a great paid path exists, replicate it for free.
+- They also want to **learn**: explain from zero.
+- The description and highlights preview inconsistency is a separate, later task.
+
+### 11.1 Verdict: keep the engine, replace the chassis
+- **Keep:** the source adapters (Greenhouse, Lever, Ashby, Workday, iCIMS, USAJOBS, SmartRecruiters and the newer ones), the closure safety rules (two absent runs, no closures from incomplete fetches, the drop guard), student/US filtering, classification, dedupe, and about 1,280 poller tests.
+- **Replace:** the cron trigger, the single batch, data stored in git, per-source shard files, and the hand-edited company list.
+
+### 11.2 Why the old system is bad (measured Dec 5)
+1. **GitHub cron is best-effort.** The docs say scheduled runs "can be delayed" and "some queued jobs may be dropped". The result was about 6 runs a day instead of 96, so jobs arrive late.
+2. **One batch, one budget.** Slow Workday starves cheap boards (10.2).
+3. **The data lives in git.** Each poll commits about 70 MB of regenerated JSON. `.git` is 4.6 GB from 492 commits, `data/feed` is 335 MB, `feed.json` is 70 MB, and a pull on the Mac was 430 MB. This also causes the rebase conflicts.
+4. **The app re-downloads whole per-source shards.** `simplify.json` is 17 MB; one new Simplify job means re-downloading all 17 MB.
+5. **Coverage depends on hand-edited `companies.yaml`.** About 435 boards, so it misses a lot.
+6. **Health checks and adaptive scheduling fought each other** (10.2, 10.3): parts bolted on over time.
+
+### 11.3 How others do it (researched)
+- **Simplify:** a private crawler. The public repo only gets bot commits of `.github/scripts/listings.json` about every 30 minutes, plus human submissions through GitHub issue forms. Listings carry `active`, `date_posted` and `date_updated`, and closed jobs are flagged `active:false`, not deleted (17,742 total, 5,154 active).
+- **SpeedyApply:** the source of truth is Supabase; the GitHub repo is just a rendered view (`.github/scripts/src/supabase.ts`).
+- **ApplyTwin** (github.com/OjasMishra32/applytwin; PolyForm Strict license, ideas only):
+  - No central server. Each user's machine scans about 600 boards plus community lists (Simplify lists, The Muse, HN "Who is hiring", remote boards), in parallel threads, every couple of minutes.
+  - Pros: fresh, no infrastructure.
+  - Cons: every user hammers every ATS, the first scan is slow, data is inconsistent between users, and there's no shared closure history.
+- **hiring.cafe:** claims thousands of career pages across 40+ ATSes. Big infrastructure, not free. Its site returned 403, so this is unverified.
+- **JobSpy:** LinkedIn, Indeed and similar, not ATSes, and heavily blocked. Avoid.
+- **Paid Apify "ATS scrapers":** they hit the same free public APIs we can. No reason to pay.
+- **Lesson:** the good ones separate **collecting** (a crawler with a database) from **publishing** (a cheap static view).
+
+### 11.4 ATS API facts (from official docs)
+- **Greenhouse:** `GET boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true`. No auth, no pagination (everything in one response), full descriptions, `updated_at` per job. Docs say only "may be rate limited".
+- **Lever:** `GET api.lever.co/v0/postings/{site}?mode=json`. No auth, `skip`/`limit`, descriptions included, NO timestamps (diff by id or hash).
+- **Ashby:** `GET api.ashbyhq.com/posting-api/job-board/{name}` (`?includeCompensation=true`). No auth, no pagination, descriptions included, `publishedAt`.
+- **SmartRecruiters:** `GET api.smartrecruiters.com/v1/companies/{id}/postings?limit&offset`. The list has no descriptions; one extra request per posting. `releasedDate`.
+- **Workday `cxs`:** undocumented. About 20 per page, plus one detail request per job. Expensive and fragile; the source of the 429s.
+
+### 11.5 Free infrastructure facts (from official docs, Dec 2026)
+- **GitHub Actions:** free and unlimited for public repos. Cron at most every 5 minutes, but best-effort (can delay or drop). Scheduled workflows are disabled after 60 days without repo activity.
+- **GitHub Pages:** 100 GB/month soft bandwidth, 1 GB site. The 10 builds/hour limit doesn't apply when deploying from a custom Actions workflow.
+- **Cloudflare Workers free:**
+  - 100k requests/day.
+  - 10 ms CPU per invocation (a cron trigger included).
+  - 5 cron triggers per account.
+  - 50 subrequests per invocation.
+  - 15-minute maximum wall time for cron invocations.
+- **Cloudflare R2 free:** 10 GB-month storage, 1M Class A and 10M Class B operations a month, free egress. Caching well needs a custom domain (about $10/year).
+- **Oracle Always Free:** Ampere A1, about 2 OCPU and 12 GB, plus 10 TB/month outbound. Idle VMs may be reclaimed (under 20% CPU, network and memory over 7 days).
+
+### 11.6 Recommended architecture (all free)
+```
+Cloudflare Worker cron ──every 30 min──▶ GitHub Actions workflow_dispatch
+   collector: one job per ATS family, in parallel, each with its own time limit
+      └─ reads/writes canonical nightjar.db (SQLite: postings, source health, history),
+         kept as a GitHub Release asset (download → update → upload; concurrency lock), NOT committed
+   publish: actions/deploy-pages (artifact deploy → nothing committed to git)
+      manifest.json (~1 KB: version, snapshot name+hash, list of deltas)
+      snapshot-vN (compact list fields only, newest first, chunked)
+      delta-N (added / updated / closed ids for run N; keep about 7 days)
+      description packs (lazy, by id)
+app: local SQLite
+   first launch: snapshot chunk 0 → render immediately → rest in background (progressive first load)
+   later: fetch manifest → same version? stop : apply contiguous deltas in one transaction : else re-snapshot
+   UI always reads local SQLite (instant, offline)
+later: in-app "fast lane" polls the user's watched companies every few minutes
+```
+
+**Collector rules**
+- Poll ALL cheap boards (Greenhouse, Lever, Ashby, SmartRecruiters) every run. No adaptive skipping for those; that skipping caused the staleness.
+- Workday: list pass every run (filter intern titles), detail calls only for new IDs (cached), per-host backoff.
+- Community lists (Simplify and the like) are backfill and discovery. A direct ATS record wins over a duplicate.
+
+**Discovery: the coverage fix**
+1. Mine Simplify's apply URLs for ATS slugs.
+2. Auto-verify each candidate with one API call (does it return jobs?) and add it automatically.
+3. Run a monthly Common Crawl CDX query (`index.commoncrawl.org`) for `boards.greenhouse.io`, `job-boards.greenhouse.io`, `jobs.lever.co`, `jobs.ashbyhq.com` and `*.myworkdayjobs.com`.
+4. The board list becomes a growing DB table. `companies.yaml` survives only for manual overrides.
+
+**Sync design notes**
+- This is the "snapshot + delta/changelog" pattern. Use a manifest version, not ETag headers, because static hosts don't expose ETag to cross-origin JS.
+- Verify hashes before applying, and fall back to a full snapshot on any gap.
+- `sql.js-httpvfs` (SQLite over HTTP range requests) is overkill at about 10k rows. `sqlite3_rsync` and Litestream need servers or SSH, but their ideas (contiguous version chain, hash checks) apply.
+
+### 11.7 Risks
+- Workday stays fragile.
+- Common Crawl is a sample, so treat it as one input among several.
+- Use public APIs politely; avoid LinkedIn and Indeed.
+- **Cleaning the 4.6 GB git history** (filter-repo) is a destructive, separate step. Do it only after the new system is live, and only with the user's explicit go-ahead.
+
+### 11.8 Agreed order (when coding starts; get the user's go-ahead first)
+1. New publish format (manifest, snapshot, deltas) + Pages artifact deploy + stop committing data. Fixes repo bloat and app download size.
+2. App sync rewrite: delta apply, progressive first load, lazy descriptions.
+3. Collector rework: external Worker trigger, parallel per-ATS jobs, poll all cheap boards, Workday list-first.
+4. Automatic discovery: Simplify URL mining, Common Crawl, auto-verification.
+5. Later: description and highlights consistency.
+
+**Last thing discussed:** the user asked "why is the old system bad, or is it?". The answer was 11.1 + 11.2: the engine is good, the chassis is bad. The offer to turn the research into a diagram page wasn't answered yet.

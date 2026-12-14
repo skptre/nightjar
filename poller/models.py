@@ -182,3 +182,8 @@ class SourceHealth:
     activity_poll_count: int = 0
     last_content_hash: str | None = None
     last_complete_count: int | None = None
+    # A suspicious count drop being confirmed: the lower count, how many runs in
+    # a row it has held, and the run that last counted it.
+    pending_drop_count: int | None = None
+    pending_drop_runs: int = 0
+    pending_drop_run: str | None = None

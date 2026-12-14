@@ -50,6 +50,15 @@ class RunState:
                 "activity_poll_count": v.activity_poll_count,
                 "last_content_hash": v.last_content_hash,
                 "last_complete_count": v.last_complete_count,
+                **(
+                    {
+                        "pending_drop_count": v.pending_drop_count,
+                        "pending_drop_runs": v.pending_drop_runs,
+                        "pending_drop_run": v.pending_drop_run,
+                    }
+                    if v.pending_drop_count is not None
+                    else {}
+                ),
             }
             for k, v in sorted(self.sources.items())
         }
@@ -98,6 +107,9 @@ class RunState:
                 activity_poll_count=v.get("activity_poll_count", 0),
                 last_content_hash=v.get("last_content_hash") or v.get("last_raw_id_hash"),
                 last_complete_count=v.get("last_complete_count"),
+                pending_drop_count=v.get("pending_drop_count"),
+                pending_drop_runs=v.get("pending_drop_runs", 0),
+                pending_drop_run=v.get("pending_drop_run"),
             )
         raw_duration = d.get("run_duration_seconds")
         duration = float(raw_duration) if raw_duration is not None else None

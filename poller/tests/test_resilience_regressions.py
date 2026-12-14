@@ -108,7 +108,8 @@ def test_health_tolerates_a_few_failing_and_incomplete_sources() -> None:
     assert report["incomplete_sources"] == 1
 
 
-def test_health_fails_on_widespread_failure_or_unreviewed_drop() -> None:
+def test_health_fails_on_widespread_failure_or_a_drop_that_needs_approval() -> None:
+    from poller.main import _drop_warning
     from poller.tools.health import build_health_report
 
     now = datetime(2026, 12, 1, 12, tzinfo=UTC)
@@ -119,16 +120,49 @@ def test_health_fails_on_widespread_failure_or_unreviewed_drop() -> None:
     broken = {f"lever:co{i}": bad for i in range(5)}
     widespread = RunState(last_run_at=fresh, sources={**sources, **broken})
     assert not build_health_report(widespread, now)["healthy"]
-    dropped = SourceHealth(
-        healthy=False,
-        last_polled_at=fresh,
-        potentially_truncated=True,
-        error="Suspicious result drop: 9570 -> 4396",
-    )
-    review = RunState(last_run_at=fresh, sources={**sources, "simplify:__meta__": dropped})
-    report = build_health_report(review, now)
+
+    def dropped(previous: int, current: int) -> SourceHealth:
+        return SourceHealth(
+            healthy=False,
+            last_polled_at=fresh,
+            potentially_truncated=True,
+            error=_drop_warning(previous, current),
+        )
+
+    meta = "simplify:__meta__"
+    confirming = RunState(last_run_at=fresh, sources={**sources, meta: dropped(9570, 4396)})
+    report = build_health_report(confirming, now)
+    assert report["healthy"]
+    assert report["needs_review"] == [meta]
+    assert report["needs_approval"] == []
+
+    collapsed = RunState(last_run_at=fresh, sources={**sources, meta: dropped(9570, 12)})
+    report = build_health_report(collapsed, now)
     assert not report["healthy"]
-    assert report["needs_review"] == ["simplify:__meta__"]
+    assert report["needs_approval"] == [meta]
+
+
+def test_a_steady_drop_is_accepted_after_three_runs_and_a_collapse_never_is() -> None:
+    from poller.main import _review_drop
+
+    health = SourceHealth(last_complete_count=9844)
+    results = []
+    for run, count in enumerate([4096, 4110, 4090]):
+        warning, health = _review_drop(health, 9844, count, f"run-{run}")
+        results.append(warning)
+    assert results[0] and results[1] and results[2] is None
+    # A second check in the same run agrees with the first.
+    assert _review_drop(health, 9844, 4090, "run-2")[0] is None
+
+    jumpy = SourceHealth()
+    for run, count in enumerate([4096, 2500, 4096]):
+        warning, jumpy = _review_drop(jumpy, 9844, count, f"run-{run}")
+    assert warning is not None
+
+    collapsed = SourceHealth()
+    for run in range(5):
+        warning, collapsed = _review_drop(collapsed, 9844, 12, f"run-{run}")
+    assert warning is not None and warning.endswith("until approved")
 
 
 @pytest.mark.asyncio

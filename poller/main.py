@@ -53,13 +53,56 @@ from poller.store import (
 logger = logging.getLogger(__name__)
 
 
+# A source that loses half its jobs at once is held back from closing them. If the
+# lower count then holds steady for a few runs it is real (a season ending, a
+# board pruned) and is accepted. A fall to almost nothing looks like a broken
+# source instead, so that one waits for someone to approve it.
+DROP_CONFIRM_RUNS = 3
+DROP_AUTO_ACCEPT_SHARE = 0.2
+DROP_STEADY_TOLERANCE = 0.1
+
+
 def _drop_warning(previous_count: int | None, current_count: int) -> str | None:
     if previous_count is not None and previous_count >= 20 and current_count <= previous_count / 2:
+        if current_count < previous_count * DROP_AUTO_ACCEPT_SHARE:
+            return (
+                f"Suspicious result drop: {previous_count} -> {current_count}; "
+                "closures blocked until approved"
+            )
         return (
             f"Suspicious result drop: {previous_count} -> {current_count}; "
-            "closures blocked until source completeness is verified"
+            f"closures blocked until it holds for {DROP_CONFIRM_RUNS} runs"
         )
     return None
+
+
+def _review_drop(
+    health: SourceHealth, previous_count: int | None, current_count: int, run_id: str
+) -> tuple[str | None, SourceHealth]:
+    """Return the drop warning still in force, and health updated with the confirmation count."""
+    warning = _drop_warning(previous_count, current_count)
+    if warning is None or warning.endswith("until approved"):
+        return warning, health
+    if health.pending_drop_run != run_id:
+        pending = health.pending_drop_count
+        steady = pending is not None and abs(current_count - pending) <= max(
+            2, pending * DROP_STEADY_TOLERANCE
+        )
+        health = replace(
+            health,
+            pending_drop_count=current_count,
+            pending_drop_runs=health.pending_drop_runs + 1 if steady else 1,
+            pending_drop_run=run_id,
+        )
+    if health.pending_drop_runs >= DROP_CONFIRM_RUNS:
+        logger.warning(
+            "accepting result drop %s -> %d after %d steady runs",
+            previous_count,
+            current_count,
+            health.pending_drop_runs,
+        )
+        return None, health
+    return warning, health
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -170,9 +213,11 @@ async def _fetch_simplify(
         postings = [adapter.normalize(raw, dummy_company, now_str) for raw in raw_postings]
 
         truncated = getattr(adapter, "potentially_truncated", False)
-        warning = (
-            None if approve_drop else _drop_warning(prev_health.last_complete_count, len(postings))
-        )
+        warning = None
+        if not approve_drop:
+            warning, prev_health = _review_drop(
+                prev_health, prev_health.last_complete_count, len(postings), now_str
+            )
         state.sources[key] = replace(
             prev_health,
             last_polled_at=now_str,
@@ -239,11 +284,11 @@ async def _poll_source(
             )
 
         truncated = getattr(adapter, "potentially_truncated", False)
-        warning = (
-            None
-            if approve_drop
-            else _drop_warning(prev_health.last_complete_count, len(raw_postings))
-        )
+        warning = None
+        if not approve_drop:
+            warning, prev_health = _review_drop(
+                prev_health, prev_health.last_complete_count, len(raw_postings), now_str
+            )
 
         health = replace(
             prev_health,
@@ -496,9 +541,14 @@ async def run_pipeline(
         )
         current_counts[key] = current_counts.get(key, 0) + 1
     for key in list(complete_keys):
-        warning = _drop_warning(previous_counts.get(key), current_counts.get(key, 0))
-        if warning and key not in approved:
-            health = state.sources[key] if key == "simplify:__meta__" else updated_sources[key]
+        if key in approved:
+            continue
+        holder = state.sources if key == "simplify:__meta__" else updated_sources
+        warning, holder[key] = _review_drop(
+            holder[key], previous_counts.get(key), current_counts.get(key, 0), now_str
+        )
+        if warning:
+            health = holder[key]
             health.potentially_truncated = True
             health.healthy = False
             health.error = warning
@@ -507,6 +557,12 @@ async def run_pipeline(
     reported_sources = dict(updated_sources)
     if not skip_simplify and "simplify:__meta__" in state.sources:
         reported_sources["simplify:__meta__"] = state.sources["simplify:__meta__"]
+    # A drop that did not show up again this run is no longer being confirmed.
+    for health in reported_sources.values():
+        if health.pending_drop_run not in (None, now_str):
+            health.pending_drop_count = None
+            health.pending_drop_runs = 0
+            health.pending_drop_run = None
     for key, health in reported_sources.items():
         if health.potentially_truncated:
             logger.warning("[%s] %s", key, health.error)
@@ -754,9 +810,9 @@ def main() -> None:
         # boards); the report's verdict decides whether the collection is degraded.
         if not report["healthy"]:
             logger.error(
-                "collection degraded: %d failing sources (%.0f%%), needs review: %s",
+                "collection degraded: %d failing sources (%.0f%%), needs approval: %s",
                 report["failing_sources"],
                 report["failing_share"] * 100,
-                ", ".join(report["needs_review"]) or "none",
+                ", ".join(report["needs_approval"]) or "none",
             )
             sys.exit(2)

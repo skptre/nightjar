@@ -659,6 +659,29 @@ async def test_simplify_uses_its_global_snapshot_for_real_closures(tmp_path: Pat
 
 
 @pytest.mark.asyncio
+async def test_steady_drop_closes_jobs_after_three_runs(tmp_path: Path) -> None:
+    from datetime import UTC, datetime
+    registry = tmp_path / "companies.yaml"
+    _write_registry(registry, [make_company()])
+    posts = [make_posting(pid=str(i), source_job_id=str(i), title="Engineering Intern")
+             for i in range(40)]
+    open_counts = []
+    for hour, rows in [(0, posts), (4, posts[:18]), (8, posts[:18]), (12, posts[:18]),
+                       (16, posts[:18])]:
+        with patch("poller.main.get_adapter", return_value=_FakeAdapter(rows)):
+            await run_pipeline(dry_run=True, registry_path=registry, data_dir=tmp_path,
+                               skip_simplify=True, force_poll=True,
+                               now=datetime(2026, 9, 1, hour, tzinfo=UTC))
+        feed = load_feed(tmp_path / "feed.json")
+        open_counts.append(sum(1 for p in feed.values() if p.closed_at is None))
+    # Held open while the drop is confirmed (3 runs), then the usual rule of two
+    # absent runs in a row closes the missing jobs.
+    assert open_counts == [40, 40, 40, 40, 18]
+    health = load_state(tmp_path / "state.json").sources["greenhouse:acme"]
+    assert health.healthy and health.last_complete_count == 18
+
+
+@pytest.mark.asyncio
 async def test_raw_count_baseline_survives_filtering_and_storage(tmp_path: Path) -> None:
     from datetime import UTC, datetime
     registry = tmp_path / "companies.yaml"

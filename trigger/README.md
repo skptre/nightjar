@@ -1,7 +1,8 @@
 # Poll trigger (Cloudflare Worker)
 
 GitHub's own cron is best-effort and drops most scheduled runs. This free
-Cloudflare Worker starts `poll.yml` every 15 minutes with one GitHub API call.
+Cloudflare Worker starts `poll.yml` every 15 minutes. If the last run is still
+going it skips that tick instead of queueing a run that would be cancelled.
 It has no public URL and stores nothing but one token.
 
 Free plan limits that matter here: 100k requests a day (this uses 96) and 5

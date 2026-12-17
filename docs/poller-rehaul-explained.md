@@ -1,6 +1,6 @@
 # Poller rehaul, explained from zero
 
-Research and explanation from Dec 5, 2026, kept word for word. The condensed version for Claude sessions is in `HANDOFF.md` section 11.
+Research and explanation from Dec 5, 2026, kept word for word.
 
 ---
 

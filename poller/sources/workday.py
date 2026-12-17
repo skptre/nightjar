@@ -23,6 +23,8 @@ WORKDAY_PAGE_DELAY_MAX = 2.0
 WORKDAY_THROTTLE_RETRIES = 3
 WORKDAY_THROTTLE_DELAY = 3.0
 WORKDAY_RESULT_CAP = 2000
+# A facet must list at least this share of a capped search to split it.
+WORKDAY_MIN_FACET_COVERAGE = 0.9
 
 _BOARD_TOKEN_RE = re.compile(
     r"^(?P<host>(?P<tenant>[^.]+)\.wd\d+\.myworkdayjobs\.com)/(?P<site>.+)$"
@@ -315,7 +317,39 @@ class WorkdayAdapter(SourceAdapter):
             }
             - set(preferred)
         )
-        for parameter in parameters:
+        total = data["total"]
+        first_page_ids: set[str] = set()
+        unique: dict[str, RawPosting] = {}
+        for job in data["jobPostings"]:
+            try:
+                raw = self._parse_job(job, company, host, site)
+                first_page_ids.add(raw.source_job_id)
+                unique[raw.source_job_id] = raw
+            except (KeyError, TypeError, AttributeError, ValueError):
+                self.potentially_truncated = True
+        if await self._serves_past_cap(
+            client, company, host, site, api_url, applied, first_page_ids
+        ):
+            # This tenant keeps paging past the cap: one straight pass is cheaper
+            # than splitting the search into groups.
+            await self._page_through(
+                client, company, host, site, api_url, applied, total, first_page_ids, unique
+            )
+            if len(unique) >= total:
+                logger.info(
+                    "[workday:%s] %d of %d postings paged past the cap",
+                    company.slug,
+                    len(unique),
+                    total,
+                )
+                return list(unique.values())
+        # Rank the facets: one whose every group fits under the cap needs no
+        # further splitting, so it beats a complete facet with an oversized group
+        # (Capital One: job family covers 2,076 of 2,078 jobs in groups of <300,
+        # while full/part time leaves a 2,028-job group that cannot split again).
+        # Jobs a facet leaves untagged are picked up by the page-through below.
+        candidates: list[tuple[tuple[int, int, int, int], str, list[dict[str, Any]]]] = []
+        for rank, parameter in enumerate(parameters):
             if parameter in applied:
                 continue
             facet = next(
@@ -337,57 +371,148 @@ class WorkdayAdapter(SourceAdapter):
                 for v in values
             ):
                 continue
-            if sum(v["count"] for v in values) < data["total"]:
+            covered = sum(v["count"] for v in values)
+            if covered < total * WORKDAY_MIN_FACET_COVERAGE:
                 continue
-            unique: dict[str, RawPosting] = {}
-            # Avoid exhausting the budget on a giant retail partition before
-            # visiting explicitly advertised student opportunities.
-            values = sorted(
-                values,
-                key=lambda v: (
-                    0 if is_student_role(str(v.get("descriptor", ""))) else 1,
-                    v["count"],
-                    v["id"],
-                ),
-            )
-            logger.info(
-                "[workday:%s] partitioning capped search by %s (%d groups)",
+            fits = max(v["count"] for v in values) < WORKDAY_RESULT_CAP
+            key = (0 if fits else 1, 0 if covered >= total else 1, -covered, rank)
+            candidates.append((key, parameter, values))
+        if not candidates:
+            raise SourceParseError(
+                "workday",
                 company.slug,
-                parameter,
-                len(values),
+                "search result cap reached without a usable facet partition",
             )
-            for value in values:
-                try:
-                    rows = await self._fetch_partition(
-                        client,
-                        company,
-                        host,
-                        site,
-                        api_url,
-                        {**applied, parameter: [value["id"]]},
-                    )
-                except (SourceFetchError, SourceParseError):
-                    self.potentially_truncated = True
-                    rows = list(getattr(self, "_discovered", {}).values())
-                if len(rows) < value["count"]:
-                    self.potentially_truncated = True
-                unique.update((row.source_job_id, row) for row in rows)
-            first_page_ids = set()
-            for job in data["jobPostings"]:
+        _, parameter, values = min(candidates, key=lambda c: c[0])
+        # Avoid exhausting the budget on a giant retail partition before
+        # visiting explicitly advertised student opportunities.
+        values = sorted(
+            values,
+            key=lambda v: (
+                0 if is_student_role(str(v.get("descriptor", ""))) else 1,
+                v["count"],
+                v["id"],
+            ),
+        )
+        logger.info(
+            "[workday:%s] partitioning capped search by %s (%d groups)",
+            company.slug,
+            parameter,
+            len(values),
+        )
+        for value in values:
+            try:
+                rows = await self._fetch_partition(
+                    client,
+                    company,
+                    host,
+                    site,
+                    api_url,
+                    {**applied, parameter: [value["id"]]},
+                )
+            except (SourceFetchError, SourceParseError):
+                self.potentially_truncated = True
+                rows = list(getattr(self, "_discovered", {}).values())
+            # A group can drift from its facet count while a big board is paged;
+            # completeness is judged on the whole search's count below.
+            unique.update((row.source_job_id, row) for row in rows)
+        if len(unique) < total:
+            await self._page_through(
+                client, company, host, site, api_url, applied, total, first_page_ids, unique
+            )
+        if len(unique) < total:
+            self.potentially_truncated = True
+        logger.info(
+            "[workday:%s] %d of %d postings from the partitioned search",
+            company.slug,
+            len(unique),
+            total,
+        )
+        return list(unique.values())
+
+    async def _serves_past_cap(
+        self,
+        client: RateLimitedClient,
+        company: Company,
+        host: str,
+        site: str,
+        api_url: str,
+        applied: dict[str, list[str]],
+        first_page_ids: set[str],
+    ) -> bool:
+        try:
+            data = await client.post_json(
+                api_url,
+                json_body={
+                    "appliedFacets": applied,
+                    "limit": WORKDAY_PAGE_LIMIT,
+                    "offset": WORKDAY_RESULT_CAP,
+                    "searchText": "",
+                },
+                source="workday",
+                company_slug=company.slug,
+            )
+        except (SourceFetchError, SourceParseError):
+            return False
+        postings = data.get("jobPostings") if isinstance(data, dict) else None
+        if not isinstance(postings, list) or not postings:
+            return False
+        ids = set()
+        for job in postings:
+            try:
+                ids.add(self._parse_job(job, company, host, site).source_job_id)
+            except (KeyError, TypeError, AttributeError, ValueError):
+                return False
+        return bool(ids) and not ids & first_page_ids
+
+    async def _page_through(
+        self,
+        client: RateLimitedClient,
+        company: Company,
+        host: str,
+        site: str,
+        api_url: str,
+        applied: dict[str, list[str]],
+        total: int,
+        first_page_ids: set[str],
+        unique: dict[str, RawPosting],
+    ) -> None:
+        """Page the capped search itself to find jobs no facet group listed.
+
+        Many tenants keep serving pages past the cap; others echo page one or
+        go empty, which ends the pass. Completeness is still judged by count.
+        """
+        offset = WORKDAY_PAGE_LIMIT
+        while offset < total and len(unique) < total:
+            await asyncio.sleep(WORKDAY_PAGE_DELAY_MIN)
+            try:
+                data = await client.post_json(
+                    api_url,
+                    json_body={
+                        "appliedFacets": applied,
+                        "limit": WORKDAY_PAGE_LIMIT,
+                        "offset": offset,
+                        "searchText": "",
+                    },
+                    source="workday",
+                    company_slug=company.slug,
+                )
+            except (SourceFetchError, SourceParseError):
+                return
+            postings = data.get("jobPostings") if isinstance(data, dict) else None
+            if not isinstance(postings, list) or not postings:
+                return
+            ids: set[str] = set()
+            for job in postings:
                 try:
                     raw = self._parse_job(job, company, host, site)
-                    first_page_ids.add(raw.source_job_id)
-                    unique.setdefault(raw.source_job_id, raw)
-                except (KeyError, TypeError, ValueError):
-                    self.potentially_truncated = True
-            if len(unique) < data["total"] or not first_page_ids.issubset(unique):
-                self.potentially_truncated = True
-            return list(unique.values())
-        raise SourceParseError(
-            "workday",
-            company.slug,
-            "search result cap reached without a complete facet partition",
-        )
+                except (KeyError, TypeError, AttributeError, ValueError):
+                    continue
+                ids.add(raw.source_job_id)
+                unique.setdefault(raw.source_job_id, raw)
+            if ids and ids <= first_page_ids:
+                return  # page one echoed back: the tenant ends results at the cap
+            offset += len(postings)
 
     async def _retry_throttled_page(
         self,

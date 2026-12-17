@@ -63,6 +63,10 @@ logger = logging.getLogger(__name__)
 DROP_CONFIRM_RUNS = 3
 DROP_AUTO_ACCEPT_SHARE = 0.2
 DROP_STEADY_TOLERANCE = 0.1
+# Workday boards polled at once; Workday 429s a runner that opens them all together.
+WORKDAY_MAX_CONCURRENT_BOARDS = 6
+# Stop starting Workday boards after this long so the job ends inside its timeout.
+WORKDAY_START_BUDGET_SECONDS = 18 * 60
 
 
 def _drop_warning(previous_count: int | None, current_count: int) -> str | None:
@@ -361,24 +365,46 @@ async def collect(
         loaded = dict(state.http_cache)
         async with RateLimitedClient() as client:
             client.load_cache(loaded)
-            results = await asyncio.gather(
-                *(
-                    _poll_source(
+            workday_gate = asyncio.Semaphore(WORKDAY_MAX_CONCURRENT_BOARDS)
+
+            workday_deadline = time.monotonic() + WORKDAY_START_BUDGET_SECONDS
+
+            async def poll(
+                company: Any, source: Any
+            ) -> tuple[str, list[Posting], SourceHealth, float] | None:
+                key = f"{source.type}:{company.slug}"
+
+                def call() -> Any:
+                    return _poll_source(
                         client,
                         company,
                         source,
                         now_str,
-                        state.sources.get(f"{source.type}:{company.slug}", SourceHealth()),
-                        **(
-                            {"approve_drop": True}
-                            if f"{source.type}:{company.slug}" in approved
-                            else {}
-                        ),
+                        state.sources.get(key, SourceHealth()),
+                        **({"approve_drop": True} if key in approved else {}),
                         location_cache=location_cache,
                     )
-                    for company, source in tasks
+
+                if source.type != "workday":
+                    return await call()  # type: ignore[no-any-return]
+                # Workday rate-limits one IP across all its tenants: a run that
+                # opens every board at once gets most of them refused with 429s.
+                async with workday_gate:
+                    # A board not started in time waits for the next run rather
+                    # than pushing the job past its timeout.
+                    if time.monotonic() > workday_deadline:
+                        return None
+                    return await call()  # type: ignore[no-any-return]
+
+            polled = await asyncio.gather(*(poll(company, source) for company, source in tasks))
+            results = [result for result in polled if result is not None]
+            if len(results) < len(polled):
+                logger.warning(
+                    "time budget reached: %d Workday boards left for the next run",
+                    len(polled) - len(results),
                 )
-            )
+                done = {result[0] for result in results}
+                collection.attempted = [key for key in collection.attempted if key in done]
         # Parallel collectors all start from the same cache: hand back only what
         # this one changed, so merging never overwrites newer entries.
         collection.http_cache = {
@@ -386,8 +412,9 @@ async def collect(
         }
         collection.request_counts = client.source_request_counts()
         collection.results = [SourceResult(*result) for result in results]
-    attempted = set(collection.attempted)
-    collection.workday_locations = {k: v for k, v in location_cache.items() if k in attempted}
+    # Boards left for the next run keep their cached locations too.
+    task_keys = {f"{source.type}:{company.slug}" for company, source in tasks}
+    collection.workday_locations = {k: v for k, v in location_cache.items() if k in task_keys}
 
     if include_simplify:
         postings = await _fetch_simplify(

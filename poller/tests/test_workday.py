@@ -491,19 +491,93 @@ async def test_capped_workday_search_partitions_instead_of_repeating_first_page(
     root["facets"] = [{"facetParameter": "jobFamilyGroup", "values": [
         {"id": "engineering", "count": 30}, {"id": "university", "count": 25},
     ]}]
-    responses = [root, page(30, 20, 25), page(50, 5, 0),
+    # The probe past the cap echoes page one, so the search must be split.
+    responses = [root, page(0, 20, 40), page(30, 20, 25), page(50, 5, 0),
                  page(0, 20, 30), page(20, 10, 0)]
     transport = MockTransport([json_response(p) for p in responses])
     client = await make_mock_client(transport)
     company = _make_company()
     try:
-        with patch("poller.sources.workday.WORKDAY_RESULT_CAP", 40):
+        with (
+            patch("poller.sources.workday.WORKDAY_RESULT_CAP", 40),
+            patch("poller.sources.workday.asyncio.sleep", new_callable=AsyncMock),
+        ):
             rows = await WorkdayAdapter().fetch(client, company, company.sources[0])
         assert len({p.source_job_id for p in rows}) == 55
         assert "Intern_JR54" in {p.source_job_id for p in rows}
         bodies = [json.loads(r.content) for r in transport.requests]
-        assert bodies[1]["appliedFacets"] == {"jobFamilyGroup": ["university"]}
-        assert bodies[3]["appliedFacets"] == {"jobFamilyGroup": ["engineering"]}
+        assert bodies[1]["offset"] == 40
+        assert bodies[2]["appliedFacets"] == {"jobFamilyGroup": ["university"]}
+        assert bodies[4]["appliedFacets"] == {"jobFamilyGroup": ["engineering"]}
+    finally:
+        await client.close()
+
+
+def _capped_page(start: int, count: int, total: int) -> dict[str, Any]:
+    return {"total": total, "jobPostings": [
+        {"title": "Engineering Intern", "externalPath": f"/job/US-CA/Intern_JR{i}",
+         "locationsText": "US, CA, Santa Clara"} for i in range(start, start + count)
+    ]}
+
+
+@pytest.mark.asyncio
+async def test_capped_workday_search_pages_straight_through_when_tenant_allows() -> None:
+    root = _capped_page(0, 20, 50)
+    root["facets"] = []
+    responses = [root, _capped_page(40, 10, 50), _capped_page(20, 20, 50),
+                 _capped_page(40, 10, 50)]
+    transport = MockTransport([json_response(p) for p in responses])
+    client = await make_mock_client(transport)
+    company = _make_company()
+    adapter = WorkdayAdapter()
+    try:
+        with (
+            patch("poller.sources.workday.WORKDAY_RESULT_CAP", 40),
+            patch("poller.sources.workday.asyncio.sleep", new_callable=AsyncMock),
+        ):
+            rows = await adapter.fetch(client, company, company.sources[0])
+        assert len({p.source_job_id for p in rows}) == 50
+        assert adapter.potentially_truncated is False
+        bodies = [json.loads(r.content) for r in transport.requests]
+        assert [b["offset"] for b in bodies] == [0, 40, 20, 40]
+        assert all(b["appliedFacets"] == {} for b in bodies)
+    finally:
+        await client.close()
+
+
+@pytest.mark.asyncio
+async def test_capped_workday_search_prefers_fitting_facet_and_fills_untagged_jobs() -> None:
+    # Capital One's shape: time type is complete but leaves a group over the cap;
+    # job family fits under the cap but leaves one job untagged.
+    root = _capped_page(0, 20, 45)
+    root["facets"] = [
+        {"facetParameter": "timeType", "values": [
+            {"id": "full", "count": 42}, {"id": "part", "count": 3}]},
+        {"facetParameter": "jobFamilyGroup", "values": [
+            {"id": "eng", "count": 24}, {"id": "ops", "count": 20}]},
+    ]
+    echo = _capped_page(0, 20, 45)
+    responses = [
+        root, echo,                                            # probe: echoes page one
+        _capped_page(24, 20, 20),                              # ops
+        _capped_page(0, 20, 24), _capped_page(20, 4, 24),      # eng
+        _capped_page(20, 20, 45), _capped_page(40, 5, 45),     # page-through
+    ]
+    transport = MockTransport([json_response(p) for p in responses])
+    client = await make_mock_client(transport)
+    company = _make_company()
+    adapter = WorkdayAdapter()
+    try:
+        with (
+            patch("poller.sources.workday.WORKDAY_RESULT_CAP", 40),
+            patch("poller.sources.workday.asyncio.sleep", new_callable=AsyncMock),
+        ):
+            rows = await adapter.fetch(client, company, company.sources[0])
+        assert len({p.source_job_id for p in rows}) == 45
+        assert adapter.potentially_truncated is False
+        bodies = [json.loads(r.content) for r in transport.requests]
+        assert bodies[2]["appliedFacets"] == {"jobFamilyGroup": ["ops"]}
+        assert bodies[5]["appliedFacets"] == {}
     finally:
         await client.close()
 

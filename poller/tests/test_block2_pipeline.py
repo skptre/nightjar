@@ -350,9 +350,14 @@ def test_poll_workflow_collects_in_parallel_then_merges_once() -> None:
     assert "contents: write" not in str(collect.get("permissions", ""))
     # The merge runs even when a collector failed, and is the only writer.
     assert merge["needs"] == "collect" and "!cancelled()" in merge["if"]
-    assert merge["permissions"]["contents"] == "write"
+    assert merge["permissions"] == {"contents": "write"}
     steps = [s.get("name", "") for s in merge["steps"]]
     order = ["Restore collector store", "Gather collector results", "Merge, filter and describe",
-             "Build feed site", "Save collector store", "Deploy to GitHub Pages"]
-    # The store is saved before deploying, so every deployed version is remembered.
+             "Build feed site", "Save collector store", "Upload Pages site"]
     assert [steps.index(name) for name in order] == sorted(steps.index(name) for name in order)
+    # The site is deployed only after the merge job finished, so after the store
+    # was saved: every deployed version is remembered by the next run.
+    deploy = workflow["jobs"]["deploy"]
+    assert deploy["needs"] == "merge"
+    assert deploy["permissions"] == {"pages": "write", "id-token": "write"}
+    assert [s.get("name") for s in deploy["steps"]][0] == "Deploy to GitHub Pages"

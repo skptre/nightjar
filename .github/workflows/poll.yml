@@ -102,11 +102,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write # upload nightjar.db to the collector-state release
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      poller: ${{ steps.poller.outcome }}
     steps:
       - uses: actions/checkout@v7
 
@@ -191,10 +188,23 @@ jobs:
         with:
           path: _site
 
+  # Deploying from its own job (GitHub's standard layout) gives the uploaded site
+  # time to become visible; deploying from the uploading job sometimes can't find it.
+  deploy:
+    needs: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v5
 
       - name: Fail visibly after publishing usable results
-        if: always() && steps.poller.outcome == 'failure'
+        if: always() && needs.merge.outputs.poller == 'failure'
         run: exit 1

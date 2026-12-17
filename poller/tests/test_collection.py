@@ -289,3 +289,81 @@ class TestWorkdayLocationCache:
         assert rows[0].location == "Austin, TX"
         assert not second.potentially_truncated
         assert second.resolved_locations == first.resolved_locations
+
+
+@pytest.mark.asyncio
+async def test_workday_boards_are_polled_a_few_at_a_time(tmp_path: Path) -> None:
+    import asyncio
+
+    from poller.main import WORKDAY_MAX_CONCURRENT_BOARDS, collect
+    from poller.store import RunState
+
+    running = {"workday": 0, "peak": 0, "other": 0}
+
+    async def fake_poll(
+        client: Any, company: Any, source: Any, now_str: str, prev: Any, **_: Any
+    ) -> tuple[str, list[Any], SourceHealth, float]:
+        kind = "workday" if source.type == "workday" else "other"
+        running[kind] += 1
+        if kind == "workday":
+            running["peak"] = max(running["peak"], running["workday"])
+        await asyncio.sleep(0.01)
+        running[kind] -= 1
+        return f"{source.type}:{company.slug}", [], SourceHealth(), 0.0
+
+    tasks = []
+    for i in range(WORKDAY_MAX_CONCURRENT_BOARDS * 3):
+        company = make_company(
+            slug=f"wd-{i}", source_type="workday", board_token=f"wd{i}.wd5.myworkdayjobs.com/Jobs"
+        )
+        tasks.append((company, company.sources[0]))
+    for i in range(10):
+        company = make_company(slug=f"gh-{i}")
+        tasks.append((company, company.sources[0]))
+    with patch("poller.main._poll_source", side_effect=fake_poll):
+        collection = await collect(
+            [c for c, _ in tasks],
+            RunState(),
+            tasks,
+            "2026-12-17T00:00:00Z",
+            approved=set(),
+            include_simplify=False,
+            skip_registry_candidates=True,
+            data_dir=tmp_path,
+        )
+    assert len(collection.results) == len(tasks)
+    assert running["peak"] == WORKDAY_MAX_CONCURRENT_BOARDS
+
+
+@pytest.mark.asyncio
+async def test_workday_boards_not_started_in_time_wait_for_the_next_run(tmp_path: Path) -> None:
+    from poller.main import collect
+    from poller.store import RunState
+
+    async def fake_poll(
+        client: Any, company: Any, source: Any, now_str: str, prev: Any, **_: Any
+    ) -> tuple[str, list[Any], SourceHealth, float]:
+        return f"{source.type}:{company.slug}", [], SourceHealth(), 0.0
+
+    wd = make_company(slug="wd", source_type="workday", board_token="wd.wd5.myworkdayjobs.com/J")
+    gh = make_company(slug="gh")
+    tasks = [(wd, wd.sources[0]), (gh, gh.sources[0])]
+    state = RunState()
+    state.workday_locations = {"workday:wd": {"/job/x": {"locations": ["Austin, TX"]}}}
+    with (
+        patch("poller.main._poll_source", side_effect=fake_poll),
+        patch("poller.main.WORKDAY_START_BUDGET_SECONDS", -1),
+    ):
+        collection = await collect(
+            [wd, gh],
+            state,
+            tasks,
+            "2026-12-17T00:00:00Z",
+            approved=set(),
+            include_simplify=False,
+            skip_registry_candidates=True,
+            data_dir=tmp_path,
+        )
+    assert collection.attempted == ["greenhouse:gh"]
+    assert [r.key for r in collection.results] == ["greenhouse:gh"]
+    assert "workday:wd" in collection.workday_locations

@@ -28,6 +28,13 @@ _NON_PUBLIC_SUFFIXES = (".local", ".internal", ".localhost", ".home", ".arpa")
 
 DEFAULT_HOST_BUDGET = 500
 
+# Workday answers bursts from one IP with 429s across every tenant, so its
+# rate limits get more patience than other hosts: more attempts, longer waits.
+WORKDAY_HOST_SUFFIX = ".myworkdayjobs.com"
+WORKDAY_RATE_LIMIT_ATTEMPTS = 5
+WORKDAY_RATE_LIMIT_DELAY = 5.0
+MAX_RETRY_AFTER = 60.0
+
 NOT_MODIFIED = object()
 
 
@@ -87,6 +94,22 @@ class RateLimitedClient:
         if elapsed < min_delay:
             await asyncio.sleep(min_delay - elapsed)
         self._host_last_request[host] = time.monotonic()
+
+    @staticmethod
+    def _rate_limit_attempts(host: str) -> int:
+        return WORKDAY_RATE_LIMIT_ATTEMPTS if host.endswith(WORKDAY_HOST_SUFFIX) else MAX_RETRIES
+
+    @staticmethod
+    def _retry_delay(host: str, response: httpx.Response, attempt: int) -> float:
+        if response.status_code == 429:
+            retry_after = response.headers.get("Retry-After")
+            if retry_after is not None:
+                with suppress(ValueError):
+                    return max(0.0, min(float(retry_after), MAX_RETRY_AFTER))
+            if host.endswith(WORKDAY_HOST_SUFFIX):
+                delay = WORKDAY_RATE_LIMIT_DELAY * (2**attempt)
+                return float(min(delay, MAX_RETRY_AFTER) + random.uniform(0, delay / 2))
+        return float(BASE_DELAY * (2**attempt))
 
     def _check_host_budget(self, host: str) -> bool:
         count = self._host_request_counts.get(host, 0)
@@ -155,7 +178,8 @@ class RateLimitedClient:
 
         cond_headers = self._get_conditional_headers(url)
 
-        for attempt in range(MAX_RETRIES):
+        attempts = self._rate_limit_attempts(host)
+        for attempt in range(attempts):
             async with lock:
                 await self._enforce_host_delay(host)
                 self._record_request(host, source, company_slug)
@@ -193,25 +217,15 @@ class RateLimitedClient:
                     )
 
                 if response.status_code == 429 or response.status_code >= 500:
-                    if attempt < MAX_RETRIES - 1:
-                        if response.status_code == 429:
-                            retry_after = response.headers.get("Retry-After")
-                            if retry_after is not None:
-                                try:
-                                    delay = float(retry_after)
-                                except ValueError:
-                                    delay = BASE_DELAY * (2**attempt)
-                            else:
-                                delay = BASE_DELAY * (2**attempt)
-                        else:
-                            delay = BASE_DELAY * (2**attempt)
-                        await asyncio.sleep(delay)
+                    limit = attempts if response.status_code == 429 else MAX_RETRIES
+                    if attempt < limit - 1:
+                        await asyncio.sleep(self._retry_delay(host, response, attempt))
                         continue
 
                     raise SourceFetchError(
                         source,
                         company_slug,
-                        f"HTTP {response.status_code} after {MAX_RETRIES} attempts: "
+                        f"HTTP {response.status_code} after {attempt + 1} attempts: "
                         f"{last_body[:200]}",
                     )
 
@@ -450,7 +464,8 @@ class RateLimitedClient:
         last_status: int = 0
         last_body: str = ""
 
-        for attempt in range(MAX_RETRIES):
+        attempts = self._rate_limit_attempts(host)
+        for attempt in range(attempts):
             async with lock:
                 await self._enforce_host_delay(host)
                 self._record_request(host, source, company_slug)
@@ -471,25 +486,15 @@ class RateLimitedClient:
                 last_body = response.text[:500]
 
                 if response.status_code == 429 or response.status_code >= 500:
-                    if attempt < MAX_RETRIES - 1:
-                        if response.status_code == 429:
-                            retry_after = response.headers.get("Retry-After")
-                            if retry_after is not None:
-                                try:
-                                    delay = float(retry_after)
-                                except ValueError:
-                                    delay = BASE_DELAY * (2**attempt)
-                            else:
-                                delay = BASE_DELAY * (2**attempt)
-                        else:
-                            delay = BASE_DELAY * (2**attempt)
-                        await asyncio.sleep(delay)
+                    limit = attempts if response.status_code == 429 else MAX_RETRIES
+                    if attempt < limit - 1:
+                        await asyncio.sleep(self._retry_delay(host, response, attempt))
                         continue
 
                     raise SourceFetchError(
                         source,
                         company_slug,
-                        f"HTTP {response.status_code} after {MAX_RETRIES} attempts: "
+                        f"HTTP {response.status_code} after {attempt + 1} attempts: "
                         f"{last_body[:200]}",
                     )
 

@@ -220,3 +220,49 @@ async def test_custom_api_key_is_not_forwarded_on_redirect() -> None:
         assert len(transport.requests) == 1
     finally:
         await client.close()
+
+
+class TestWorkdayRateLimits:
+    @pytest.mark.asyncio
+    async def test_workday_429s_get_more_attempts_and_longer_waits(self) -> None:
+        from unittest.mock import AsyncMock, patch
+
+        transport = MockTransport(
+            [json_response({"error": "rate limited"}, status=429) for _ in range(4)]
+            + [json_response({"total": 0, "jobPostings": []})]
+        )
+        client = await make_mock_client(transport)
+        with patch("poller.http.asyncio.sleep", new_callable=AsyncMock) as sleep:
+            result = await client.post_json(
+                "https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/Jobs/jobs", json_body={}
+            )
+        assert result == {"total": 0, "jobPostings": []}
+        assert len(transport.requests) == 5
+        backoffs = [c.args[0] for c in sleep.call_args_list if c.args[0] >= 5.0]
+        assert len(backoffs) == 4
+        assert backoffs[0] >= 5.0 and backoffs[-1] >= 40.0
+        await client.close()
+
+    @pytest.mark.asyncio
+    async def test_other_hosts_keep_three_attempts(self) -> None:
+        from unittest.mock import AsyncMock, patch
+
+        transport = MockTransport(
+            [json_response({"error": "rate limited"}, status=429) for _ in range(3)]
+        )
+        client = await make_mock_client(transport)
+        with (
+            patch("poller.http.asyncio.sleep", new_callable=AsyncMock),
+            pytest.raises(SourceFetchError, match="HTTP 429 after 3 attempts"),
+        ):
+            await client.get_json("https://api.example.com/jobs")
+        assert len(transport.requests) == 3
+        await client.close()
+
+    def test_retry_after_is_honoured_but_capped(self) -> None:
+        from poller.http import MAX_RETRY_AFTER, RateLimitedClient
+
+        response = httpx.Response(429, headers={"Retry-After": "3600"})
+        assert RateLimitedClient._retry_delay("x.wd1.myworkdayjobs.com", response, 0) == (
+            MAX_RETRY_AFTER
+        )

@@ -44,11 +44,12 @@ def build_health_report(
             "incomplete": health.potentially_truncated,
             "needs_review": bool(health.error and "Suspicious result drop" in health.error),
             "needs_approval": bool(health.error and "until approved" in health.error),
-            # Refused by the host's rate limit, not broken: retried next run, and
-            # only a failure once it has gone a day without a good poll.
+            # Refused by the host (a rate limit or a bot check), not broken:
+            # retried next run, and only a failure once it has gone a day
+            # without a good poll.
             "rate_limited": bool(
                 health.error
-                and "HTTP 429" in health.error
+                and ("HTTP 429" in health.error or "bot check" in health.error)
                 and (age(health.last_polled_at) or 0) <= 24 * 60
                 and age(health.last_polled_at) is not None
             ),

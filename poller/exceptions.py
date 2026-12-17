@@ -22,3 +22,11 @@ class RateLimitedError(SourceFetchError):
 
     Not a broken source: whatever it was fetching waits for the next run.
     """
+
+
+class BotCheckError(SourceFetchError):
+    """The site answered with a bot check (a Cloudflare challenge), not data.
+
+    Only this board is refused; retrying does not help and we never try to get
+    past the check, so the board fails this run and keeps its existing jobs.
+    """

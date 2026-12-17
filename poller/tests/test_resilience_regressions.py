@@ -760,3 +760,15 @@ def test_registry_candidates_preserve_discovery_and_surface_known_company_migrat
     assert len(candidates) == 2
     assert any(c.get("verified") for c in candidates)
     assert any(c.get("inferred_board_token") == "new-board" for c in candidates)
+
+
+def test_health_counts_a_bot_checked_board_as_refused_not_broken() -> None:
+    from poller.tools.health import build_health_report
+
+    now = datetime(2026, 12, 1, 12, tzinfo=UTC)
+    fresh = "2026-12-01T11:00:00Z"
+    error = "HTTP 403: the site answered with a bot check (Cloudflare challenge)"
+    sources = {"workday:checked": SourceHealth(healthy=False, last_polled_at=fresh, error=error)}
+    report = build_health_report(RunState(last_run_at=fresh, sources=sources), now)
+    assert report["rate_limited_sources"] == 1
+    assert report["failing_sources"] == 0

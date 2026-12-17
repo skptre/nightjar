@@ -48,8 +48,10 @@ def html_response(body: str = "<html>Error</html>", status: int = 200) -> httpx.
     )
 
 
-async def make_mock_client(transport: MockTransport) -> RateLimitedClient:
-    client = RateLimitedClient()
+async def make_mock_client(
+    transport: MockTransport, *, slow_workday: bool = False
+) -> RateLimitedClient:
+    client = RateLimitedClient(slow_workday=slow_workday)
     client._client = httpx.AsyncClient(
         transport=transport,
         timeout=httpx.Timeout(5.0),

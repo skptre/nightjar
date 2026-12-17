@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import ipaddress
+import os
 import random
 import re
 import time
@@ -11,7 +12,7 @@ from urllib.parse import urljoin, urlparse
 
 import httpx
 
-from poller.exceptions import RateLimitedError, SourceFetchError
+from poller.exceptions import BotCheckError, RateLimitedError, SourceFetchError
 
 USER_AGENT = "nightjar/0.1 (+https://github.com/skptre/nightjar)"
 
@@ -28,13 +29,21 @@ _NON_PUBLIC_SUFFIXES = (".local", ".internal", ".localhost", ".home", ".arpa")
 
 DEFAULT_HOST_BUDGET = 500
 
-# Workday rate-limits one IP across every tenant, and from shared CI addresses
-# it keeps refusing for a long while: waiting it out only burns the run. So one
-# exhausted 429 trips a breaker and the rest of the run leaves Workday alone.
+# Workday rate-limits one IP across every tenant. An exhausted 429 defers that
+# board; after WORKDAY_BREAKER_STRIKES in a row the rest of the run leaves
+# Workday alone, since waiting out a refusing tenant only burns the run.
 WORKDAY_HOST_SUFFIX = ".myworkdayjobs.com"
 WORKDAY_LIMIT_GROUP = "workday"
 WORKDAY_RATE_LIMIT_DELAY = 3.0
 MAX_RETRY_AFTER = 60.0
+
+# Slow mode, for shared CI addresses that Workday throttles hard (GitHub
+# Actions): every Workday request goes through one queue at a steady pace, and a
+# 429 is waited out properly before the next attempt.
+WORKDAY_SLOW_ENV = "NIGHTJAR_WORKDAY_SLOW"
+WORKDAY_SLOW_PACE = 2.0
+WORKDAY_SLOW_429_WAIT = 20.0
+WORKDAY_BREAKER_STRIKES = 3
 
 NOT_MODIFIED = object()
 
@@ -45,6 +54,17 @@ def _brief(body: str) -> str:
         title = re.search(r"<title[^>]*>([^<]{1,120})</title>", body, re.I)
         return f"HTML page ({title.group(1).strip()})" if title else "HTML page"
     return " ".join(body.split())[:200]
+
+
+def _bot_check(response: httpx.Response, source: str, company_slug: str) -> BotCheckError | None:
+    """A Cloudflare challenge page (sent with a 403 or 429) is a bot check, not a rate limit."""
+    if response.headers.get("cf-mitigated", "").lower() != "challenge":
+        return None
+    return BotCheckError(
+        source,
+        company_slug,
+        f"HTTP {response.status_code}: the site answered with a bot check (Cloudflare challenge)",
+    )
 
 
 def is_public_hostname(hostname: str) -> bool:
@@ -66,6 +86,7 @@ class RateLimitedClient:
         connect_timeout: float = DEFAULT_CONNECT_TIMEOUT,
         read_timeout: float = DEFAULT_READ_TIMEOUT,
         host_budget: int = DEFAULT_HOST_BUDGET,
+        slow_workday: bool | None = None,
     ) -> None:
         self._client: httpx.AsyncClient | None = None
         self._connect_timeout = connect_timeout
@@ -77,6 +98,10 @@ class RateLimitedClient:
         self._source_request_counts: dict[str, int] = {}
         self._host_budget = host_budget
         self._rate_limited: set[str] = set()
+        self._limit_strikes: dict[str, int] = {}
+        if slow_workday is None:
+            slow_workday = os.environ.get(WORKDAY_SLOW_ENV, "") not in ("", "0")
+        self.slow_workday = slow_workday
 
     async def _get_client(self) -> httpx.AsyncClient:
         if self._client is None or self._client.is_closed:
@@ -92,18 +117,28 @@ class RateLimitedClient:
             )
         return self._client
 
+    def _slow(self, host: str) -> bool:
+        return self.slow_workday and host.endswith(WORKDAY_HOST_SUFFIX)
+
+    def _pace_key(self, host: str) -> str:
+        """In slow mode all Workday tenants share one queue and one pace."""
+        return WORKDAY_LIMIT_GROUP if self._slow(host) else host
+
     def _get_host_lock(self, host: str) -> asyncio.Lock:
-        if host not in self._host_locks:
-            self._host_locks[host] = asyncio.Lock()
-        return self._host_locks[host]
+        key = self._pace_key(host)
+        if key not in self._host_locks:
+            self._host_locks[key] = asyncio.Lock()
+        return self._host_locks[key]
 
     async def _enforce_host_delay(self, host: str) -> None:
-        last = self._host_last_request.get(host, 0.0)
+        key = self._pace_key(host)
+        last = self._host_last_request.get(key, 0.0)
         elapsed = time.monotonic() - last
-        min_delay = MIN_HOST_DELAY + random.uniform(0, MAX_JITTER)
+        base = WORKDAY_SLOW_PACE if self._slow(host) else MIN_HOST_DELAY
+        min_delay = base + random.uniform(0, MAX_JITTER)
         if elapsed < min_delay:
             await asyncio.sleep(min_delay - elapsed)
-        self._host_last_request[host] = time.monotonic()
+        self._host_last_request[key] = time.monotonic()
 
     @staticmethod
     def limit_group(host: str) -> str:
@@ -121,18 +156,28 @@ class RateLimitedClient:
             raise RateLimitedError(source, company_slug, f"{host} is rate-limiting this run")
 
     def _trip_rate_limit(self, host: str, source: str, company_slug: str) -> RateLimitedError:
-        self._rate_limited.add(self.limit_group(host))
+        """An exhausted 429 defers this board; enough in a row stop the group."""
+        group = self.limit_group(host)
+        strikes = self._limit_strikes.get(group, 0) + 1
+        self._limit_strikes[group] = strikes
+        if group != WORKDAY_LIMIT_GROUP or strikes >= WORKDAY_BREAKER_STRIKES:
+            self._rate_limited.add(group)
         return RateLimitedError(
             source, company_slug, f"HTTP 429 after {MAX_RETRIES} attempts from {host}"
         )
 
-    @staticmethod
-    def _retry_delay(host: str, response: httpx.Response, attempt: int) -> float:
+    def _clear_strikes(self, host: str) -> None:
+        self._limit_strikes.pop(self.limit_group(host), None)
+
+    def _retry_delay(self, host: str, response: httpx.Response, attempt: int) -> float:
         if response.status_code == 429:
+            floor = WORKDAY_SLOW_429_WAIT * (attempt + 1) if self._slow(host) else 0.0
             retry_after = response.headers.get("Retry-After")
             if retry_after is not None:
                 with suppress(ValueError):
-                    return max(0.0, min(float(retry_after), MAX_RETRY_AFTER))
+                    return max(floor, min(float(retry_after), MAX_RETRY_AFTER))
+            if floor:
+                return floor + random.uniform(0, floor / 4)
             if host.endswith(WORKDAY_HOST_SUFFIX):
                 delay = WORKDAY_RATE_LIMIT_DELAY * (2**attempt)
                 return float(min(delay, MAX_RETRY_AFTER) + random.uniform(0, delay / 2))
@@ -243,6 +288,9 @@ class RateLimitedClient:
                         "server returned 304 without conditional request",
                     )
 
+                challenged = _bot_check(response, source, company_slug)
+                if challenged is not None:
+                    raise challenged
                 if response.status_code == 429 or response.status_code >= 500:
                     if attempt < MAX_RETRIES - 1:
                         await asyncio.sleep(self._retry_delay(host, response, attempt))
@@ -277,6 +325,7 @@ class RateLimitedClient:
                         f"{_brief(last_body)}",
                     )
 
+                self._clear_strikes(host)
                 return response.json()
 
         raise SourceFetchError(  # pragma: no cover — loop always returns or raises
@@ -342,6 +391,9 @@ class RateLimitedClient:
                         company_slug,
                         f"redirect {response.status_code}: {urljoin(url, location)}",
                     )
+                challenged = _bot_check(response, source, company_slug)
+                if challenged is not None:
+                    raise challenged
                 if response.status_code == 429 or response.status_code >= 500:
                     if attempt < MAX_RETRIES - 1:
                         delay = BASE_DELAY * (2**attempt)
@@ -439,6 +491,9 @@ class RateLimitedClient:
                         raise SourceFetchError(
                             source, company_slug, f"network error: {exc}"
                         ) from exc
+                    challenged = _bot_check(response, source, company_slug)
+                    if challenged is not None:
+                        raise challenged
                     if response.status_code == 429 or response.status_code >= 500:
                         if attempt < MAX_RETRIES - 1:
                             await asyncio.sleep(BASE_DELAY * (2**attempt))
@@ -513,6 +568,9 @@ class RateLimitedClient:
                 last_status = response.status_code
                 last_body = response.text[:500]
 
+                challenged = _bot_check(response, source, company_slug)
+                if challenged is not None:
+                    raise challenged
                 if response.status_code == 429 or response.status_code >= 500:
                     if attempt < MAX_RETRIES - 1:
                         await asyncio.sleep(self._retry_delay(host, response, attempt))
@@ -543,6 +601,7 @@ class RateLimitedClient:
                         f"{_brief(last_body)}",
                     )
 
+                self._clear_strikes(host)
                 return response.json()
 
         raise SourceFetchError(

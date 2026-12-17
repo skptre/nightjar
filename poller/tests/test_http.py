@@ -224,7 +224,7 @@ async def test_custom_api_key_is_not_forwarded_on_redirect() -> None:
 
 class TestWorkdayRateLimits:
     @pytest.mark.asyncio
-    async def test_exhausted_workday_429_stops_all_workday_requests_this_run(self) -> None:
+    async def test_one_refused_board_is_deferred_without_stopping_workday(self) -> None:
         from unittest.mock import AsyncMock, patch
 
         from poller.exceptions import RateLimitedError
@@ -239,13 +239,135 @@ class TestWorkdayRateLimits:
             pytest.raises(RateLimitedError, match="HTTP 429 after 3 attempts"),
         ):
             await client.post_json("https://a.wd5.myworkdayjobs.com/wday/cxs/a/J/jobs")
+        assert not client.is_rate_limited("workday")
+        with patch("poller.http.asyncio.sleep", new_callable=AsyncMock):
+            assert await client.get_json("https://b.wd1.myworkdayjobs.com/x") == {"ok": True}
+        await client.close()
+
+    @pytest.mark.asyncio
+    async def test_refusals_in_a_row_stop_all_workday_requests_this_run(self) -> None:
+        from unittest.mock import AsyncMock, patch
+
+        from poller.exceptions import RateLimitedError
+        from poller.http import WORKDAY_BREAKER_STRIKES
+
+        refused = 3 * WORKDAY_BREAKER_STRIKES
+        transport = MockTransport(
+            [json_response({"error": "rate limited"}, status=429) for _ in range(refused)]
+            + [json_response({"ok": True})]
+        )
+        client = await make_mock_client(transport)
+        with patch("poller.http.asyncio.sleep", new_callable=AsyncMock):
+            for board in range(WORKDAY_BREAKER_STRIKES):
+                with pytest.raises(RateLimitedError):
+                    await client.post_json(f"https://t{board}.wd5.myworkdayjobs.com/jobs")
         assert client.is_rate_limited("workday")
         # Another tenant shares Workday's limiter: refused without a request.
         with pytest.raises(RateLimitedError):
             await client.get_json("https://b.wd1.myworkdayjobs.com/wday/cxs/b/J/job/x")
-        assert len(transport.requests) == 3
+        assert len(transport.requests) == refused
         # Other hosts are unaffected.
-        assert await client.get_json("https://api.example.com/jobs") == {"ok": True}
+        with patch("poller.http.asyncio.sleep", new_callable=AsyncMock):
+            assert await client.get_json("https://api.example.com/jobs") == {"ok": True}
+        await client.close()
+
+    @pytest.mark.asyncio
+    async def test_a_success_resets_the_refusal_count(self) -> None:
+        from unittest.mock import AsyncMock, patch
+
+        from poller.exceptions import RateLimitedError
+        from poller.http import WORKDAY_BREAKER_STRIKES
+
+        limited = [json_response({"error": "rate limited"}, status=429) for _ in range(3)]
+        steps = []
+        for _ in range(WORKDAY_BREAKER_STRIKES - 1):
+            steps += limited
+        steps += [json_response({"ok": True})] + limited
+        transport = MockTransport(steps)
+        client = await make_mock_client(transport)
+        with patch("poller.http.asyncio.sleep", new_callable=AsyncMock):
+            for _ in range(WORKDAY_BREAKER_STRIKES - 1):
+                with pytest.raises(RateLimitedError):
+                    await client.post_json("https://a.wd5.myworkdayjobs.com/jobs")
+            await client.post_json("https://a.wd5.myworkdayjobs.com/jobs")
+            with pytest.raises(RateLimitedError):
+                await client.post_json("https://a.wd5.myworkdayjobs.com/jobs")
+        assert not client.is_rate_limited("workday")
+        await client.close()
+
+    @pytest.mark.asyncio
+    async def test_slow_mode_queues_all_workday_tenants_at_one_pace(self) -> None:
+        from unittest.mock import AsyncMock, patch
+
+        from poller.http import WORKDAY_SLOW_PACE
+
+        transport = MockTransport([json_response({"ok": True}) for _ in range(2)])
+        client = await make_mock_client(transport, slow_workday=True)
+        assert client._get_host_lock("a.wd5.myworkdayjobs.com") is client._get_host_lock(
+            "b.wd1.myworkdayjobs.com"
+        )
+        assert client._get_host_lock("api.example.com") is not client._get_host_lock(
+            "a.wd5.myworkdayjobs.com"
+        )
+        with patch("poller.http.asyncio.sleep", new_callable=AsyncMock) as sleep:
+            await client.get_json("https://a.wd5.myworkdayjobs.com/x")
+            await client.get_json("https://b.wd1.myworkdayjobs.com/x")
+        # The second tenant waited for the first: one shared pace.
+        assert sleep.await_args is not None
+        assert sleep.await_args.args[0] >= WORKDAY_SLOW_PACE - 0.1
+        await client.close()
+
+    def test_slow_mode_waits_out_a_workday_429(self) -> None:
+        from poller.http import WORKDAY_SLOW_429_WAIT, RateLimitedClient
+
+        slow = RateLimitedClient(slow_workday=True)
+        fast = RateLimitedClient(slow_workday=False)
+        quick = httpx.Response(429, headers={"Retry-After": "1"})
+        host = "x.wd1.myworkdayjobs.com"
+        assert slow._retry_delay(host, quick, 0) == WORKDAY_SLOW_429_WAIT
+        assert slow._retry_delay(host, quick, 1) == 2 * WORKDAY_SLOW_429_WAIT
+        assert fast._retry_delay(host, quick, 0) == 1.0
+        # Other hosts are not slowed.
+        assert slow._retry_delay("api.example.com", quick, 0) == 1.0
+
+    def test_slow_mode_is_read_from_the_environment(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from poller.http import WORKDAY_SLOW_ENV, RateLimitedClient
+
+        monkeypatch.setenv(WORKDAY_SLOW_ENV, "1")
+        assert RateLimitedClient().slow_workday
+        monkeypatch.setenv(WORKDAY_SLOW_ENV, "0")
+        assert not RateLimitedClient().slow_workday
+        monkeypatch.delenv(WORKDAY_SLOW_ENV)
+        assert not RateLimitedClient().slow_workday
+
+    @pytest.mark.asyncio
+    async def test_a_bot_check_fails_only_that_board_without_retrying(self) -> None:
+        from unittest.mock import AsyncMock, patch
+
+        from poller.exceptions import BotCheckError, RateLimitedError
+
+        challenge = httpx.Response(
+            429,
+            headers={"content-type": "text/html", "cf-mitigated": "challenge"},
+            content=b"<html><title>Security Check</title></html>",
+        )
+        transport = MockTransport([challenge, json_response({"ok": True})])
+        client = await make_mock_client(transport, slow_workday=True)
+        with (
+            patch("poller.http.asyncio.sleep", new_callable=AsyncMock),
+            pytest.raises(BotCheckError, match="bot check") as refused,
+        ):
+            await client.post_json(
+                "https://a.wd1.myworkdayjobs.com/wday/cxs/a/J/jobs", source="workday"
+            )
+        assert not isinstance(refused.value, RateLimitedError)
+        assert len(transport.requests) == 1
+        assert not client.is_rate_limited("workday")
+        # Other Workday boards keep going.
+        with patch("poller.http.asyncio.sleep", new_callable=AsyncMock):
+            assert await client.get_json("https://b.wd5.myworkdayjobs.com/x") == {"ok": True}
         await client.close()
 
     @pytest.mark.asyncio
@@ -268,6 +390,6 @@ class TestWorkdayRateLimits:
         from poller.http import MAX_RETRY_AFTER, RateLimitedClient
 
         response = httpx.Response(429, headers={"Retry-After": "3600"})
-        assert RateLimitedClient._retry_delay("x.wd1.myworkdayjobs.com", response, 0) == (
-            MAX_RETRY_AFTER
-        )
+        client = RateLimitedClient(slow_workday=False)
+        host = "x.wd1.myworkdayjobs.com"
+        assert client._retry_delay(host, response, 0) == MAX_RETRY_AFTER

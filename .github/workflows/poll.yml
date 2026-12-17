@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       approve_drop:
-        description: 'Reviewed provider:company count drop (optional, one source)'
+        description: 'Reviewed provider:company count drops (optional; separate several with commas or spaces)'
         required: false
         type: string
 
@@ -27,6 +27,9 @@ permissions:
 env:
   STORE_TAG: collector-state
   STORE_ASSET: nightjar.db.gz
+  # Workday throttles GitHub's shared addresses hard: queue its requests at a
+  # steady pace, one board at a time (poller/http.py, slow mode).
+  NIGHTJAR_WORKDAY_SLOW: "1"
 
 jobs:
   collect:
@@ -42,7 +45,7 @@ jobs:
           - { family: ashby, timeout: 12 }
           - { family: other, timeout: 15 }
           - { family: simplify, timeout: 12 }
-          - { family: workday, timeout: 30 }
+          - { family: workday, timeout: 45 }
     steps:
       - uses: actions/checkout@v7
 
@@ -70,7 +73,7 @@ jobs:
         shell: bash
         run: |
           args=(--collect "$FAMILY" --collection-out "collections/$FAMILY.json")
-          if [ -n "$APPROVE_DROP" ]; then args+=(--approve-drop "$APPROVE_DROP"); fi
+          for key in ${APPROVE_DROP//,/ }; do args+=(--approve-drop "$key"); done
           uv run python -m poller "${args[@]}"
 
       - name: Hand results to the merge job
@@ -139,7 +142,7 @@ jobs:
             exit 1
           fi
           args=(--once --fail-on-degraded --collections "${files[@]}")
-          if [ -n "$APPROVE_DROP" ]; then args+=(--approve-drop "$APPROVE_DROP"); fi
+          for key in ${APPROVE_DROP//,/ }; do args+=(--approve-drop "$key"); done
           uv run python -m poller "${args[@]}"
 
       - name: Record source health
@@ -169,13 +172,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/collector-store.sh save
 
-      # Insurance: if the release asset is ever lost, the last week of stores is here.
+      # Insurance: if the release asset is ever lost, yesterday's stores are here.
       - name: Back up collector store
         uses: actions/upload-artifact@v7
         with:
           name: nightjar-db
           path: .store/${{ env.STORE_ASSET }}
-          retention-days: 7
+          retention-days: 1
 
       # Deploy only after the store is saved, so a published version always
       # exists in the store the next run starts from.

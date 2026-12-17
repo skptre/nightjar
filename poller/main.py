@@ -367,7 +367,10 @@ async def collect(
         loaded = dict(state.http_cache)
         async with RateLimitedClient() as client:
             client.load_cache(loaded)
-            workday_gate = asyncio.Semaphore(WORKDAY_MAX_CONCURRENT_BOARDS)
+            # Slow mode queues every Workday request anyway: one board at a time.
+            workday_gate = asyncio.Semaphore(
+                1 if client.slow_workday else WORKDAY_MAX_CONCURRENT_BOARDS
+            )
 
             workday_deadline = time.monotonic() + WORKDAY_START_BUDGET_SECONDS
 

@@ -371,6 +371,28 @@ class TestWorkdayRateLimits:
         await client.close()
 
     @pytest.mark.asyncio
+    async def test_bot_checks_in_a_row_stop_workday_for_the_run(self) -> None:
+        from unittest.mock import AsyncMock, patch
+
+        from poller.exceptions import BotCheckError, RateLimitedError
+        from poller.http import WORKDAY_BREAKER_STRIKES
+
+        def challenge() -> httpx.Response:
+            return httpx.Response(429, headers={"cf-mitigated": "challenge"}, content=b"<html>")
+
+        transport = MockTransport([challenge() for _ in range(WORKDAY_BREAKER_STRIKES)])
+        client = await make_mock_client(transport)
+        with patch("poller.http.asyncio.sleep", new_callable=AsyncMock):
+            for board in range(WORKDAY_BREAKER_STRIKES):
+                with pytest.raises(BotCheckError):
+                    await client.post_json(f"https://t{board}.wd1.myworkdayjobs.com/jobs")
+            assert client.is_rate_limited("workday")
+            with pytest.raises(RateLimitedError):
+                await client.post_json("https://next.wd1.myworkdayjobs.com/jobs")
+        assert len(transport.requests) == WORKDAY_BREAKER_STRIKES
+        await client.close()
+
+    @pytest.mark.asyncio
     async def test_other_hosts_keep_three_attempts(self) -> None:
         from unittest.mock import AsyncMock, patch
 

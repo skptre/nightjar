@@ -155,13 +155,19 @@ class RateLimitedClient:
         if self.limit_group(host) in self._rate_limited:
             raise RateLimitedError(source, company_slug, f"{host} is rate-limiting this run")
 
-    def _trip_rate_limit(self, host: str, source: str, company_slug: str) -> RateLimitedError:
-        """An exhausted 429 defers this board; enough in a row stop the group."""
+    def _strike(self, host: str) -> None:
+        """Count a refusal; WORKDAY_BREAKER_STRIKES in a row stop Workday this run."""
         group = self.limit_group(host)
         strikes = self._limit_strikes.get(group, 0) + 1
         self._limit_strikes[group] = strikes
-        if group != WORKDAY_LIMIT_GROUP or strikes >= WORKDAY_BREAKER_STRIKES:
+        if group == WORKDAY_LIMIT_GROUP and strikes >= WORKDAY_BREAKER_STRIKES:
             self._rate_limited.add(group)
+
+    def _trip_rate_limit(self, host: str, source: str, company_slug: str) -> RateLimitedError:
+        """An exhausted 429 defers this board; enough in a row stop the group."""
+        self._strike(host)
+        if self.limit_group(host) != WORKDAY_LIMIT_GROUP:
+            self._rate_limited.add(self.limit_group(host))
         return RateLimitedError(
             source, company_slug, f"HTTP 429 after {MAX_RETRIES} attempts from {host}"
         )
@@ -290,6 +296,9 @@ class RateLimitedClient:
 
                 challenged = _bot_check(response, source, company_slug)
                 if challenged is not None:
+                    # Bot checks are refusals too: a run of them means Workday is
+                    # checking this whole address, so stop asking for this run.
+                    self._strike(host)
                     raise challenged
                 if response.status_code == 429 or response.status_code >= 500:
                     if attempt < MAX_RETRIES - 1:
@@ -393,6 +402,9 @@ class RateLimitedClient:
                     )
                 challenged = _bot_check(response, source, company_slug)
                 if challenged is not None:
+                    # Bot checks are refusals too: a run of them means Workday is
+                    # checking this whole address, so stop asking for this run.
+                    self._strike(host)
                     raise challenged
                 if response.status_code == 429 or response.status_code >= 500:
                     if attempt < MAX_RETRIES - 1:
@@ -493,6 +505,9 @@ class RateLimitedClient:
                         ) from exc
                     challenged = _bot_check(response, source, company_slug)
                     if challenged is not None:
+                        # Bot checks are refusals too: a run of them means Workday is
+                        # checking this whole address, so stop asking for this run.
+                        self._strike(host)
                         raise challenged
                     if response.status_code == 429 or response.status_code >= 500:
                         if attempt < MAX_RETRIES - 1:
@@ -570,6 +585,9 @@ class RateLimitedClient:
 
                 challenged = _bot_check(response, source, company_slug)
                 if challenged is not None:
+                    # Bot checks are refusals too: a run of them means Workday is
+                    # checking this whole address, so stop asking for this run.
+                    self._strike(host)
                     raise challenged
                 if response.status_code == 429 or response.status_code >= 500:
                     if attempt < MAX_RETRIES - 1:

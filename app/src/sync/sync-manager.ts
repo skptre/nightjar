@@ -2,6 +2,7 @@ import type { Database } from '@/db/database';
 import type { Profile } from '@/profile/types';
 import { DEFAULT_SYNC_INTERVAL_MS } from '@/profile/types';
 import { syncFeed, getLastSyncedAt, type SyncResult } from './feed-sync';
+import { fillDescriptions } from './description-fill';
 import { notifyWatchedJobs } from './watch-alerts';
 import { recomputeGuestCategories } from '@/classify/guest-classification';
 import { recomputePendingCategoryTaxonomy } from '@/classify/recompute';
@@ -28,6 +29,8 @@ export type SyncListener = (state: SyncState) => void;
 // re-runs the whole pipeline every time. Skip a focus-triggered sync if one ran
 // within this window (interval, online and manual syncs are unaffected).
 const FOREGROUND_SYNC_MIN_MS = 60_000;
+// Descriptions are filled in rounds after the listings land; cap one sync's work.
+const MAX_FILL_ROUNDS = 20;
 
 export class SyncManager {
   private db: Database;
@@ -126,15 +129,14 @@ export class SyncManager {
     try {
       // Notify feed views before a local migration too, including offline launches.
       this.updateState({ status: 'syncing', lastError: null });
-      const result = await syncFeed(this.db);
+      // A first launch shows the newest jobs as soon as the first snapshot chunk lands.
+      const result = await syncFeed(this.db, {
+        onProgress: () => this.updateState({ dataRevision: this.state.dataRevision + 1 }),
+      });
       if (!result.error && !result.skipped) {
         this.updateState({ lastSyncedAt: new Date().toISOString(), dataRevision: this.state.dataRevision + 1 });
       }
-      // Local enrichment cannot delay importing new jobs on startup.
-      const detailsChanged = await refreshJobDetails(this.db, this.profile);
-      // Category migration is local and must also work on offline launches.
-      const classified = this.profile ? await recomputePendingCategoryTaxonomy(this.db, this.profile) : 0;
-      if (detailsChanged || classified) this.updateState({dataRevision: this.state.dataRevision + 1});
+      await this.fillDescriptionsAndDetails(!result.error);
 
       if (result.error) {
         this.updateState({ status: result.error === 'Offline' ? 'idle' : 'error', lastError: result.error });
@@ -188,6 +190,27 @@ export class SyncManager {
       return null;
     } finally {
       this.syncing = false;
+    }
+  }
+
+  /**
+   * Fill descriptions newest first, refreshing derived details (pay, highlights,
+   * eligibility) after each round so they appear while the user browses. Offline,
+   * this only refreshes local details.
+   */
+  private async fillDescriptionsAndDetails(online: boolean): Promise<void> {
+    for (let round = 0; ; round++) {
+      const fill = online && round < MAX_FILL_ROUNDS
+        ? await fillDescriptions(this.db).catch((error: unknown) => {
+          console.warn('[nightjar] description fill failed:', error);
+          return null;
+        })
+        : null;
+      // Local enrichment and category migration must also work on offline launches.
+      const detailsChanged = await refreshJobDetails(this.db, this.profile);
+      const classified = this.profile ? await recomputePendingCategoryTaxonomy(this.db, this.profile) : 0;
+      if (detailsChanged || classified) this.updateState({ dataRevision: this.state.dataRevision + 1 });
+      if (!fill || fill.filled === 0 || fill.remaining === 0) return;
     }
   }
 

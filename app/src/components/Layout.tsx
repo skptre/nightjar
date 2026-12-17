@@ -76,10 +76,10 @@ function useNotices(pathname: string): Notice[] {
     const published = freshness.updatedAt ? new Date(freshness.updatedAt) : null;
     const valid = published && Number.isFinite(published.getTime());
     const stale = valid && Date.now() - published.getTime() > 48 * 60 * 60 * 1000;
-    if (freshness.source === 'bundled' || stale) {
+    if (stale) {
       const when = valid ? published.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : null;
       list.push({ id: 'stale', dot: 'var(--st-assess)', role: 'status',
-        text: freshness.source === 'bundled' ? 'Showing jobs included with this version. Newer ones may be missing.' : `Showing jobs published ${when ?? 'a while ago'}. Newer ones may be missing.`,
+        text: `Showing jobs published ${when ?? 'a while ago'}. Newer ones may be missing.`,
         action: { label: 'Check now', run: () => void refreshJobs?.() } });
     }
   }

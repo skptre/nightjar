@@ -1,5 +1,9 @@
 name: Poll ATS feeds
 
+# Data never goes into git. Between runs the collector's memory lives in
+# nightjar.db (a prerelease asset on the collector-state release); each run
+# downloads it, polls, publishes the static feed to Pages, and uploads it again.
+
 on:
   schedule:
     - cron: "3,18,33,48 * * * *"
@@ -17,26 +21,50 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: write # upload nightjar.db to the collector-state release
+  pages: write
+  id-token: write
+
+env:
+  STORE_TAG: collector-state
+  STORE_ASSET: nightjar.db.gz
 
 jobs:
   poll:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v3
+        uses: astral-sh/setup-uv@v10
 
       - name: Install dependencies
         run: uv sync
+
+      - name: Restore collector store
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          mkdir -p .store
+          if gh release view "$STORE_TAG" >/dev/null 2>&1; then
+            # The store exists: failing to fetch it must stop the run, never
+            # silently start over from stale files.
+            gh release download "$STORE_TAG" --pattern "$STORE_ASSET" --dir .store
+            gunzip .store/"$STORE_ASSET"
+            uv run python -m poller.canonical restore --db .store/nightjar.db --data-dir data
+          else
+            test -f data/feed.json && test -f data/state.json
+            echo "::notice::No collector store yet; bootstrapping from the committed data/ files."
+          fi
 
       - name: Run poller
         id: poller
@@ -62,44 +90,58 @@ jobs:
 
       - name: Preserve discovery candidates
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: registry-candidates
           path: data/registry_candidates.json
           if-no-files-found: ignore
           retention-days: 30
 
-      - name: Validate publication
-        run: uv run python -m poller.tools.validate_publication
-
-      - name: Check for changes
-        id: changes
+      - name: Build feed site
+        shell: bash
         run: |
-          git diff --quiet data/ && echo "changed=false" >> "$GITHUB_OUTPUT" || echo "changed=true" >> "$GITHUB_OUTPUT"
+          uv run python -m poller.publish --db .store/nightjar.db --data-dir data --out _site \
+            | tee publish.json
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open("publish.json"))["publish"]
+          print(f"### Published version {r['version']}")
+          print(f"{r['count']} open listings: +{r['added']} added, "
+                f"{r['updated']} updated, -{r['closed']} closed")
+          PY
 
-      - name: Commit and push
-        if: steps.changes.outputs.changed == 'true'
+      - name: Save collector store
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
         run: |
-          git config user.name "nightjar-bot"
-          git config user.email "nightjar-bot@users.noreply.github.com"
-          COMMIT_MSG="poll: automated feed update"
-          if [ -f data/commit_msg.txt ]; then
-            COMMIT_MSG=$(cat data/commit_msg.txt)
-            rm data/commit_msg.txt
+          uv run python -m poller.canonical capture --db .store/nightjar.db --data-dir data
+          gzip -9 -k .store/nightjar.db
+          if ! gh release view "$STORE_TAG" >/dev/null 2>&1; then
+            gh release create "$STORE_TAG" --prerelease --title "Collector state" \
+              --notes "Machine-managed: the poller's canonical store. Do not delete."
           fi
-          git add data/
-          git commit -m "$COMMIT_MSG"
-          git push
+          gh release upload "$STORE_TAG" .store/"$STORE_ASSET" --clobber
+
+      # Insurance: if the release asset is ever lost, the last week of stores is here.
+      - name: Back up collector store
+        uses: actions/upload-artifact@v7
+        with:
+          name: nightjar-db
+          path: .store/${{ env.STORE_ASSET }}
+          retention-days: 7
+
+      # Deploy only after the store is saved, so a published version always
+      # exists in the store the next run starts from.
+      - name: Upload Pages site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
 
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./data
-          publish_branch: gh-pages
-          user_name: 'nightjar-bot'
-          user_email: 'nightjar-bot@users.noreply.github.com'
+        id: deploy
+        uses: actions/deploy-pages@v5
 
-      - name: Fail visibly after preserving usable discoveries
+      - name: Fail visibly after publishing usable results
         if: always() && steps.poller.outcome == 'failure'
         run: exit 1

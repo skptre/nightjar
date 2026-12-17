@@ -5,21 +5,12 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'node:url';
 import { publicDataPath } from './scripts/public-data-path.mjs';
-import { bundlePublicFeed } from './scripts/bundle-public-feed.mjs';
 
 const appDirectory = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [
     react(),
-    {
-      name: 'bundle-public-feed',
-      apply: 'build',
-      writeBundle(options) {
-        const output = path.resolve(appDirectory, options.dir ?? 'dist', 'data');
-        bundlePublicFeed(path.resolve(appDirectory, '..', 'data'), output);
-      },
-    },
     {
       name: 'copy-sql-wasm',
       buildStart() {
@@ -33,11 +24,13 @@ export default defineConfig({
       },
     },
     {
+      // Offline development: publish locally (uv run python -m poller.publish ... --out _site)
+      // and run with VITE_FEED_URL=/data to sync from that site instead of GitHub Pages.
       name: 'serve-data',
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
           if (req.url?.startsWith('/data/')) {
-            const dataRoot = path.resolve(appDirectory, '..', 'data');
+            const dataRoot = path.resolve(appDirectory, '..', '_site');
             const filePath = publicDataPath(dataRoot, req.url);
             const realRelative = filePath && fs.existsSync(filePath)
               ? path.relative(fs.realpathSync(dataRoot), fs.realpathSync(filePath)) : null;

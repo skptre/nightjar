@@ -18,17 +18,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
       - name: Dispatch a missed collection without overlapping active polls
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
           python - <<'PY'
-          import datetime, json, os, subprocess
-          from pathlib import Path
-          state = json.loads(Path('data/state.json').read_text())
-          stamp = state.get('last_run_at')
+          import datetime, json, os, subprocess, urllib.request
+          owner, name = os.environ['GITHUB_REPOSITORY'].split('/')
+          # The published manifest is stamped on every successful run.
+          url = f'https://{owner}.github.io/{name}/manifest.json'
+          try:
+              with urllib.request.urlopen(url, timeout=20) as response:
+                  stamp = json.load(response).get('generated_at')
+          except Exception as error:
+              print(f'Could not read {url}: {error}')
+              stamp = None
           now = datetime.datetime.now(datetime.timezone.utc)
           last = datetime.datetime.fromisoformat(stamp.replace('Z', '+00:00')) if stamp else None
           if last and (now - last).total_seconds() < 45 * 60:

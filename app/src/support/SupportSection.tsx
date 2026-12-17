@@ -34,7 +34,7 @@ export function SupportSection({ onDone }: { onDone?: (message: string) => void 
     <p className="dsc" style={{ marginBottom: 18 }}>Where your jobs come from, and how to reach us when something’s off.</p>
     <div className="srow">
       <div><div className="lbl">Job feed</div>
-        <div className="dsc">{checked ? `Last checked ${checked}.` : 'Not checked yet.'}{published ? ` Feed published ${published}.` : ''}{freshness.source === 'bundled' ? ' Included with this version.' : ''}</div></div>
+        <div className="dsc">{checked ? `Last checked ${checked}.` : 'Not checked yet.'}{published ? ` Feed published ${published}.` : ''}</div></div>
       <button type="button" className="ghost sm" disabled={sync.status === 'syncing'} onClick={() => void sync.refreshJobs()}>
         {sync.status === 'syncing' && <Glyph name="spin" size={13} width={1.8} className="spin" />}{sync.status === 'syncing' ? 'Checking…' : 'Check now'}
       </button>

@@ -6,7 +6,6 @@ import hashlib
 import json
 import logging
 import os
-import subprocess
 import sys
 import time
 from dataclasses import dataclass, field, replace
@@ -695,23 +694,16 @@ async def run_pipeline(
     )
     logger.info("state.json written (run %d)", updated_state.run_count)
 
-    active = len(updated_feed)
-    new = len(diff.new_ids)
-    closed = len(diff.closed_ids)
-    commit_msg = f"poll: {active} active, +{new} new, -{closed} closed"
-    commit_msg_path = resolved_data / "commit_msg.txt"
-    commit_msg_path.write_text(commit_msg, encoding="utf-8")
-
-    if not dry_run and output_changed:
-        _git_commit_push(
-            len(updated_feed),
-            len(diff.new_ids),
-            len(diff.closed_ids),
-        )
-    elif dry_run:
-        logger.info("dry-run mode, skipping git commit/push")
-
-    logger.info("pipeline complete in %.1fs", elapsed)
+    # Data is never committed: poll.yml publishes it with poller.publish and
+    # keeps the working files in nightjar.db (see poller/canonical.py).
+    logger.info(
+        "pipeline complete in %.1fs%s: %d active, +%d new, -%d closed",
+        elapsed,
+        " (dry run)" if dry_run else "",
+        len(updated_feed),
+        len(diff.new_ids),
+        len(diff.closed_ids),
+    )
     attempted_keys = frozenset(
         f"{source.type}:{company.slug}" for company, source in prioritized_tasks
     ) | (frozenset({"simplify:__meta__"}) if not skip_simplify else frozenset())
@@ -732,35 +724,11 @@ async def run_pipeline(
     )
 
 
-def _git_commit_push(total: int, new: int, closed: int) -> None:
-    msg = f"poll: {total} active, +{new} new, -{closed} closed"
-    try:
-        subprocess.run(
-            ["git", "add", "data/"],
-            check=True,
-            cwd=ROOT_DIR,
-            capture_output=True,
-        )
-        subprocess.run(
-            ["git", "commit", "-m", msg],
-            check=True,
-            cwd=ROOT_DIR,
-            capture_output=True,
-        )
-        subprocess.run(
-            ["git", "push"],
-            check=True,
-            cwd=ROOT_DIR,
-            capture_output=True,
-        )
-        logger.info("committed and pushed: %s", msg)
-    except subprocess.CalledProcessError as exc:
-        logger.error("git operation failed: %s", exc)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Collect and validate public student job listings")
-    parser.add_argument("--once", action="store_true", help="Write local data without committing")
+    parser.add_argument(
+        "--once", action="store_true", help="Run one collection pass (data is never committed)"
+    )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--skip-simplify", action="store_true")
     parser.add_argument("--skip-registry-candidates", action="store_true")

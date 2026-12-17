@@ -199,8 +199,8 @@ describe('Block 10 — App Hardening', () => {
         }),
       ));
 
-      const { fetchFeed } = await import('@/sync/feed-sync');
-      await expect(fetchFeed()).rejects.toThrow(/404/);
+      const { fetchManifest } = await import('@/sync/feed-sync');
+      await expect(fetchManifest('/feed')).rejects.toThrow(/404/);
 
       vi.unstubAllGlobals();
     });
@@ -210,8 +210,8 @@ describe('Block 10 — App Hardening', () => {
         Promise.reject(new TypeError('Failed to fetch')),
       ));
 
-      const { fetchFeed } = await import('@/sync/feed-sync');
-      await expect(fetchFeed()).rejects.toThrow(/Network error/);
+      const { fetchManifest } = await import('@/sync/feed-sync');
+      await expect(fetchManifest('/feed')).rejects.toThrow(/Network error/);
 
       vi.unstubAllGlobals();
     });

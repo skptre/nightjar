@@ -64,3 +64,13 @@ Thumbs.db
 .env.*
 !.env.example
 !app/.env.production
+
+# --- feed data: lives in nightjar.db (collector-state release) and on Pages, never in git ---
+/data/feed.json
+/data/feed/
+/data/meta.json
+/data/state.json
+/data/health.json
+/.store/
+/_site/
+/publish.json

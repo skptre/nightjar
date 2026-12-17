@@ -320,13 +320,21 @@ class TestManagedWatchCycle:
         assert set(load_feed(data_dir / "feed.json")) == original_ids
 
 
-def test_hot_watch_workflows_are_serialized_and_focused() -> None:
-    poll = Path(".github/workflows/hot-watch-poll.yml").read_text(encoding="utf-8")
-    control = Path(".github/workflows/hot-watch-control.yml").read_text(encoding="utf-8")
+def test_poll_workflow_publishes_without_committing_data() -> None:
+    workflow = Path(".github/workflows/poll.yml").read_text(encoding="utf-8")
 
-    for workflow in (poll, control):
-        assert "group: poller" in workflow
-        assert "cancel-in-progress: false" in workflow
-    assert 'cron: "*/5 * * * *"' in poll
-    assert "poller.tools.hot_watch poll" in poll
-    assert "poller.tools.hot_watch" in control
+    # Runs stay serialized: two runs must never race on nightjar.db.
+    assert "group: poller" in workflow
+    assert "cancel-in-progress: false" in workflow
+    # Data goes to Pages and the store, never into git history.
+    assert "git commit" not in workflow and "git push" not in workflow
+    assert "peaceiris" not in workflow
+    # The store must not quietly start over when it exists but can't be fetched.
+    assert 'gh release download "$STORE_TAG"' in workflow
+    # The store is saved before deploying, so every deployed version is remembered.
+    steps = ["Restore collector store", "Run poller", "Build feed site",
+             "Save collector store", "Deploy to GitHub Pages"]
+    positions = [workflow.index(f"name: {step}") for step in steps]
+    assert positions == sorted(positions)
+    # A prerelease never becomes the app updater's releases/latest.
+    assert 'gh release create "$STORE_TAG" --prerelease' in workflow

@@ -1,6 +1,7 @@
 import type { Database, SqlValue } from '@/db/types';
 import { validateAndRepairProfile } from '@/profile/profile-store';
 import { isApplicationStatus } from '@/outcomes/types';
+import { FEED_SYNC_KEYS } from '@/sync/feed-sync';
 
 export const MAX_BACKUP_BYTES = 256 * 1024 * 1024;
 export const SETTINGS_KEYS = ['nightjar_profile', 'nightjar_theme', 'nightjar_density',
@@ -115,7 +116,7 @@ export async function finishPendingRestore(db: Database): Promise<void> {
     if (value === undefined) localStorage.removeItem(key); else localStorage.setItem(key, value);
   }
   // Imported caches must be checked against the public source again.
-  for (const key of ['nightjar_feed_meta_sha','nightjar_shard_hashes','nightjar_feed_last_modified','nightjar_cache_integrity']) localStorage.removeItem(key);
+  for (const key of FEED_SYNC_KEYS) localStorage.removeItem(key);
   await db.run('DELETE FROM workspace_restore_journal WHERE id=1');
 }
 

@@ -3,22 +3,14 @@ import { NightjarDB } from '@/db/database';
 import {
   syncFeed,
   upsertPostings,
-  fetchMeta,
-  fetchFeed,
-  getFeedBaseUrl,
   computeSha256,
-  ShardValidationError,
-  getStoredMetaHash,
+  deltaChain,
   getLastSyncedAt,
-  setStoredMetaHash,
-  getStoredLastModified,
-  setStoredLastModified,
-  getStoredShardHashes,
-  setStoredShardHashes,
+  getFeedBaseUrl,
+  getStoredDetailsRef,
   type FeedData,
   type FeedPosting,
-  type MetaData,
-  type ShardInfo,
+  type Manifest,
 } from './feed-sync';
 import { fireNewPostingNotifications, getNewPostingSummaries } from './notifications';
 
@@ -50,47 +42,281 @@ function makeFeed(postings: Record<string, FeedPosting>): FeedData {
   };
 }
 
-function makeMeta(sha256: string, count: number): MetaData {
-  return {
-    updated_at: '2026-08-12T00:00:00Z',
-    sha256,
-    count,
-  };
+/** Listing rows as the publisher writes them: no description text, no last_seen_at. */
+function listing(overrides: Partial<FeedPosting> & { id: string }): FeedPosting {
+  const { last_seen_at: _seen, ...row } = makePosting(overrides);
+  return row;
 }
 
-function mockFetchResponses(responses: Record<string, { ok: boolean; body?: unknown; rawText?: string; status?: number }>): void {
-  const monolithic = responses['feed.json'];
-  const metadata = responses['meta.json']?.body as MetaData | undefined;
-  vi.stubGlobal('fetch', vi.fn(async (url: string) => {
-    if (monolithic?.ok && metadata && !metadata.sharded) {
-      metadata.sha256 = await computeSha256(monolithic.rawText ?? JSON.stringify(monolithic.body));
+interface DeltaSpec { added?: FeedPosting[]; updated?: FeedPosting[]; closed?: string[] }
+
+/** Builds a published site in memory with real content hashes, like poller/publish.py. */
+class FakeSite {
+  files = new Map<string, string>();
+  requests: string[] = [];
+  epoch = 'epoch-1';
+  version = 0;
+  private deltas: Manifest['deltas'] = [];
+  private companies: Manifest['companies'];
+  details: Manifest['details'] = { path: `details/index-${'0'.repeat(64)}.json`, sha256: '0'.repeat(64) };
+
+  async put(folder: string, data: unknown, prefix = ''): Promise<{ path: string; sha256: string }> {
+    const text = JSON.stringify(data) + '\n';
+    const sha256 = await computeSha256(text);
+    const path = `${folder}/${prefix}${sha256}.json`;
+    this.files.set(path, text);
+    return { path, sha256 };
+  }
+
+  async addDelta(spec: DeltaSpec): Promise<void> {
+    const delta = { format: 1, version: this.version + 1, previous: this.version, created_at: 'now',
+      added: spec.added ?? [], updated: spec.updated ?? [], closed: spec.closed ?? [] };
+    const ref = await this.put('deltas', delta);
+    this.deltas.push({ ...ref, version: delta.version, previous: delta.previous,
+      added: delta.added.length, updated: delta.updated.length, closed: delta.closed.length });
+    this.version = delta.version;
+  }
+
+  dropDeltasBefore(version: number): void {
+    this.deltas = this.deltas.filter((d) => d.version >= version);
+  }
+
+  async setCompanies(companies: Record<string, { name: string; typical_open: string | null }>): Promise<void> {
+    this.companies = { ...await this.put('companies', companies), count: Object.keys(companies).length };
+  }
+
+  async setDetails(packs: Record<string, string>): Promise<void> {
+    this.details = await this.put('details', { format: 1, packs }, 'index-');
+  }
+
+  /** Publish the manifest; the snapshot is `rows`, newest first, split by `chunkSize`. */
+  async publish(rows: FeedPosting[], chunkSize = 2): Promise<Manifest> {
+    if (this.version === 0) this.version = 1;
+    const chunks = [];
+    for (let i = 0; i < Math.max(rows.length, 1); i += chunkSize) {
+      const part = rows.slice(i, i + chunkSize);
+      chunks.push({ ...await this.put('snapshot', { rows: part }), count: part.length });
     }
-    for (const [pattern, response] of Object.entries(responses)) {
-      if (url.includes(pattern)) {
-        if (!response.ok) {
-          const status = response.status ?? 404;
-          return Promise.resolve({
-            ok: false,
-            status,
-            json: () => Promise.reject(new Error('Not found')),
-            text: () => Promise.resolve(''),
-          });
-        }
-        const textContent = response.rawText ?? JSON.stringify(response.body);
-        return Promise.resolve({
-          ok: true,
-          status: response.status ?? 200,
-          headers: new Headers({ 'content-type': 'application/json' }),
-          json: () => Promise.resolve(response.body ?? JSON.parse(textContent)),
-          text: () => Promise.resolve(textContent),
-        });
-      }
-    }
-    return Promise.resolve({ ok: false, status: 404, text: () => Promise.resolve('') });
-  }));
+    const manifest: Manifest = { format: 1, epoch: this.epoch, version: this.version, version_at: 'v',
+      generated_at: '2026-12-16T12:00:00Z', count: rows.length, snapshot: { version: this.version, chunks },
+      deltas: this.deltas, details: this.details, ...(this.companies ? { companies: this.companies } : {}) };
+    this.files.set('manifest.json', JSON.stringify(manifest));
+    return manifest;
+  }
+
+  serve(): void {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const path = String(url).replace(/^\/site\//, '');
+      this.requests.push(path);
+      const text = this.files.get(path);
+      return text === undefined ? new Response('', { status: 404 }) : new Response(text);
+    }));
+  }
+
+  fetched(folder: string): string[] {
+    return this.requests.filter((p) => p.startsWith(`${folder}/`));
+  }
 }
 
-describe('feed-sync', () => {
+async function openIds(db: NightjarDB): Promise<string[]> {
+  return (await db.query<{ id: string }>('SELECT id FROM postings_cache WHERE closed_at IS NULL ORDER BY id'))
+    .map((r) => r.id);
+}
+
+describe('syncFeed: manifest, snapshot, deltas', () => {
+  let db: NightjarDB;
+  let site: FakeSite;
+  const sync = (onProgress?: () => void) => syncFeed(db, { baseUrl: '/site', ...(onProgress ? { onProgress } : {}) });
+
+  beforeEach(async () => {
+    db = await NightjarDB.createInMemory();
+    localStorage.clear();
+    site = new FakeSite();
+    site.serve();
+  });
+
+  afterEach(async () => {
+    await db.close();
+    vi.unstubAllGlobals();
+    localStorage.clear();
+  });
+
+  it('loads a fresh install from the snapshot, reporting progress after each chunk', async () => {
+    await site.publish([listing({ id: 'c' }), listing({ id: 'b' }), listing({ id: 'a' })]);
+    const progress = vi.fn();
+    const result = await sync(progress);
+    expect(result.error).toBeUndefined();
+    expect(result.mode).toBe('snapshot');
+    expect(result.newPostingIds.sort()).toEqual(['a', 'b', 'c']);
+    expect(progress).toHaveBeenCalledTimes(2);
+    expect(await openIds(db)).toEqual(['a', 'b', 'c']);
+    expect(getLastSyncedAt()).not.toBeNull();
+    expect(getStoredDetailsRef()).toEqual(site.details);
+  });
+
+  it('stops after the manifest when already at the latest version', async () => {
+    await site.publish([listing({ id: 'a' })]);
+    await sync();
+    site.requests = [];
+    const result = await sync();
+    expect(result).toMatchObject({ skipped: true, mode: 'current' });
+    expect(site.requests).toEqual(['manifest.json']);
+  });
+
+  it('applies new versions as deltas without downloading the snapshot again', async () => {
+    await site.publish([listing({ id: 'a' }), listing({ id: 'b' })]);
+    await sync();
+    await site.addDelta({ added: [listing({ id: 'c' })] });
+    await site.addDelta({ updated: [listing({ id: 'a', title: 'Data Intern' })], closed: ['b'] });
+    await site.publish([listing({ id: 'a', title: 'Data Intern' }), listing({ id: 'c' })]);
+    site.requests = [];
+
+    const result = await sync();
+    expect(result).toMatchObject({ mode: 'delta', newPostingIds: ['c'], updatedCount: 1, closedCount: 1 });
+    expect(site.fetched('snapshot')).toEqual([]);
+    expect(site.fetched('deltas')).toHaveLength(2);
+    expect(await openIds(db)).toEqual(['a', 'c']);
+    const row = await db.queryOne<{ data: string }>("SELECT data FROM postings_cache WHERE id = 'a'");
+    expect(JSON.parse(row!.data).title).toBe('Data Intern');
+  });
+
+  it('falls back to the snapshot when the deltas no longer reach back far enough', async () => {
+    await site.publish([listing({ id: 'a' })]);
+    await sync();
+    await site.addDelta({ added: [listing({ id: 'b' })] });
+    await site.addDelta({ added: [listing({ id: 'c' })] });
+    site.dropDeltasBefore(3);
+    await site.publish([listing({ id: 'a' }), listing({ id: 'b' }), listing({ id: 'c' })]);
+
+    const result = await sync();
+    expect(result.mode).toBe('snapshot');
+    expect(await openIds(db)).toEqual(['a', 'b', 'c']);
+  });
+
+  it('re-snapshots on a new epoch and closes what the snapshot no longer lists', async () => {
+    await site.publish([listing({ id: 'a' }), listing({ id: 'b' })]);
+    await sync();
+    site.epoch = 'epoch-2';
+    site.version = 0;
+    await site.publish([listing({ id: 'a' })]);
+
+    const result = await sync();
+    expect(result).toMatchObject({ mode: 'snapshot', closedCount: 1 });
+    expect(await openIds(db)).toEqual(['a']);
+  });
+
+  it('writes nothing and keeps its version when a file fails its checksum', async () => {
+    await site.publish([listing({ id: 'a' })]);
+    await sync();
+    await site.addDelta({ added: [listing({ id: 'b' })] });
+    await site.publish([listing({ id: 'a' }), listing({ id: 'b' })]);
+    const [deltaPath] = [...site.files.keys()].filter((p) => p.startsWith('deltas/'));
+    site.files.set(deltaPath!, site.files.get(deltaPath!)!.replace('"b"', '"x"'));
+
+    const result = await sync();
+    expect(result.error).toMatch(/Checksum mismatch/);
+    expect(await openIds(db)).toEqual(['a']);
+    site.requests = [];
+    await sync();
+    expect(site.fetched('deltas')).toHaveLength(1); // still behind, so it tries again
+  });
+
+  it('keeps a stored description until its hash changes', async () => {
+    const sha1 = 'a'.repeat(64);
+    await site.publish([listing({ id: 'a', description_sha256: sha1 })]);
+    await sync();
+    await db.run("UPDATE postings_cache SET description = 'Old text', score = 0.9 WHERE id = 'a'");
+
+    await site.addDelta({ updated: [listing({ id: 'a', title: 'Renamed', description_sha256: sha1 })] });
+    await site.publish([listing({ id: 'a', title: 'Renamed', description_sha256: sha1 })]);
+    await sync();
+    let row = await db.queryOne<{ description: string | null; score: number | null }>(
+      "SELECT description, score FROM postings_cache WHERE id = 'a'");
+    expect(row).toEqual({ description: 'Old text', score: 0.9 });
+
+    await site.addDelta({ updated: [listing({ id: 'a', description_sha256: 'b'.repeat(64) })] });
+    await site.publish([listing({ id: 'a', description_sha256: 'b'.repeat(64) })]);
+    await sync();
+    row = await db.queryOne("SELECT description, score FROM postings_cache WHERE id = 'a'");
+    expect(row).toEqual({ description: null, score: null });
+  });
+
+  it('keeps saved applications and locally entered jobs when the feed closes them', async () => {
+    await site.publish([listing({ id: 'a' }), listing({ id: 'b' })]);
+    await sync();
+    await db.run("INSERT INTO applications (posting_id, status, created_at, updated_at) VALUES ('a', 'applied', 'x', 'x')");
+    await db.run(`INSERT INTO postings_cache (id, data, synced_at) VALUES ('local-1', '{}', 'x')`);
+    await site.addDelta({ closed: ['a', 'b', 'local-1'] });
+    await site.publish([]);
+
+    await sync();
+    const rows = await db.query<{ id: string; closed_at: string | null }>(
+      'SELECT id, closed_at FROM postings_cache ORDER BY id');
+    expect(rows.map((r) => [r.id, r.closed_at !== null])).toEqual([['a', true], ['local-1', false]]);
+  });
+
+  it('re-snapshots when local rows disappeared even though the version matches', async () => {
+    await site.publish([listing({ id: 'a' }), listing({ id: 'b' })]);
+    await sync();
+    await db.run("DELETE FROM postings_cache WHERE id = 'b'");
+    const result = await sync();
+    expect(result.mode).toBe('snapshot');
+    expect(await openIds(db)).toEqual(['a', 'b']);
+  });
+
+  it('stores company names once per published companies file', async () => {
+    await site.setCompanies({ testco: { name: 'Test Co', typical_open: 'Aug' } });
+    await site.publish([listing({ id: 'a' })]);
+    await sync();
+    expect(await db.query('SELECT slug, name, typical_open FROM companies_meta'))
+      .toEqual([{ slug: 'testco', name: 'Test Co', typical_open: 'Aug' }]);
+    site.requests = [];
+    await site.addDelta({ added: [listing({ id: 'b' })] });
+    await site.publish([listing({ id: 'a' }), listing({ id: 'b' })]);
+    await sync();
+    expect(site.fetched('companies')).toEqual([]);
+  });
+
+  it('reports a missing feed without touching local data', async () => {
+    const result = await sync();
+    expect(result.error).toMatch(/manifest unavailable \(HTTP 404\)/);
+    expect(await openIds(db)).toEqual([]);
+  });
+});
+
+describe('deltaChain', () => {
+  const ref = (version: number) => ({ version, previous: version - 1, path: '', sha256: '', added: 0, updated: 0, closed: 0 });
+  const manifest = (version: number, versions: number[]) => ({ version, deltas: versions.map(ref) }) as unknown as Manifest;
+
+  it('returns the contiguous deltas after the local version', () => {
+    expect(deltaChain(manifest(5, [2, 3, 4, 5]), 3)!.map((d) => d.version)).toEqual([4, 5]);
+  });
+
+  it('returns null when a version is missing', () => {
+    expect(deltaChain(manifest(5, [4, 5]), 2)).toBeNull();
+  });
+
+  it('returns an empty chain when already current', () => {
+    expect(deltaChain(manifest(5, [4, 5]), 5)).toEqual([]);
+  });
+});
+
+describe('getFeedBaseUrl', () => {
+  afterEach(() => localStorage.clear());
+
+  it('defaults to the published GitHub Pages site', () => {
+    vi.stubEnv('VITE_FEED_URL', '');
+    expect(getFeedBaseUrl()).toBe('https://skptre.github.io/nightjar');
+    vi.unstubAllEnvs();
+  });
+
+  it('prefers an explicit override', () => {
+    localStorage.setItem('nightjar_feed_url_override', '/data');
+    expect(getFeedBaseUrl()).toBe('/data');
+  });
+});
+
+describe('upsertPostings (seeding helper)', () => {
   let db: NightjarDB;
 
   beforeEach(async () => {
@@ -101,153 +327,6 @@ describe('feed-sync', () => {
   afterEach(async () => {
     await db.close();
     vi.restoreAllMocks();
-  });
-
-  describe('fetchMeta', () => {
-    it('uses the public GitHub feed outside development', () => {
-      expect(getFeedBaseUrl(false)).toBe(
-        'https://raw.githubusercontent.com/skptre/nightjar/main/data',
-      );
-    });
-
-    it('uses the local Vite data route during development', () => {
-      expect(getFeedBaseUrl(true)).toBe('/data');
-    });
-
-    it('returns parsed meta data on success', async () => {
-      const meta = makeMeta('abc123hash', 42);
-      mockFetchResponses({ 'meta.json': { ok: true, body: meta } });
-
-      const result = await fetchMeta('/test');
-      expect(result).toEqual(meta);
-    });
-
-    it('throws on HTTP error', async () => {
-      mockFetchResponses({ 'meta.json': { ok: false, body: null, status: 500 } });
-
-      await expect(fetchMeta('/test')).rejects.toThrow(/HTTP 500/);
-    });
-
-    it('throws on network error', async () => {
-      vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('Network error'))));
-
-      await expect(fetchMeta('/test')).rejects.toThrow('Network error');
-    });
-
-    it('retries a transient metadata failure', async () => {
-      const meta = makeMeta('retry-success', 12);
-      vi.stubGlobal('fetch', vi.fn()
-        .mockResolvedValueOnce({ ok: false, status: 503 })
-        .mockResolvedValueOnce({
-          ok: true,
-          status: 200,
-          json: () => Promise.resolve(meta),
-        }));
-
-      await expect(fetchMeta('/test')).resolves.toEqual(meta);
-      expect(fetch).toHaveBeenCalledTimes(2);
-    });
-
-    it('throws on malformed response', async () => {
-      mockFetchResponses({ 'meta.json': { ok: true, body: { foo: 'bar' } } });
-
-      await expect(fetchMeta('/test')).rejects.toThrow(/not valid/);
-    });
-  });
-
-  describe('fetchFeed', () => {
-    it('returns parsed feed data on success', async () => {
-      const feed = makeFeed({ p1: makePosting({ id: 'p1' }) });
-      mockFetchResponses({ 'feed.json': { ok: true, body: feed } });
-
-      const result = await fetchFeed('/test');
-      expect(result).toEqual(feed);
-      expect(result!.postings['p1']!.title).toBe('SWE Intern');
-    });
-
-    it('throws on 404 with helpful message', async () => {
-      mockFetchResponses({ 'feed.json': { ok: false, body: null } });
-
-      await expect(fetchFeed('/test')).rejects.toThrow(/404/);
-    });
-
-    it('throws on malformed response', async () => {
-      mockFetchResponses({ 'feed.json': { ok: true, body: [] } });
-
-      await expect(fetchFeed('/test')).rejects.toThrow(/not valid/);
-    });
-
-    it('sends If-Modified-Since header when stored Last-Modified exists', async () => {
-      setStoredLastModified('Wed, 26 Aug 2026 03:33:48 GMT');
-      const feed = makeFeed({ p1: makePosting({ id: 'p1' }) });
-
-      vi.stubGlobal('fetch', vi.fn((_url: string, init?: RequestInit) => {
-        const headers = init?.headers as Record<string, string> | undefined;
-        expect(headers?.['If-Modified-Since']).toBe('Wed, 26 Aug 2026 03:33:48 GMT');
-        return Promise.resolve({
-          ok: true,
-          status: 200,
-          headers: new Headers({ 'Last-Modified': 'Thu, 27 Aug 2026 10:00:00 GMT' }),
-          json: () => Promise.resolve(feed),
-          text: () => Promise.resolve(JSON.stringify(feed)),
-        });
-      }));
-
-      const result = await fetchFeed('/test');
-      expect(result).toEqual(feed);
-      expect(getStoredLastModified()).toBe('Thu, 27 Aug 2026 10:00:00 GMT');
-    });
-
-    it('does not send If-Modified-Since when no stored value', async () => {
-      const feed = makeFeed({ p1: makePosting({ id: 'p1' }) });
-
-      vi.stubGlobal('fetch', vi.fn((_url: string, init?: RequestInit) => {
-        const headers = init?.headers as Record<string, string> | undefined;
-        expect(headers?.['If-Modified-Since']).toBeUndefined();
-        return Promise.resolve({
-          ok: true,
-          status: 200,
-          headers: new Headers({}),
-          json: () => Promise.resolve(feed),
-          text: () => Promise.resolve(JSON.stringify(feed)),
-        });
-      }));
-
-      await fetchFeed('/test');
-    });
-
-    it('returns null on 304 Not Modified', async () => {
-      setStoredLastModified('Wed, 26 Aug 2026 03:33:48 GMT');
-
-      vi.stubGlobal('fetch', vi.fn(() => {
-        return Promise.resolve({
-          ok: false,
-          status: 304,
-          headers: new Headers({}),
-          json: () => Promise.reject(new Error('No body on 304')),
-        });
-      }));
-
-      const result = await fetchFeed('/test');
-      expect(result).toBeNull();
-    });
-
-    it('stores Last-Modified from response header', async () => {
-      const feed = makeFeed({ p1: makePosting({ id: 'p1' }) });
-
-      vi.stubGlobal('fetch', vi.fn(() => {
-        return Promise.resolve({
-          ok: true,
-          status: 200,
-          headers: new Headers({ 'Last-Modified': 'Fri, 28 Aug 2026 12:00:00 GMT' }),
-          json: () => Promise.resolve(feed),
-          text: () => Promise.resolve(JSON.stringify(feed)),
-        });
-      }));
-
-      await fetchFeed('/test');
-      expect(getStoredLastModified()).toBe('Fri, 28 Aug 2026 12:00:00 GMT');
-    });
   });
 
   describe('upsertPostings', () => {
@@ -487,499 +566,6 @@ describe('feed-sync', () => {
     });
   });
 
-  describe('syncFeed', () => {
-    it('fetches meta then feed when hash differs', async () => {
-      const meta = makeMeta('newhash123', 2);
-      const feed = makeFeed({
-        p1: makePosting({ id: 'p1' }),
-        p2: makePosting({ id: 'p2' }),
-      });
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-        'feed.json': { ok: true, body: feed },
-      });
-
-      const result = await syncFeed(db, '/test');
-
-      expect(result.skipped).toBe(false);
-      expect(result.newPostingIds).toHaveLength(2);
-      expect(result.totalCount).toBe(2);
-
-      expect(getStoredMetaHash()).toBe(meta.sha256);
-    });
-
-    it('skips feed fetch when hash matches', async () => {
-      setStoredMetaHash('samehash');
-      localStorage.setItem('nightjar_cached_open_count', '5');
-      const meta = makeMeta('samehash', 5);
-
-      for (let i = 0; i < 5; i++) {
-        await db.run(
-          'INSERT INTO postings_cache (id, data, first_seen_at, synced_at) VALUES (?, ?, ?, ?)',
-          [`p${String(i)}`, '{}', '2026-08-01T00:00:00Z', '2026-08-12T00:00:00Z'],
-        );
-      }
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-      });
-
-      const result = await syncFeed(db, '/test');
-
-      expect(result.skipped).toBe(true);
-      expect(result.newPostingIds).toEqual([]);
-      expect(getLastSyncedAt()).not.toBeNull();
-
-      const fetchFn = vi.mocked(fetch);
-      const calls = fetchFn.mock.calls.map((c) => c[0] as string);
-      expect(calls.some((u) => u.includes('feed.json'))).toBe(false);
-    });
-
-    it('keeps only open or tracked postings after a sync and does not refetch an unchanged feed', async () => {
-      const meta = makeMeta('retention-hash', 3);
-      const feed = makeFeed({
-        open: makePosting({ id: 'open' }),
-        closed: makePosting({ id: 'closed', closed_at: '2026-08-11T00:00:00Z' }),
-        tracked: makePosting({ id: 'tracked', closed_at: '2026-08-11T00:00:00Z' }),
-      });
-      await db.run(`INSERT INTO postings_cache (id,data,closed_at,synced_at) VALUES
-        ('old-closed','{}','2026-08-10T00:00:00Z','2026-08-12T00:00:00Z')`);
-      await db.run(`INSERT INTO job_details_cache (posting_id,context_key,details_json,assessment_json)
-        VALUES ('old-closed','test','{}','{}')`);
-      await db.run(`INSERT INTO applications (posting_id,created_at,updated_at)
-        VALUES ('tracked','2026-08-12T00:00:00Z','2026-08-12T00:00:00Z')`);
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-        'feed.json': { ok: true, body: feed },
-      });
-
-      const first = await syncFeed(db, '/test');
-      expect(first.newPostingIds).toEqual(['open']);
-      expect((await db.query<{ id: string }>('SELECT id FROM postings_cache ORDER BY id'))
-        .map(row => row.id)).toEqual(['open', 'tracked']);
-      expect(await db.queryOne('SELECT posting_id FROM job_details_cache')).toBeUndefined();
-      expect(await db.queryOne('SELECT posting_id FROM applications')).toEqual({ posting_id: 'tracked' });
-
-      const second = await syncFeed(db, '/test');
-      expect(second.skipped).toBe(true);
-      expect(vi.mocked(fetch).mock.calls.filter(call => (call[0] as string).includes('feed.json'))).toHaveLength(1);
-    });
-
-    it('returns error on meta fetch failure', async () => {
-      await db.run(`INSERT INTO postings_cache (id,data,closed_at,synced_at)
-        VALUES ('stale','{}','2026-08-01T00:00:00Z','2026-08-12T00:00:00Z')`);
-      mockFetchResponses({
-        'meta.json': { ok: false, body: null },
-      });
-
-      const result = await syncFeed(db, '/test');
-      expect(result.skipped).toBe(false);
-      expect(result.error).toBeDefined();
-      expect(await db.queryOne('SELECT id FROM postings_cache')).toBeUndefined();
-    });
-
-    it('returns error on feed fetch failure', async () => {
-      const meta = makeMeta('newhash', 5);
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-        'feed.json': { ok: false, body: null },
-      });
-
-      const result = await syncFeed(db, '/test');
-      expect(result.skipped).toBe(false);
-      expect(result.error).toBeDefined();
-    });
-
-    it('preserves existing SQLite data on network error', async () => {
-      await db.run(
-        'INSERT INTO postings_cache (id, data, first_seen_at, synced_at) VALUES (?, ?, ?, ?)',
-        ['existing', '{"title":"Keep Me"}', '2026-08-01T00:00:00Z', '2026-08-12T00:00:00Z'],
-      );
-
-      vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('Network error'))));
-
-      const result = await syncFeed(db, '/test');
-      expect(result.skipped).toBe(false);
-      expect(result.error).toBeDefined();
-
-      const row = await db.queryOne<{ data: string }>(
-        'SELECT data FROM postings_cache WHERE id = ?',
-        ['existing'],
-      );
-      expect(row!.data).toBe('{"title":"Keep Me"}');
-    });
-
-    it('detects new postings correctly', async () => {
-      await db.run(
-        'INSERT INTO postings_cache (id, data, first_seen_at, synced_at) VALUES (?, ?, ?, ?)',
-        ['old', '{}', '2026-08-01T00:00:00Z', '2026-08-12T00:00:00Z'],
-      );
-
-      const meta = makeMeta('changed', 2);
-      const feed = makeFeed({
-        old: makePosting({ id: 'old' }),
-        new1: makePosting({ id: 'new1', title: 'New Position' }),
-      });
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-        'feed.json': { ok: true, body: feed },
-      });
-
-      const result = await syncFeed(db, '/test');
-
-      expect(result.newPostingIds).toEqual(['new1']);
-      expect(result.updatedCount).toBe(1);
-    });
-  });
-
-  describe('sharded sync', () => {
-    function makeShardText(shardId: string, postings: Record<string, FeedPosting>): string {
-      return JSON.stringify({
-        shard_id: shardId,
-        updated_at: '2026-08-12T00:00:00Z',
-        count: Object.keys(postings).length,
-        postings,
-      }, null, 2) + '\n';
-    }
-
-    async function makeShardWithHash(shardId: string, postings: Record<string, FeedPosting>) {
-      const text = makeShardText(shardId, postings);
-      const sha256 = await computeSha256(text);
-      return { text, sha256, count: Object.keys(postings).length };
-    }
-
-    function makeShardedMeta(
-      feedHash: string,
-      totalCount: number,
-      shards: Record<string, ShardInfo>,
-    ): MetaData {
-      return {
-        updated_at: '2026-08-12T00:00:00Z',
-        sha256: feedHash,
-        count: totalCount,
-        sharded: true,
-        shards,
-      };
-    }
-
-    it('correctly syncs multiple valid shards', async () => {
-      const p1 = makePosting({ id: 'p1', source: 'greenhouse', company: 'Acme', company_slug: 'acme' });
-      const p2 = makePosting({ id: 'p2', source: 'lever', company: 'Beta', company_slug: 'beta' });
-
-      const gh = await makeShardWithHash('greenhouse', { p1 });
-      const lv = await makeShardWithHash('lever', { p2 });
-
-      const meta = makeShardedMeta('feedhash_new', 2, {
-        greenhouse: { sha256: gh.sha256, count: gh.count, updated_at: '2026-08-12T00:00:00Z' },
-        lever: { sha256: lv.sha256, count: lv.count, updated_at: '2026-08-12T00:00:00Z' },
-      });
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-        'greenhouse.json': { ok: true, rawText: gh.text },
-        'lever.json': { ok: true, rawText: lv.text },
-        'index.json': { ok: false, body: null },
-      });
-
-      const result = await syncFeed(db, '/test');
-
-      expect(result.error).toBeUndefined();
-      expect(result.skipped).toBe(false);
-      expect(result.newPostingIds).toHaveLength(2);
-      expect(result.newPostingIds).toContain('p1');
-      expect(result.newPostingIds).toContain('p2');
-      expect(result.totalCount).toBe(2);
-
-      expect(getStoredMetaHash()).toBe('feedhash_new');
-      const storedShardHashes = getStoredShardHashes();
-      expect(storedShardHashes['greenhouse']).toBe(gh.sha256);
-      expect(storedShardHashes['lever']).toBe(lv.sha256);
-    });
-
-    it('repairs an incomplete local cache even when remote hashes match', async () => {
-      const p1 = makePosting({ id: 'p1', source: 'greenhouse' });
-      const p2 = makePosting({ id: 'p2', source: 'lever' });
-      const gh = await makeShardWithHash('greenhouse', { p1 });
-      const lv = await makeShardWithHash('lever', { p2 });
-      const meta = makeShardedMeta('current-feed-hash', 2, {
-        greenhouse: { sha256: gh.sha256, count: 1, updated_at: '2026-08-12T00:00:00Z' },
-        lever: { sha256: lv.sha256, count: 1, updated_at: '2026-08-12T00:00:00Z' },
-      });
-
-      await db.run(
-        'INSERT INTO postings_cache (id, data, first_seen_at, synced_at) VALUES (?, ?, ?, ?)',
-        ['p1', JSON.stringify(p1), p1.first_seen_at, '2026-08-12T00:00:00Z'],
-      );
-      setStoredMetaHash(meta.sha256);
-      setStoredShardHashes({ greenhouse: gh.sha256, lever: lv.sha256 });
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-        'greenhouse.json': { ok: true, rawText: gh.text },
-        'lever.json': { ok: true, rawText: lv.text },
-        'index.json': { ok: false, body: null },
-      });
-
-      const result = await syncFeed(db, '/test');
-
-      expect(result.skipped).toBe(false);
-      expect(result.error).toBeUndefined();
-      const rows = await db.query<{ id: string }>('SELECT id FROM postings_cache ORDER BY id');
-      expect(rows.map((row) => row.id)).toEqual(['p1', 'p2']);
-      const fetchCalls = vi.mocked(fetch).mock.calls.map((call) => call[0] as string);
-      expect(fetchCalls.some((url) => url.includes('greenhouse.json'))).toBe(true);
-      expect(fetchCalls.some((url) => url.includes('lever.json'))).toBe(true);
-    });
-
-    it('does not redownload unchanged shards after discarding closed untracked postings', async () => {
-      const open = makePosting({ id: 'open', source: 'greenhouse' });
-      const closed = makePosting({ id: 'closed', source: 'greenhouse', closed_at: '2026-08-11T00:00:00Z' });
-      const shard = await makeShardWithHash('greenhouse', { open, closed });
-      const meta = makeShardedMeta('retained-open-hash', 2, {
-        greenhouse: { sha256: shard.sha256, count: 2, updated_at: '2026-08-12T00:00:00Z' },
-      });
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-        'greenhouse.json': { ok: true, rawText: shard.text },
-        'index.json': { ok: false, body: null },
-      });
-
-      expect((await syncFeed(db, '/test')).newPostingIds).toEqual(['open']);
-      expect((await db.query<{ id: string }>('SELECT id FROM postings_cache')).map(row => row.id)).toEqual(['open']);
-      expect((await syncFeed(db, '/test')).skipped).toBe(true);
-      expect(vi.mocked(fetch).mock.calls.filter(call => (call[0] as string).includes('greenhouse.json')))
-        .toHaveLength(1);
-    });
-
-    it('rejects shard with mismatched shard_id — zero writes', async () => {
-      const wrongIdPostings = { p1: makePosting({ id: 'p1', source: 'greenhouse' }) };
-      const wrongIdText = makeShardText('lever', wrongIdPostings);
-      const wrongIdHash = await computeSha256(wrongIdText);
-
-      const meta = makeShardedMeta('feedhash', 1, {
-        greenhouse: { sha256: wrongIdHash, count: 1, updated_at: '2026-08-12T00:00:00Z' },
-      });
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-        'greenhouse.json': { ok: true, rawText: wrongIdText },
-        'index.json': { ok: false, body: null },
-      });
-
-      const result = await syncFeed(db, '/test');
-
-      expect(result.error).toContain('Shard ID mismatch');
-      expect(result.newPostingIds).toHaveLength(0);
-
-      const rows = await db.query<{ id: string }>('SELECT id FROM postings_cache');
-      expect(rows).toHaveLength(0);
-    });
-
-    it('rejects shard with internal count mismatch — zero writes', async () => {
-      const badCountData = {
-        shard_id: 'greenhouse',
-        updated_at: '2026-08-12T00:00:00Z',
-        count: 5,
-        postings: { p1: makePosting({ id: 'p1', source: 'greenhouse' }) },
-      };
-      const badCountText = JSON.stringify(badCountData, null, 2) + '\n';
-      const badCountHash = await computeSha256(badCountText);
-
-      const meta = makeShardedMeta('feedhash', 5, {
-        greenhouse: { sha256: badCountHash, count: 5, updated_at: '2026-08-12T00:00:00Z' },
-      });
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-        'greenhouse.json': { ok: true, rawText: badCountText },
-        'index.json': { ok: false, body: null },
-      });
-
-      const result = await syncFeed(db, '/test');
-
-      expect(result.error).toContain('internal count mismatch');
-      const rows = await db.query<{ id: string }>('SELECT id FROM postings_cache');
-      expect(rows).toHaveLength(0);
-    });
-
-    it('rejects shard with meta count mismatch — zero writes', async () => {
-      const p1 = makePosting({ id: 'p1', source: 'greenhouse' });
-      const gh = await makeShardWithHash('greenhouse', { p1 });
-
-      const meta = makeShardedMeta('feedhash', 10, {
-        greenhouse: { sha256: gh.sha256, count: 10, updated_at: '2026-08-12T00:00:00Z' },
-      });
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-        'greenhouse.json': { ok: true, rawText: gh.text },
-        'index.json': { ok: false, body: null },
-      });
-
-      const result = await syncFeed(db, '/test');
-
-      expect(result.error).toContain('count mismatch with meta');
-      const rows = await db.query<{ id: string }>('SELECT id FROM postings_cache');
-      expect(rows).toHaveLength(0);
-    });
-
-    it('rejects shard with wrong SHA-256 — zero writes', async () => {
-      const p1 = makePosting({ id: 'p1', source: 'greenhouse' });
-      const gh = await makeShardWithHash('greenhouse', { p1 });
-
-      const meta = makeShardedMeta('feedhash', 1, {
-        greenhouse: { sha256: 'badhash000000', count: 1, updated_at: '2026-08-12T00:00:00Z' },
-      });
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-        'greenhouse.json': { ok: true, rawText: gh.text },
-        'index.json': { ok: false, body: null },
-      });
-
-      const result = await syncFeed(db, '/test');
-
-      expect(result.error).toContain('SHA-256 mismatch');
-      const rows = await db.query<{ id: string }>('SELECT id FROM postings_cache');
-      expect(rows).toHaveLength(0);
-    });
-
-    it('one failed shard causes zero writes even if others succeed', async () => {
-      const p1 = makePosting({ id: 'p1', source: 'greenhouse' });
-      const p2 = makePosting({ id: 'p2', source: 'lever' });
-      const gh = await makeShardWithHash('greenhouse', { p1 });
-      const lv = await makeShardWithHash('lever', { p2 });
-
-      const meta = makeShardedMeta('feedhash', 2, {
-        greenhouse: { sha256: gh.sha256, count: gh.count, updated_at: '2026-08-12T00:00:00Z' },
-        lever: { sha256: 'wrong_hash', count: lv.count, updated_at: '2026-08-12T00:00:00Z' },
-      });
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-        'greenhouse.json': { ok: true, rawText: gh.text },
-        'lever.json': { ok: true, rawText: lv.text },
-        'index.json': { ok: false, body: null },
-      });
-
-      const result = await syncFeed(db, '/test');
-
-      expect(result.error).toBeDefined();
-      expect(result.error).toContain('lever');
-
-      const rows = await db.query<{ id: string }>('SELECT id FROM postings_cache');
-      expect(rows).toHaveLength(0);
-    });
-
-    it('handles flat-to-sharded transition', async () => {
-      const flatMeta = makeMeta('flathash', 1);
-      const flatFeed = makeFeed({ p1: makePosting({ id: 'p1', source: 'greenhouse' }) });
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: flatMeta },
-        'feed.json': { ok: true, body: flatFeed },
-      });
-
-      const flatResult = await syncFeed(db, '/test');
-      expect(flatResult.newPostingIds).toEqual(['p1']);
-      expect(getStoredMetaHash()).toBe(flatMeta.sha256);
-
-      vi.restoreAllMocks();
-
-      const p1 = makePosting({ id: 'p1', source: 'greenhouse' });
-      const p2 = makePosting({ id: 'p2', source: 'lever' });
-      const gh = await makeShardWithHash('greenhouse', { p1 });
-      const lv = await makeShardWithHash('lever', { p2 });
-
-      const shardedMeta = makeShardedMeta('shardedhash', 2, {
-        greenhouse: { sha256: gh.sha256, count: gh.count, updated_at: '2026-08-12T00:00:00Z' },
-        lever: { sha256: lv.sha256, count: lv.count, updated_at: '2026-08-12T00:00:00Z' },
-      });
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: shardedMeta },
-        'greenhouse.json': { ok: true, rawText: gh.text },
-        'lever.json': { ok: true, rawText: lv.text },
-        'index.json': { ok: false, body: null },
-      });
-
-      const shardedResult = await syncFeed(db, '/test');
-
-      expect(shardedResult.error).toBeUndefined();
-      expect(shardedResult.skipped).toBe(false);
-      expect(shardedResult.newPostingIds).toContain('p2');
-      expect(getStoredMetaHash()).toBe('shardedhash');
-
-      const rows = await db.query<{ id: string }>('SELECT id FROM postings_cache ORDER BY id');
-      expect(rows).toHaveLength(2);
-    });
-
-    it('skips unchanged shards and only fetches changed ones', async () => {
-      const p1 = makePosting({ id: 'p1', source: 'greenhouse' });
-      const p2 = makePosting({ id: 'p2', source: 'lever' });
-      const gh = await makeShardWithHash('greenhouse', { p1 });
-      const lv = await makeShardWithHash('lever', { p2 });
-
-      const meta1 = makeShardedMeta('hash1', 2, {
-        greenhouse: { sha256: gh.sha256, count: gh.count, updated_at: '2026-08-12T00:00:00Z' },
-        lever: { sha256: lv.sha256, count: lv.count, updated_at: '2026-08-12T00:00:00Z' },
-      });
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta1 },
-        'greenhouse.json': { ok: true, rawText: gh.text },
-        'lever.json': { ok: true, rawText: lv.text },
-        'index.json': { ok: false, body: null },
-      });
-
-      await syncFeed(db, '/test');
-      vi.restoreAllMocks();
-
-      const p2updated = makePosting({ id: 'p2', source: 'lever', title: 'Updated Role' });
-      const lvUpdated = await makeShardWithHash('lever', { p2: p2updated });
-
-      const meta2 = makeShardedMeta('hash2', 2, {
-        greenhouse: { sha256: gh.sha256, count: gh.count, updated_at: '2026-08-12T00:00:00Z' },
-        lever: { sha256: lvUpdated.sha256, count: lvUpdated.count, updated_at: '2026-08-13T00:00:00Z' },
-      });
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta2 },
-        'lever.json': { ok: true, rawText: lvUpdated.text },
-        'index.json': { ok: false, body: null },
-      });
-
-      const result = await syncFeed(db, '/test');
-      expect(result.error).toBeUndefined();
-
-      const fetchCalls = vi.mocked(fetch).mock.calls.map((c) => c[0] as string);
-      expect(fetchCalls.some((u) => u.includes('greenhouse.json'))).toBe(false);
-      expect(fetchCalls.some((u) => u.includes('lever.json'))).toBe(true);
-    });
-
-    it('rejects shard HTTP failure — zero writes', async () => {
-      const p1 = makePosting({ id: 'p1', source: 'greenhouse' });
-      const gh = await makeShardWithHash('greenhouse', { p1 });
-
-      const meta = makeShardedMeta('feedhash', 1, {
-        greenhouse: { sha256: gh.sha256, count: gh.count, updated_at: '2026-08-12T00:00:00Z' },
-      });
-
-      mockFetchResponses({
-        'meta.json': { ok: true, body: meta },
-        'greenhouse.json': { ok: false, body: null, status: 500 },
-        'index.json': { ok: false, body: null },
-      });
-
-      const result = await syncFeed(db, '/test');
-
-      expect(result.error).toBeDefined();
-      expect(result.error).toContain('greenhouse');
-      const rows = await db.query<{ id: string }>('SELECT id FROM postings_cache');
-      expect(rows).toHaveLength(0);
-    });
-  });
 });
 
 describe('notifications', () => {
@@ -1164,33 +750,3 @@ describe('notifications', () => {
 });
 
 
-it('rejects a monolithic publication race without writing or advancing the saved hash', async () => {
-  localStorage.clear();
-  const db = await NightjarDB.createInMemory();
-  const feed = makeFeed({ p1: makePosting({ id: 'p1' }) });
-  const text = JSON.stringify(feed);
-  vi.stubGlobal('fetch', vi.fn(async (url: string) => url.endsWith('meta.json')
-    ? new Response(JSON.stringify(makeMeta('a'.repeat(64), 1))) : new Response(text)));
-  try {
-    const result = await syncFeed(db, '/race');
-    expect(result.error).toContain('checksum mismatch');
-    expect(await db.query('SELECT id FROM postings_cache')).toEqual([]);
-    expect(getStoredMetaHash()).toBeNull();
-  } finally { await db.close(); vi.unstubAllGlobals(); localStorage.clear(); }
-});
-
-
-it('fetches the immutable snapshot named by the verified manifest', async () => {
-  const { fetchShard } = await import('./feed-sync');
-  const text = JSON.stringify({ shard_id: 'greenhouse', updated_at: '2026-10-24', count: 1,
-    postings: { p1: makePosting({ id: 'p1' }) } });
-  const sha256 = await computeSha256(text);
-  const request = vi.fn(async (_url: string, _init?: RequestInit) => new Response(text));
-  vi.stubGlobal('fetch', request);
-  try {
-    const result = await fetchShard('greenhouse', { sha256, path: `snapshots/${sha256}.json`,
-      count: 1, updated_at: '2026-10-24' }, '/immutable');
-    expect(result.postings['p1']?.id).toBe('p1');
-    expect(request.mock.calls[0]?.[0]).toBe(`/immutable/feed/snapshots/${sha256}.json`);
-  } finally { vi.unstubAllGlobals(); }
-});

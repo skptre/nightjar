@@ -457,7 +457,7 @@ class TestPipelineStateTracking:
         state = load_state(data_dir / "state.json")
         assert state.run_count == 6
 
-    async def test_dry_run_skips_git(self, tmp_path: Path) -> None:
+    async def test_pipeline_never_runs_git(self, tmp_path: Path) -> None:
         data_dir = tmp_path / "data"
         data_dir.mkdir()
         registry_path = tmp_path / "companies.yaml"
@@ -471,17 +471,19 @@ class TestPipelineStateTracking:
         posts = _lever_postings("acme")
         adapter = _FakeAdapter(posts)
 
+        # Even a non-dry run must not commit: publishing is poll.yml's job.
         with (
             patch("poller.main.get_adapter", return_value=adapter),
-            patch("poller.main._git_commit_push") as mock_git,
+            patch("subprocess.run") as mock_run,
         ):
             await run_pipeline(
-                dry_run=True,
+                dry_run=False,
                 registry_path=registry_path,
                 data_dir=data_dir,
                 skip_simplify=True,
             )
-            mock_git.assert_not_called()
+            mock_run.assert_not_called()
+        assert not (data_dir / "commit_msg.txt").exists()
 
 
 @pytest.mark.asyncio()

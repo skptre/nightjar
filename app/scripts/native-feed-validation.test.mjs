@@ -1,9 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { expect, it, vi } from 'vitest';
 import { NightjarDB } from '@/db/database';
 import { TauriDatabase } from '@/db/tauri-database';
-import { syncFeed } from '@/sync/feed-sync';
+import { sourceFeed, stubSiteFetch, syncEverything } from './published-site.mjs';
 import { CURRENT_JOBS_QUERY } from '@/views/Feed/FeedView';
 import { refreshJobDetails } from '@/details/cache';
 import { recomputeGuestCategories } from '@/classify/guest-classification';
@@ -13,7 +11,6 @@ vi.mock('@tauri-apps/api/core', () => bridge);
 vi.mock('@/lib/platform', () => ({ isTauri: () => true }));
 it.skipIf(!process.env.NIGHTJAR_RELEASE_DIR)('imports and classifies the full feed through native-shaped batches', async () => {
   const backing = await NightjarDB.createInMemory();
-  const root = resolve(process.env.NIGHTJAR_RELEASE_DIR);
   const feedBatchSizes = [];
   let queryBytes = 0;
   const timing = {};
@@ -34,14 +31,10 @@ it.skipIf(!process.env.NIGHTJAR_RELEASE_DIR)('imports and classifies the full fe
       for (const stmt of args.statements) await tx.run(stmt.query.replace(/\$\d+/g, '?'), stmt.values);
     });
   });
-  vi.stubGlobal('fetch', vi.fn(async input => {
-    const path = new URL(String(input), 'https://local.example').pathname.replace(/^\/candidate\//, '');
-    if (!/^(?:meta\.json|feed\.json|feed\/(?:[a-z_-]+\.json|snapshots\/[a-f0-9]{64}\.json|details\/(?:descriptions-[a-f0-9]|[a-f0-9]{2}-[a-f0-9]{64})\.json))$/.test(path)) return new Response('', { status: 404 });
-    return new Response(readFileSync(resolve(root, path), 'utf8').replace(/\r\n/g, '\n'));
-  }));
+  stubSiteFetch();
   try {
     const db = await TauriDatabase.create();
-    expect((await syncFeed(db, '/candidate')).error).toBeUndefined();
+    expect((await syncEverything(db)).error).toBeUndefined();
     expect(feedBatchSizes.length).toBeGreaterThan(30);
     expect(Math.max(...feedBatchSizes)).toBeLessThanOrEqual(200);
     timing.importMs = Math.round(performance.now() - started);
@@ -63,7 +56,7 @@ it.skipIf(!process.env.NIGHTJAR_RELEASE_DIR)('imports and classifies the full fe
     expect(recovery.tables.postings_cache).toHaveLength(0);
     expect(queryBytes).toBeLessThan(list.length * 1800);
     process.stdout.write(`Full feed performance ${JSON.stringify({...timing, visibleRows: list.length})}\n`);
-    const expected = JSON.parse(readFileSync(resolve(root, 'feed.json'), 'utf8'));
+    const expected = sourceFeed();
     const openCount = Object.values(expected.postings).filter(p => !p.closed_at).length;
     expect(list).toHaveLength(openCount);
     expect(await db.queryOne('SELECT COUNT(*) AS count FROM postings_cache')).toEqual({ count: openCount });

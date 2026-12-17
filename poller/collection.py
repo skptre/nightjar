@@ -103,6 +103,9 @@ class Collection:
     # Workday boards polled this run -> {job path: resolved locations}.
     workday_locations: dict[str, dict[str, Any]] = field(default_factory=dict)
     families: list[str] = field(default_factory=list)
+    # Due sources not polled this run (rate limit or time budget): unchanged,
+    # first in line next run. Never counted as failures.
+    deferred: list[str] = field(default_factory=list)
 
     @classmethod
     def combine(cls, parts: Iterable[Collection]) -> Collection:
@@ -116,6 +119,7 @@ class Collection:
                 combined.request_counts[key] = combined.request_counts.get(key, 0) + count
             combined.workday_locations.update(part.workday_locations)
             combined.families.extend(part.families)
+            combined.deferred.extend(part.deferred)
         keys = [r.key for r in combined.results]
         if len(keys) != len(set(keys)):
             raise ValueError("a source was collected by more than one collector")
@@ -139,6 +143,7 @@ class Collection:
             "http_cache": self.http_cache,
             "request_counts": self.request_counts,
             "workday_locations": self.workday_locations,
+            "deferred": self.deferred,
         }
 
     @classmethod
@@ -162,6 +167,7 @@ class Collection:
             request_counts=dict(data.get("request_counts", {})),
             workday_locations=dict(data.get("workday_locations", {})),
             families=list(data.get("families", [])),
+            deferred=list(data.get("deferred", [])),
         )
 
     def save(self, path: Path) -> None:

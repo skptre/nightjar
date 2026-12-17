@@ -6,6 +6,7 @@ import asyncio
 import hashlib
 import json
 import re
+import time
 from dataclasses import replace
 from datetime import datetime, timedelta
 from typing import TYPE_CHECKING, Any
@@ -19,6 +20,7 @@ from poller.description_enrich import (
     fetch_description,
 )
 from poller.descriptions import source_facts
+from poller.exceptions import RateLimitedError
 from poller.first_party_details import fetch_first_party, supports_first_party
 
 if TYPE_CHECKING:
@@ -28,6 +30,9 @@ if TYPE_CHECKING:
 
 DESCRIPTION_VERSION = 5
 REFRESH_HOURS = 72
+# The merge stops starting description fetches after this long; the queue
+# carries on next run, so publishing never waits on slow or throttled hosts.
+DESCRIPTION_TIME_BUDGET_SECONDS = 4 * 60
 _SEGMENT = re.compile(r"^[A-Za-z0-9_-]+$")
 
 
@@ -134,7 +139,9 @@ async def collect_descriptions(
     limit: int = DEFAULT_ENRICHMENT_LIMIT,
     greenhouse_boards: dict[str, str] | None = None,
     fresh_description_ids: set[str] | None = None,
+    time_budget: float | None = DESCRIPTION_TIME_BUDGET_SECONDS,
 ) -> tuple[list[Posting], int]:
+    deadline = None if time_budget is None else time.monotonic() + time_budget
     current_time = datetime.fromisoformat(now.replace("Z", "+00:00"))
 
     def later(hours: float) -> str:
@@ -221,6 +228,10 @@ async def collect_descriptions(
         facts: dict[str, Any] = {}
         error = "empty_or_unrecognized_response"
         async with semaphore:
+            # Past the budget, or once a host is refusing this run, a job keeps
+            # its place in the queue for the next run instead of failing.
+            if deadline is not None and time.monotonic() > deadline:
+                return False
             try:
                 text = ""
                 api_target = resolve_detail_posting(target)
@@ -243,6 +254,8 @@ async def collect_descriptions(
                     )
                     if compensation:
                         facts["advertised_compensation"] = compensation
+            except RateLimitedError:
+                return False
             except Exception as exc:
                 text = ""
                 error = type(exc).__name__

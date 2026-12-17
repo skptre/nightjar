@@ -27,13 +27,13 @@ from poller.description_pipeline import (
     greenhouse_board_map,
 )
 from poller.diff import compute_diff
-from poller.exceptions import SourceFetchError, SourceParseError
+from poller.exceptions import RateLimitedError, SourceFetchError, SourceParseError
 from poller.filter import (
     filter_feed_mapping,
     filter_student_roles,
     filter_us_locations,
 )
-from poller.http import RateLimitedClient
+from poller.http import WORKDAY_LIMIT_GROUP, RateLimitedClient
 from poller.models import Posting, SourceHealth
 from poller.redaction import safe_error
 from poller.registry import (
@@ -66,7 +66,7 @@ DROP_STEADY_TOLERANCE = 0.1
 # Workday boards polled at once; Workday 429s a runner that opens them all together.
 WORKDAY_MAX_CONCURRENT_BOARDS = 6
 # Stop starting Workday boards after this long so the job ends inside its timeout.
-WORKDAY_START_BUDGET_SECONDS = 18 * 60
+WORKDAY_START_BUDGET_SECONDS = 10 * 60
 
 
 def _drop_warning(previous_count: int | None, current_count: int) -> str | None:
@@ -324,6 +324,8 @@ async def _poll_source(
         logger.info("[%s] %d postings fetched (%.1fs)", key, len(postings), duration)
         return key, postings, health, duration
 
+    except RateLimitedError:
+        raise  # not a failure of this source: the collector defers it
     except Exception as exc:
         logger.error("[%s] %s", key, safe_error(exc))
         duration = time.monotonic() - started
@@ -385,26 +387,38 @@ async def collect(
                         location_cache=location_cache,
                     )
 
-                if source.type != "workday":
-                    return await call()  # type: ignore[no-any-return]
-                # Workday rate-limits one IP across all its tenants: a run that
-                # opens every board at once gets most of them refused with 429s.
-                async with workday_gate:
-                    # A board not started in time waits for the next run rather
-                    # than pushing the job past its timeout.
-                    if time.monotonic() > workday_deadline:
-                        return None
-                    return await call()  # type: ignore[no-any-return]
+                try:
+                    if source.type != "workday":
+                        return await call()  # type: ignore[no-any-return]
+                    # Workday rate-limits one IP across all its tenants: a run that
+                    # opens every board at once gets most of them refused with 429s.
+                    async with workday_gate:
+                        # A board not started in time, or after Workday began
+                        # refusing this run, waits for the next run.
+                        if time.monotonic() > workday_deadline or client.is_rate_limited(
+                            WORKDAY_LIMIT_GROUP
+                        ):
+                            return None
+                        return await call()  # type: ignore[no-any-return]
+                except RateLimitedError:
+                    return None
 
             polled = await asyncio.gather(*(poll(company, source) for company, source in tasks))
             results = [result for result in polled if result is not None]
             if len(results) < len(polled):
+                limited = client.rate_limited_groups()
                 logger.warning(
-                    "time budget reached: %d Workday boards left for the next run",
+                    "%d sources left for the next run (%s)",
                     len(polled) - len(results),
+                    f"rate-limited: {', '.join(limited)}" if limited else "time budget reached",
                 )
                 done = {result[0] for result in results}
                 collection.attempted = [key for key in collection.attempted if key in done]
+                collection.deferred = sorted(
+                    f"{source.type}:{company.slug}"
+                    for company, source in tasks
+                    if f"{source.type}:{company.slug}" not in done
+                )
         # Parallel collectors all start from the same cache: hand back only what
         # this one changed, so merging never overwrites newer entries.
         collection.http_cache = {
@@ -770,9 +784,8 @@ async def run_pipeline(
     # Data is never committed: poll.yml publishes it with poller.publish and
     # keeps the working files in nightjar.db (see poller/canonical.py).
     logger.info(
-        "pipeline complete in %.1fs%s: %d active, +%d new, -%d closed",
+        "pipeline complete in %.1fs: %d active, +%d new, -%d closed",
         elapsed,
-        " (dry run)" if dry_run else "",
         len(updated_feed),
         len(diff.new_ids),
         len(diff.closed_ids),
@@ -896,11 +909,6 @@ def main() -> None:
             )
         )
         return
-
-    if dry_run:
-        logger.info("nightjar poller: dry-run mode")
-    else:
-        logger.info("nightjar poller: live mode")
 
     collections = [Collection.load(path) for path in args.collections or []]
     asyncio.run(

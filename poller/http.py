@@ -11,7 +11,7 @@ from urllib.parse import urljoin, urlparse
 
 import httpx
 
-from poller.exceptions import SourceFetchError
+from poller.exceptions import RateLimitedError, SourceFetchError
 
 USER_AGENT = "nightjar/0.1 (+https://github.com/skptre/nightjar)"
 
@@ -28,14 +28,23 @@ _NON_PUBLIC_SUFFIXES = (".local", ".internal", ".localhost", ".home", ".arpa")
 
 DEFAULT_HOST_BUDGET = 500
 
-# Workday answers bursts from one IP with 429s across every tenant, so its
-# rate limits get more patience than other hosts: more attempts, longer waits.
+# Workday rate-limits one IP across every tenant, and from shared CI addresses
+# it keeps refusing for a long while: waiting it out only burns the run. So one
+# exhausted 429 trips a breaker and the rest of the run leaves Workday alone.
 WORKDAY_HOST_SUFFIX = ".myworkdayjobs.com"
-WORKDAY_RATE_LIMIT_ATTEMPTS = 5
-WORKDAY_RATE_LIMIT_DELAY = 5.0
+WORKDAY_LIMIT_GROUP = "workday"
+WORKDAY_RATE_LIMIT_DELAY = 3.0
 MAX_RETRY_AFTER = 60.0
 
 NOT_MODIFIED = object()
+
+
+def _brief(body: str) -> str:
+    """A short, one-line version of an error body for logs (no HTML pages)."""
+    if re.match(r"\s*<(?:!doctype|html)", body, re.I):
+        title = re.search(r"<title[^>]*>([^<]{1,120})</title>", body, re.I)
+        return f"HTML page ({title.group(1).strip()})" if title else "HTML page"
+    return " ".join(body.split())[:200]
 
 
 def is_public_hostname(hostname: str) -> bool:
@@ -67,6 +76,7 @@ class RateLimitedClient:
         self._host_request_counts: dict[str, int] = {}
         self._source_request_counts: dict[str, int] = {}
         self._host_budget = host_budget
+        self._rate_limited: set[str] = set()
 
     async def _get_client(self) -> httpx.AsyncClient:
         if self._client is None or self._client.is_closed:
@@ -96,8 +106,25 @@ class RateLimitedClient:
         self._host_last_request[host] = time.monotonic()
 
     @staticmethod
-    def _rate_limit_attempts(host: str) -> int:
-        return WORKDAY_RATE_LIMIT_ATTEMPTS if host.endswith(WORKDAY_HOST_SUFFIX) else MAX_RETRIES
+    def limit_group(host: str) -> str:
+        """Hosts that share one rate limiter (all Workday tenants) share a group."""
+        return WORKDAY_LIMIT_GROUP if host.endswith(WORKDAY_HOST_SUFFIX) else host
+
+    def is_rate_limited(self, group: str) -> bool:
+        return group in self._rate_limited
+
+    def rate_limited_groups(self) -> list[str]:
+        return sorted(self._rate_limited)
+
+    def _check_rate_limit(self, host: str, source: str, company_slug: str) -> None:
+        if self.limit_group(host) in self._rate_limited:
+            raise RateLimitedError(source, company_slug, f"{host} is rate-limiting this run")
+
+    def _trip_rate_limit(self, host: str, source: str, company_slug: str) -> RateLimitedError:
+        self._rate_limited.add(self.limit_group(host))
+        return RateLimitedError(
+            source, company_slug, f"HTTP 429 after {MAX_RETRIES} attempts from {host}"
+        )
 
     @staticmethod
     def _retry_delay(host: str, response: httpx.Response, attempt: int) -> float:
@@ -178,8 +205,8 @@ class RateLimitedClient:
 
         cond_headers = self._get_conditional_headers(url)
 
-        attempts = self._rate_limit_attempts(host)
-        for attempt in range(attempts):
+        self._check_rate_limit(host, source, company_slug)
+        for attempt in range(MAX_RETRIES):
             async with lock:
                 await self._enforce_host_delay(host)
                 self._record_request(host, source, company_slug)
@@ -217,23 +244,24 @@ class RateLimitedClient:
                     )
 
                 if response.status_code == 429 or response.status_code >= 500:
-                    limit = attempts if response.status_code == 429 else MAX_RETRIES
-                    if attempt < limit - 1:
+                    if attempt < MAX_RETRIES - 1:
                         await asyncio.sleep(self._retry_delay(host, response, attempt))
                         continue
+                    if response.status_code == 429:
+                        raise self._trip_rate_limit(host, source, company_slug)
 
                     raise SourceFetchError(
                         source,
                         company_slug,
-                        f"HTTP {response.status_code} after {attempt + 1} attempts: "
-                        f"{last_body[:200]}",
+                        f"HTTP {response.status_code} after {MAX_RETRIES} attempts: "
+                        f"{_brief(last_body)}",
                     )
 
                 if response.status_code >= 400:
                     raise SourceFetchError(
                         source,
                         company_slug,
-                        f"HTTP {response.status_code}: {last_body[:200]}",
+                        f"HTTP {response.status_code}: {_brief(last_body)}",
                     )
 
                 self._update_cache(url, response)
@@ -246,7 +274,7 @@ class RateLimitedClient:
                         source,
                         company_slug,
                         f"expected JSON but got content-type '{content_type}': "
-                        f"{last_body[:200]}",
+                        f"{_brief(last_body)}",
                     )
 
                 return response.json()
@@ -255,7 +283,7 @@ class RateLimitedClient:
             source,
             company_slug,
             f"exhausted {MAX_RETRIES} retries (last status={last_status}): "
-            f"{last_body[:200]}",
+            f"{_brief(last_body)}",
         )
 
     async def get_text(
@@ -328,13 +356,13 @@ class RateLimitedClient:
                         source,
                         company_slug,
                         f"HTTP {response.status_code} after {MAX_RETRIES} attempts: "
-                        f"{last_body[:200]}",
+                        f"{_brief(last_body)}",
                     )
                 if response.status_code >= 400:
                     raise SourceFetchError(
                         source,
                         company_slug,
-                        f"HTTP {response.status_code}: {last_body[:200]}",
+                        f"HTTP {response.status_code}: {_brief(last_body)}",
                     )
                 content_type = response.headers.get("content-type", "").casefold()
                 textual = (
@@ -356,7 +384,7 @@ class RateLimitedClient:
             source,
             company_slug,
             f"exhausted {MAX_RETRIES} retries (last status={last_status}): "
-            f"{last_body[:200]}",
+            f"{_brief(last_body)}",
         )
 
     async def resolve_url(
@@ -464,8 +492,8 @@ class RateLimitedClient:
         last_status: int = 0
         last_body: str = ""
 
-        attempts = self._rate_limit_attempts(host)
-        for attempt in range(attempts):
+        self._check_rate_limit(host, source, company_slug)
+        for attempt in range(MAX_RETRIES):
             async with lock:
                 await self._enforce_host_delay(host)
                 self._record_request(host, source, company_slug)
@@ -486,23 +514,24 @@ class RateLimitedClient:
                 last_body = response.text[:500]
 
                 if response.status_code == 429 or response.status_code >= 500:
-                    limit = attempts if response.status_code == 429 else MAX_RETRIES
-                    if attempt < limit - 1:
+                    if attempt < MAX_RETRIES - 1:
                         await asyncio.sleep(self._retry_delay(host, response, attempt))
                         continue
+                    if response.status_code == 429:
+                        raise self._trip_rate_limit(host, source, company_slug)
 
                     raise SourceFetchError(
                         source,
                         company_slug,
-                        f"HTTP {response.status_code} after {attempt + 1} attempts: "
-                        f"{last_body[:200]}",
+                        f"HTTP {response.status_code} after {MAX_RETRIES} attempts: "
+                        f"{_brief(last_body)}",
                     )
 
                 if response.status_code >= 400:
                     raise SourceFetchError(
                         source,
                         company_slug,
-                        f"HTTP {response.status_code}: {last_body[:200]}",
+                        f"HTTP {response.status_code}: {_brief(last_body)}",
                     )
 
                 content_type = response.headers.get("content-type", "")
@@ -511,7 +540,7 @@ class RateLimitedClient:
                         source,
                         company_slug,
                         f"expected JSON but got content-type '{content_type}': "
-                        f"{last_body[:200]}",
+                        f"{_brief(last_body)}",
                     )
 
                 return response.json()
@@ -520,7 +549,7 @@ class RateLimitedClient:
             source,
             company_slug,
             f"exhausted {MAX_RETRIES} retries (last status={last_status}): "
-            f"{last_body[:200]}",
+            f"{_brief(last_body)}",
         )
 
     async def close(self) -> None:

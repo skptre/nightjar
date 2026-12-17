@@ -224,23 +224,28 @@ async def test_custom_api_key_is_not_forwarded_on_redirect() -> None:
 
 class TestWorkdayRateLimits:
     @pytest.mark.asyncio
-    async def test_workday_429s_get_more_attempts_and_longer_waits(self) -> None:
+    async def test_exhausted_workday_429_stops_all_workday_requests_this_run(self) -> None:
         from unittest.mock import AsyncMock, patch
 
+        from poller.exceptions import RateLimitedError
+
         transport = MockTransport(
-            [json_response({"error": "rate limited"}, status=429) for _ in range(4)]
-            + [json_response({"total": 0, "jobPostings": []})]
+            [json_response({"error": "rate limited"}, status=429) for _ in range(3)]
+            + [json_response({"ok": True})]
         )
         client = await make_mock_client(transport)
-        with patch("poller.http.asyncio.sleep", new_callable=AsyncMock) as sleep:
-            result = await client.post_json(
-                "https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/Jobs/jobs", json_body={}
-            )
-        assert result == {"total": 0, "jobPostings": []}
-        assert len(transport.requests) == 5
-        backoffs = [c.args[0] for c in sleep.call_args_list if c.args[0] >= 5.0]
-        assert len(backoffs) == 4
-        assert backoffs[0] >= 5.0 and backoffs[-1] >= 40.0
+        with (
+            patch("poller.http.asyncio.sleep", new_callable=AsyncMock),
+            pytest.raises(RateLimitedError, match="HTTP 429 after 3 attempts"),
+        ):
+            await client.post_json("https://a.wd5.myworkdayjobs.com/wday/cxs/a/J/jobs")
+        assert client.is_rate_limited("workday")
+        # Another tenant shares Workday's limiter: refused without a request.
+        with pytest.raises(RateLimitedError):
+            await client.get_json("https://b.wd1.myworkdayjobs.com/wday/cxs/b/J/job/x")
+        assert len(transport.requests) == 3
+        # Other hosts are unaffected.
+        assert await client.get_json("https://api.example.com/jobs") == {"ok": True}
         await client.close()
 
     @pytest.mark.asyncio

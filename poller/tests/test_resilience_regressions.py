@@ -102,10 +102,20 @@ def test_health_tolerates_a_few_failing_and_incomplete_sources() -> None:
     sources["workday:partial"] = SourceHealth(
         healthy=False, last_polled_at=fresh, potentially_truncated=True
     )
+    sources["lever:broken"] = SourceHealth(healthy=False, last_polled_at=fresh, error="HTTP 404")
     report = build_health_report(RunState(last_run_at=fresh, sources=sources), now)
     assert report["healthy"]
+    # A board refused by a rate limit is retried next run, not a failure...
     assert report["failing_sources"] == 1
+    assert report["rate_limited_sources"] == 1
     assert report["incomplete_sources"] == 1
+    # ...until it has gone a day without a good poll.
+    sources["workday:limited"] = SourceHealth(
+        healthy=False, last_polled_at="2026-11-30T10:00:00Z", error="HTTP 429"
+    )
+    report = build_health_report(RunState(last_run_at=fresh, sources=sources), now)
+    assert report["failing_sources"] == 2
+    assert report["rate_limited_sources"] == 0
 
 
 def test_health_fails_on_widespread_failure_or_a_drop_that_needs_approval() -> None:

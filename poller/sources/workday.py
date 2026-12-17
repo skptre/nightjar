@@ -5,7 +5,7 @@ import logging
 import re
 from typing import TYPE_CHECKING, Any
 
-from poller.exceptions import SourceFetchError, SourceParseError
+from poller.exceptions import RateLimitedError, SourceFetchError, SourceParseError
 from poller.filter import is_explicitly_non_us, is_student_role, is_us_location
 from poller.models import Company, Posting, RawPosting, SourceConfig, compute_posting_id
 from poller.normalize import clean_title, normalize_location, normalize_locations
@@ -97,6 +97,8 @@ class WorkdayAdapter(SourceAdapter):
         self._discovered: dict[str, RawPosting] = {}
         try:
             rows = await self._fetch_partition(client, company, host, site, api_url, {})
+        except RateLimitedError:
+            raise  # the whole board waits for the next run
         except (SourceFetchError, SourceParseError):
             if not self._discovered:
                 raise
@@ -410,6 +412,8 @@ class WorkdayAdapter(SourceAdapter):
                     api_url,
                     {**applied, parameter: [value["id"]]},
                 )
+            except RateLimitedError:
+                raise
             except (SourceFetchError, SourceParseError):
                 self.potentially_truncated = True
                 rows = list(getattr(self, "_discovered", {}).values())

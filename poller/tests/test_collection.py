@@ -367,3 +367,44 @@ async def test_workday_boards_not_started_in_time_wait_for_the_next_run(tmp_path
     assert collection.attempted == ["greenhouse:gh"]
     assert [r.key for r in collection.results] == ["greenhouse:gh"]
     assert "workday:wd" in collection.workday_locations
+
+
+@pytest.mark.asyncio
+async def test_rate_limited_workday_boards_are_deferred_not_failed(tmp_path: Path) -> None:
+    from poller.exceptions import RateLimitedError
+    from poller.main import collect
+    from poller.store import RunState
+
+    async def fake_poll(
+        client: Any, company: Any, source: Any, now_str: str, prev: Any, **_: Any
+    ) -> tuple[str, list[Any], SourceHealth, float]:
+        if company.slug == "wd-0":
+            client._rate_limited.add("workday")  # Workday starts refusing this run
+            raise RateLimitedError("workday", company.slug, "HTTP 429 after 3 attempts")
+        return f"{source.type}:{company.slug}", [], SourceHealth(healthy=True), 0.0
+
+    tasks = []
+    for i in range(4):
+        company = make_company(
+            slug=f"wd-{i}", source_type="workday", board_token=f"wd{i}.wd5.myworkdayjobs.com/J"
+        )
+        tasks.append((company, company.sources[0]))
+    gh = make_company(slug="gh")
+    tasks.append((gh, gh.sources[0]))
+    with (
+        patch("poller.main._poll_source", side_effect=fake_poll),
+        patch("poller.main.WORKDAY_MAX_CONCURRENT_BOARDS", 1),
+    ):
+        collection = await collect(
+            [c for c, _ in tasks],
+            RunState(),
+            tasks,
+            "2026-12-17T00:00:00Z",
+            approved=set(),
+            include_simplify=False,
+            skip_registry_candidates=True,
+            data_dir=tmp_path,
+        )
+    assert collection.attempted == ["greenhouse:gh"]
+    assert collection.deferred == [f"workday:wd-{i}" for i in range(4)]
+    assert Collection.from_dict(collection.to_dict()).deferred == collection.deferred

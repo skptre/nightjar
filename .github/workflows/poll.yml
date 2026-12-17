@@ -5,21 +5,17 @@ name: Poll ATS feeds
 # merge job that applies the closure rules, publishes the feed to Pages and
 # saves the collector's memory (nightjar.db, a prerelease asset, never git).
 #
-# Started every 15 minutes by the Cloudflare Worker in trigger/ (reliable). The
-# hourly cron below and poll-watchdog.yml are only backups: GitHub drops many
-# scheduled runs.
+# Started every 15 minutes by the Cloudflare Worker in trigger/, which skips a
+# tick while a run is still going, so runs never queue up and get cancelled.
+# poll-watchdog.yml is the backup if the Worker ever stops.
 
 on:
-  schedule:
-    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       approve_drop:
         description: 'Reviewed provider:company count drop (optional, one source)'
         required: false
         type: string
-  repository_dispatch:
-    types: [poll-feed]
 
 concurrency:
   group: poller

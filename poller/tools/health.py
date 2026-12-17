@@ -44,6 +44,14 @@ def build_health_report(
             "incomplete": health.potentially_truncated,
             "needs_review": bool(health.error and "Suspicious result drop" in health.error),
             "needs_approval": bool(health.error and "until approved" in health.error),
+            # Refused by the host's rate limit, not broken: retried next run, and
+            # only a failure once it has gone a day without a good poll.
+            "rate_limited": bool(
+                health.error
+                and "HTTP 429" in health.error
+                and (age(health.last_polled_at) or 0) <= 24 * 60
+                and age(health.last_polled_at) is not None
+            ),
         }
         for key, health in sorted(active.items())
     }
@@ -57,8 +65,12 @@ def build_health_report(
     failing = sorted(
         k
         for k, s in sources.items()
-        if not s["healthy"] and not s["incomplete"] and not s["needs_review"]
+        if not s["healthy"]
+        and not s["incomplete"]
+        and not s["needs_review"]
+        and not s["rate_limited"]
     )
+    rate_limited = sorted(k for k, s in sources.items() if s["rate_limited"])
     incomplete = sorted(k for k, s in sources.items() if s["incomplete"] and not s["needs_review"])
     failing_share = len(failing) / len(sources) if sources else 1.0
     return {
@@ -69,6 +81,7 @@ def build_health_report(
         "failing_sources": len(failing),
         "failing_share": round(failing_share, 3),
         "incomplete_sources": len(incomplete),
+        "rate_limited_sources": len(rate_limited),
         "needs_review": needs_review,
         "needs_approval": needs_approval,
         "sources": sources,

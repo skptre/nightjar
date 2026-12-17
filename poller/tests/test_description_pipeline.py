@@ -335,3 +335,28 @@ def test_regional_greenhouse_url_retains_job_identity() -> None:
     posting = make_posting("1", ats="other", url="https://job-boards.eu.greenhouse.io/acme/jobs/123")
     result = resolve_detail_posting(posting)
     assert result is not None and result.ats == "greenhouse"
+
+
+@pytest.mark.asyncio
+async def test_out_of_time_or_rate_limited_jobs_wait_without_a_failure() -> None:
+    from poller.exceptions import RateLimitedError
+
+    class Refusing(FakeClient):
+        async def get_json(self, url: str, *args: Any, **kwargs: Any) -> Any:
+            self.calls.append((url, None))
+            raise RateLimitedError("greenhouse", "acme", "HTTP 429 after 3 attempts")
+
+    posting = make_posting("1", ats="greenhouse", url=URL)
+    state: dict[str, dict[str, Any]] = {}
+    client = FakeClient({})
+    _, count = await collect_descriptions(
+        [posting], {}, client, state=state, now=NOW, time_budget=-1
+    )
+    assert count == 0 and not client.calls
+    assert "failures" not in state.get("1", {})
+
+    refusing = Refusing({})
+    _, count = await collect_descriptions([posting], {}, refusing, state=state, now=NOW)
+    assert count == 0 and refusing.calls
+    assert "failures" not in state["1"]
+    assert "next_attempt_at" not in state["1"]

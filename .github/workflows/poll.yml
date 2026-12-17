@@ -1,12 +1,17 @@
 name: Poll ATS feeds
 
-# Data never goes into git. Between runs the collector's memory lives in
-# nightjar.db (a prerelease asset on the collector-state release); each run
-# downloads it, polls, publishes the static feed to Pages, and uploads it again.
+# One run = five collectors in parallel (one per ATS family, each with its own
+# time limit, so a slow Workday can never starve the cheap boards), then one
+# merge job that applies the closure rules, publishes the feed to Pages and
+# saves the collector's memory (nightjar.db, a prerelease asset, never git).
+#
+# Started every 15 minutes by the Cloudflare Worker in trigger/ (reliable). The
+# hourly cron below and poll-watchdog.yml are only backups: GitHub drops many
+# scheduled runs.
 
 on:
   schedule:
-    - cron: "3,18,33,48 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       approve_drop:
@@ -21,18 +26,84 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write # upload nightjar.db to the collector-state release
-  pages: write
-  id-token: write
+  contents: read
 
 env:
   STORE_TAG: collector-state
   STORE_ASSET: nightjar.db.gz
 
 jobs:
-  poll:
+  collect:
+    name: collect ${{ matrix.family }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: ${{ matrix.timeout }}
+    strategy:
+      # A failed or slow collector only costs its own family one run.
+      fail-fast: false
+      matrix:
+        include:
+          - { family: greenhouse, timeout: 12 }
+          - { family: ashby, timeout: 12 }
+          - { family: other, timeout: 15 }
+          - { family: simplify, timeout: 12 }
+          - { family: workday, timeout: 30 }
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Restore collector store
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/collector-store.sh restore
+
+      - name: Collect ${{ matrix.family }}
+        env:
+          USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY || secrets.USAJOBS_KEY }}
+          USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
+          APPROVE_DROP: ${{ inputs.approve_drop }}
+          FAMILY: ${{ matrix.family }}
+        shell: bash
+        run: |
+          args=(--collect "$FAMILY" --collection-out "collections/$FAMILY.json")
+          if [ -n "$APPROVE_DROP" ]; then args+=(--approve-drop "$APPROVE_DROP"); fi
+          uv run python -m poller "${args[@]}"
+
+      - name: Hand results to the merge job
+        uses: actions/upload-artifact@v7
+        with:
+          name: collection-${{ matrix.family }}
+          path: collections/${{ matrix.family }}.json
+          retention-days: 1
+
+      - name: Preserve discovery candidates
+        if: matrix.family == 'simplify'
+        uses: actions/upload-artifact@v7
+        with:
+          name: registry-candidates
+          path: data/registry_candidates.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  merge:
+    needs: collect
+    # Merge whatever arrived: boards whose collector failed keep their jobs open
+    # and simply wait for the next run.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # upload nightjar.db to the collector-state release
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -52,30 +123,29 @@ jobs:
       - name: Restore collector store
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        shell: bash
-        run: |
-          mkdir -p .store
-          if gh release view "$STORE_TAG" >/dev/null 2>&1; then
-            # The store exists: failing to fetch it must stop the run, never
-            # silently start over from stale files.
-            gh release download "$STORE_TAG" --pattern "$STORE_ASSET" --dir .store
-            gunzip .store/"$STORE_ASSET"
-            uv run python -m poller.canonical restore --db .store/nightjar.db --data-dir data
-          else
-            test -f data/feed.json && test -f data/state.json
-            echo "::notice::No collector store yet; bootstrapping from the committed data/ files."
-          fi
+        run: bash .github/scripts/collector-store.sh restore
 
-      - name: Run poller
+      - name: Gather collector results
+        uses: actions/download-artifact@v7
+        with:
+          pattern: collection-*
+          path: collections
+          merge-multiple: true
+
+      - name: Merge, filter and describe
         id: poller
         continue-on-error: true
         env:
-          USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY || secrets.USAJOBS_KEY }}
-          USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
           APPROVE_DROP: ${{ inputs.approve_drop }}
         shell: bash
         run: |
-          args=(--once --fail-on-degraded)
+          shopt -s nullglob
+          files=(collections/*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::No collector produced results."
+            exit 1
+          fi
+          args=(--once --fail-on-degraded --collections "${files[@]}")
           if [ -n "$APPROVE_DROP" ]; then args+=(--approve-drop "$APPROVE_DROP"); fi
           uv run python -m poller "${args[@]}"
 
@@ -87,15 +157,6 @@ jobs:
           echo '```json' >> "$GITHUB_STEP_SUMMARY"
           uv run python -m poller.tools.health >> "$GITHUB_STEP_SUMMARY" || true
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Preserve discovery candidates
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: registry-candidates
-          path: data/registry_candidates.json
-          if-no-files-found: ignore
-          retention-days: 30
 
       - name: Build feed site
         shell: bash
@@ -113,15 +174,7 @@ jobs:
       - name: Save collector store
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        shell: bash
-        run: |
-          uv run python -m poller.canonical capture --db .store/nightjar.db --data-dir data
-          gzip -9 -k .store/nightjar.db
-          if ! gh release view "$STORE_TAG" >/dev/null 2>&1; then
-            gh release create "$STORE_TAG" --prerelease --title "Collector state" \
-              --notes "Machine-managed: the poller's canonical store. Do not delete."
-          fi
-          gh release upload "$STORE_TAG" .store/"$STORE_ASSET" --clobber
+        run: bash .github/scripts/collector-store.sh save
 
       # Insurance: if the release asset is ever lost, the last week of stores is here.
       - name: Back up collector store

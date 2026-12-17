@@ -76,6 +76,12 @@ def _extract_location(bullet_fields: list[str]) -> str:
 
 
 class WorkdayAdapter(SourceAdapter):
+    # Locations resolved from detail pages on earlier runs, by job path. Set by the
+    # caller; a job already resolved needs no detail request (Workday's 429s come
+    # from detail requests). After fetch, ``resolved_locations`` holds the entries
+    # for jobs still listed, so the cache never outgrows the board.
+    known_locations: dict[str, Any] = {}  # read-only default; set per instance
+
     async def fetch(
         self,
         client: RateLimitedClient,
@@ -85,6 +91,7 @@ class WorkdayAdapter(SourceAdapter):
         host, tenant, site = parse_board_token(source.board_token)
         api_url = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
         self.potentially_truncated = False
+        self.resolved_locations: dict[str, Any] = {}
         self._discovered: dict[str, RawPosting] = {}
         try:
             rows = await self._fetch_partition(client, company, host, site, api_url, {})
@@ -105,6 +112,18 @@ class WorkdayAdapter(SourceAdapter):
             path = raw.raw_data.get("externalPath", "")
             if not isinstance(path, str) or not path.startswith("/job/"):
                 self.potentially_truncated = True
+                return
+            cached = self.known_locations.get(path)
+            if (
+                isinstance(cached, dict)
+                and isinstance(cached.get("locations"), list)
+                and cached["locations"]
+                and all(isinstance(x, str) for x in cached["locations"])
+            ):
+                raw.locations = list(cached["locations"])
+                raw.location = raw.locations[0]
+                raw.raw_data["resolved_country"] = str(cached.get("country") or "")
+                self.resolved_locations[path] = cached
                 return
             try:
                 async with semaphore:
@@ -139,6 +158,11 @@ class WorkdayAdapter(SourceAdapter):
                     raw.location, raw.locations
                 ):
                     self.potentially_truncated = True
+                else:
+                    self.resolved_locations[path] = {
+                        "locations": list(raw.locations),
+                        "country": country_name,
+                    }
             except (SourceFetchError, SourceParseError, ValueError, TypeError, AttributeError):
                 # Keep every usable discovery, but never confirm absence from a
                 # response whose location-dependent eligibility is unresolved.

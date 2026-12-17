@@ -322,19 +322,37 @@ class TestManagedWatchCycle:
 
 def test_poll_workflow_publishes_without_committing_data() -> None:
     workflow = Path(".github/workflows/poll.yml").read_text(encoding="utf-8")
+    store = Path(".github/scripts/collector-store.sh").read_text(encoding="utf-8")
 
     # Runs stay serialized: two runs must never race on nightjar.db.
     assert "group: poller" in workflow
     assert "cancel-in-progress: false" in workflow
     # Data goes to Pages and the store, never into git history.
-    assert "git commit" not in workflow and "git push" not in workflow
+    for text in (workflow, store):
+        assert "git commit" not in text and "git push" not in text
     assert "peaceiris" not in workflow
     # The store must not quietly start over when it exists but can't be fetched.
-    assert 'gh release download "$STORE_TAG"' in workflow
-    # The store is saved before deploying, so every deployed version is remembered.
-    steps = ["Restore collector store", "Run poller", "Build feed site",
-             "Save collector store", "Deploy to GitHub Pages"]
-    positions = [workflow.index(f"name: {step}") for step in steps]
-    assert positions == sorted(positions)
+    assert 'gh release download "$STORE_TAG"' in store
     # A prerelease never becomes the app updater's releases/latest.
-    assert 'gh release create "$STORE_TAG" --prerelease' in workflow
+    assert 'gh release create "$STORE_TAG" --prerelease' in store
+
+
+def test_poll_workflow_collects_in_parallel_then_merges_once() -> None:
+    import yaml
+
+    from poller.collection import FAMILIES
+
+    workflow = yaml.safe_load(Path(".github/workflows/poll.yml").read_text(encoding="utf-8"))
+    collect, merge = workflow["jobs"]["collect"], workflow["jobs"]["merge"]
+    # One collector per family, each with its own limit; one failing never cancels the rest.
+    assert sorted(m["family"] for m in collect["strategy"]["matrix"]["include"]) == sorted(FAMILIES)
+    assert collect["strategy"]["fail-fast"] is False
+    assert "contents: write" not in str(collect.get("permissions", ""))
+    # The merge runs even when a collector failed, and is the only writer.
+    assert merge["needs"] == "collect" and "!cancelled()" in merge["if"]
+    assert merge["permissions"]["contents"] == "write"
+    steps = [s.get("name", "") for s in merge["steps"]]
+    order = ["Restore collector store", "Gather collector results", "Merge, filter and describe",
+             "Build feed site", "Save collector store", "Deploy to GitHub Pages"]
+    # The store is saved before deploying, so every deployed version is remembered.
+    assert [steps.index(name) for name in order] == sorted(steps.index(name) for name in order)

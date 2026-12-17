@@ -28,6 +28,9 @@ class RunState:
     http_cache: dict[str, dict[str, str]] = field(default_factory=dict)
     hot_watch_stats: dict[str, HotWatchStats] = field(default_factory=dict)
     description_attempts: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # Workday source key -> {job path: resolved locations}, so a job's detail page
+    # is requested once, not on every run.
+    workday_locations: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         d: dict[str, Any] = {
@@ -71,6 +74,8 @@ class RunState:
                 key: {k: safe_error(v) if k == "error" else v for k, v in value.items()}
                 for key, value in sorted(self.description_attempts.items())
             }
+        if self.workday_locations:
+            d["workday_locations"] = dict(sorted(self.workday_locations.items()))
         if self.hot_watch_stats:
             d["hot_watch_stats"] = {
                 key: {
@@ -139,6 +144,7 @@ class RunState:
             http_cache=dict(d.get("http_cache", {})),
             hot_watch_stats=hot_watch_stats,
             description_attempts=dict(d.get("description_attempts", {})),
+            workday_locations=dict(d.get("workday_locations", {})),
         )
 
 

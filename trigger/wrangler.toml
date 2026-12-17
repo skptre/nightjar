@@ -1,0 +1,16 @@
+name = "nightjar-poll-trigger"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+# No public URL: the Worker only runs on its schedule.
+workers_dev = false
+
+[triggers]
+# Every 15 minutes. Overlapping requests are harmless: poll.yml runs one at a
+# time and GitHub keeps at most one waiting.
+crons = ["*/15 * * * *"]
+
+[vars]
+GITHUB_REPO = "skptre/nightjar"
+WORKFLOW = "poll.yml"
+GITHUB_REF = "main"
+# GITHUB_TOKEN is a secret: `npx wrangler secret put GITHUB_TOKEN` (see README.md).

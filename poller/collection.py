@@ -1,0 +1,173 @@
+"""Collection: which boards to poll this run, and how parallel collectors hand results over.
+
+A run is split into collectors (one per ATS family, running in parallel, each with
+its own time limit) and a single merge step. A collector only fetches; it writes a
+``Collection`` file. The merge step combines every collection file and applies the
+closure rules, drop guard, filtering, dedupe and descriptions, then publishes.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import asdict, dataclass, field
+from typing import TYPE_CHECKING, Any
+
+from poller.models import Posting, SourceHealth
+from poller.registry import is_off_season, is_poll_due, prioritize_due_sources
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+    from datetime import datetime
+    from pathlib import Path
+
+    from poller.models import Company, SourceConfig
+
+# One request per board, whole board in one response: polling these every run is
+# cheap, and skipping them is what used to leave them hours stale.
+CHEAP_SOURCE_TYPES = frozenset({"greenhouse", "lever", "ashby", "smartrecruiters"})
+
+# Collectors that run in parallel. Each is its own CI job with its own time limit.
+FAMILIES = ("greenhouse", "ashby", "workday", "other", "simplify")
+_DEDICATED = {"greenhouse", "ashby", "workday"}
+
+SIMPLIFY_KEY = "simplify:__meta__"
+
+
+def family_of(source_type: str) -> str:
+    if source_type == "simplify":
+        return "simplify"
+    return source_type if source_type in _DEDICATED else "other"
+
+
+@dataclass
+class TaskSelection:
+    due: list[tuple[Company, SourceConfig]]
+    deferred: list[tuple[Company, SourceConfig]]
+    off_season_skipped: set[str]
+
+
+def select_tasks(
+    companies: Iterable[Company],
+    sources: dict[str, SourceHealth],
+    now: datetime,
+    *,
+    force_poll: bool = False,
+    only_source_keys: set[str] | None = None,
+    families: set[str] | None = None,
+) -> TaskSelection:
+    """Every cheap board, every run; the expensive ones on their adaptive schedule."""
+    cheap: list[tuple[Company, SourceConfig]] = []
+    adaptive: list[tuple[Company, SourceConfig]] = []
+    off_season: set[str] = set()
+    for company in companies:
+        for source in company.sources:
+            if source.type == "simplify":
+                continue
+            if families is not None and family_of(source.type) not in families:
+                continue
+            key = f"{source.type}:{company.slug}"
+            if only_source_keys is not None and key not in only_source_keys:
+                continue
+            if force_poll or source.type in CHEAP_SOURCE_TYPES:
+                cheap.append((company, source))
+            elif is_poll_due(company, sources.get(key), now):
+                adaptive.append((company, source))
+            elif is_off_season(company, now):
+                off_season.add(company.slug)
+    if force_poll:
+        return TaskSelection(cheap + adaptive, [], off_season)
+    # The cost budget only ever applies to the expensive sources; parallel
+    # collectors mean cheap boards no longer compete with them for time.
+    prioritized, deferred = prioritize_due_sources(adaptive, sources, now=now)
+    return TaskSelection(cheap + prioritized, deferred, off_season)
+
+
+@dataclass
+class SourceResult:
+    key: str
+    postings: list[Posting]
+    # None when a source reported no health: its jobs are kept, none are closed.
+    health: SourceHealth | None
+    duration: float
+
+
+@dataclass
+class Collection:
+    """What collectors fetched this run, ready to be merged."""
+
+    results: list[SourceResult] = field(default_factory=list)
+    simplify: SourceResult | None = None
+    attempted: list[str] = field(default_factory=list)
+    http_cache: dict[str, dict[str, str]] = field(default_factory=dict)
+    request_counts: dict[str, int] = field(default_factory=dict)
+    # Workday boards polled this run -> {job path: resolved locations}.
+    workday_locations: dict[str, dict[str, Any]] = field(default_factory=dict)
+    families: list[str] = field(default_factory=list)
+
+    @classmethod
+    def combine(cls, parts: Iterable[Collection]) -> Collection:
+        combined = cls()
+        for part in parts:
+            combined.results.extend(part.results)
+            combined.simplify = part.simplify or combined.simplify
+            combined.attempted.extend(part.attempted)
+            combined.http_cache.update(part.http_cache)
+            for key, count in part.request_counts.items():
+                combined.request_counts[key] = combined.request_counts.get(key, 0) + count
+            combined.workday_locations.update(part.workday_locations)
+            combined.families.extend(part.families)
+        keys = [r.key for r in combined.results]
+        if len(keys) != len(set(keys)):
+            raise ValueError("a source was collected by more than one collector")
+        return combined
+
+    def to_dict(self) -> dict[str, Any]:
+        def result(r: SourceResult) -> dict[str, Any]:
+            return {
+                "key": r.key,
+                "postings": [p.to_dict() for p in r.postings],
+                "health": asdict(r.health) if r.health else None,
+                "duration": r.duration,
+            }
+
+        return {
+            "format": 1,
+            "families": self.families,
+            "results": [result(r) for r in self.results],
+            "simplify": result(self.simplify) if self.simplify else None,
+            "attempted": self.attempted,
+            "http_cache": self.http_cache,
+            "request_counts": self.request_counts,
+            "workday_locations": self.workday_locations,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> Collection:
+        if data.get("format") != 1:
+            raise ValueError("unsupported collection format")
+
+        def result(d: dict[str, Any]) -> SourceResult:
+            return SourceResult(
+                key=d["key"],
+                postings=[Posting.from_dict(p) for p in d["postings"]],
+                health=SourceHealth(**d["health"]) if d.get("health") else None,
+                duration=float(d["duration"]),
+            )
+
+        return cls(
+            results=[result(r) for r in data["results"]],
+            simplify=result(data["simplify"]) if data.get("simplify") else None,
+            attempted=list(data["attempted"]),
+            http_cache=dict(data.get("http_cache", {})),
+            request_counts=dict(data.get("request_counts", {})),
+            workday_locations=dict(data.get("workday_locations", {})),
+            families=list(data.get("families", [])),
+        )
+
+    def save(self, path: Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(self.to_dict(), ensure_ascii=False), encoding="utf-8")
+
+    @classmethod
+    def load(cls, path: Path) -> Collection:
+        return cls.from_dict(json.loads(path.read_text(encoding="utf-8")))

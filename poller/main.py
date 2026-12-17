@@ -13,6 +13,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from poller.collection import (
+    FAMILIES,
+    SIMPLIFY_KEY,
+    Collection,
+    SourceResult,
+    select_tasks,
+)
 from poller.dedupe import dedupe_postings
 from poller.description_pipeline import (
     attach_source_context,
@@ -31,14 +38,11 @@ from poller.models import Posting, SourceHealth
 from poller.redaction import safe_error
 from poller.registry import (
     classify_tier_distribution,
-    is_off_season,
-    is_poll_due,
     load_registry,
-    prioritize_due_sources,
     update_source_activity,
 )
 from poller.sources import get_adapter
-from poller.sources.workday import build_public_url, parse_board_token
+from poller.sources.workday import WorkdayAdapter, build_public_url, parse_board_token
 from poller.store import (
     SHARDING_THRESHOLD,
     load_feed,
@@ -262,13 +266,18 @@ async def _poll_source(
     now_str: str,
     prev_health: SourceHealth,
     approve_drop: bool = False,
+    location_cache: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[str, list[Posting], SourceHealth, float]:
     key = f"{source.type}:{company.slug}"
     adapter = get_adapter(source.type)
+    if location_cache is not None and isinstance(adapter, WorkdayAdapter):
+        adapter.known_locations = location_cache.get(key, {})
     started = time.monotonic()
 
     try:
         raw_postings = await adapter.fetch(client, company, source)
+        if location_cache is not None and isinstance(adapter, WorkdayAdapter):
+            location_cache[key] = adapter.resolved_locations
         postings = [
             attach_source_context(adapter.normalize(raw, company, now_str), raw, source)
             for raw in raw_postings
@@ -332,6 +341,69 @@ async def _poll_source(
         return key, [], health, duration
 
 
+async def collect(
+    companies: list[Any],
+    state: Any,
+    tasks: list[tuple[Any, Any]],
+    now_str: str,
+    *,
+    approved: set[str],
+    include_simplify: bool,
+    skip_registry_candidates: bool,
+    data_dir: Path,
+    families: set[str] | None = None,
+) -> Collection:
+    """Fetch the given boards (and Simplify) without changing the feed or state."""
+    collection = Collection(families=sorted(families) if families else [])
+    collection.attempted = [f"{source.type}:{company.slug}" for company, source in tasks]
+    location_cache = dict(state.workday_locations)
+    if tasks:
+        loaded = dict(state.http_cache)
+        async with RateLimitedClient() as client:
+            client.load_cache(loaded)
+            results = await asyncio.gather(
+                *(
+                    _poll_source(
+                        client,
+                        company,
+                        source,
+                        now_str,
+                        state.sources.get(f"{source.type}:{company.slug}", SourceHealth()),
+                        **(
+                            {"approve_drop": True}
+                            if f"{source.type}:{company.slug}" in approved
+                            else {}
+                        ),
+                        location_cache=location_cache,
+                    )
+                    for company, source in tasks
+                )
+            )
+        # Parallel collectors all start from the same cache: hand back only what
+        # this one changed, so merging never overwrites newer entries.
+        collection.http_cache = {
+            url: entry for url, entry in client.dump_cache().items() if loaded.get(url) != entry
+        }
+        collection.request_counts = client.source_request_counts()
+        collection.results = [SourceResult(*result) for result in results]
+    attempted = set(collection.attempted)
+    collection.workday_locations = {k: v for k, v in location_cache.items() if k in attempted}
+
+    if include_simplify:
+        postings = await _fetch_simplify(
+            companies,
+            state,
+            now_str,
+            skip_registry_candidates,
+            data_dir,
+            **({"approve_drop": True} if SIMPLIFY_KEY in approved else {}),
+        )
+        health = state.sources.get(SIMPLIFY_KEY)
+        collection.simplify = SourceResult(SIMPLIFY_KEY, postings, health, 0.0)
+        collection.attempted.append(SIMPLIFY_KEY)
+    return collection
+
+
 async def run_pipeline(
     dry_run: bool = False,
     *,
@@ -344,7 +416,9 @@ async def run_pipeline(
     description_enrichment: bool | None = None,
     now: datetime | None = None,
     approved_drop_keys: set[str] | None = None,
+    collections: list[Collection] | None = None,
 ) -> PipelineRunResult:
+    """Collect (or take collections from parallel collectors) and merge them."""
     resolved_data = data_dir or DATA_DIR
     feed_path = resolved_data / "feed.json"
     state_path = resolved_data / "state.json"
@@ -396,100 +470,82 @@ async def run_pipeline(
         len(previous_feed),
     )
 
-    due_tasks: list[tuple[Any, Any]] = []
-    off_season_skipped: set[str] = set()
-    for company in companies:
-        for source in company.sources:
-            if source.type == "simplify":
-                continue
-            key = f"{source.type}:{company.slug}"
-            if only_source_keys is not None and key not in only_source_keys:
-                continue
-            health = state.sources.get(key)
-            if force_poll or is_poll_due(company, health, run_now):
-                due_tasks.append((company, source))
-            elif is_off_season(company, run_now):
-                off_season_skipped.add(company.slug)
-
-    tier_dist = classify_tier_distribution(state.sources)
-    logger.info(
-        "adaptive tiers: %d hot, %d active, %d quiet, %d unknown",
-        tier_dist["hot"],
-        tier_dist["active"],
-        tier_dist["quiet"],
-        tier_dist["unknown"],
-    )
-
-    if force_poll:
-        prioritized_tasks = due_tasks
-        deferred_tasks: list[tuple[Any, Any]] = []
-    else:
-        force_keys = set(state.hot_watch_stats.keys()) if state.hot_watch_stats else None
-        prioritized_tasks, deferred_tasks = prioritize_due_sources(
-            due_tasks,
-            state.sources,
-            force_include_keys=force_keys,
-            now=run_now,
-        )
-    if deferred_tasks:
-        deferred_slugs = [t[0].slug for t in deferred_tasks]
+    if collections is None:
+        tier_dist = classify_tier_distribution(state.sources)
         logger.info(
-            "cost-aware scheduling deferred %d quiet sources: %s",
-            len(deferred_tasks),
-            ", ".join(deferred_slugs[:10]),
+            "adaptive tiers: %d hot, %d active, %d quiet, %d unknown",
+            tier_dist["hot"],
+            tier_dist["active"],
+            tier_dist["quiet"],
+            tier_dist["unknown"],
         )
+        selection = select_tasks(
+            companies,
+            state.sources,
+            run_now,
+            force_poll=force_poll,
+            only_source_keys=only_source_keys,
+        )
+        if selection.deferred:
+            logger.info(
+                "cost-aware scheduling deferred %d quiet sources: %s",
+                len(selection.deferred),
+                ", ".join(t[0].slug for t in selection.deferred[:10]),
+            )
+        logger.info("%d sources due for polling", len(selection.due))
+        logger.info(
+            "seasonal scheduling skipped %d off-season companies this cycle",
+            len(selection.off_season_skipped),
+        )
+        collection = await collect(
+            companies,
+            state,
+            selection.due,
+            now_str,
+            approved=approved,
+            include_simplify=not skip_simplify,
+            skip_registry_candidates=skip_registry_candidates,
+            data_dir=resolved_data,
+        )
+    else:
+        collection = Collection.combine(collections)
+        missing = set(FAMILIES) - set(collection.families)
+        if missing:
+            logger.warning("no results from collectors: %s", ", ".join(sorted(missing)))
+        # A missing Simplify collector is treated like a skipped one: its jobs are
+        # carried forward and nothing of it is closed.
+        skip_simplify = collection.simplify is None
 
-    logger.info("%d sources due for polling", len(prioritized_tasks))
-    logger.info(
-        "seasonal scheduling skipped %d off-season companies this cycle",
-        len(off_season_skipped),
-    )
+    state.http_cache.update(collection.http_cache)
+    state.workday_locations.update(collection.workday_locations)
+    request_counts = collection.request_counts
 
     fetch_results: dict[str, list[Posting]] = {}
     updated_sources: dict[str, SourceHealth] = {}
-    request_counts: dict[str, int] = {}
 
-    if prioritized_tasks:
-        async with RateLimitedClient() as client:
-            client.load_cache(state.http_cache)
-            coros = [
-                _poll_source(
-                    client,
-                    company,
-                    source,
-                    now_str,
-                    state.sources.get(f"{source.type}:{company.slug}", SourceHealth()),
-                    **(
-                        {"approve_drop": True}
-                        if f"{source.type}:{company.slug}" in approved
-                        else {}
-                    ),
-                )
-                for company, source in prioritized_tasks
-            ]
-            results = await asyncio.gather(*coros)
-
-        state.http_cache = client.dump_cache()
-        request_counts = client.source_request_counts()
-
-        for key, postings, health, duration in results:
-            if health.healthy:
-                content_parts = sorted(f"{p.id}|{p.title}|{p.url}|{p.location}" for p in postings)
-                content_hash = hashlib.sha256("\n".join(content_parts).encode()).hexdigest()[:16]
-                changed = content_hash != health.last_content_hash
-                health = update_source_activity(
-                    health,
-                    changed=changed,
-                    poll_duration=duration,
-                    now=run_now,
-                    content_hash=content_hash,
-                )
-                fetch_results[key] = postings
-            elif health.potentially_truncated and postings:
-                # Valid additions from a partial response are still useful;
-                # missing jobs remain protected by the separate closure gate.
-                fetch_results[key] = postings
-            updated_sources[key] = health
+    for result in collection.results:
+        key, postings, duration = result.key, result.postings, result.duration
+        # Every board result carries health; a missing one is treated as incomplete.
+        health = result.health or SourceHealth(
+            healthy=False, potentially_truncated=True, error="Collector reported no health"
+        )
+        if health.healthy:
+            content_parts = sorted(f"{p.id}|{p.title}|{p.url}|{p.location}" for p in postings)
+            content_hash = hashlib.sha256("\n".join(content_parts).encode()).hexdigest()[:16]
+            changed = content_hash != health.last_content_hash
+            health = update_source_activity(
+                health,
+                changed=changed,
+                poll_duration=duration,
+                now=run_now,
+                content_hash=content_hash,
+            )
+            fetch_results[key] = postings
+        elif health.potentially_truncated and postings:
+            # Valid additions from a partial response are still useful;
+            # missing jobs remain protected by the separate closure gate.
+            fetch_results[key] = postings
+        updated_sources[key] = health
 
     complete_keys = {
         key
@@ -501,23 +557,13 @@ async def run_pipeline(
     for postings in fetch_results.values():
         current_postings.extend(postings)
 
-    if not skip_simplify:
-        simplify_postings = await _fetch_simplify(
-            companies,
-            state,
-            now_str,
-            skip_registry_candidates,
-            resolved_data,
-            **({"approve_drop": True} if "simplify:__meta__" in approved else {}),
-        )
-        current_postings.extend(simplify_postings)
-        simplify_health = state.sources.get("simplify:__meta__")
-        if (
-            simplify_health
-            and simplify_health.healthy
-            and not simplify_health.potentially_truncated
-        ):
-            complete_keys.add("simplify:__meta__")
+    if collection.simplify is not None:
+        current_postings.extend(collection.simplify.postings)
+        simplify_health = collection.simplify.health
+        if simplify_health is not None:
+            state.sources[SIMPLIFY_KEY] = simplify_health
+            if simplify_health.healthy and not simplify_health.potentially_truncated:
+                complete_keys.add(SIMPLIFY_KEY)
 
     # Also protect legacy state (which has no raw-count baseline) and detect
     # filtering/schema regressions that leave raw counts apparently unchanged.
@@ -704,9 +750,7 @@ async def run_pipeline(
         len(diff.new_ids),
         len(diff.closed_ids),
     )
-    attempted_keys = frozenset(
-        f"{source.type}:{company.slug}" for company, source in prioritized_tasks
-    ) | (frozenset({"simplify:__meta__"}) if not skip_simplify else frozenset())
+    attempted_keys = frozenset(collection.attempted)
     successful_keys = frozenset(
         key
         for key in fetch_results
@@ -722,6 +766,50 @@ async def run_pipeline(
         closed_ids=diff.closed_ids,
         request_counts=request_counts,
     )
+
+
+async def run_collector(
+    family: str,
+    out_path: Path,
+    *,
+    data_dir: Path | None = None,
+    registry_path: Path | None = None,
+    approved_drop_keys: set[str] | None = None,
+    force_poll: bool = False,
+    skip_registry_candidates: bool = False,
+    now: datetime | None = None,
+) -> Collection:
+    """Collect one ATS family and write its results for the merge step. Changes no data."""
+    if family not in FAMILIES:
+        raise ValueError(f"unknown collector family {family!r}")
+    resolved_data = data_dir or DATA_DIR
+    run_now = (now or datetime.now(UTC)).astimezone(UTC)
+    now_str = run_now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    companies = load_registry(registry_path)
+    state = load_state(resolved_data / "state.json")
+    selection = select_tasks(
+        companies, state.sources, run_now, force_poll=force_poll, families={family}
+    )
+    logger.info(
+        "collector %s: %d sources due, %d deferred",
+        family,
+        len(selection.due),
+        len(selection.deferred),
+    )
+    collection = await collect(
+        companies,
+        state,
+        selection.due,
+        now_str,
+        approved=approved_drop_keys or set(),
+        include_simplify=family == "simplify",
+        skip_registry_candidates=skip_registry_candidates,
+        data_dir=resolved_data,
+        families={family},
+    )
+    collection.save(out_path)
+    logger.info("collector %s: %d results written to %s", family, len(collection.results), out_path)
+    return collection
 
 
 def main() -> None:
@@ -744,6 +832,18 @@ def main() -> None:
         help="Approve a reviewed count drop for this run; never bypasses adapter validation",
     )
     parser.add_argument("--fail-on-degraded", action="store_true")
+    parser.add_argument(
+        "--collect",
+        choices=FAMILIES,
+        help="Only fetch this ATS family and write its results to --collection-out",
+    )
+    parser.add_argument("--collection-out", type=Path)
+    parser.add_argument(
+        "--collections",
+        type=Path,
+        nargs="+",
+        help="Merge these collector result files instead of fetching",
+    )
     args = parser.parse_args()
     dry_run = args.dry_run or args.once or args.data_dir is not None
 
@@ -754,11 +854,28 @@ def main() -> None:
     )
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
+    if args.collect:
+        if args.collection_out is None:
+            parser.error("--collect needs --collection-out")
+        asyncio.run(
+            run_collector(
+                args.collect,
+                args.collection_out,
+                data_dir=args.data_dir,
+                registry_path=args.registry,
+                approved_drop_keys=set(args.approve_drop),
+                force_poll=args.force,
+                skip_registry_candidates=args.skip_registry_candidates,
+            )
+        )
+        return
+
     if dry_run:
         logger.info("nightjar poller: dry-run mode")
     else:
         logger.info("nightjar poller: live mode")
 
+    collections = [Collection.load(path) for path in args.collections or []]
     asyncio.run(
         run_pipeline(
             dry_run=dry_run,
@@ -769,6 +886,7 @@ def main() -> None:
             data_dir=args.data_dir,
             force_poll=args.force,
             approved_drop_keys=set(args.approve_drop),
+            collections=collections or None,
         )
     )
     if args.fail_on_degraded:

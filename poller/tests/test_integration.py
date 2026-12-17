@@ -286,7 +286,7 @@ class TestFlappingFullCycle:
         adapter = _FakeAdapter([posting_a])
         with (
             patch("poller.main.get_adapter", return_value=adapter),
-            patch("poller.main.is_poll_due", return_value=True),
+            patch("poller.collection.is_poll_due", return_value=True),
         ):
             await run_pipeline(
                 dry_run=True,
@@ -307,7 +307,7 @@ class TestFlappingFullCycle:
         adapter = _FakeAdapter([posting_a])
         with (
             patch("poller.main.get_adapter", return_value=adapter),
-            patch("poller.main.is_poll_due", return_value=True),
+            patch("poller.collection.is_poll_due", return_value=True),
         ):
             await run_pipeline(
                 dry_run=True,
@@ -329,7 +329,7 @@ class TestFlappingFullCycle:
         adapter = _FakeAdapter([posting_a])
         with (
             patch("poller.main.get_adapter", return_value=adapter),
-            patch("poller.main.is_poll_due", return_value=True),
+            patch("poller.collection.is_poll_due", return_value=True),
             patch("poller.main.datetime") as mock_dt,
         ):
             mock_dt.now.return_value = mock_dt_8d
@@ -398,7 +398,7 @@ class TestBootstrapSuppression:
 
         with (
             patch("poller.main.get_adapter", return_value=adapter2),
-            patch("poller.main.is_poll_due", return_value=True),
+            patch("poller.collection.is_poll_due", return_value=True),
         ):
             await run_pipeline(
                 dry_run=True,

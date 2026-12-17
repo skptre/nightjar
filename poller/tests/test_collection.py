@@ -408,3 +408,27 @@ async def test_rate_limited_workday_boards_are_deferred_not_failed(tmp_path: Pat
     assert collection.attempted == ["greenhouse:gh"]
     assert collection.deferred == [f"workday:wd-{i}" for i in range(4)]
     assert Collection.from_dict(collection.to_dict()).deferred == collection.deferred
+
+
+def test_paused_families_are_read_from_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    from poller.collection import PAUSED_FAMILIES_ENV, paused_families
+
+    monkeypatch.delenv(PAUSED_FAMILIES_ENV, raising=False)
+    assert paused_families() == set()
+    monkeypatch.setenv(PAUSED_FAMILIES_ENV, "workday, other")
+    assert paused_families() == {"workday", "other"}
+
+
+def test_poll_workflow_pauses_workday_and_drops_its_collector() -> None:
+    from pathlib import Path
+
+    import yaml
+
+    workflow = yaml.safe_load(
+        (Path(__file__).resolve().parents[2] / ".github/workflows/poll.yml").read_text()
+    )
+    matrix = workflow["jobs"]["collect"]["strategy"]["matrix"]["include"]
+    families = {row["family"] for row in matrix}
+    paused = set(workflow["env"]["NIGHTJAR_PAUSED_FAMILIES"].split(","))
+    assert "workday" in paused
+    assert not families & paused

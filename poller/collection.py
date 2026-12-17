@@ -9,6 +9,7 @@ closure rules, drop guard, filtering, dedupe and descriptions, then publishes.
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import asdict, dataclass, field
 from typing import TYPE_CHECKING, Any
 
@@ -31,6 +32,17 @@ FAMILIES = ("greenhouse", "ashby", "workday", "other", "simplify")
 _DEDICATED = {"greenhouse", "ashby", "workday"}
 
 SIMPLIFY_KEY = "simplify:__meta__"
+
+
+# Collector families switched off on purpose (comma-separated), e.g. "workday"
+# while Workday's bot check refuses GitHub's addresses. Their jobs stay in the
+# feed unchanged and their boards are left out of the health verdict.
+PAUSED_FAMILIES_ENV = "NIGHTJAR_PAUSED_FAMILIES"
+
+
+def paused_families() -> set[str]:
+    raw = os.environ.get(PAUSED_FAMILIES_ENV, "")
+    return {name.strip() for name in raw.replace(" ", ",").split(",") if name.strip()}
 
 
 def family_of(source_type: str) -> str:

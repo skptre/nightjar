@@ -18,6 +18,8 @@ from poller.collection import (
     SIMPLIFY_KEY,
     Collection,
     SourceResult,
+    family_of,
+    paused_families,
     select_tasks,
 )
 from poller.dedupe import dedupe_postings
@@ -553,7 +555,7 @@ async def run_pipeline(
         )
     else:
         collection = Collection.combine(collections)
-        missing = set(FAMILIES) - set(collection.families)
+        missing = set(FAMILIES) - set(collection.families) - paused_families()
         if missing:
             logger.warning("no results from collectors: %s", ", ".join(sorted(missing)))
         # A missing Simplify collector is treated like a skipped one: its jobs are
@@ -776,7 +778,12 @@ async def run_pipeline(
     report = build_health_report(
         updated_state,
         run_now,
-        source_keys={f"{s.type}:{c.slug}" for c in companies for s in c.sources}
+        source_keys={
+            f"{s.type}:{c.slug}"
+            for c in companies
+            for s in c.sources
+            if family_of(s.type) not in paused_families()
+        }
         | ({"simplify:__meta__"} if not skip_simplify else set()),
     )
     (resolved_data / "health.json").write_text(

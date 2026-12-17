@@ -345,7 +345,9 @@ def test_poll_workflow_collects_in_parallel_then_merges_once() -> None:
     workflow = yaml.safe_load(Path(".github/workflows/poll.yml").read_text(encoding="utf-8"))
     collect, merge = workflow["jobs"]["collect"], workflow["jobs"]["merge"]
     # One collector per family, each with its own limit; one failing never cancels the rest.
-    assert sorted(m["family"] for m in collect["strategy"]["matrix"]["include"]) == sorted(FAMILIES)
+    paused = set(workflow["env"].get("NIGHTJAR_PAUSED_FAMILIES", "").split(",")) - {""}
+    matrix = sorted(m["family"] for m in collect["strategy"]["matrix"]["include"])
+    assert matrix == sorted(set(FAMILIES) - paused)
     assert collect["strategy"]["fail-fast"] is False
     assert "contents: write" not in str(collect.get("permissions", ""))
     # The merge runs even when a collector failed, and is the only writer.

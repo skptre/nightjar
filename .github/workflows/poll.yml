@@ -30,6 +30,10 @@ env:
   # Workday throttles GitHub's shared addresses hard: queue its requests at a
   # steady pace, one board at a time (poller/http.py, slow mode).
   NIGHTJAR_WORKDAY_SLOW: "1"
+  # Paused collectors: their jobs stay in the feed unchanged and the health
+  # check leaves them out. Workday shows GitHub's addresses a Cloudflare bot
+  # check on almost every board (Dec 17), so it waits for another way in.
+  NIGHTJAR_PAUSED_FAMILIES: workday
 
 jobs:
   collect:
@@ -45,7 +49,7 @@ jobs:
           - { family: ashby, timeout: 12 }
           - { family: other, timeout: 15 }
           - { family: simplify, timeout: 12 }
-          - { family: workday, timeout: 45 }
+          # workday is paused: see NIGHTJAR_PAUSED_FAMILIES above.
     steps:
       - uses: actions/checkout@v7
 

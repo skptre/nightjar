@@ -94,11 +94,16 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--max-age-minutes", type=float, default=60)
     args = parser.parse_args()
+    from poller.collection import family_of, paused_families
     from poller.registry import load_registry
 
-    keys = {f"{s.type}:{c.slug}" for c in load_registry() for s in c.sources} | {
-        "simplify:__meta__"
-    }
+    paused = paused_families()
+    keys = {
+        f"{s.type}:{c.slug}"
+        for c in load_registry()
+        for s in c.sources
+        if family_of(s.type) not in paused
+    } | {"simplify:__meta__"}
     report = build_health_report(
         load_state(args.data_dir / "state.json"), datetime.now(UTC), source_keys=keys
     )

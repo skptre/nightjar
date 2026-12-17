@@ -25,6 +25,11 @@ Copy the token. You only see it once.
 
 Sign up at https://dash.cloudflare.com/sign-up. No domain or card is needed.
 
+Then open **Workers & Pages** in the dashboard once. That creates the account's
+`workers.dev` subdomain, which Cloudflare requires before it accepts a cron
+schedule (otherwise `wrangler deploy` fails with error 10063). The Worker itself
+still gets no public URL (`workers_dev = false`).
+
 ### 3. Deploy the Worker (from the repo root)
 
 ```bash

@@ -360,3 +360,39 @@ async def test_out_of_time_or_rate_limited_jobs_wait_without_a_failure() -> None
     assert count == 0 and refusing.calls
     assert "failures" not in state["1"]
     assert "next_attempt_at" not in state["1"]
+
+
+FLAT = "<p>" + " ".join(
+    f"Sentence number {i} describes the internship work in detail." for i in range(40)
+) + "</p>"
+
+
+@pytest.mark.asyncio
+async def test_a_flat_refresh_never_replaces_a_structured_description() -> None:
+    posting = make_posting("1", ats="greenhouse", url=URL)
+    state: dict[str, dict[str, Any]] = {}
+    structured_html = "<h2>About the role</h2><p>You will build things.</p><ul><li>Python</li></ul>"
+    first, _ = await collect_descriptions(
+        [posting], {}, FakeClient({API: {"content": structured_html}}), state=state, now=NOW
+    )
+    structured = first[0].description_text
+    assert "\n" in structured
+    # Three days later the refresh only gets a flat copy of the same job.
+    later, _ = await collect_descriptions(
+        first, {p.id: p for p in first}, FakeClient({API: {"content": FLAT}}), state=state,
+        now="2026-09-10T12:00:00Z",
+    )
+    assert later[0].description_text == structured
+    assert state["1"]["layout"] == "flat"
+    assert state["1"]["next_attempt_at"] == "2026-09-11T00:00:00Z"  # retried in 12 hours
+
+
+@pytest.mark.asyncio
+async def test_a_flat_description_is_kept_when_nothing_better_exists() -> None:
+    posting = make_posting("1", ats="greenhouse", url=URL)
+    state: dict[str, dict[str, Any]] = {}
+    rows, _ = await collect_descriptions(
+        [posting], {}, FakeClient({API: {"content": FLAT}}), state=state, now=NOW
+    )
+    assert rows[0].description_text.startswith("Sentence number 0")
+    assert state["1"]["next_attempt_at"] == "2026-09-07T00:00:00Z"

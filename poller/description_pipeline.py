@@ -19,6 +19,7 @@ from poller.description_enrich import (
     detect_ats_from_url,
     fetch_description,
 )
+from poller.description_tidy import is_flat
 from poller.descriptions import source_facts
 from poller.exceptions import RateLimitedError
 from poller.first_party_details import fetch_first_party, supports_first_party
@@ -30,6 +31,7 @@ if TYPE_CHECKING:
 
 DESCRIPTION_VERSION = 5
 REFRESH_HOURS = 72
+FLAT_RETRY_HOURS = 12
 # The merge stops starting description fetches after this long; the queue
 # carries on next run, so publishing never waits on slow or throttled hosts.
 DESCRIPTION_TIME_BUDGET_SECONDS = 4 * 60
@@ -283,8 +285,16 @@ async def collect_descriptions(
                     }
                 ),
                 "failures": 0,
-                "next_attempt_at": later(REFRESH_HOURS),
+                # A flat copy (a page summary with its layout stripped) is retried
+                # sooner, so the structured original replaces it when it can.
+                "next_attempt_at": later(FLAT_RETRY_HOURS if is_flat(text) else REFRESH_HOURS),
             }
+            if is_flat(text):
+                state[target.id]["layout"] = "flat"
+            # Never trade a structured description for a flat copy of the same job.
+            if is_flat(text) and posting.description_text and not is_flat(posting.description_text):
+                enriched[index] = replace(posting, description_status="stale")
+                return False
             metadata = {**(posting.source_metadata or {}), **facts}
             # A partial refresh must not erase an earlier complete document.
             old_acquisition = (posting.source_metadata or {}).get("description_acquisition", {})

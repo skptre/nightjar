@@ -99,18 +99,34 @@ function isBullet(line: string): boolean {
 // A heading is a short standalone line that does not read as a sentence: a
 // trailing colon strongly signals one; sentence punctuation rules it out; a
 // title-cased short line before content is accepted. No keyword list required.
+/** "Label: value" on one line, e.g. "Job ID: R0143634" or "Pay Range: $20 - $30". */
+export const LABEL_VALUE = /^([A-Z][^:]{1,44}):\s+(\S.*)$/;
+
 function isHeading(line: string, next: string | null): boolean {
   const text = line.trim();
   if (!text || isBullet(line)) return false;
   const words = text.split(/\s+/).length;
   if (words > 12 || text.length > 80) return false;
-  if (/:\s*$/.test(text)) return true;
+  // "Location: Austin, TX" is a field, not a section title.
+  if (LABEL_VALUE.test(text)) return false;
+  // "Position Summary..." is a section title written with trailing dots.
+  if (/^[A-Z][\w'’ &/-]{2,40}\.{3}$/.test(text)) return true;
+  // A short line ending in a colon is a title; a long one is a lead-in sentence
+  // ("Additional compensation for certain positions may also include:").
+  if (/:\s*$/.test(text)) return words <= 7;
   if (/[.!?;,]\s*$/.test(text)) return false;
-  if (headingHint(text) !== null) return true;
+  // A section word ("skills", "benefits") makes a title only on a short line.
+  if (headingHint(text) !== null && words <= 6) return true;
   // Title-ish line (most words start uppercase) directly followed by content.
+  // Addresses and codes ("2500 TIFFIN AVE, FINDLAY, OH") are not titles.
+  if (/\d/.test(text) && /,/.test(text)) return false;
+  // Lists of subjects ("Mathematics, Computer Science, Biology, …") and lead-ins
+  // that run on into the next line ("…tracks, including") are not titles.
+  if ((text.match(/,/g) ?? []).length >= 2) return false;
+  if (/\b(?:including|and|or|of|the|to|for|with|in|such as)$/i.test(text)) return false;
   const significant = text.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean);
   const capical = significant.filter(w => /^[A-Z0-9]/.test(w)).length;
-  if (next !== null && significant.length > 0 && capical / significant.length >= 0.6
+  if (next !== null && significant.length > 0 && significant.length <= 8 && capical / significant.length >= 0.6
     && (isBullet(next) || /^[A-Z]/.test(next))) return true;
   return false;
 }
@@ -166,7 +182,9 @@ export function formatDescription(raw: string | null | undefined): DescBlock[] {
     if (!trimmed) { flushParagraph(); continue; }
     if (isHeading(line, next)) {
       flushParagraph(); flushList();
-      blocks.push({ kind: 'heading', text: trimmed.replace(/:\s*$/, ''), category: 'other' });
+      // "【For Pay Transparency】Compensation …" -> "Compensation …"
+      const title = trimmed.replace(/(?::|\.{3})\s*$/, '').replace(/^【[^】]*】\s*/, '');
+      blocks.push({ kind: 'heading', text: title, category: 'other' });
       continue;
     }
     const bullet = BULLET.exec(line);
@@ -178,6 +196,25 @@ export function formatDescription(raw: string | null | undefined): DescBlock[] {
   flushParagraph();
   flushList();
   return blocks;
+}
+
+/**
+ * Whether the formatted text is clean enough to show. A paragraph over 1,200
+ * characters or a bullet over 600 is text that lost its structure. One such
+ * block in an otherwise clean post is fine; when they are 30% or more of the
+ * text, pointing to the employer page reads better than showing it.
+ */
+export function isReadable(blocks: DescBlock[]): boolean {
+  let total = 0;
+  let broken = 0;
+  for (const block of blocks) {
+    const parts = block.kind === 'list' ? (block.items ?? []) : [block.text ?? ''];
+    for (const part of parts) {
+      total += part.length;
+      if ((block.kind === 'paragraph' && part.length > 1200) || (block.kind === 'list' && part.length > 600)) broken += part.length;
+    }
+  }
+  return total > 0 && broken < 0.3 * total;
 }
 
 /**

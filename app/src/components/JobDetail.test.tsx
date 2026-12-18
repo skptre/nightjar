@@ -16,8 +16,19 @@ it('shows incoming description immediately even when the database queue is busy'
 });
 it('shows the employer-page fallback immediately when incoming text is unavailable', () => {
   render(<JobDetail posting={{ ...posting, description_text: null, description_status: 'unavailable' }} onClose={() => {}} onAction={() => {}} />);
-  expect(screen.getByText('The full story is on the company site.')).toBeTruthy();
+  expect(screen.getByText('Description isn’t available here yet. Read it on Example’s page.')).toBeTruthy();
   expect(screen.queryByLabelText('Loading description')).toBeNull();
+});
+it('hides a description that is mostly one unbroken wall of text', () => {
+  const wall = 'Ensures compliance with policies and procedures for assigned areas '.repeat(40);
+  render(<JobDetail posting={{ ...posting, description_text: wall, description_status: 'available' }} onClose={() => {}} onAction={() => {}} />);
+  expect(screen.getByText('Description isn’t available here yet. Read it on Example’s page.')).toBeTruthy();
+  expect(screen.queryByText(/Ensures compliance/)).toBeNull();
+});
+it('marks partial text as possibly incomplete', () => {
+  render(<JobDetail posting={{ ...posting, description_text: 'Build aircraft engines.', description_status: 'partial' }} onClose={() => {}} onAction={() => {}} />);
+  expect(screen.getByText('May be incomplete. Read it on Example’s page.')).toBeTruthy();
+  expect(screen.getByText('Build aircraft engines.')).toBeTruthy();
 });
 it('labels unknown pay honestly and lists every formatted location', () => {
   render(<JobDetail posting={{ ...posting, locations: ['San Francisco, CA', 'New York, NY'],

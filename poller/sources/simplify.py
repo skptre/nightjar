@@ -37,6 +37,11 @@ def slugify_company(name: str) -> str:
     return slug.strip("-")
 
 
+def _is_simplify_url(url: object) -> bool:
+    host = (urlparse(url).hostname or "") if isinstance(url, str) else ""
+    return host == "simplify.jobs" or host.endswith(".simplify.jobs")
+
+
 def infer_ats_from_url(url: str) -> tuple[str, str | None]:
     provider = detect_ats_from_url(url)
     if not provider:
@@ -80,8 +85,14 @@ class SimplifyAdapter(SourceAdapter):
             )
 
         raw_postings: list[RawPosting] = []
+        simplify_hosted = 0
         for listing in data:
             if not listing.get("active") or not listing.get("is_visible"):
+                continue
+            # Every listing must link to the employer. A role posted only on
+            # Simplify has no employer page to send people to, so it is left out.
+            if _is_simplify_url(listing.get("url")):
+                simplify_hosted += 1
                 continue
             try:
                 raw_postings.append(self._parse_listing(listing))
@@ -93,9 +104,10 @@ class SimplifyAdapter(SourceAdapter):
                 )
 
         logger.info(
-            "[simplify] %d active+visible from %d total",
+            "[simplify] %d active+visible from %d total (%d hosted only on Simplify, skipped)",
             len(raw_postings),
             len(data),
+            simplify_hosted,
         )
         return raw_postings
 

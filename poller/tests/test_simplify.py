@@ -199,6 +199,35 @@ class TestSimplifyFetch:
         await client.close()
 
     @pytest.mark.asyncio
+    async def test_listing_hosted_only_on_simplify_is_skipped(self) -> None:
+        base = {
+            "source": "Simplify",
+            "category": "Software",
+            "company_name": "Vigil Labs",
+            "title": "SWE Intern",
+            "active": True,
+            "terms": [],
+            "date_posted": 1766592650,
+            "locations": ["Remote"],
+            "is_visible": True,
+            "degrees": [],
+        }
+        fixture = [
+            {**base, "id": "a", "url": "https://simplify.jobs/p/4712ce89"},
+            {**base, "id": "b", "url": "https://jobs.lever.co/vigil/123"},
+        ]
+        transport = MockTransport([json_response(fixture)])
+        client = await make_mock_client(transport)
+        adapter = SimplifyAdapter()
+        company = _dummy_company()
+
+        raw = await adapter.fetch(client, company, company.sources[0])
+
+        assert [posting.url for posting in raw] == ["https://jobs.lever.co/vigil/123"]
+        assert not adapter.potentially_truncated
+        await client.close()
+
+    @pytest.mark.asyncio
     async def test_company_slug_derived_from_name(self) -> None:
         fixture = [
             {

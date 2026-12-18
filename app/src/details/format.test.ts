@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDescription, buildHighlights } from './format';
+import { formatDescription, buildHighlights, isReadable } from './format';
 
 const cats = (blocks: ReturnType<typeof formatDescription>): string[] => blocks.map(b => b.category);
 const text = (blocks: ReturnType<typeof formatDescription>): string =>
@@ -103,5 +103,54 @@ describe('buildHighlights', () => {
     expect(eeo.authFlag).toBeNull();
     const itar = buildHighlights(formatDescription('Qualifications\n\n- A degree\n\nThis role is subject to ITAR; must be a U.S. citizen.'));
     expect(itar.authFlag).not.toBeNull();
+  });
+});
+
+describe('isReadable', () => {
+  const clean = 'About us\n\n' + 'We build tools for teams. '.repeat(40) + '\n\nDuties\n- Build\n- Test\n\n';
+  it('accepts normal text and rejects text that is mostly walls or giant bullets', () => {
+    expect(isReadable(formatDescription('About\n\nWe build things.\n\n- One\n- Two'))).toBe(true);
+    expect(isReadable(formatDescription('word '.repeat(300)))).toBe(false);
+    expect(isReadable(formatDescription('Duties\n- ' + 'word '.repeat(150)))).toBe(false);
+    expect(isReadable([])).toBe(false);
+  });
+
+  it('keeps a clean post that has one long block in it', () => {
+    const text = clean.repeat(3) + 'Benefits\n- ' + 'You may be eligible for bonuses and more. '.repeat(16);
+    expect(isReadable(formatDescription(text))).toBe(true);
+  });
+});
+
+describe('what counts as a heading', () => {
+  const headings = (raw: string): string[] =>
+    formatDescription(raw).filter(b => b.kind === 'heading').map(b => b.text ?? '');
+
+  it('treats "Label: value" lines as fields, not section titles', () => {
+    expect(headings('Location: Bland, Virginia\n\nJob ID: R0143634\n\nWe build things.')).toEqual([]);
+  });
+
+  it('accepts short titles, including ones written with trailing dots', () => {
+    expect(headings('Position Summary...\n\nWe build things.\n\nResponsibilities:\n- Build')).toEqual([
+      'Position Summary', 'Responsibilities',
+    ]);
+  });
+
+  it('keeps long lead-in sentences that end in a colon as text', () => {
+    expect(headings('Additional compensation for certain positions may also include:\n- Regional pay')).toEqual([]);
+  });
+
+  it('never makes a list of subjects or a run-on lead-in into a title', () => {
+    expect(headings('Mathematics, Computer Science, Biology, Chemistry, or Physics\nMore text.')).toEqual([]);
+    expect(headings('This internship supports multiple technical tracks, including\nRobotics and AI.')).toEqual([]);
+  });
+
+  it('drops a bracketed tag at the start of a title', () => {
+    expect(headings('【For Pay Transparency】Compensation Description (Hourly) - Campus Intern\nThe pay is $40/hr.'))
+      .toEqual(['Compensation Description (Hourly) - Campus Intern']);
+  });
+
+  it('never makes an address or a long line with a section word into a title', () => {
+    expect(headings('2500 TIFFIN AVE, FINDLAY, OH 45840\nUnited States')).toEqual([]);
+    expect(headings('Have an interest in sales and the ability to demonstrate leadership skills\nMore text.')).toEqual([]);
   });
 });

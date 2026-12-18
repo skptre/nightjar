@@ -4,7 +4,7 @@ import { Glyph } from './Icon';
 import { openExternal } from '@/lib/platform';
 import { issueUrl } from '@/support/SupportSection';
 import { useWatchlist, toggleWatch } from '@/hooks/useWatchlist';
-import { pruneHeadings, type DescBlock } from '@/details/format';
+import { isReadable, LABEL_VALUE, pruneHeadings, type DescBlock } from '@/details/format';
 import { payLong } from '@/details/pay-label';
 import { authLabel, payLine, whoParts, type Highlights } from '@/details/highlights';
 import { useJobDetails } from '@/details/useJobDetails';
@@ -16,6 +16,9 @@ export function DescriptionBlocks({ blocks }: { blocks: DescBlock[] }): React.Re
   return <>{blocks.map((block, index) => {
     if (block.kind === 'heading') return <h3 key={index} className="desc-h">{block.text}</h3>;
     if (block.kind === 'list') return <ul key={index} className="desc-ul">{(block.items ?? []).map((item, i) => <li key={i}>{item}</li>)}</ul>;
+    // Short "Label: value" lines read as a field, with the label in bold.
+    const field = (block.text ?? '').length <= 200 ? LABEL_VALUE.exec(block.text ?? '') : null;
+    if (field) return <p key={index} className="desc-p desc-field"><strong>{field[1]}:</strong> {field[2]}</p>;
     return <p key={index} className="desc-p">{block.text}</p>;
   })}</>;
 }
@@ -64,8 +67,12 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: 
   useEffect(() => { titleRef.current?.focus({ preventScroll: true }); }, [posting.id]);
   const tracked = isTracked(posting.application_status);
   const hasWords = Boolean(details?.document && details.document.trim());
+  // Text that lost its structure is not shown: a clean pointer beats a wall of text.
+  const shown = pruneHeadings(blocks);
+  const readable = hasWords && isReadable(shown);
   // When the captured text is flagged incomplete or stale, say so above it.
-  const uncertain = details ? ['partial', 'stale', 'unsupported', 'unavailable'].includes(details.acquisition) : false;
+  // "stale" only means the last re-check failed; the text is almost always still right.
+  const uncertain = details ? ['partial', 'unsupported', 'unavailable'].includes(details.acquisition) : false;
   const locations = postingLocations(posting.locations, posting.location);
   // The poller's pay first, then the app's own reading of the description, then the row's tag.
   const pay = payLine(posting.highlights?.pay) ?? (details ? payLong(details.compensation) : null) ?? posting.pay_label;
@@ -102,18 +109,15 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: 
     {posting.highlights && <AtAGlance highlights={posting.highlights} />}
     <div className="post-desc">
       {!details ? loaded.failed
-        ? <p role="status" className="desc-note">Couldn’t load this description. You can still read it on the employer page.</p>
+        ? <p role="status" className="desc-note">Description isn’t available here yet. Read it on {posting.company}’s page.</p>
         : <div role="status" aria-label="Loading description" style={{ display: 'flex', flexDirection: 'column', gap: 12, paddingTop: 22 }}>
           {['94%', '88%', '72%', '90%', '60%'].map((w, i) => <span key={i} className="sk" style={{ width: w }} />)}
         </div>
-        : !hasWords ? <div className="desc-empty"><strong>The full story is on the company site.</strong>
-          <p>A description isn’t available here yet. You can still save this role and apply directly.</p></div>
+        : !readable ? <p role="status" className="desc-note">Description isn’t available here yet. Read it on {posting.company}’s page.</p>
         : <>
-          {uncertain && <p className="desc-note">{details.acquisition === 'stale'
-            ? 'This is a previously captured description. Check the employer page for updates.'
-            : 'This description may be incomplete. Check the employer page for the full requirements.'}</p>}
+          {uncertain && <p className="desc-note">May be incomplete. Read it on {posting.company}’s page.</p>}
           {!uncertain && !posting.highlights && highlights.authFlag && <p className="desc-note">{highlights.authFlag}</p>}
-          <DescriptionBlocks blocks={pruneHeadings(blocks)} />
+          <DescriptionBlocks blocks={shown} />
         </>}
     </div>
     <div className="post-foot">

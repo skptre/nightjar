@@ -29,6 +29,7 @@ from poller.description_pipeline import (
     collect_descriptions,
     greenhouse_board_map,
 )
+from poller.description_tidy import tidy_description
 from poller.diff import compute_diff
 from poller.exceptions import RateLimitedError, SourceFetchError, SourceParseError
 from poller.filter import (
@@ -746,6 +747,9 @@ async def run_pipeline(
         if posting.closed_at:
             continue
         try:
+            tidy = tidy_description(posting.description_text)
+            if tidy != posting.description_text:
+                posting = replace(posting, description_text=tidy)
             with_highlights = attach_highlights(posting, previous_feed.get(pid))
         except Exception:  # noqa: BLE001 - one odd description must not cost the run
             logger.exception("highlights failed for %s", pid)

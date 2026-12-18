@@ -10,6 +10,7 @@ import { announceHotFinds, HOT_WATCH_INTERVAL_MS, runHotWatch } from './hot-watc
 import { refreshJobDetails } from '@/details/cache';
 import { runAutoGhost } from '@/views/Pipeline/auto-ghost';
 import { isTauri, updateTrayInfo, GMAIL_ENABLED } from '@/lib/platform';
+import { whenCalm } from '@/lib/background';
 import { isGmailConnected } from '@/integrations/gmail-auth';
 import { runGmailScan } from '@/integrations/gmail-service';
 import { maintenanceActive, trackWorkspaceTask } from '@/lib/maintenance';
@@ -32,6 +33,9 @@ export type SyncListener = (state: SyncState) => void;
 const FOREGROUND_SYNC_MIN_MS = 60_000;
 // Descriptions are filled in rounds after the listings land; cap one sync's work.
 const MAX_FILL_ROUNDS = 20;
+// Every data revision reloads the open view. Background batches share one refresh
+// per window instead of reloading the whole list each time.
+const REFRESH_MIN_MS = 10_000;
 
 export class SyncManager {
   private db: Database;
@@ -51,6 +55,8 @@ export class SyncManager {
   private onlineHandler: (() => void) | null = null;
   private syncIntervalMs: number = DEFAULT_SYNC_INTERVAL_MS;
   private lastSyncStartedAt = 0;
+  private lastRefreshAt = 0;
+  private refreshOwed = false;
   private hotWatching = false;
   private lastHotWatchAt = 0;
   private hotTimer: ReturnType<typeof setInterval> | null = null;
@@ -186,11 +192,13 @@ export class SyncManager {
       this.updateState({ status: 'syncing', lastError: null });
       // A first launch shows the newest jobs as soon as the first snapshot chunk lands.
       const result = await syncFeed(this.db, {
-        onProgress: () => this.updateState({ dataRevision: this.state.dataRevision + 1 }),
+        onProgress: () => this.dataChanged(),
       });
       if (!result.error && !result.skipped) {
-        this.updateState({ lastSyncedAt: new Date().toISOString(), dataRevision: this.state.dataRevision + 1 });
+        this.updateState({ lastSyncedAt: new Date().toISOString() });
+        this.dataChanged(true);
       }
+      await whenCalm();
       await this.fillDescriptionsAndDetails(!result.error);
 
       if (result.error) {
@@ -264,9 +272,18 @@ export class SyncManager {
       // Local enrichment and category migration must also work on offline launches.
       const detailsChanged = await refreshJobDetails(this.db, this.profile);
       const classified = this.profile ? await recomputePendingCategoryTaxonomy(this.db, this.profile) : 0;
-      if (detailsChanged || classified) this.updateState({ dataRevision: this.state.dataRevision + 1 });
-      if (!fill || fill.filled === 0 || fill.remaining === 0) return;
+      if (detailsChanged || classified) this.dataChanged();
+      if (!fill || fill.filled === 0 || fill.remaining === 0) break;
     }
+    if (this.refreshOwed) this.dataChanged(true);
+  }
+
+  /** Tell the views that stored jobs changed: now, or with the next refresh that is due. */
+  private dataChanged(now = false): void {
+    if (!now && Date.now() - this.lastRefreshAt < REFRESH_MIN_MS) { this.refreshOwed = true; return; }
+    this.lastRefreshAt = Date.now();
+    this.refreshOwed = false;
+    this.updateState({ dataRevision: this.state.dataRevision + 1 });
   }
 
   clearNewPostingCount(): void {

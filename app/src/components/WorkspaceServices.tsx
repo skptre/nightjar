@@ -4,10 +4,14 @@ import { saveRecoveryCopy } from '@/backup/recovery';
 import { isTauri } from '@/lib/platform';
 import { checkForUpdates, useUpdater } from '@/updates/updater';
 import { maintenanceActive, trackWorkspaceTask, useWorkspacePaused } from '@/lib/maintenance';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useSync } from '@/providers/SyncProvider';
+import { useProfile } from '@/providers/ProfileProvider';
+import { whenCalm } from '@/lib/background';
+import { feedSignature, loadFeed } from '@/views/Feed/feed-load';
 import { useToast } from './Toast';
 import { HOT_FINDS_EVENT, type HotFind } from '@/sync/hot-watch';
-import { setFeed } from '@/views/Feed/feed-store';
+import { feedSnapshot, setFeed } from '@/views/Feed/feed-store';
 import { companyKey } from '@/lib/company-key';
 
 // Save and backup failures surface as notices in the header area (see Layout).
@@ -42,6 +46,19 @@ export function WorkspaceServices(): React.ReactNode {
     window.addEventListener(HOT_FINDS_EVENT, found);
     return () => window.removeEventListener(HOT_FINDS_EVENT, found);
   }, [toast, navigate]);
+  // Have the job list ready before Jobs is opened, once launch has settled.
+  const { dataRevision } = useSync();
+  const { profile } = useProfile();
+  const onJobs = useLocation().pathname === '/jobs';
+  useEffect(() => {
+    if (onJobs) return;
+    let cancelled = false;
+    const timer = setTimeout(() => void whenCalm().then(() => {
+      // A failure here is retried, and reported, when Jobs opens.
+      if (!cancelled) loadFeed(db, feedSignature(dataRevision, profile, feedSnapshot().reloadKey)).catch(() => setFeed({ loadedSignature: null, loaded: false }));
+    }), 400);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [db, dataRevision, profile, onJobs]);
   useEffect(() => {
     const failed = (): void => setNotices({ saveError: true });
     window.addEventListener('nightjar:save-error', failed);

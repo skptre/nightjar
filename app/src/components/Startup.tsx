@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { isTauri } from '@/lib/platform';
+import { holdBackgroundWork } from '@/lib/background';
 import { prefersReducedMotion } from '@/motion/motion';
-import { WINGS } from './Icon';
-import '@/styles/startup-morph.css';
+import { wingPath } from '@/motion/wing-morph';
 
 // Launch sequence: the mark flaps in, the wordmark writes itself out, then the
 // lockup docks into the header logo while Home rises underneath.
+const FLAP_AT = 200;
+const FLAP_MS = 1600;
 const DOCK_AT = 3700;
 const HOME_AT = 3950;
 const LOGO_AT = 4560;
@@ -25,10 +27,34 @@ export function shouldPlayStartup(): boolean {
 
 export function Startup({ onDone }: { onDone: () => void }): React.ReactNode {
   const lockRef = useRef<HTMLDivElement>(null);
+  const wingRef = useRef<SVGPathElement>(null);
   const [gone, setGone] = useState(false);
+  // The mark opens alone in the middle of the window, then moves over for the
+  // wordmark. How far depends on the wordmark's real width, so measure it.
+  useLayoutEffect(() => {
+    let disposed = false;
+    const center = (): void => {
+      const lock = lockRef.current, wing = lock?.firstElementChild as HTMLElement | null | undefined;
+      if (disposed || !lock || !wing) return;
+      lock.style.setProperty('--wing-shift', `${String((lock.offsetWidth - wing.offsetWidth) / 2)}px`);
+    };
+    center();
+    void document.fonts?.ready.then(center);
+    return () => { disposed = true; };
+  }, []);
+  useEffect(() => {
+    const start = performance.now() + FLAP_AT;
+    let raf = requestAnimationFrame(function flap(now) {
+      const progress = (now - start) / FLAP_MS;
+      wingRef.current?.setAttribute('d', wingPath(progress));
+      if (progress < 1) raf = requestAnimationFrame(flap);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
-    const finish = (): void => { setGone(true); onDone(); };
+    const release = holdBackgroundWork();
+    const finish = (): void => { release(); setGone(true); onDone(); };
     timers.push(setTimeout(() => {
       const lock = lockRef.current;
       const brand = document.querySelector('.nj-brand');
@@ -49,6 +75,7 @@ export function Startup({ onDone }: { onDone: () => void }): React.ReactNode {
     window.addEventListener('pointerdown', skip, { once: true });
     return () => {
       timers.forEach(clearTimeout);
+      release();
       window.removeEventListener('keydown', skip);
       window.removeEventListener('pointerdown', skip);
     };
@@ -56,7 +83,7 @@ export function Startup({ onDone }: { onDone: () => void }): React.ReactNode {
   if (gone) return null;
   return <div className="boot" aria-hidden="true">
     <div ref={lockRef} className="boot-lock">
-      <div className="wing"><svg width="120" height="120" viewBox="0 0 48 48"><path d={WINGS} fill="currentColor" /></svg></div>
+      <div className="wing"><svg width="120" height="120" viewBox="0 0 48 48"><path ref={wingRef} d={wingPath(0)} fill="currentColor" /></svg></div>
       <span className="word">Nightjar</span>
     </div>
   </div>;

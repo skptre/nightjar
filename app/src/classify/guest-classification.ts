@@ -4,7 +4,7 @@ import { CLASSIFICATION_VERSION } from './role-taxonomy';
 import { classifyCategory } from './category-classifier';
 import { classifyTerm } from './term-classifier';
 import { isTauri } from '@/lib/platform';
-import { createUIYield, yieldToUI } from '@/lib/background';
+import { createUIYield, yieldToUser } from '@/lib/background';
 export async function recomputeGuestCategories(db: Database): Promise<number> {
   const pending = await db.query<{ id: string }>(
     'SELECT id FROM postings_cache WHERE classification_version IS NULL OR classification_version != ?', [CLASSIFICATION_VERSION]);
@@ -28,7 +28,7 @@ export async function recomputeGuestCategories(db: Database): Promise<number> {
       await checkpoint();
     }
     if (isTauri()) { await db.batch(statements); statements = []; }
-    await yieldToUI();
+    await yieldToUser();
   }
   await db.batch(statements);
   return changed;

@@ -5,7 +5,7 @@ import type { FeedPosting } from '@/sync/feed-sync';
 import type { AcquisitionStatus, JobDetails, RequirementAssessment } from './types';
 import { DETAILS_VERSION, extractJobDetails } from './extract';
 import { assessRequirements } from './requirements';
-import { createUIYield, yieldToUI } from '@/lib/background';
+import { createUIYield, yieldToUser } from '@/lib/background';
 
 export interface CachedJobDetails { details: JobDetails; assessment: RequirementAssessment | null }
 
@@ -60,7 +60,7 @@ export async function refreshJobDetails(db: Database, profile: Profile | null): 
       await db.batch(statements);
       statements = [];
     }
-    await yieldToUI();
+    await yieldToUser();
   }
   // Browser SQLite persists a snapshot per write: commit once, after CPU work
   // has yielded between chunks, rather than serializing the DB hundreds of times.

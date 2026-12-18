@@ -29,3 +29,8 @@ tauri-plugin-updater = "2"
 tauri-plugin-notification = "2"
 tauri-plugin-process = "2"
 tauri-plugin-single-instance = "2"
+
+# Dev builds compile SQLite and the other dependencies optimized, so `tauri dev`
+# feels like the shipped app. Only the first build after this takes longer.
+[profile.dev.package."*"]
+opt-level = 3

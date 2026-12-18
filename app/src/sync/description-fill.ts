@@ -1,6 +1,6 @@
 import type { Database } from '@/db/database';
 import { isTauri } from '@/lib/platform';
-import { yieldToUI } from '@/lib/background';
+import { yieldToUser } from '@/lib/background';
 import { DescriptionPackCache, descriptionReference } from './description-packs';
 import { fetchVerified, fetchWithRetry, getFeedBaseUrl, getStoredDetailsRef, type FileRef } from './feed-sync';
 
@@ -98,7 +98,7 @@ export async function fillDescriptions(db: Database, options: FillOptions = {}):
     }
     if (isTauri()) await db.batch(statements);
     else await db.transaction(async (tx) => { for (const s of statements) await tx.run(s.sql, s.params); });
-    await yieldToUI();
+    await yieldToUser();
   }
 
   return { filled, failed, remaining: await countPendingDescriptions(db, now) };

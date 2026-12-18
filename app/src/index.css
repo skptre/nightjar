@@ -549,14 +549,16 @@
   .notes-list li::before { content: ''; flex-shrink: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--fg); margin-top: 9px; }
 
   /* ── Launch ────────────────────────────────────────────────────────── */
+  .db-wait { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--bg); animation: fadeIn 300ms ease 600ms both; }
+  .db-spin { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(var(--fg-rgb), .16); border-top-color: rgba(var(--fg-rgb), .7); animation: dbSpin 800ms linear infinite; }
+  @keyframes dbSpin { to { transform: rotate(360deg); } }
   .boot { position: fixed; inset: 0; z-index: 70; pointer-events: none; display: flex; align-items: center; justify-content: center; }
   .boot-lock { display: flex; align-items: center; gap: 22px; transform-origin: 50% 50%; animation: lock 950ms var(--out) both; color: var(--fg); }
   .boot-lock .wing { animation: shift 700ms cubic-bezier(.2, .8, .2, 1) 2150ms both; }
   .boot-lock .wing svg { overflow: visible; transform: translateY(-10px); }
-  .boot-lock .wing path { animation: njMorph 1600ms linear 200ms both; }
   .boot-lock .word { font-size: 76px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; animation: word 760ms cubic-bezier(.2, .8, .2, 1) 2230ms both; }
   @keyframes lock { from { opacity: 0; transform: translate3d(0, 40px, -420px); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
-  @keyframes shift { from { transform: translateX(172px); } to { transform: none; } }
+  @keyframes shift { from { transform: translateX(var(--wing-shift, 143px)); } to { transform: none; } }
   @keyframes word { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-28px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
   .booting .nj-brand { animation: fadeIn 260ms ease var(--logo-at) both; }
   .booting .cap { animation: rise 520ms cubic-bezier(.2, .8, .2, 1) var(--home-at) both; }

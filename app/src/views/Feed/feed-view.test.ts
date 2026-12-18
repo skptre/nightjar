@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { NightjarDB } from '@/db/database';
-import { CURRENT_JOBS_QUERY, filterOptionsForProfile, getFeedEmptyState } from './FeedView';
+import { filterOptionsForProfile, getFeedEmptyState } from './FeedView';
+import { CURRENT_JOBS_QUERY } from './feed-load';
 
 function makePostingData(overrides: Record<string, unknown> = {}): string {
   return JSON.stringify({
@@ -142,6 +143,12 @@ describe('Feed View Data Layer', () => {
 
       const results = await queryUntriaged(db);
       expect(results.map((r) => r.id)).toEqual(['new-low', 'mid', 'old-high']);
+    });
+
+    it('is a query the native app accepts', () => {
+      // src-tauri/src/lib.rs validate_sql_query: one SELECT, no semicolon (even in a comment).
+      expect(CURRENT_JOBS_QUERY.trim().split(/\s+/)[0]).toBe('SELECT');
+      expect(CURRENT_JOBS_QUERY).not.toContain(';');
     });
 
     it('sorts by when the company posted, not when Nightjar found it', async () => {

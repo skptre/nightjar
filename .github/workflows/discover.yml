@@ -1,16 +1,28 @@
 name: Discover career boards
 
+# Weekly: find new company job boards and check them, plus re-check retired
+# ones. Boards come from the links in the feed (mostly Simplify's listings) and
+# from Common Crawl. Every verified board on a cheap ATS is polled from the next
+# run on (poller/boards.py); nobody edits companies.yaml for it.
+#
+# The catalog lives in nightjar.db with the collector's other files, never in git.
+
 on:
   schedule:
     - cron: "17 6 * * 2"
   workflow_dispatch:
 
+# Shares the poller's lock: both read and write nightjar.db.
 concurrency:
   group: poller
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: write # upload nightjar.db to the collector-state release
+
+env:
+  STORE_TAG: collector-state
+  STORE_ASSET: nightjar.db.gz
 
 jobs:
   discover:
@@ -18,40 +30,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v3
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install dependencies
         run: uv sync
 
-      - name: Discover and verify career boards
-        run: uv run python -m poller.tools.discover --max-candidates 500
+      - name: Restore collector store
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/collector-store.sh restore
 
-      - name: Upload registry candidates for review
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: registry-candidates
-          path: data/registry_candidates.json
-          if-no-files-found: error
-          retention-days: 30
+      - name: Discover and check career boards
+        run: uv run python -m poller.tools.discover --max-candidates 3000
 
-      - name: Commit discovery catalog
-        run: |
-          git add data/discovered_boards.json data/company_identities.json
-          if git diff --cached --quiet; then
-            echo "No discovery changes"
-            exit 0
-          fi
-          git config user.name "nightjar-bot"
-          git config user.email "nightjar-bot@users.noreply.github.com"
-          git commit -m "discovery: update career board catalog"
-          git push
+      - name: Save collector store
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/collector-store.sh save

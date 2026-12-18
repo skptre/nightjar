@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import html
 import logging
 import math
 import re
+from contextlib import suppress
 from dataclasses import replace
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, Protocol
@@ -16,6 +18,8 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 _HTTP_STATUS_RE = re.compile(r"\bHTTP\s+(\d{3})\b", re.IGNORECASE)
+# Ashby's board page is titled "<Company> Jobs"; its API has no company name.
+_ASHBY_TITLE_RE = re.compile(r"<title>\s*(.+?)\s+Jobs\s*</title>", re.IGNORECASE | re.DOTALL)
 
 
 class VerificationClient(Protocol):
@@ -35,6 +39,14 @@ class VerificationClient(Protocol):
         source: str = "",
         company_slug: str = "",
     ) -> Any: ...
+
+    async def get_text(
+        self,
+        url: str,
+        source: str = "",
+        company_slug: str = "",
+        params: dict[str, str] | None = None,
+    ) -> str: ...
 
 
 class VerificationSchemaError(ValueError):
@@ -57,6 +69,20 @@ async def _verify_greenhouse(
         company_slug=candidate.board_token,
     )
     count, name = _dict_jobs(data)
+    jobs = data["jobs"]
+    if not name and jobs and isinstance(jobs[0], dict):
+        # Each job carries the company's display name.
+        first = jobs[0].get("company_name")
+        name = first if isinstance(first, str) and first.strip() else None
+    if not name:
+        with suppress(SourceFetchError):
+            board = await client.get_json(
+                f"https://boards-api.greenhouse.io/v1/boards/{candidate.board_token}",
+                source=candidate.ats_type,
+                company_slug=candidate.board_token,
+            )
+            if isinstance(board, dict) and isinstance(board.get("name"), str):
+                name = board["name"].strip() or None
     return count, 1, name
 
 
@@ -83,6 +109,15 @@ async def _verify_ashby(
         company_slug=candidate.board_token,
     )
     count, name = _dict_jobs(data)
+    if not name:
+        with suppress(SourceFetchError):
+            page = await client.get_text(
+                f"https://jobs.ashbyhq.com/{candidate.board_token}",
+                source=candidate.ats_type,
+                company_slug=candidate.board_token,
+            )
+            match = _ASHBY_TITLE_RE.search(page)
+            name = html.unescape(match.group(1)).strip() if match else None
     return count, 1, name
 
 

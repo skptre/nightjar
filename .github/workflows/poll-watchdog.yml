@@ -2,7 +2,7 @@ name: Check collection freshness
 
 on:
   schedule:
-    - cron: '11,41 * * * *'
+    - cron: '41 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
               stamp = None
           now = datetime.datetime.now(datetime.timezone.utc)
           last = datetime.datetime.fromisoformat(stamp.replace('Z', '+00:00')) if stamp else None
-          if last and (now - last).total_seconds() < 45 * 60:
+          if last and (now - last).total_seconds() < 100 * 60:
               print('Collection is fresh.')
               raise SystemExit(0)
           repo = os.environ['GITHUB_REPOSITORY']

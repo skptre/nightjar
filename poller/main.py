@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from poller.boards import active_board_keys, load_boards, retire_gone_boards
 from poller.collection import (
     FAMILIES,
     SIMPLIFY_KEY,
@@ -40,7 +41,6 @@ from poller.models import Posting, SourceHealth
 from poller.redaction import safe_error
 from poller.registry import (
     classify_tier_distribution,
-    load_registry,
     update_source_activity,
 )
 from poller.sources import get_adapter
@@ -475,8 +475,12 @@ async def run_pipeline(
     now_str = run_now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     logger.info("loading registry")
-    companies = load_registry(registry_path)
-    logger.info("loaded %d companies", len(companies))
+    companies = load_boards(registry_path, resolved_data)
+    logger.info(
+        "loaded %d companies (%d found by discovery)",
+        len(companies),
+        sum(company.discovered for company in companies),
+    )
 
     state = load_state(state_path)
 
@@ -531,6 +535,7 @@ async def run_pipeline(
             run_now,
             force_poll=force_poll,
             only_source_keys=only_source_keys,
+            active_keys=active_board_keys(feed_path, run_now),
         )
         if selection.deferred:
             logger.info(
@@ -773,6 +778,9 @@ async def run_pipeline(
     updated_state.run_duration_seconds = elapsed
 
     save_state(state_path, updated_state)
+    # Discovered boards that have been gone for two weeks stop being polled;
+    # discovery re-checks them weekly and brings back any that return.
+    retire_gone_boards(resolved_data, companies, updated_state.sources, run_now)
     from poller.tools.health import build_health_report
 
     report = build_health_report(
@@ -835,10 +843,15 @@ async def run_collector(
     resolved_data = data_dir or DATA_DIR
     run_now = (now or datetime.now(UTC)).astimezone(UTC)
     now_str = run_now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    companies = load_registry(registry_path)
+    companies = load_boards(registry_path, resolved_data)
     state = load_state(resolved_data / "state.json")
     selection = select_tasks(
-        companies, state.sources, run_now, force_poll=force_poll, families={family}
+        companies,
+        state.sources,
+        run_now,
+        force_poll=force_poll,
+        families={family},
+        active_keys=active_board_keys(resolved_data / "feed.json", run_now),
     )
     logger.info(
         "collector %s: %d sources due, %d deferred",

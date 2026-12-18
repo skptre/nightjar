@@ -98,7 +98,7 @@ extractor for career sites without a supported ATS.
 
 A few of the problems that shaped the design:
 
-- **Adaptive polling on a fixed cron.** GitHub Actions starts a run every 15 minutes,
+- **Adaptive polling on a fixed cron.** GitHub Actions starts a run every hour,
   but each source has its own due time. Sources are sorted into hot, active and quiet
   tiers based on how often their content changes, measured as an EMA over each
   source's poll history. Polling speeds up near a company's usual hiring window and

@@ -17,7 +17,7 @@ from poller.discovery.catalog import (
     save_catalog,
 )
 from poller.discovery.common_crawl import (
-    POC_QUERY_PATTERNS,
+    QUERY_PATTERNS,
     canonicalize_board_url,
     discover_common_crawl,
 )
@@ -64,7 +64,7 @@ class FakeDiscoveryClient:
     def __init__(
         self,
         *,
-        index_lines: dict[str, str] | None = None,
+        index_lines: dict[str, Any] | None = None,
         json_responses: dict[str, Any] | None = None,
         redirect_urls: dict[str, str] | None = None,
         robots: dict[str, str] | None = None,
@@ -73,6 +73,7 @@ class FakeDiscoveryClient:
         self.json_responses = json_responses or {}
         self.redirect_urls = redirect_urls or {}
         self.robots = robots or {}
+        self.pages: dict[str, str] = {}
         self.text_calls: list[tuple[str, dict[str, str] | None]] = []
         self.json_calls: list[tuple[str, dict[str, str] | None]] = []
         self.redirect_calls: list[tuple[str, int]] = []
@@ -102,6 +103,10 @@ class FakeDiscoveryClient:
                 },
             ]
         if url not in self.json_responses:
+            board_api = "https://boards-api.greenhouse.io/v1/boards/"
+            if url.startswith(board_api) and url.count("/") == 5:
+                # The optional board-name lookup: a board without one answers 404.
+                raise SourceFetchError("greenhouse", url.rsplit("/", 1)[-1], "HTTP 404")
             raise AssertionError(f"unexpected JSON URL: {url}")
         response = self.json_responses[url]
         if isinstance(response, Exception):
@@ -120,9 +125,16 @@ class FakeDiscoveryClient:
         self.text_calls.append((url, params))
         if url.endswith("/robots.txt"):
             return self.robots.get(url, "User-agent: *\nAllow: /\n")
+        if params is None:  # a board page, e.g. Ashby's, read for its title
+            return self.pages.get(url, "")
         assert params is not None
         pattern = params["url"]
-        return self.index_lines.get(pattern, "")
+        if params.get("showNumPages"):
+            return json.dumps({"pages": 1})
+        response = self.index_lines.get(pattern, "")
+        if isinstance(response, Exception):
+            raise response
+        return str(response)
 
     async def resolve_url(
         self,
@@ -262,7 +274,8 @@ class TestCommonCrawlDiscovery:
 
         batch = await discover_common_crawl(client, now=NOW)
 
-        assert POC_QUERY_PATTERNS == (
+        assert QUERY_PATTERNS == (
+            "job-boards.greenhouse.io/*",
             "boards.greenhouse.io/*",
             "jobs.lever.co/*",
             "jobs.ashbyhq.com/*",
@@ -277,10 +290,8 @@ class TestCommonCrawlDiscovery:
             call[0].endswith("CC-MAIN-2026-34-index")
             for call in client.text_calls
         )
-        assert all(
-            params is not None and params["limit"] == "500"
-            for _, params in client.text_calls
-        )
+        searches = [params for _, params in client.text_calls if params and "page" in params]
+        assert searches and all(params["limit"] == "5000" for params in searches)
 
     async def test_dedupes_registry_sources_before_verification(self) -> None:
         client = FakeDiscoveryClient(
@@ -316,7 +327,6 @@ class TestCommonCrawlDiscovery:
 
         assert len(batch.candidates) == 500
         assert batch.metrics.budget_exhausted is True
-        assert len(client.text_calls) == 3
 
     async def test_candidate_budget_is_fair_across_poc_ats_families(self) -> None:
         greenhouse = "\n".join(
@@ -341,7 +351,6 @@ class TestCommonCrawlDiscovery:
         assert len(batch.candidates) == 500
         assert "lever-only" in tokens
         assert "ashby-only" in tokens
-        assert len(client.text_calls) == 3
 
     async def test_skips_malformed_ndjson_rows(self) -> None:
         client = FakeDiscoveryClient(
@@ -360,6 +369,38 @@ class TestCommonCrawlDiscovery:
         assert [candidate.board_token for candidate in batch.candidates] == ["acme"]
         assert batch.metrics.malformed_rows == 2
         assert batch.metrics.unrecognized_urls == 1
+
+    async def test_a_search_with_no_results_is_empty_not_a_failure(self) -> None:
+        none_found = SourceFetchError(
+            "common_crawl", "CC-MAIN-2026-34", 'HTTP 404: {"message": "No Captures found"}'
+        )
+        client = FakeDiscoveryClient(
+            index_lines={
+                "job-boards.greenhouse.io/*": none_found,
+                "jobs.lever.co/*": json.dumps({"url": "https://jobs.lever.co/beta/one"}),
+            }
+        )
+
+        batch = await discover_common_crawl(client, now=NOW)
+
+        assert [candidate.board_token for candidate in batch.candidates] == ["beta"]
+        assert batch.metrics.failed_queries == 0
+
+    async def test_an_overloaded_index_skips_that_host_only(self) -> None:
+        overloaded = SourceFetchError(
+            "common_crawl", "CC-MAIN-2026-34", "HTTP 504 after 3 attempts: HTML page"
+        )
+        client = FakeDiscoveryClient(
+            index_lines={
+                "job-boards.greenhouse.io/*": overloaded,
+                "jobs.ashbyhq.com/*": json.dumps({"url": "https://jobs.ashbyhq.com/gamma/one"}),
+            }
+        )
+
+        batch = await discover_common_crawl(client, now=NOW)
+
+        assert [candidate.board_token for candidate in batch.candidates] == ["gamma"]
+        assert batch.metrics.failed_queries == 1
 
     async def test_html_error_page_is_failure_not_empty_discovery(self) -> None:
         client = FakeDiscoveryClient(
@@ -509,6 +550,19 @@ class TestVerification:
 
         assert verified.verification_status == "verified"
         assert verified.job_count_at_verification == count
+
+    async def test_ashby_board_is_named_from_its_page_title(self) -> None:
+        client = FakeDiscoveryClient(
+            json_responses={
+                "https://api.ashbyhq.com/posting-api/job-board/onepw": {"jobs": [{"id": "a"}]}
+            }
+        )
+        client.pages["https://jobs.ashbyhq.com/onepw"] = "<head><title>1Password Jobs</title>"
+        board = _candidate(
+            ats_type="ashby", token="onepw", board_url="https://jobs.ashbyhq.com/onepw"
+        )
+        result = await verify_candidate(client, board, now=NOW)
+        assert result.company_name == "1Password"
 
     async def test_workday_is_never_auto_promoted(self) -> None:
         token = "acme.wd5.myworkdayjobs.com/Careers"
@@ -776,6 +830,63 @@ class TestDiscoveryIntegration:
         assert identities["pending_review"][0]["board_token"] == "acme"
 
     @pytest.mark.asyncio()
+    async def test_feed_boards_are_named_and_retired_boards_rechecked(
+        self, tmp_path: Path,
+    ) -> None:
+        data_dir = tmp_path / "data"
+        data_dir.mkdir()
+        registry_path = tmp_path / "companies.yaml"
+        registry_path.write_text("[]\n", encoding="utf-8")
+        (data_dir / "feed.json").write_text(
+            json.dumps(
+                {
+                    "postings": {
+                        "1": {
+                            "url": "https://job-boards.greenhouse.io/absci/jobs/1",
+                            "company": "Absci",
+                        }
+                    }
+                }
+            ),
+            encoding="utf-8",
+        )
+        # A board retired earlier, no longer linked from any listing.
+        save_catalog(
+            data_dir / "discovered_boards.json",
+            [
+                BoardCandidate(
+                    ats_type="ashby",
+                    board_token="phoenix",
+                    board_url="https://jobs.ashbyhq.com/phoenix",
+                    discovery_source="feed",
+                    first_seen="2026-11-01T00:00:00Z",
+                    last_seen="2026-11-01T00:00:00Z",
+                    verification_status="dead",
+                    company_name="Phoenix",
+                )
+            ],
+        )
+        client = FakeDiscoveryClient(
+            json_responses={
+                "https://boards-api.greenhouse.io/v1/boards/absci/jobs": {
+                    "jobs": [{"id": 1, "company_name": "Absci Corp"}]
+                },
+                "https://api.ashbyhq.com/posting-api/job-board/phoenix": {"jobs": [{"id": "a"}]},
+            },
+        )
+
+        await run_discovery(
+            data_dir=data_dir, registry_path=registry_path, client=client, now=NOW
+        )
+
+        catalog = {c.board_token: c for c in load_catalog(data_dir / "discovered_boards.json")}
+        # The company's own name from its board wins over the listing's.
+        assert catalog["absci"].company_name == "Absci Corp"
+        assert catalog["absci"].verification_status == "verified"
+        # It came back, so it is polled again.
+        assert catalog["phoenix"].verification_status == "verified"
+
+    @pytest.mark.asyncio()
     async def test_structured_directory_redirects_join_catalog_without_verification(
         self, tmp_path: Path,
     ) -> None:
@@ -832,15 +943,16 @@ class TestDiscoveryIntegration:
         assert 'cron: "17 6 * * 2"' in workflow
         assert "workflow_dispatch:" in workflow
         assert "timeout-minutes: 90" in workflow
+        assert "group: poller" in workflow
         assert "cancel-in-progress: false" in workflow
         assert "python -m poller.tools.discover" in workflow
-        assert "--max-candidates 500" in workflow
-        assert "actions/upload-artifact@v4" in workflow
-        assert "path: data/registry_candidates.json" in workflow
-        git_add_line = next(
-            line.strip() for line in workflow.splitlines() if line.strip().startswith("git add")
+        # The catalog lives in nightjar.db: restored before, saved after, never committed.
+        assert workflow.index("collector-store.sh restore") < workflow.index(
+            "python -m poller.tools.discover"
         )
-        assert "data/registry_candidates.json" not in git_add_line
+        assert "collector-store.sh save" in workflow
+        assert "git commit" not in workflow
+        assert "git push" not in workflow
 
 
 @pytest.mark.asyncio()

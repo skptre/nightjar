@@ -5,7 +5,7 @@ name: Poll ATS feeds
 # merge job that applies the closure rules, publishes the feed to Pages and
 # saves the collector's memory (nightjar.db, a prerelease asset, never git).
 #
-# Started every 15 minutes by the Cloudflare Worker in trigger/, which skips a
+# Started every hour by the Cloudflare Worker in trigger/, which skips a
 # tick while a run is still going, so runs never queue up and get cancelled.
 # poll-watchdog.yml is the backup if the Worker ever stops.
 
@@ -45,9 +45,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { family: greenhouse, timeout: 12 }
-          - { family: ashby, timeout: 12 }
-          - { family: other, timeout: 15 }
+          - { family: greenhouse, timeout: 25 }
+          - { family: ashby, timeout: 25 }
+          - { family: other, timeout: 20 }
           - { family: simplify, timeout: 12 }
           # workday is paused: see NIGHTJAR_PAUSED_FAMILIES above.
     steps:

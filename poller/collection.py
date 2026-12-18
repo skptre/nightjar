@@ -13,6 +13,7 @@ import os
 from dataclasses import asdict, dataclass, field
 from typing import TYPE_CHECKING, Any
 
+from poller.boards import QUIET_PER_RUN, discovered_board_is_due, quiet_board_order
 from poller.models import Posting, SourceHealth
 from poller.registry import is_off_season, is_poll_due, prioritize_due_sources
 
@@ -66,10 +67,16 @@ def select_tasks(
     force_poll: bool = False,
     only_source_keys: set[str] | None = None,
     families: set[str] | None = None,
+    active_keys: set[str] | None = None,
 ) -> TaskSelection:
-    """Every cheap board, every run; the expensive ones on their adaptive schedule."""
+    """Every cheap board, every run; the expensive ones on their adaptive schedule.
+
+    Boards discovery added are the exception: active ones (an internship open or
+    recently closed, see ``active_keys``) every run, quiet ones about once a day.
+    """
     cheap: list[tuple[Company, SourceConfig]] = []
     adaptive: list[tuple[Company, SourceConfig]] = []
+    quiet_discovered: list[tuple[Company, SourceConfig]] = []
     off_season: set[str] = set()
     for company in companies:
         for source in company.sources:
@@ -80,7 +87,12 @@ def select_tasks(
             key = f"{source.type}:{company.slug}"
             if only_source_keys is not None and key not in only_source_keys:
                 continue
-            if force_poll or source.type in CHEAP_SOURCE_TYPES:
+            if not force_poll and company.discovered:
+                if key in (active_keys or set()):
+                    cheap.append((company, source))
+                elif discovered_board_is_due(key, sources.get(key), now, set()):
+                    quiet_discovered.append((company, source))
+            elif force_poll or source.type in CHEAP_SOURCE_TYPES:
                 cheap.append((company, source))
             elif is_poll_due(company, sources.get(key), now):
                 adaptive.append((company, source))
@@ -88,6 +100,17 @@ def select_tasks(
                 off_season.add(company.slug)
     if force_poll:
         return TaskSelection(cheap + adaptive, [], off_season)
+    # Quiet and brand-new discovered boards: a capped share per collector each
+    # run, stalest first; the rest wait for the next run.
+    quiet_discovered.sort(
+        key=lambda task: quiet_board_order(sources.get(f"{task[1].type}:{task[0].slug}"))
+    )
+    taken: dict[str, int] = {}
+    for company, source in quiet_discovered:
+        family = family_of(source.type)
+        if taken.get(family, 0) < QUIET_PER_RUN:
+            cheap.append((company, source))
+            taken[family] = taken.get(family, 0) + 1
     # The cost budget only ever applies to the expensive sources; parallel
     # collectors mean cheap boards no longer compete with them for time.
     prioritized, deferred = prioritize_due_sources(adaptive, sources, now=now)

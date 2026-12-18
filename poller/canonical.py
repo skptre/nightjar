@@ -2,7 +2,8 @@
 
 One SQLite file holds everything a run must remember:
 
-- ``files``: the poller's working files (``feed.json``, ``state.json``). The
+- ``files``: the poller's working files (``feed.json``, ``state.json``, and
+  discovery's ``discovered_boards.json`` and ``company_identities.json``). The
   pipeline still reads and writes these as files; ``restore`` puts them in the
   data directory before a run and ``capture`` takes them back afterwards.
 - ``published``: a hash of every listing row clients currently have, so the
@@ -26,7 +27,13 @@ if TYPE_CHECKING:
     from types import TracebackType
 
 SCHEMA_VERSION = 1
-WORK_FILES = ("feed.json", "state.json")
+# Discovery's board catalog and company identities live here too, not in git.
+WORK_FILES = (
+    "feed.json",
+    "state.json",
+    "discovered_boards.json",
+    "company_identities.json",
+)
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);

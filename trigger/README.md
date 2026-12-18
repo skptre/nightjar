@@ -1,7 +1,7 @@
 # Poll trigger (Cloudflare Worker)
 
 GitHub's own cron is best-effort and drops most scheduled runs. This free
-Cloudflare Worker starts `poll.yml` every 15 minutes. If the last run is still
+Cloudflare Worker starts `poll.yml` every hour. If the last run is still
 going it skips that tick instead of queueing a run that would be cancelled.
 It has no public URL and stores nothing but one token.
 
@@ -46,8 +46,8 @@ token from step 1.
 ### 4. Check it
 
 - Cloudflare dashboard → **Workers & Pages** → `nightjar-poll-trigger` →
-  **Settings → Triggers** shows `*/15 * * * *`.
-- Within 15 minutes, GitHub → **Actions** → **Poll ATS feeds** shows a new run
+  **Settings → Triggers** shows `5 * * * *`.
+- Within the hour, GitHub → **Actions** → **Poll ATS feeds** shows a new run
   started by `workflow_dispatch`.
 - If runs don't appear: Worker → **Logs**. "HTTP 401" means the token is wrong
   or expired; "HTTP 404" means the token can't see the repository.

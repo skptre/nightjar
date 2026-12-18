@@ -321,7 +321,7 @@ def main() -> None:
     parser.add_argument("--registry", type=Path)
     args = parser.parse_args()
 
-    from poller.registry import load_registry
+    from poller.boards import load_boards
 
     if args.out.exists() and any(args.out.iterdir()):
         raise SystemExit(f"{args.out} must be empty")
@@ -332,7 +332,7 @@ def main() -> None:
             store,
             args.out,
             now=datetime.now(UTC),
-            companies=load_registry(args.registry),
+            companies=load_boards(args.registry, args.data_dir),
             passthrough_dir=args.data_dir,
         )
     report = verify_site(args.out)

@@ -151,6 +151,9 @@ class Company:
     typical_open: str | None = None
     high_priority: bool = False
     seasonal_pattern: str | None = None
+    # Added automatically from the discovery catalog, not hand-listed in
+    # companies.yaml: polled by activity tier and retired when the board is gone.
+    discovered: bool = False
 
 
 @dataclass

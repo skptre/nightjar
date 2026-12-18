@@ -45,6 +45,8 @@ logger = logging.getLogger(__name__)
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = ROOT_DIR / "data"
+# New boards taken from Common Crawl per weekly run, so they trickle in calmly.
+COMMON_CRAWL_WEEKLY_LIMIT = 1000
 
 
 class DiscoveryPipelineClient(Protocol):
@@ -143,7 +145,10 @@ async def _run_with_client(
     channel_error = None
     try:
         batch = await discover_common_crawl(
-            client, known_source_keys=known_source_keys, max_candidates=max_candidates, now=now
+            client,
+            known_source_keys=known_source_keys,
+            max_candidates=min(max_candidates, COMMON_CRAWL_WEEKLY_LIMIT),
+            now=now,
         )
     except (SourceFetchError, SourceParseError, ValueError) as exc:
         # One upstream index outage must not disable all discovery channels.
@@ -158,7 +163,9 @@ async def _run_with_client(
         for posting in feed.get("postings", {}).values():
             candidate = canonicalize_board_url(posting.get("url", ""), "feed", now)
             if candidate and candidate.key not in known_source_keys:
-                incoming.append(candidate)
+                # The listing names the company properly ("Absci", not "absci").
+                name = str(posting.get("company") or "").strip() or None
+                incoming.append(replace(candidate, company_name=candidate.company_name or name))
 
     directory_records = _load_directory_records(directory_records_path)
     if directory_records:
@@ -173,7 +180,14 @@ async def _run_with_client(
             if candidate.key not in known_source_keys
         )
 
+    catalog_path = data_dir / "discovered_boards.json"
+    existing_catalog = load_catalog(catalog_path)
     deduped = {candidate.key: candidate for candidate in incoming}
+    # Retired (dead) and unconfirmed boards get checked again every run, so a
+    # board that comes back is picked up even if no listing links to it anymore.
+    for candidate in existing_catalog:
+        if candidate.verification_status in {"dead", "pending"} and candidate.key not in deduped:
+            deduped[candidate.key] = candidate
     new_candidates = sorted(deduped.values(), key=lambda candidate: candidate.key)[:max_candidates]
     if verify:
         verified_candidates = [
@@ -182,8 +196,6 @@ async def _run_with_client(
     else:
         verified_candidates = new_candidates
 
-    catalog_path = data_dir / "discovered_boards.json"
-    existing_catalog = load_catalog(catalog_path)
     merged = merge_catalog(existing_catalog, verified_candidates, now=now)
 
     identity_path = data_dir / "company_identities.json"

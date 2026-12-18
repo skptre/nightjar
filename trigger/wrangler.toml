@@ -5,9 +5,9 @@ compatibility_date = "2026-12-01"
 workers_dev = false
 
 [triggers]
-# Every 15 minutes. The Worker skips a tick while a poll is still running or
+# Every hour, at :05. The Worker skips a tick while a poll is still running or
 # waiting, so runs never pile up and get cancelled.
-crons = ["*/15 * * * *"]
+crons = ["5 * * * *"]
 
 [vars]
 GITHUB_REPO = "skptre/nightjar"

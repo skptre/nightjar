@@ -8,7 +8,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from poller.models import SourceHealth
 from poller.store import RunState, load_state
 
 MAX_FAILING_SHARE = 0.15
@@ -28,10 +27,13 @@ def build_health_report(
             parsed = parsed.replace(tzinfo=UTC)
         return round(max(0.0, (now - parsed).total_seconds() / 60), 1)
 
+    # A board with no record yet (just added, waiting for its first poll) is
+    # pending, not failing: discovery adds boards a capped number per run.
+    pending = sorted(key for key in (source_keys or set()) if key not in state.sources)
     active = (
         state.sources
         if source_keys is None
-        else {key: state.sources.get(key, SourceHealth()) for key in source_keys}
+        else {key: state.sources[key] for key in source_keys if key in state.sources}
     )
     sources = {
         key: {
@@ -83,6 +85,7 @@ def build_health_report(
         "failing_share": round(failing_share, 3),
         "incomplete_sources": len(incomplete),
         "rate_limited_sources": len(rate_limited),
+        "pending_sources": len(pending),
         "needs_review": needs_review,
         "needs_approval": needs_approval,
         "sources": sources,
@@ -92,15 +95,15 @@ def build_health_report(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
-    parser.add_argument("--max-age-minutes", type=float, default=60)
+    parser.add_argument("--max-age-minutes", type=float, default=120)
     args = parser.parse_args()
+    from poller.boards import load_boards
     from poller.collection import family_of, paused_families
-    from poller.registry import load_registry
 
     paused = paused_families()
     keys = {
         f"{s.type}:{c.slug}"
-        for c in load_registry()
+        for c in load_boards(data_dir=args.data_dir)
         for s in c.sources
         if family_of(s.type) not in paused
     } | {"simplify:__meta__"}

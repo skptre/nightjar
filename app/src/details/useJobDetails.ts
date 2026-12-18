@@ -55,18 +55,18 @@ export function useJobDetails(posting: PostingRowData | null, dataToken?: string
   return { details, blocks, highlights, failed: failed === key && !details };
 }
 
-/** Up to three plain lines for the inline preview, taken from the posting's highlights. */
+const ONE_LINE = 110;
+
+/**
+ * Up to three lines for a posting without highlights: its short bullets, or failing that its
+ * one-line paragraphs. Longer paragraphs are left to the full description; they open with company blurb.
+ */
 export function previewLines(highlights: Highlights, blocks: DescBlock[], max = 3): string[] {
-  const source = highlights.blocks.length ? highlights.blocks : blocks;
-  const lines: string[] = [];
-  for (const block of source) {
-    if (block.kind === 'heading') continue;
-    const items = block.kind === 'list' ? block.items ?? [] : [block.text ?? ''];
-    for (const item of items) {
-      const text = item.trim();
-      if (text) lines.push(text.length > 170 ? `${text.slice(0, 167).trimEnd()}…` : text);
-      if (lines.length >= max) return lines;
-    }
+  const short = (source: DescBlock[], kind: 'list' | 'text'): string[] => source
+    .flatMap(block => block.kind === 'heading' ? [] : kind === 'list' ? (block.kind === 'list' ? block.items ?? [] : []) : block.kind === 'list' ? [] : [block.text ?? ''])
+    .map(line => line.trim()).filter(line => line.length > 0 && line.length <= ONE_LINE);
+  for (const lines of [short(highlights.blocks, 'list'), short(blocks, 'list'), short(highlights.blocks, 'text'), short(blocks, 'text')]) {
+    if (lines.length) return lines.slice(0, max);
   }
-  return lines;
+  return [];
 }

@@ -6,9 +6,9 @@ sees the same thing. Every field is optional: a fact the posting doesn't state
 clearly is left out, and the app shows its fallback instead of a guess.
 
     {
-      "v": 1,                          # extraction version (re-extract when it changes)
+      "v": 2,                          # extraction version (re-extract when it changes)
       "src": "<16 hex>",               # hash of the description it came from
-      "responsibilities": [str, ...],  # up to 2, the company's own duty lines
+      "responsibilities": [str, ...],  # up to 2 one-line duties, in the company's words
       "looks_for": [str, ...],         # up to 3, most concrete requirements first
       "grad": "Graduating Dec 2027 – Jun 2028",
       "degrees": ["BS", "MS"],
@@ -44,7 +44,7 @@ from poller.highlights.rules import (
 if TYPE_CHECKING:
     from poller.models import Posting
 
-HIGHLIGHTS_VERSION = 1
+HIGHLIGHTS_VERSION = 2
 AUTH_NAMES = {
     "citizen": "citizen",
     "restricted": "us_person",
@@ -59,13 +59,6 @@ ATS_MODES = {
     "hybrid": "hybrid",
     "remote": "remote",
 }
-
-
-def _trim(line: str, limit: int = 140) -> str:
-    if len(line) <= limit:
-        return line
-    cut = line[:limit].rsplit(" ", 1)[0].rstrip(" ,;:(")
-    return cut + "…"
 
 
 def published(highlights: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -89,7 +82,7 @@ def build_highlights(posting: Posting) -> dict[str, Any] | None:
     meta = posting.source_metadata or {}
     out: dict[str, Any] = {"v": HIGHLIGHTS_VERSION, "src": description_key(text)}
 
-    responsibilities = [_trim(line) for line in extract_duties(text, limit=2)]
+    responsibilities = extract_duties(text, limit=2)
     if responsibilities:
         out["responsibilities"] = responsibilities
     looks_for = extract_requirements(text, limit=3)

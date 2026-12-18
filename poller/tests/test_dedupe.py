@@ -189,7 +189,10 @@ class TestLocationOverlap:
 
     def test_overlapping_location_matches(self) -> None:
         a = _posting(
-            source="greenhouse", source_job_id="1", location="NYC", locations=["NYC", "SF"],
+            source="greenhouse",
+            source_job_id="1",
+            location="NYC",
+            locations=["NYC", "SF"],
         )
         b = _posting(source="lever", source_job_id="2", location="NYC", locations=["NYC"])
         result = dedupe_postings([a, b])
@@ -221,7 +224,10 @@ class TestEmptyAndEdgeCases:
         a1 = _posting(source="greenhouse", company_slug="acme", source_job_id="1")
         a2 = _posting(source="lever", company_slug="acme", source_job_id="2")
         b1 = _posting(
-            source="greenhouse", company_slug="globex", source_job_id="3", title="Backend Engineer",
+            source="greenhouse",
+            company_slug="globex",
+            source_job_id="3",
+            title="Backend Engineer",
         )
         result = dedupe_postings([a1, a2, b1])
         assert len(result) == 2
@@ -263,3 +269,65 @@ class TestSharedLandingUrl:
         gh = _posting(source="greenhouse", source_job_id="7", url=url)
         simplify = _posting(source="simplify", source_job_id="s7", title="Other words", url=url)
         assert len(dedupe_postings([gh, simplify])) == 1
+
+
+class TestRelistedJobs:
+    """One job listed twice by the same company (BGE, Atoms, Toyota Research, Dec 2026)."""
+
+    TEXT = "Design roadway plans with senior engineers and prepare drawings for client review. " * 4
+
+    def _bge(self, slug: str, number: int, title: str, text: str) -> Posting:
+        job = _posting(
+            company_slug=slug,
+            source_job_id=f"{slug}-{number}",
+            title=title,
+            location="2595 Dallas Pkwy., Suite 101, Frisco, Texas 75034",
+        )
+        return dataclasses.replace(job, company="BGE", description_text=text)
+
+    def test_mirrored_boards_show_each_job_once_even_when_worded_differently(self) -> None:
+        titles = ["Transportation, New Grad", "Land Development", "Public Works"]
+        main = [self._bge("bgeinc", i, t, f"Main wording {t}") for i, t in enumerate(titles)]
+        campus = [self._bge("bgeinccampus", i, t, "Campus copy") for i, t in enumerate(titles)]
+        result = dedupe_postings([*campus, *main])
+        assert sorted(p.title for p in result) == sorted(titles)
+        assert {p.company_slug for p in result} == {"bgeinc"}
+        assert {p.id for p in campus} == {alias for p in result for alias in p.merged_from}
+
+    def test_two_openings_on_each_mirror_stay_two(self) -> None:
+        titles = ["Transportation", "Transportation", "Land Development", "Public Works"]
+        main = [self._bge("bgeinc", i, t, f"a{i}") for i, t in enumerate(titles)]
+        campus = [self._bge("bgeinccampus", i, t, f"b{i}") for i, t in enumerate(titles)]
+        assert len(dedupe_postings([*main, *campus])) == 4
+
+    def test_separate_openings_with_one_title_are_all_kept(self) -> None:
+        jobs = [
+            dataclasses.replace(_posting(source_job_id=str(i)), description_text=f"Team {i} work")
+            for i in range(5)
+        ]
+        assert len(dedupe_postings(jobs)) == 5
+        assert len(dedupe_postings([_posting(source_job_id=str(i)) for i in range(5)])) == 5
+
+    def test_one_posting_put_up_twice_is_one_row(self) -> None:
+        jobs = [
+            dataclasses.replace(_posting(source_job_id=str(i)), description_text=self.TEXT)
+            for i in range(2)
+        ]
+        assert len(dedupe_postings(jobs)) == 1
+        legal = "Under the San Francisco Fair Chance Ordinance we consider all applicants."
+        jobs[1] = dataclasses.replace(jobs[1], description_text=f"{self.TEXT}\n{legal}")
+        assert len(dedupe_postings(jobs)) == 1
+        elsewhere = dataclasses.replace(jobs[1], location="Austin, TX", locations=["Austin, TX"])
+        assert len(dedupe_postings([jobs[0], elsewhere])) == 2
+
+    def test_a_listing_under_another_slug_matches_on_text_known_from_earlier_runs(self) -> None:
+        direct = dataclasses.replace(
+            _posting(source="lever", company_slug="tri", location="777 A St, Los Altos, CA 94022"),
+            description_text=self.TEXT,
+        )
+        copy = _posting(
+            source="simplify", company_slug="toyota", source_job_id="s1", location="Los Altos, CA"
+        )
+        assert len(dedupe_postings([direct, copy])) == 2
+        result = dedupe_postings([copy, direct], {copy.id: self.TEXT})
+        assert [p.id for p in result] == [direct.id]

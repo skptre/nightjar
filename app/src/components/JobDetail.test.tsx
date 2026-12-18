@@ -43,3 +43,10 @@ it('shows a verified amount without an unknown-pay prompt', () => {
   expect(screen.getByText('$52/hr')).toBeTruthy();
   expect(screen.queryByText('Check posting')).toBeNull();
 });
+it('shows only the description, with no highlights card above it', () => {
+  render(<JobDetail posting={{ ...posting, description_text: 'Build aircraft engines.', description_status: 'available',
+    highlights: { responsibilities: ['Design turbine blades'], looks_for: ['CAD experience'], auth: 'citizen' } }} onAction={() => {}} />);
+  expect(screen.getByText('Build aircraft engines.')).toBeTruthy();
+  expect(screen.queryByText('Design turbine blades')).toBeNull();
+  expect(screen.queryByText(/What they look for/i)).toBeNull();
+});

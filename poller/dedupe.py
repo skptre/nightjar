@@ -4,12 +4,18 @@ import dataclasses
 import re
 from collections import defaultdict
 from datetime import datetime
+from itertools import combinations
 from typing import TYPE_CHECKING, Any
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
-from rapidfuzz.fuzz import token_sort_ratio
+from rapidfuzz.fuzz import ratio, token_sort_ratio
+
+from poller.filter import _US_STATE_NAMES, _US_STATES
+from poller.position import position_key
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from poller.models import Posting
 
 SOURCE_PRIORITY: dict[str, int] = {
@@ -250,7 +256,163 @@ def _is_match(a: Posting, b: Posting) -> bool:
     return _dates_within_window(a, b)
 
 
-def dedupe_postings(postings: list[Posting]) -> list[Posting]:
+SAME_TEXT = 95.0
+# Two boards of one company are mirrors when they share this much of the smaller one.
+MIRROR_SHARE = 0.6
+MIRROR_MIN_JOBS = 3
+
+Board = tuple[str, str]
+
+
+def _plain(text: str | None) -> str:
+    return re.sub(r"[\W_]+", " ", (text or "").lower()).strip()
+
+
+# Paragraphs that say nothing about the job: two copies of one posting often differ only here.
+_BOILERPLATE = re.compile(
+    r"fair chance|conviction records?|criminal histor|equal (?:employment )?opportunity|"
+    r"protected veteran|reasonable accommodation|"
+    r"(?:pay|salary|compensation) range|base (?:pay|salary)",
+    re.I,
+)
+
+
+def _job_words(text: str | None) -> str:
+    """The description's words, without legal and pay boilerplate."""
+    return _plain("\n".join(x for x in (text or "").split("\n") if not _BOILERPLATE.search(x)))
+
+
+def _company_key(posting: Posting) -> str:
+    name = _plain(posting.company)
+    return re.sub(r" (?:inc|llc|ltd|co|corp|corporation)$", "", name) or posting.company_slug
+
+
+def _board(posting: Posting) -> Board:
+    return posting.source, posting.company_slug
+
+
+def _places(posting: Posting) -> set[str]:
+    return _places_of(posting.locations or [posting.location])
+
+
+def _places_of(locations: list[str]) -> set[str]:
+    """Cities, whatever the format: "Fort Worth, TX" and "777 Main St, Fort Worth, Texas 76102"."""
+    cities: set[str] = set()
+    for location in locations:
+        parts = [re.sub(r"\s+\d{5}(?:-\d{4})?$", "", x.strip()) for x in location.split(",")]
+        named = [
+            x.lower()
+            for x in parts
+            if x
+            and not re.search(r"\d", x)
+            and x.upper() not in _US_STATES
+            and x.lower() not in _US_STATE_NAMES
+            and not re.fullmatch(r"(?:united states(?: of america)?|usa?)", x, re.I)
+        ]
+        cities.add(named[-1] if named else parts[0].lower())
+    return cities - {""}
+
+
+def _mirror_boards(postings: list[Posting]) -> set[frozenset[Board]]:
+    """Pairs of boards on which one company lists the same jobs (BGE's main and campus boards)."""
+    jobs: dict[str, dict[Board, set[tuple[str, str]]]] = defaultdict(lambda: defaultdict(set))
+    for posting in postings:
+        key = (_plain(posting.title), _plain(posting.location))
+        jobs[_company_key(posting)][_board(posting)].add(key)
+    mirrors: set[frozenset[Board]] = set()
+    for boards in jobs.values():
+        for (a, jobs_a), (b, jobs_b) in combinations(boards.items(), 2):
+            shared = len(jobs_a & jobs_b)
+            if (
+                a[0] == b[0]
+                and a[0] != "simplify"
+                and shared >= MIRROR_MIN_JOBS
+                and shared >= MIRROR_SHARE * min(len(jobs_a), len(jobs_b))
+            ):
+                mirrors.add(frozenset((a, b)))
+    return mirrors
+
+
+def _keeper_order(posting: Posting) -> tuple[int, int, str, str]:
+    """The company's own board first, then a fixed order, so a job keeps its row on every run."""
+    return (
+        SOURCE_PRIORITY.get(posting.source, 99),
+        len(posting.company_slug),
+        posting.company_slug,
+        posting.source_job_id,
+    )
+
+
+def _merge_same_position(postings: list[Posting]) -> list[Posting]:
+    """One row per position, however each source words its title or writes its link."""
+    merged: dict[str, Posting] = {p.id: p for p in postings}
+    keepers: dict[str, str] = {}
+    for posting in sorted(postings, key=_keeper_order):
+        key = position_key(posting.url, posting.source, posting.source_job_id)
+        if key is None:
+            continue
+        keeper_id = keepers.setdefault(key, posting.id)
+        if keeper_id == posting.id:
+            continue
+        keeper = merged[keeper_id]
+        places = _places(keeper)
+        # One requisition listed once per city: the single row shows them all.
+        extra = [x for x in posting.locations if _places_of([x]) - places]
+        if extra and places:
+            keeper = dataclasses.replace(keeper, locations=[*keeper.locations, *extra])
+        merged[keeper_id] = _merge(keeper, merged.pop(posting.id))
+    return list(merged.values())
+
+
+def _merge_relisted(postings: list[Posting], texts: Mapping[str, str]) -> list[Posting]:
+    """One row per job when a company lists it again under another board, slug or ID.
+
+    The same title is not enough: TikTok hires several teams of "Software Engineer
+    Intern" in one city. Beyond title and place, a relisting needs the same
+    description, or boards known to mirror each other.
+    """
+    mirrors = _mirror_boards(postings)
+    words = {p.id: _job_words(p.description_text or texts.get(p.id)) for p in postings}
+    groups: dict[tuple[str, str], list[Posting]] = defaultdict(list)
+    for posting in postings:
+        groups[(_company_key(posting), _plain(posting.title))].append(posting)
+
+    merged: dict[str, Posting] = {p.id: p for p in postings}
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        # A fixed order, so the same listing keeps the row on every run.
+        group.sort(key=_keeper_order)
+        kept: list[Posting] = []
+        paired: dict[str, set[Board]] = defaultdict(set)
+        for posting in group:
+            for keeper in kept:
+                same_spot = _plain(keeper.location) == _plain(posting.location)
+                a, b = words[keeper.id], words[posting.id]
+                if _board(keeper) == _board(posting):
+                    relisted = same_spot and bool(a) and a == b
+                elif frozenset((_board(keeper), _board(posting))) in mirrors:
+                    # Two openings on each board pair off one to one.
+                    relisted = same_spot and _board(posting) not in paired[keeper.id]
+                else:
+                    relisted = (
+                        bool(a and b)
+                        and bool(_places(keeper) & _places(posting))
+                        and ratio(a, b, score_cutoff=SAME_TEXT) > 0
+                    )
+                if relisted:
+                    paired[keeper.id].add(_board(posting))
+                    merged[keeper.id] = _merge(merged[keeper.id], merged.pop(posting.id))
+                    break
+            else:
+                kept.append(posting)
+    return list(merged.values())
+
+
+def dedupe_postings(
+    postings: list[Posting], texts: Mapping[str, str] | None = None
+) -> list[Posting]:
+    """Merge listings of the same job. `texts` holds descriptions known from earlier runs."""
     # Exact application URLs are authoritative even when registry aliases use
     # different company slugs or an aggregator labels the underlying ATS as its
     # own source. Merge these globally before the conservative fuzzy pass.
@@ -316,4 +478,4 @@ def dedupe_postings(postings: list[Posting]) -> list[Posting]:
             if posting_id not in discarded_ids:
                 result.append(posting)
 
-    return result
+    return _merge_relisted(_merge_same_position(result), texts or {})

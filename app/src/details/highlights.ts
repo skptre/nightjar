@@ -87,32 +87,24 @@ export function payLine(pay: HighlightPay | undefined): string | null {
 
 export const MODE_LABEL: Record<WorkMode, string> = { onsite: 'On-site', hybrid: 'Hybrid', remote: 'Remote' };
 
-/** A warning when the posting limits who can apply; null when it says nothing. */
+/** Who the posting limits itself to; null when it says nothing. `warn` marks the ones that can rule you out. */
 export function authLabel(auth: AuthRule | undefined): { text: string; warn: boolean } | null {
   switch (auth) {
-    case 'citizen': return { text: 'US citizens only (may need a security clearance)', warn: true };
-    case 'us_person': return { text: 'Export control: US citizens, green card holders, refugees or asylees', warn: true };
+    case 'citizen': return { text: 'US citizens only', warn: true };
+    case 'us_person': return { text: 'US citizens and green card holders only', warn: true };
     case 'no_sponsorship': return { text: 'No visa sponsorship', warn: true };
     case 'sponsorship': return { text: 'Visa sponsorship available', warn: false };
     default: return null;
   }
 }
 
-const MAJOR_SHORT: Record<string, string> = {
-  'computer science': 'Computer Science', 'computer engineering': 'Computer Engineering',
-  'electrical engineering': 'Electrical Engineering', 'mechanical engineering': 'Mechanical Engineering',
-};
+const SMALL_WORDS = /\b(And|Of|In|Or|The|For)\b/g;
+const MAX_MAJORS = 3;
 
-function titleCase(s: string): string {
-  return MAJOR_SHORT[s] ?? s.replace(/\b[a-z]/g, c => c.toUpperCase());
-}
-
-/** "Graduating Dec 2027 – Jun 2028 · BS/MS · Computer Science, Electrical Engineering". */
-export function whoParts(h: Highlights | null): string[] {
-  if (!h) return [];
-  const parts: string[] = [];
-  if (h.grad) parts.push(h.grad);
-  if (h.degrees?.length) parts.push(h.degrees.join('/'));
-  if (h.majors?.length) parts.push(h.majors.map(titleCase).join(', '));
-  return parts;
+/** "BS/MS · Computer Science, Statistics +2 · Graduating Dec 2027 – Jun 2028", or null when the posting doesn't say. */
+export function whoCanApply(h: Highlights | null | undefined): string | null {
+  if (!h) return null;
+  const majors = (h.majors ?? []).map(m => m.replace(/(^|[\s/-])([a-z])/g, (_m, gap: string, c: string) => gap + c.toUpperCase()).replace(SMALL_WORDS, w => w.toLowerCase()));
+  const extra = majors.length - MAX_MAJORS;
+  return [h.degrees?.join('/'), majors.slice(0, MAX_MAJORS).join(', ') + (extra > 0 ? ` +${String(extra)}` : ''), h.grad].filter(Boolean).join(' · ') || null;
 }

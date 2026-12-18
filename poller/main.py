@@ -691,7 +691,9 @@ async def run_pipeline(
 
     current_postings = filter_student_roles(current_postings)
     current_postings = filter_us_locations(current_postings)
-    current_postings = dedupe_postings(current_postings)
+    current_postings = dedupe_postings(
+        current_postings, {pid: p.description_text for pid, p in previous_feed.items()}
+    )
     observed_ids = {
         p.id
         for p in current_postings

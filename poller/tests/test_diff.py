@@ -651,3 +651,38 @@ class TestStaleSameBoardAliases:
         )
         assert "simplify-copy" not in feed
         assert "row" in feed and not diff.new_ids
+
+
+def test_a_listing_merged_into_another_row_closes_at_once_and_stays_closed() -> None:
+    keeper = _make_posting(pid="keeper", source_job_id="1")
+    copy = _make_posting(pid="copy", company_slug="acme-campus", source_job_id="2")
+    merged = keeper.__class__(**{**keeper.__dict__, "merged_from": ["copy"]})
+    # Even when the copy's own board was not read this run (a paused source).
+    feed, state, diff = compute_diff(
+        [merged],
+        {"keeper": keeper, "copy": copy},
+        RunState(active_ids={"keeper", "copy"}),
+        T1,
+        complete_sources={"greenhouse:acme"},
+        observed_ids={"keeper"},
+    )
+    assert feed["copy"].closed_at == T1 and diff.closed_ids == {"copy"}
+    assert feed["keeper"].closed_at is None
+    feed, _, again = compute_diff([merged], feed, state, T2, observed_ids={"keeper"})
+    assert feed["copy"].closed_at == T1 and not again.closed_ids and not again.new_ids
+
+
+def test_a_merged_listing_stored_under_an_older_id_also_closes_at_once() -> None:
+    keeper = _make_posting(pid="keeper", source_job_id="1")
+    stored = _make_posting(pid="old-id", company_slug="acme-campus", source_job_id="2")
+    stored = stored.__class__(**{**stored.__dict__, "merged_from": ["todays-id"]})
+    merged = keeper.__class__(**{**keeper.__dict__, "merged_from": ["todays-id"]})
+    feed, _, diff = compute_diff(
+        [merged],
+        {"keeper": keeper, "old-id": stored},
+        RunState(active_ids={"keeper", "old-id"}),
+        T1,
+        observed_ids={"keeper"},
+    )
+    assert feed["old-id"].closed_at == T1 and diff.closed_ids == {"old-id"}
+    assert feed["keeper"].closed_at is None

@@ -132,6 +132,19 @@ def compute_diff(
 
     # --- Detect changes ---
 
+    # Listings merged into another row this run. They are still on their board, so
+    # this is not a disappearance to confirm over two runs: their row closes now.
+    merged_away = {
+        row
+        for posting in current_postings
+        # A row can be stored under an older ID than the listing has today.
+        for row in (historical.get(alias, alias) for alias in posting.merged_from)
+        if row not in current_ids and row in previous_feed and previous_feed[row].closed_at is None
+    }
+    previously_active -= merged_away
+    for pid in merged_away:
+        previously_absent.pop(pid, None)
+
     missing = (previously_active | set(previously_absent)) - observed
     protected_ids = {pid for pid in missing if not may_close(pid)}
     disappeared_ids = (previously_active - observed) - protected_ids
@@ -182,7 +195,9 @@ def compute_diff(
         if pid in previous_feed:
             updated_feed.setdefault(pid, previous_feed[pid])
 
-    closed_ids: set[str] = set()
+    closed_ids: set[str] = set(merged_away)
+    for pid in merged_away:
+        updated_feed[pid] = dataclasses.replace(previous_feed[pid], closed_at=now)
     for pid in still_absent_ids:
         if pid in previous_feed:
             posting = previous_feed[pid]

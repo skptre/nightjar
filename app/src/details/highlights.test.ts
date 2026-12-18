@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { authLabel, parseHighlights, payLine, payTag, whoParts } from './highlights';
+import { authLabel, parseHighlights, payLine, payTag, whoCanApply } from './highlights';
 
 describe('parseHighlights', () => {
   it('keeps well-formed fields', () => {
@@ -52,19 +52,17 @@ describe('pay', () => {
   });
 });
 
-describe('labels', () => {
-  it('warns about rules that limit who can apply, and says nothing when the posting is silent', () => {
-    expect(authLabel('citizen')?.warn).toBe(true);
-    expect(authLabel('us_person')?.warn).toBe(true);
-    expect(authLabel('no_sponsorship')).toEqual({ text: 'No visa sponsorship', warn: true });
+describe('who can apply', () => {
+  it('fits degree, majors and graduation on one line, and is silent when the posting is', () => {
+    expect(whoCanApply({ degrees: ['BS', 'MS'], majors: ['computer science', 'statistics'], grad: 'Graduating Dec 2027 – Jun 2028' }))
+      .toBe('BS/MS · Computer Science, Statistics · Graduating Dec 2027 – Jun 2028');
+    expect(whoCanApply({ majors: ['computer science', 'physics', 'math', 'statistics', 'economics'] })).toBe('Computer Science, Physics, Math +2');
+    expect(whoCanApply({ looks_for: ['Python'] })).toBeNull();
+    expect(whoCanApply(null)).toBeNull();
+  });
+  it('flags only the rules that can rule someone out', () => {
+    expect(authLabel('citizen')).toEqual({ text: 'US citizens only', warn: true });
     expect(authLabel('sponsorship')?.warn).toBe(false);
     expect(authLabel(undefined)).toBeNull();
-  });
-
-  it('builds the who-can-apply line from whatever is known', () => {
-    expect(whoParts({ grad: 'Graduating Dec 2027 – Jun 2028', degrees: ['BS', 'MS'], majors: ['computer science', 'physics'] }))
-      .toEqual(['Graduating Dec 2027 – Jun 2028', 'BS/MS', 'Computer Science, Physics']);
-    expect(whoParts({ degrees: ['PhD'] })).toEqual(['PhD']);
-    expect(whoParts(null)).toEqual([]);
   });
 });

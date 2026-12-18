@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import re
 
+from poller.highlights.oneline import one_line
 from poller.highlights.rules import (
+    NOT_A_DUTY,
     SKILL_RX,
     _verb_led,
     clean,
@@ -15,7 +17,9 @@ REQ_H = re.compile(
     r"who you are|you(?:'|’)?ll (?:have|bring)|what you bring|must[- ]haves?|skills(?: and| &)? (?:experience|qualifications)|"
     r"about you|your (?:background|skills|experience)|ideal candidate|you (?:have|are|might be)|we(?:'|’)?re excited about you|"
     r"what it takes|knowledge,? skills|education and experience|^experience$|(?:required|relevant|prior) experience|minimum|basic|required|you should have|what we look for|"
-    r"the candidate|candidate profile|who we(?:'|’)?re looking for)\b",
+    r"the candidate|candidate profile|who we(?:'|’)?re looking for|what we (?:require|need|value)|what (?:you need|makes you)|your toolkit|"
+    r"attributes|valued qualities|who we look for|what you (?:already )?have|our person if|right (?:job|role) for you if|good fit|"
+    r"knowledge|competenc\w+|skills|you should|criteria|to be successful|experience)\b",
     re.I,
 )
 PREF_H = re.compile(
@@ -56,22 +60,6 @@ ELIGIBILITY = re.compile(
 BULLET = re.compile(r"^[-•*▪·◦‣o]\s+(.+)$")
 
 
-def _short(text: str, limit: int = 110) -> str:
-    text = re.sub(r"\s+", " ", text).strip().rstrip(".;")
-    text = re.sub(
-        r"^(?:you (?:have|are|bring)|have|be|are|possess|demonstrated|proven)\s+",
-        "",
-        text,
-        flags=re.I,
-    )
-    text = text[:1].upper() + text[1:]
-    if len(text) <= limit:
-        return text
-    cut = text[:limit]
-    cut = cut[: max(cut.rfind(","), cut.rfind(";"), cut.rfind(" ("), cut.rfind(" "))].rstrip(" ,;(")
-    return cut + "…"
-
-
 def skills_in(text: str) -> list[str]:
     return [s for s, rx in SKILL_RX.items() if rx.search(text)]
 
@@ -84,6 +72,7 @@ CONCRETE = re.compile(
 )
 JUNK = re.compile(
     r":$|^[A-Z][\w .&-]{0,40},\s*[A-Z]{2}$|\b(?:pay zone|bonus|salary|wage|benefits?|PTO|401|relocation)\b|"
+    r"\b(?:travel|background check|you will be|you(?:'|’)?ll be|given the opportunity|hands[- ]on access|desire to|we(?:'|’)?re)\b|^(?:get|depending)\b|"
     r"\b(?:roadmaps?|afraid|hustle|rockstar|ninja|vibe)\b",
     re.I,
 )
@@ -139,7 +128,7 @@ def extract_requirements(raw: str, limit: int = 3) -> list[str]:
             elif END_H.search(text):
                 section = None
             continue
-        if section is None or (not m and len(text) > 220):
+        if section is None or len(text) > 420 or (not m and len(text) > 220):
             continue
         if re.match(r"(?:you(?:'|’)?ll|you will|we|our|this (?:role|internship))\b", text, re.I):
             continue  # program description, not a requirement
@@ -149,9 +138,35 @@ def extract_requirements(raw: str, limit: int = 3) -> list[str]:
             continue  # a duty that slipped into the section
         preferred = section == "pref" or bool(PREF_INLINE.search(text))
         found.append((len(found), text, preferred))
+    if not any(_score(text, preferred) > 0 for _, text, preferred in found):
+        bullets: list[str] = []
+        skipping = False
+        for line in lines:
+            m = BULLET.match(line)
+            if m and not skipping:
+                bullets.append(m.group(1).strip())
+            elif not m and len(line) < 70 and not re.search(r"[.!?]$", line):
+                skipping = bool(END_H.search(line))
+        # No list under a heading we know: take the bullets that name a concrete skill or experience.
+        found = [
+            (i, text, bool(PREF_INLINE.search(text)))
+            for i, text in enumerate(bullets)
+            if 15 <= len(text) <= 420
+            and CONCRETE.search(text)
+            and not JUNK.search(text)
+            and not ELIGIBILITY.search(text)
+            and not NOT_A_DUTY.search(text)
+            and not _verb_led(text)
+            and not re.match(r"(?:you(?:'|’)?ll|you will|we|our|gain|receive|access)\b", text, re.I)
+        ]
     ranked = sorted(found, key=lambda item: -_score(item[1], item[2]))
-    keep = sorted([item for item in ranked if _score(item[1], item[2]) > 0][:limit])
-    return [
-        _short(re.sub(r"\s*\((?:preferred|a plus|nice to have|bonus)\)\s*", " ", t, flags=re.I))
-        for _, t, _ in keep
-    ]
+    keep: list[tuple[int, str]] = []
+    for position, text, preferred in ranked:
+        if _score(text, preferred) <= 0 or len(keep) >= limit:
+            break
+        short = one_line(
+            re.sub(r"\s*\((?:preferred|a plus|nice to have|bonus)\)\s*", " ", text, flags=re.I)
+        )
+        if short and len(short.split()) >= 3 and short.lower() not in {x.lower() for _, x in keep}:
+            keep.append((position, short))
+    return [line for _, line in sorted(keep)]

@@ -3,7 +3,7 @@ import { memo, useState } from 'react';
 import { Glyph } from '@/components/Icon';
 import { type CategoryValue } from '@/classify/types';
 import { previewLines, useJobDetails } from '@/details/useJobDetails';
-import { MODE_LABEL, type Highlights } from '@/details/highlights';
+import { authLabel, MODE_LABEL, whoCanApply, type Highlights } from '@/details/highlights';
 import { locationSummary, postingLocations } from '@/lib/location';
 
 export interface PostingRowData {
@@ -89,17 +89,22 @@ export function ageLong(iso: string): string {
 export function cityLabel(posting: PostingRowData): string {
   const place = locationSummary(posting.locations, posting.location);
   const mode = posting.highlights?.mode;
-  // "Remote" alone says it all; otherwise add the work mode after the place.
-  if (mode === 'remote' && !place) return MODE_LABEL.remote;
-  return mode ? `${place || 'Location not listed'} · ${MODE_LABEL[mode]}` : place;
+  if (!mode) return place;
+  // The work mode alone beats "Not listed · On-site" or "Remote · Remote".
+  if (place === 'Not listed' || (mode === 'remote' && place === 'Remote')) return MODE_LABEL[mode];
+  return `${place} · ${MODE_LABEL[mode]}`;
 }
 
-/** Preview lines from the poller's highlights: what you'd do, then what they want. */
-function highlightPreview(h: Highlights | null | undefined): { label: string; lines: string[] }[] {
-  if (!h) return [];
-  const groups: { label: string; lines: string[] }[] = [];
-  if (h.responsibilities?.length) groups.push({ label: 'Responsibilities', lines: h.responsibilities });
-  if (h.looks_for?.length) groups.push({ label: 'What they look for', lines: h.looks_for });
+interface PreviewGroup { label: string; lines: string[]; note?: { text: string; warn: boolean } | null }
+
+/** The expanded row, from the poller's highlights: what you'd do, what they want, who can apply. Unknown parts are left out. */
+export function previewGroups(h: Highlights | null | undefined, fallback: string[]): PreviewGroup[] {
+  const groups: PreviewGroup[] = [];
+  if (h?.responsibilities?.length) groups.push({ label: 'Responsibilities', lines: h.responsibilities });
+  if (h?.looks_for?.length) groups.push({ label: 'What they look for', lines: h.looks_for });
+  if (!groups.length && fallback.length) groups.push({ label: 'From the description', lines: fallback });
+  const who = whoCanApply(h), auth = authLabel(h?.auth);
+  if (who || auth) groups.push({ label: 'Who can apply', lines: who ? [who] : [], note: auth });
   return groups;
 }
 
@@ -139,12 +144,12 @@ export const PostingRow = memo(function PostingRow({ posting, open, anim, pop, d
   const [armed, setArmed] = useState(open);
   if (open && !armed) setArmed(true);
   // Poller highlights need no loading; listings without them fall back to reading the description.
-  const groups = highlightPreview(posting.highlights);
-  const loaded = useJobDetails(armed && !groups.length ? posting : null, dataToken);
-  const lines = groups.length ? groups.flatMap(g => g.lines) : previewLines(loaded.highlights, loaded.blocks);
+  const extracted = Boolean(posting.highlights?.responsibilities?.length || posting.highlights?.looks_for?.length);
+  const loaded = useJobDetails(armed && !extracted ? posting : null, dataToken);
+  const groups = previewGroups(posting.highlights, extracted ? [] : previewLines(loaded.highlights, loaded.blocks));
   const title = posting.title || 'Untitled role';
   const allLocations = postingLocations(posting.locations, posting.location);
-  const settled = groups.length > 0 || loaded.details !== null || loaded.failed;
+  const settled = extracted || loaded.details !== null || loaded.failed;
   return <div role="listitem" className={`jrow ${open ? 'open' : ''}`} data-id={posting.id} data-glide data-noglide={open ? '' : undefined}
     style={anim ? { animation: anim } : undefined}>
     <div className="rz">
@@ -171,16 +176,15 @@ export const PostingRow = memo(function PostingRow({ posting, open, anim, pop, d
               <p className="hl hl-label" style={open
                 ? { opacity: 1, transform: 'none', transitionDelay: `${String(110 + g * 110)}ms` }
                 : { opacity: 0, transform: 'translateY(10px)', transitionDelay: '0ms' }}>{group.label}</p>
-              <ul className="hl-list">{group.lines.map((text, k) => <li key={k} className="hl" style={open
+              <ul className="hl-list">{[...group.lines.map(text => ({ text, warn: false })), ...(group.note ? [group.note] : [])].map((line, k) => <li key={k} className={`hl ${line.warn ? 'hl-warn' : ''}`} style={open
                 ? { opacity: 1, transform: 'none', transitionDelay: `${String(140 + g * 110 + k * 55)}ms` }
-                : { opacity: 0, transform: 'translateY(10px)', transitionDelay: '0ms' }}>{text}</li>)}</ul>
+                : { opacity: 0, transform: 'translateY(10px)', transitionDelay: '0ms' }}>{line.text}</li>)}</ul>
             </div>)}</div>
-            : lines.length ? <ul className="hl-list">{lines.map((text, k) => <li key={k} className="hl" style={open
-              ? { opacity: 1, transform: 'none', transitionDelay: `${String(110 + k * 55)}ms` }
-              : { opacity: 0, transform: 'translateY(10px)', transitionDelay: '0ms' }}>{text}</li>)}</ul>
-              : <p className="dsc hl" style={{ margin: 0 }}>The full story is on the company site. You can still save it and apply there.</p>}
+              : <p className="dsc hl" style={{ margin: 0 }}>{loaded.blocks.length
+                ? 'No quick summary for this one. The full description has the details.'
+                : 'The full story is on the company site. You can still save it and apply there.'}</p>}
             <div className="hl hl-cta" style={open
-              ? { opacity: 1, transform: 'none', transitionDelay: `${String(110 + Math.max(lines.length, 1) * 55 + 30)}ms` }
+              ? { opacity: 1, transform: 'none', transitionDelay: `${String(110 + Math.max(groups.length, 1) * 110 + 30)}ms` }
               : { opacity: 0, transform: 'translateY(10px)', transitionDelay: '0ms' }}>
               <button type="button" className="solid" tabIndex={open ? 0 : -1} onClick={() => onApply(posting.id)}>Apply <Glyph name="ext" size={13} className="ext" /></button>
               <button type="button" className="link" tabIndex={open ? 0 : -1} onClick={e => onReadFull(posting.id, e.currentTarget.closest('.jrow'))}>

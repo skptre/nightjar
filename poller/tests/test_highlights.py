@@ -6,9 +6,12 @@ import json
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from poller.highlights import HIGHLIGHTS_VERSION, attach_highlights, build_highlights
+from poller.highlights.oneline import LIMIT, one_line
 from poller.highlights.requirements import extract_requirements
-from poller.highlights.rules import clean, extract_pay, sentences
+from poller.highlights.rules import clean, extract_duties, extract_pay, sentences
 from poller.models import Posting
 
 FIXTURES = Path(__file__).parent / "fixtures" / "highlights"
@@ -168,3 +171,80 @@ class TestAccuracyOnHandLabeledPostings:
         assert shown >= 20
         assert right / shown >= 0.9, f"facts right when shown: {right}/{shown}"
         assert good_picks / picks >= 0.85, f"requirement picks wanted: {good_picks}/{picks}"
+
+
+class TestOneLine:
+    """Real feed lines that used to be chopped with an ellipsis."""
+
+    @pytest.mark.parametrize(
+        ("text", "expected"),
+        [
+            (
+                "Partner with engineering, policy, and business development teams to distill "
+                "complex nuclear and national security topics into clear messaging",
+                "Partner with engineering, policy, and business development teams",
+            ),
+            (
+                "Track employee certifications and training completion records to identify "
+                "upcoming renewals, expired certifications, and outstanding requirements",
+                "Track employee certifications and training completion records",
+            ),
+            (
+                "Experience coding in programming languages, such as Java, C++, Python, "
+                "TypeScript, JavaScript, Go, Rust, Kotlin and other similar languages",
+                "Experience coding in programming languages, such as Java, C++, Python, "
+                "TypeScript, JavaScript and Go",
+            ),
+            (
+                "As a Pharmacy Grad Intern, you will help support our team's goals and contribute "
+                "to the success of our pharmacy operations across the region",
+                "Help support our team's goals",
+            ),
+            ("You will build data pipelines in Python.", "Build data pipelines in Python"),
+        ],
+    )
+    def test_keeps_the_point_in_the_companys_words(self, text: str, expected: str) -> None:
+        line = one_line(text)
+        assert line is not None and len(line) <= LIMIT
+        assert line == expected or (len(expected) < 32 and line.startswith(expected))
+
+    def test_refuses_to_drop_a_word_that_changes_the_meaning(self) -> None:
+        text = (
+            "Experience with embedded firmware development on ARM microcontrollers and real-time "
+            "operating systems, which is not required for this position"
+        )
+        assert one_line(text) is None
+
+
+class TestAnyHeading:
+    """A description with bullets has highlights whatever its headings are called."""
+
+    def test_duties_under_an_unknown_heading(self) -> None:
+        text = (
+            "Your Summer\n\n- Build dashboards for the operations team\n"
+            "- Analyze supplier data and report findings\n\nPerks\n\n- Enjoy free lunch every day\n"
+        )
+        assert extract_duties(text, 2) == [
+            "Build dashboards for the operations team",
+            "Analyze supplier data and report findings",
+        ]
+
+    def test_duties_written_as_a_paragraph(self) -> None:
+        text = (
+            "Responsibilities: Support the team in preparing datasets for analysis. "
+            "Contribute to the testing of predictive models."
+        )
+        assert extract_duties(text, 2) == [
+            "Support the team in preparing datasets for analysis",
+            "Contribute to the testing of predictive models",
+        ]
+
+    def test_requirements_under_an_unknown_heading_but_never_from_perks(self) -> None:
+        text = (
+            "The Person\n\n- Experience with Python and SQL\n- Knowledge of circuit design\n\n"
+            "What you'll gain\n\n- Knowledge of our products and markets\n"
+        )
+        assert extract_requirements(text) == [
+            "Experience with Python and SQL",
+            "Knowledge of circuit design",
+        ]

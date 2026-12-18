@@ -11,6 +11,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from poller.highlights.oneline import one_line
+
 # ---------------------------------------------------------------- utilities
 WS = re.compile(r"[ \t ​ㅤ‎]+")
 
@@ -87,7 +89,9 @@ PAY_CONTEXT = re.compile(
 )
 # Words right before an amount that make it an extra, not the base pay:
 # "a 10% differential, up to an additional $20,000 annually".
-EXTRA_BEFORE = re.compile(r"\b(?:differential|additional|premium|incentive|equity|stock)\b[^$]{0,25}$", re.I)
+EXTRA_BEFORE = re.compile(
+    r"\b(?:differential|additional|premium|incentive|equity|stock)\b[^$]{0,25}$", re.I
+)
 NOT_PAY = re.compile(
     r"\b(?:sign[- ]?on|bonus|raised|funding|revenue|valuation|billion|million|"
     r"reimburse\w*|allowance|relocation|housing|gym|401|tuition|budget|grant|award|prize|"
@@ -167,11 +171,15 @@ def extract_pay(lines: list[str], structured: dict[str, Any] | None = None) -> F
                 continue
             score = (
                 2
-                if re.search(r"\b(?:pays?|paid|salary|wages?|compensation|rates?|hourly)\b", context, re.I)
+                if re.search(
+                    r"\b(?:pays?|paid|salary|wages?|compensation|rates?|hourly)\b", context, re.I
+                )
                 else 1
             )
             if tier:
-                score = max(score, candidates[-1][4])  # a tier listed under the first keeps its rank
+                score = max(
+                    score, candidates[-1][4]
+                )  # a tier listed under the first keeps its rank
             candidates.append((lo, hi, unit, line, score))
     if not candidates:
         return None
@@ -924,7 +932,9 @@ RESP_H = re.compile(
     r"as an intern[\w ,]{0,30}you will|the role|role overview|"
     r"what you(?:'|’)?ll (?:do|be doing|work on|get to do)|what you will (?:do|work on)|you will:?|"
     r"impact you(?:'|’)?ll own|your impact|in this role,? you will|the work|day[- ]to[- ]day|"
-    r"you(?:'|’)?re excited about this opportunity because|what will you do|projects?))\b",
+    r"you(?:'|’)?re excited about this opportunity because|what will you do|projects?|accountabilit\w*|the job$|role$|what the role entails|"
+    r"(?:here are )?some of the (?:exciting )?things you(?:'|’)?ll|essential job duties|job (?:description|summary|duties)$|impact ?/? ?scope|"
+    r"what (?:you(?:'|’)?ll|you will) (?:own|deliver|tackle)|position (?:summary|overview)$|what you can expect to do|what (?:interns|you) do))\b",
     re.I,
 )
 STOP_H = re.compile(
@@ -934,7 +944,127 @@ STOP_H = re.compile(
     re.I,
 )
 VERBS = set(
-    ["analyze", "analyse", "apply", "architect", "assemble", "assist", "automate", "build", "calibrate", "check", "clean", "coach", "code", "collaborate", "collect", "communicate", "compile", "conduct", "configure", "contribute", "coordinate", "create", "curate", "debug", "define", "deliver", "deploy", "design", "develop", "diagnose", "document", "draft", "drive", "engage", "enhance", "ensure", "evaluate", "execute", "experiment", "explore", "extend", "extract", "fabricate", "facilitate", "gather", "generate", "guide", "handle", "help", "identify", "implement", "improve", "integrate", "interface", "investigate", "iterate", "launch", "lead", "learn", "maintain", "manage", "map", "measure", "migrate", "model", "monitor", "operate", "optimize", "optimise", "organize", "own", "participate", "partner", "perform", "plan", "prepare", "present", "process", "produce", "program", "prototype", "provide", "publish", "recommend", "refine", "report", "research", "resolve", "review", "run", "scale", "script", "ship", "shadow", "simulate", "solve", "source", "spearhead", "streamline", "study", "summarize", "support", "synthesize", "take", "test", "track", "train", "transform", "translate", "troubleshoot", "tune", "update", "use", "utilize", "validate", "verify", "visualize", "work", "write"]
+    [
+        "analyze",
+        "analyse",
+        "apply",
+        "architect",
+        "assemble",
+        "assist",
+        "automate",
+        "build",
+        "calibrate",
+        "check",
+        "clean",
+        "coach",
+        "code",
+        "collaborate",
+        "collect",
+        "communicate",
+        "compile",
+        "conduct",
+        "configure",
+        "contribute",
+        "coordinate",
+        "create",
+        "curate",
+        "debug",
+        "define",
+        "deliver",
+        "deploy",
+        "design",
+        "develop",
+        "diagnose",
+        "document",
+        "draft",
+        "drive",
+        "engage",
+        "enhance",
+        "ensure",
+        "evaluate",
+        "execute",
+        "experiment",
+        "explore",
+        "extend",
+        "extract",
+        "fabricate",
+        "facilitate",
+        "gather",
+        "generate",
+        "guide",
+        "handle",
+        "help",
+        "identify",
+        "implement",
+        "improve",
+        "integrate",
+        "interface",
+        "investigate",
+        "iterate",
+        "launch",
+        "lead",
+        "learn",
+        "maintain",
+        "manage",
+        "map",
+        "measure",
+        "migrate",
+        "model",
+        "monitor",
+        "operate",
+        "optimize",
+        "optimise",
+        "organize",
+        "own",
+        "participate",
+        "partner",
+        "perform",
+        "plan",
+        "prepare",
+        "present",
+        "process",
+        "produce",
+        "program",
+        "prototype",
+        "provide",
+        "publish",
+        "recommend",
+        "refine",
+        "report",
+        "research",
+        "resolve",
+        "review",
+        "run",
+        "scale",
+        "script",
+        "ship",
+        "shadow",
+        "simulate",
+        "solve",
+        "source",
+        "spearhead",
+        "streamline",
+        "study",
+        "summarize",
+        "support",
+        "synthesize",
+        "take",
+        "test",
+        "track",
+        "train",
+        "transform",
+        "translate",
+        "troubleshoot",
+        "tune",
+        "update",
+        "use",
+        "utilize",
+        "validate",
+        "verify",
+        "visualize",
+        "work",
+        "write",
+    ]
 )
 
 
@@ -953,55 +1083,124 @@ def _verb_led(text: str) -> bool:
     return bool(forms & VERBS)
 
 
+NOT_A_DUTY = re.compile(
+    r"\b(?:other duties|as assigned|mentor(?:ship|ed)?|network(?:ing)?|social events|1:1|attend|training courses|take advantage|perks?|benefits?|"
+    r"career (?:growth|development)|résumé|resume|cover letter|transcript|apply (?:now|online|by|for this)|eligib\w+|GPA|enrolled|pursuing|"
+    r"company culture|immerse yourself|exclusive access|paid time|401|equal opportunity|discriminat\w+|accommodat\w+|wage|salary|per hour|"
+    r"background check|learn more|professional development|your (?:growth|career|resume)|travel may|thank you|please|click|apply for|hours (?:per|a) week|"
+    r"health (?:insurance|care plan)|privacy|personal (?:data|information)|lift(?:ing)? (?:up )?to|\d+ ?(?:lbs|pounds))\b",
+    re.I,
+)
+# Headings whose lists are never the job itself, however verb-led they read.
+OTHER_LIST_H = re.compile(
+    r"\b(?:qualificat\w*|requirements?|requires?|need|bring|looking for|look for|who you are|about you|skills|education|eligib\w*|prefer\w*|nice to have|"
+    r"plus|bonus|benefits?|perks?|offer|compensation|pay|wage|salary|gain|learn|leave with|values?|principles|culture|why|privacy|apply|application|"
+    r"submit|interview|process|equal|accommodat\w*|terms|key features|program|expect|the candidate|you have|right (?:job|fit)|good fit|toolkit|"
+    r"physical|working conditions|about (?:us|the (?:company|team)))\b",
+    re.I,
+)
+BULLET_LINE = re.compile(r"^(?:[-•*▪·◦‣●○■□➢►]|\d{1,2}[.)])\s*(.+)$")
+MAX_SOURCE = 420
+
+
+def _duty(text: str) -> str | None:
+    """A list item or sentence as a duty line, or None when it isn't one."""
+    text = re.sub(
+        r"^[A-Z][\w&/, -]{2,48}:\s+(?=[A-Z])", "", text
+    )  # "System Sizing: Contribute to..."
+    if not 25 <= len(text) <= MAX_SOURCE or not _verb_led(text) or NOT_A_DUTY.search(text):
+        return None
+    return text
+
+
 def extract_duties(raw: str, limit: int = 3) -> list[str]:
+    """Up to `limit` one-line duties.
+
+    Best source first: the list under a responsibilities heading, then whichever
+    list on the page reads like duties (most headings are the employer's own
+    wording), then sentences that say what the intern will do.
+    """
     lines = [part.strip() for part in clean(raw).split("\n") if part.strip()]
+    headed: list[str] = []
+    groups: list[tuple[str, list[str]]] = [("", [])]
+    prose: list[str] = []
     inside = False
-    picked: list[str] = []
+    heading = ""
     for line in lines:
-        bullet = re.match(r"^(?:[-•*▪·◦‣●○■□➢►]|\d{1,2}[.)])\s*(.+)$", line)
+        bullet = BULLET_LINE.match(line)
         text = (bullet.group(1) if bullet else line).strip()
-        if bullet:
-            text = re.sub(
-                r"^[A-Z][\w&/ -]{2,40}:\s+(?=[A-Z])", "", text
-            )  # "System Sizing: Contribute to..." -> "Contribute to..."
-        if not bullet and len(text) < 80:
+        if not bullet and len(text) < 80 and not re.search(r"[.!?]$", text):
             if RESP_H.search(text.rstrip(":")):
                 inside = True
-                continue
-            if STOP_H.search(text):
+            elif STOP_H.search(text) or OTHER_LIST_H.search(text):
                 inside = False
-                continue
-        if not inside or not bullet or not (25 <= len(text) <= 220) or not _verb_led(text):
+            heading = text
+            groups.append((heading, []))
             continue
-        if re.search(
-            r"\b(?:other duties|as assigned|mentor(?:ship)?|network(?:ing)?|social events|1:1|attend|training courses|take advantage|perks?|benefits?)\b",
-            text,
-            re.I,
-        ):
+        if bullet:
+            groups[-1][1].append(text)
+            if inside and (duty := _duty(text)):
+                headed.append(duty)
             continue
-        picked.append(
-            re.sub(r"^(?:you(?:'|’)?ll|you will)\s+", "", text, flags=re.I).rstrip(".")[:1].upper()
-            + re.sub(r"^(?:you(?:'|’)?ll|you will)\s+", "", text, flags=re.I).rstrip(".")[1:]
-        )
-        if len(picked) >= limit:
-            break
+        # "Responsibilities: Support the team... Prepare datasets..." in one paragraph.
+        inline = re.match(r"^([A-Z][\w &/’']{3,40}):\s+(.+)$", text)
+        if inline and RESP_H.search(inline.group(1)):
+            headed.extend(d for x in SENTENCE.split(inline.group(2)) if (d := _duty(x.strip())))
+        elif inside:
+            headed.extend(d for x in SENTENCE.split(text) if (d := _duty(x.strip())))
+        elif not OTHER_LIST_H.search(heading):
+            prose.extend(x.strip() for x in SENTENCE.split(text))
+    picked = _one_liners(headed, limit)
     if picked:
         return picked
-    # No list of duties: the one sentence that says what the intern will do.
-    for sentence in sentences(clean(raw)):
+    best: list[str] = []
+    for title, items in groups:
+        duties = [d for item in items if (d := _duty(item))]
         if (
-            40 <= len(sentence) <= 240
-            and re.search(
-                r"\b(?:you(?:'|’)?ll|you will|the intern will|interns will|as an? [\w /&-]{0,40}intern,? you)\b[^.]{0,30}\b"
-                r"(?:work on|build|develop|design|support|help|contribute|analy[sz]e|research|assist|create|collaborate|own|lead|test|write)",
-                sentence,
-                re.I,
-            )
-            and not re.search(
-                r"\b(?:gain|learn|benefit|enjoy|network|mentor|culture|perks?|encouraged|expected to)\b",
-                sentence,
-                re.I,
-            )
+            len(duties) >= 2
+            and len(duties) >= 0.6 * len(items)
+            and not OTHER_LIST_H.search(title)
+            and len(duties) > len(best)
         ):
-            return [sentence.rstrip(".")]
-    return []
+            best = duties
+    picked = _one_liners(best, limit)
+    if picked:
+        return picked
+    described = _one_liners(
+        [
+            x
+            for x in prose
+            if len(x) <= MAX_SOURCE
+            and WILL_DO.search(x)
+            and not x.startswith(("What ", "How ", "If "))
+            and not NOT_A_DUTY.search(x)
+            and not GAINS.search(x)
+        ],
+        6,
+    )
+    return [x for x in described if _verb_led(x)][: min(limit, 2)]
+
+
+SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z(])")
+WILL_DO = re.compile(
+    r"\b(?:you(?:'|’)?ll|you will|(?:the |our )?interns? will|this (?:role|position|internship) will|as an? [\w /&-]{0,40}intern,? you)\b[^.]{0,40}\b"
+    r"(?:work (?:on|with|alongside|closely)|build|develop|design|support|help|contribute|analy[sz]e|research|assist|create|collaborate|own|lead|test|write|"
+    r"conduct|perform|manage|prepare|implement|execute|partner|responsible for)",
+    re.I,
+)
+GAINS = re.compile(
+    r"\b(?:gain|learn|benefit|enjoy|network|mentor\w*|culture|perks?|encouraged|expected to|exposure)\b",
+    re.I,
+)
+
+
+def _one_liners(texts: list[str], limit: int) -> list[str]:
+    """The first `limit` texts that read well on one line, without repeats."""
+    out: list[str] = []
+    for text in texts:
+        line = one_line(text)
+        if line and line.lower() not in {x.lower() for x in out}:
+            out.append(line)
+        if len(out) >= limit:
+            break
+    return out

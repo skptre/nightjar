@@ -3,12 +3,12 @@ import { useToast } from './Toast';
 import { Glyph } from './Icon';
 import { openExternal } from '@/lib/platform';
 import { issueUrl } from '@/support/SupportSection';
-import { useWatchlist, toggleWatch } from '@/hooks/useWatchlist';
+import { useWatchlist, findWatched, toggleWatch } from '@/hooks/useWatchlist';
 import { isReadable, LABEL_VALUE, pruneHeadings, type DescBlock } from '@/details/format';
 import { payLong } from '@/details/pay-label';
 import { authLabel, payLine, whoParts, type Highlights } from '@/details/highlights';
 import { useJobDetails } from '@/details/useJobDetails';
-import { ageLong, Bookmark, initial, isTracked, type BookmarkPop, type PostingAction, type PostingRowData } from '@/views/Feed/PostingRow';
+import { ageLong, postedAt, Bookmark, initial, isTracked, type BookmarkPop, type PostingAction, type PostingRowData } from '@/views/Feed/PostingRow';
 import { stageOf } from '@/views/Pipeline/stages';
 import { postingLocations } from '@/lib/location';
 
@@ -60,7 +60,7 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: 
 }): React.ReactNode {
   const { toast } = useToast();
   const watched = useWatchlist();
-  const following = watched.some(c => c.slug === posting.company_slug);
+  const following = Boolean(findWatched(watched, posting.company_slug, posting.company));
   const loaded = useJobDetails(posting, dataToken, () => toast('Could not load the description. You can still open the employer page.', 'error'));
   const { details, blocks, highlights } = loaded;
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -94,7 +94,7 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: 
     <div className="facts">
       <div><span>{locations.length === 1 ? 'Location' : 'Locations'}</span><span>{locations.join('; ') || 'Not listed'}</span></div>
       <div><span>Pay</span><span>{pay ?? <span className="pay-check">Check posting</span>}</span></div>
-      <div><span>Posted</span><span>{ageLong(posting.first_seen_at)}</span></div>
+      <div><span>Posted</span><span>{ageLong(postedAt(posting))}</span></div>
     </div>
     {!pay && <p className="pay-note">Pay isn’t confirmed here. Check the employer’s posting for details.</p>}
     <div className="post-actions">

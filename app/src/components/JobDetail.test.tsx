@@ -4,7 +4,7 @@ import { JobDetail } from './JobDetail';
 import type { PostingRowData } from '@/views/Feed/PostingRow';
 vi.mock('@/providers/DatabaseProvider', () => ({ useDatabase: () => ({ db: { queryOne: () => new Promise(() => {}) } }) }));
 vi.mock('./Toast', () => ({ useToast: () => ({ toast: vi.fn() }) }));
-vi.mock('@/hooks/useWatchlist', () => ({ useWatchlist: () => [], toggleWatch: vi.fn() }));
+vi.mock('@/hooks/useWatchlist', () => ({ useWatchlist: () => [], toggleWatch: vi.fn(), findWatched: () => undefined }));
 afterEach(cleanup);
 const posting: PostingRowData = { id: 'job', title: 'Flight Intern', company: 'Example', company_slug: 'example',
   location: '', locations: [], url: 'https://example.com/job', source: 'test', first_seen_at: '', closed_at: null,

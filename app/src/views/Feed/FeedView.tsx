@@ -14,6 +14,7 @@ import { useKeyboard } from '@/hooks/useKeyboard';
 import { useDensity } from '@/hooks/useAppearance';
 import { openExternal } from '@/lib/platform';
 import { postingLocations } from '@/lib/location';
+import { companyKey } from '@/lib/company-key';
 import { Link } from 'react-router-dom';
 import { focusHeaderSearch } from '@/lib/search';
 import { useToast } from '@/components/Toast';
@@ -23,7 +24,7 @@ import {
 } from '@/motion/motion';
 import { payFromColumns } from '@/details/pay-label';
 import type { Profile } from '@/profile/types';
-import { isTracked, PostingRow, type BookmarkPop, type PostingAction, type PostingRowData } from './PostingRow';
+import { isTracked, postedAt, PostingRow, type BookmarkPop, type PostingAction, type PostingRowData } from './PostingRow';
 import {
   feedSnapshot, feedSubscribe, setFeed, setScrollTopSilent, nextLoadEpoch, currentLoadEpoch,
   profileSignature, type FeedState,
@@ -61,6 +62,7 @@ export const CURRENT_JOBS_QUERY = `SELECT p.id, CASE WHEN json_valid(p.data) THE
               'title',json_extract(p.data,'$.title'), 'location',json_extract(p.data,'$.location'),
               'locations',json_extract(p.data,'$.locations'), 'url',json_extract(p.data,'$.url'),
               'source',json_extract(p.data,'$.source'), 'compensation',json_extract(p.data,'$.compensation'),
+              'posted_at',json_extract(p.data,'$.posted_at'),
               'description_status',json_extract(p.data,'$.description_status'),
               'highlights',json(json_extract(p.data,'$.highlights'))) ELSE p.data END AS data,
               p.first_seen_at, p.closed_at, p.category, p.category_tags,
@@ -76,7 +78,8 @@ export const CURRENT_JOBS_QUERY = `SELECT p.id, CASE WHEN json_valid(p.data) THE
        WHERE p.closed_at IS NULL
          AND p.id NOT LIKE 'local-%'
          AND (a.posting_id IS NULL OR a.status != 'skipped')
-       ORDER BY p.first_seen_at DESC`;
+       -- Newest by when the company posted it; datetime() evens out time zone offsets.
+       ORDER BY COALESCE(datetime(json_extract(p.data,'$.posted_at')), datetime(p.first_seen_at)) DESC`;
 
 function parsePostingRow(row: PostingQueryRow): PostingRowData | null {
   try {
@@ -91,6 +94,7 @@ function parsePostingRow(row: PostingQueryRow): PostingRowData | null {
       url: (parsed['url'] as string) ?? '',
       source: (parsed['source'] as string) ?? '',
       first_seen_at: row.first_seen_at ?? (parsed['first_seen_at'] as string) ?? '',
+      posted_at: typeof parsed['posted_at'] === 'string' ? parsed['posted_at'] : null,
       closed_at: row.closed_at,
       category: row.category,
       category_tags: parseCategoryTags(row.category_tags, row.category),
@@ -141,7 +145,8 @@ function filterPostings(rows: PostingRowData[], f: FilterState, profile: Profile
   const result: PostingRowData[] = [];
   for (const posting of rows) {
     if (f.viewMode === 'for-you' && !matchesGraduationStage(posting, profile?.graduation)) continue;
-    if (f.companyFilter && posting.company_slug !== f.companyFilter) continue;
+    // A company filter is a slug, or a company key that covers all of a company's slugs.
+    if (f.companyFilter && posting.company_slug !== f.companyFilter && companyKey(posting.company) !== f.companyFilter) continue;
     if (wantedLocation && !postingLocations(posting.locations, posting.location)
       .some(location => location.toLocaleLowerCase().includes(wantedLocation))) continue;
     if (f.viewMode === 'for-you' && profile && posting.eligibility) {
@@ -160,7 +165,7 @@ function filterPostings(rows: PostingRowData[], f: FilterState, profile: Profile
     result.sort((left, right) => {
       const scoreDifference = (right.score ?? -1) - (left.score ?? -1);
       if (scoreDifference !== 0) return scoreDifference;
-      return right.first_seen_at.localeCompare(left.first_seen_at);
+      return (Date.parse(postedAt(right)) || 0) - (Date.parse(postedAt(left)) || 0);
     });
   }
   return result;
@@ -576,7 +581,7 @@ export function FeedView(): React.ReactNode {
     ...CATEGORY_OPTIONS.filter((o) => selectedCategories.has(o.value)).map((o) => o.shortLabel),
     ...DOMAIN_OPTIONS.filter((o) => selectedDomains.has(o.value)).map((o) => o.label),
   ];
-  const companyName = companyFilter ? rawRows.find((r) => r.company_slug === companyFilter)?.company ?? companyFilter : null;
+  const companyName = companyFilter ? rawRows.find((r) => r.company_slug === companyFilter || companyKey(r.company) === companyFilter)?.company ?? companyFilter : null;
   const nFilters = selectedCategories.size + selectedDomains.size + (companyFilter ? 1 : 0) + (locationFilter.trim() ? 1 : 0) + (viewMode === 'for-you' ? 1 : 0);
   const hasAnything = nFilters > 0 || Boolean(search);
   const countLabel = `${shownCount.toLocaleString('en-US')} ${shownCount === 1 ? 'role' : 'roles'}`

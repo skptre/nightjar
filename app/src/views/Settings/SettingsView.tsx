@@ -330,7 +330,7 @@ function AlertsSection(): ReactNode {
     <div className="srow">
       <div>
         <div className="lbl">New roles at companies you watch</div>
-        <div className="dsc">One bundled notification while Nightjar runs in the background. Updates also stay on Home.</div>
+        <div className="dsc">Nightjar checks their job boards every 15 minutes while it’s open and sends a desktop notification when it’s in the background. New roles always show in the app.</div>
         <Link className="link" to="/" style={{ marginTop: 10, fontSize: 13, color: 'rgba(var(--fg-rgb),.7)' }}>
           <span className="u">{watched.length ? `Watching ${String(watched.length)} ${watched.length === 1 ? 'company' : 'companies'}` : 'Watch a company on Home'}</span><Glyph name="go" size={12} />
         </Link>

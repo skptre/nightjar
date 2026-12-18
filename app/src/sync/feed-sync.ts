@@ -394,9 +394,10 @@ async function applySnapshot(
   if (seen.size !== manifest.count) {
     throw new FeedValidationError('Snapshot total differs from the manifest');
   }
-  // Only a complete snapshot may close what it no longer lists.
+  // Only a complete snapshot may close what it no longer lists. Tracker records
+  // and hot watch finds (closed by hot watch itself) are left alone.
   const open = await db.query<{ id: string }>(
-    "SELECT id FROM postings_cache WHERE closed_at IS NULL AND id NOT LIKE 'local-%'");
+    "SELECT id FROM postings_cache WHERE closed_at IS NULL AND id NOT LIKE 'local-%' AND id NOT LIKE 'hot-%'");
   const gone = open.map((r) => r.id).filter((id) => !seen.has(id));
   await applyFeedWrites(db, async (write) => {
     for (const id of gone) await write(CLOSE_LISTING, [now, id]);
@@ -518,7 +519,8 @@ export async function upsertPostings(db: Database, feed: FeedData): Promise<Sync
       if (posting.closed_at) closedCount++;
     }
     for (const id of known) {
-      if (id.startsWith('local-') || listed.has(id)) continue;
+      // Tracker records and hot watch finds are not governed by the public feed.
+      if (id.startsWith('local-') || id.startsWith('hot-') || listed.has(id)) continue;
       await write(CLOSE_LISTING, [now, id]);
     }
     for (const [slug, meta] of Object.entries(feed.companies ?? {})) {

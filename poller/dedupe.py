@@ -216,6 +216,16 @@ def _merge(canonical: Posting, discarded: Posting) -> Posting:
     )
 
 
+def _distinct_on_same_board(a: Posting, b: Posting) -> bool:
+    return (
+        a.source == b.source
+        and a.company_slug == b.company_slug
+        and bool(a.source_job_id)
+        and bool(b.source_job_id)
+        and a.source_job_id != b.source_job_id
+    )
+
+
 def _is_match(a: Posting, b: Posting) -> bool:
     if a.source == b.source:
         return False
@@ -256,6 +266,10 @@ def dedupe_postings(postings: list[Posting]) -> list[Posting]:
             without_exact_duplicates.append(posting)
             continue
         existing = exact_by_url.get(canonical_url)
+        if existing is not None and _distinct_on_same_board(existing, posting):
+            # Same board, different job IDs: two jobs that share a landing URL.
+            without_exact_duplicates.append(posting)
+            continue
         if existing is None:
             exact_by_url[canonical_url] = posting
             without_exact_duplicates.append(posting)

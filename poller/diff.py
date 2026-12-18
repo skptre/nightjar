@@ -71,13 +71,34 @@ def compute_diff(
             return 0
         return 1 if set(posting.merged_from) & observed_ids else 2
 
+    # Two jobs on the same board with different job IDs are never one job. An old
+    # merge (from an earlier, looser URL rule) must not keep folding a distinct
+    # job into another row's ID forever.
+    def distinct_on_same_board(posting: Posting, target_id: str) -> bool:
+        earlier = previous_feed.get(target_id)
+        return (
+            earlier is not None
+            and earlier.source == posting.source
+            and earlier.company_slug == posting.company_slug
+            and earlier.source_job_id != posting.source_job_id
+        )
+
     ordered = sorted(current_postings, key=observation_priority)
     for posting in ordered:
         url = canonicalize_url(posting.url, provider=posting.ats, has_source_job_id=True)
-        target = historical.get(posting.id)
-        if target is None:
-            target = next((historical[a] for a in posting.merged_from if a in historical), None)
-        target = target or urls.get(url) or posting.id
+        candidates = [
+            historical.get(posting.id),
+            *(historical[a] for a in posting.merged_from if a in historical),
+            urls.get(url),
+        ]
+        target = next(
+            (
+                c
+                for c in candidates
+                if c is not None and (c == posting.id or not distinct_on_same_board(posting, c))
+            ),
+            posting.id,
+        )
         remapped[posting.id] = target
         previous_aliases = previous_feed[target].merged_from if target in previous_feed else []
         aliases = set(posting.merged_from) | set(previous_aliases) | {posting.id}
@@ -86,6 +107,13 @@ def compute_diff(
         stable[target] = dataclasses.replace(
             winner, id=target, merged_from=sorted(aliases - {target})
         )
+    # An ID that is a row of its own is no longer an alias of another row.
+    for target, row in list(stable.items()):
+        own_rows = set(row.merged_from) & stable.keys()
+        if own_rows:
+            stable[target] = dataclasses.replace(
+                row, merged_from=sorted(set(row.merged_from) - own_rows)
+            )
     current_postings = list(stable.values())
     if observed_ids is not None:
         observed_ids = {remapped.get(pid, pid) for pid in observed_ids}

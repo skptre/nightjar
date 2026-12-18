@@ -620,3 +620,34 @@ class TestReopenedPosting:
         assert feed["reopen1"].closed_at is None
         assert feed["reopen1"].last_seen_at == T1
         assert "reopen1" in diff.new_ids
+
+
+class TestStaleSameBoardAliases:
+    """An old, wrong merge folded distinct jobs from one board into one row (Waymo, Dec 2026)."""
+
+    def test_a_distinct_job_on_the_same_board_gets_its_own_row_again(self) -> None:
+        swallower = _make_posting(pid="row", source_job_id="1")
+        swallower = swallower.__class__(**{**swallower.__dict__, "merged_from": ["other"]})
+        other = _make_posting(pid="other", source_job_id="2", title="Data Intern")
+        feed, _, diff = compute_diff(
+            [_make_posting(pid="row", source_job_id="1"), other],
+            {"row": swallower},
+            RunState(
+                active_ids={"row"},
+                sources={"greenhouse:acme": SourceHealth(bootstrapped=True)},
+            ),
+            T1,
+        )
+        assert "other" in feed and feed["other"].title == "Data Intern"
+        assert "other" in diff.new_ids
+        assert feed["row"].merged_from == []
+
+    def test_a_cross_source_alias_still_maps_to_the_saved_row(self) -> None:
+        saved = _make_posting(pid="row", source_job_id="1")
+        saved = saved.__class__(**{**saved.__dict__, "merged_from": ["simplify-copy"]})
+        copy = _make_posting(pid="simplify-copy", source="simplify", source_job_id="x")
+        feed, _, diff = compute_diff(
+            [copy], {"row": saved}, RunState(active_ids={"row"}), T1
+        )
+        assert "simplify-copy" not in feed
+        assert "row" in feed and not diff.new_ids

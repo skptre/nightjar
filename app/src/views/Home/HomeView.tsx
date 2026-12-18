@@ -8,6 +8,8 @@ import { Panel } from '@/motion/Panel';
 import { tilt, useGlide, useTweenedNumber } from '@/motion/motion';
 import { setFeed } from '@/views/Feed/feed-store';
 import { relativeDue, dueDate } from '@/views/Pipeline/stages';
+import { companyKey, sameCompany } from '@/lib/company-key';
+import { hotWatchCheckedAt } from '@/sync/hot-watch';
 
 interface HomeJob { id: string; company: string; slug: string; title: string; seen: string; closed: string | null;
   status: string | null; next: string | null; due: string | null }
@@ -28,6 +30,12 @@ export function HomeView(): React.ReactNode {
   const updates = useGlide();
   const watchGlide = useGlide();
   useEffect(() => () => { if (leaveTimer.current) clearTimeout(leaveTimer.current); }, []);
+  const [, setHotTick] = useState(0);
+  useEffect(() => {
+    const ran = (): void => setHotTick(tick => tick + 1);
+    window.addEventListener('nightjar:hot-watch-ran', ran);
+    return () => window.removeEventListener('nightjar:hot-watch-ran', ran);
+  }, []);
   useEffect(() => {
     let cancelled = false;
     void db.query<{ id: string; data: string; first_seen_at: string; closed_at: string | null; status: string | null;
@@ -49,28 +57,33 @@ export function HomeView(): React.ReactNode {
     return () => { cancelled = true; };
   }, [db, dataToken]);
 
+  // Keyed by company name: one company can reach the feed under several slugs.
   const companies = useMemo(() => {
     const map = new Map<string, { name: string; slug: string; count: number }>();
     for (const job of jobs) {
-      if (!job.slug || job.closed) continue;
-      const entry = map.get(job.slug) ?? { name: job.company, slug: job.slug, count: 0 };
-      entry.count++; map.set(job.slug, entry);
+      const key = companyKey(job.company);
+      if (!job.slug || !key || job.closed) continue;
+      const entry = map.get(key) ?? { name: job.company, slug: job.slug, count: 0 };
+      entry.count++; map.set(key, entry);
     }
     return map;
   }, [jobs]);
+  const openAt = (company: { slug: string; name: string }): number =>
+    companies.get(companyKey(company.name))?.count ?? [...companies.values()].find(c => c.slug === company.slug)?.count ?? 0;
   const attention = useMemo(() => jobs.filter(job => job.due && job.status && !['rejected', 'ghosted', 'skipped', 'new'].includes(job.status))
     .filter(job => dueDate(job.due!).getTime() < Date.now() + 8 * 86400000)
     .sort((a, b) => a.due!.localeCompare(b.due!)).slice(0, 3), [jobs]);
-  const fresh = useMemo(() => watched.map(company => ({ ...company, count: jobs.filter(job => job.slug === company.slug
-    && !job.closed && job.seen > company.since).length })).filter(company => company.count > 0), [watched, jobs]);
+  const fresh = useMemo(() => watched.map(company => ({ ...company, count: jobs.filter(job => !job.closed && job.seen > company.since
+    && sameCompany(company, { company_slug: job.slug, company: job.company })).length })).filter(company => company.count > 0), [watched, jobs]);
   const saved = useMemo(() => jobs.filter(job => job.status === 'saved').length, [jobs]);
   const openCount = useMemo(() => jobs.filter(job => !job.closed && job.status !== 'skipped' && !job.id.startsWith('local-')).length, [jobs]);
   const shownOpen = useTweenedNumber(loading ? 0 : openCount, 1100, 0);
   const suggestions = [...companies.values()]
-    .filter(c => !watched.some(w => w.slug === c.slug) && c.name.toLowerCase().includes(query.trim().toLowerCase()))
+    .filter(c => !watched.some(w => sameCompany(w, { company_slug: c.slug, company: c.name })) && c.name.toLowerCase().includes(query.trim().toLowerCase()))
     .sort((a, b) => query ? a.name.localeCompare(b.name) : b.count - a.count).slice(0, query ? 6 : 3);
   const alertsOn = localStorage.getItem('nightjar_watch_alerts') === 'true';
-  const goCompany = (slug: string): void => { setFeed({ companyFilter: slug, search: '' }); navigate('/jobs'); };
+  const goCompany = (name: string): void => { setFeed({ companyFilter: companyKey(name), search: '' }); navigate('/jobs'); };
+  const checkedAt = hotWatchCheckedAt();
   const unwatch = (slug: string, name: string): void => {
     watchGlide.hide();
     setLeaving(slug);
@@ -111,7 +124,7 @@ export function HomeView(): React.ReactNode {
             style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 8, perspective: 900 }}>
             <h2 className="kicker" style={{ marginBottom: 6 }}>Since you last looked</h2>
             <div ref={updates.glideRef} className="glide" aria-hidden="true" style={{ left: -16, right: -16 }} />
-            {fresh.map((company, i) => <button key={company.slug} type="button" className="hrow" data-glide onClick={() => goCompany(company.slug)}
+            {fresh.map((company, i) => <button key={company.slug} type="button" className="hrow" data-glide onClick={() => goCompany(company.name)}
               style={{ border: 0, background: 'transparent', textAlign: 'left', animation: 'rowIn 600ms var(--out) backwards', animationDelay: `${String(120 + i * 40)}ms` }}>
               <span className="mark lg" aria-hidden="true">{initial(company.name)}</span>
               <span className="hrow-text"><span>{company.count} new {company.count === 1 ? 'role' : 'roles'} at {company.name}</span><span>Watching</span></span>
@@ -156,8 +169,8 @@ export function HomeView(): React.ReactNode {
           {watched.map((company, i) => <div key={company.slug} className="wrow" data-glide
             style={{ animation: leaving === company.slug ? 'wFold 340ms var(--out) forwards' : 'rowIn 600ms var(--out) backwards', animationDelay: leaving === company.slug ? '0ms' : `${String(160 + i * 40)}ms` }}>
             <span className="mark md" aria-hidden="true">{initial(company.name)}</span>
-            <button type="button" className="wrow-name" onClick={() => goCompany(company.slug)} style={{ border: 0, background: 'transparent', padding: 0, textAlign: 'left' }}>
-              <span>{company.name}</span><span>{companies.get(company.slug)?.count ?? 0} open roles</span>
+            <button type="button" className="wrow-name" onClick={() => goCompany(company.name)} style={{ border: 0, background: 'transparent', padding: 0, textAlign: 'left' }}>
+              <span>{company.name}</span><span>{openAt(company)} open {openAt(company) === 1 ? 'role' : 'roles'}</span>
             </button>
             <button type="button" className="icb x" aria-label={`Stop watching ${company.name}`} onClick={() => unwatch(company.slug, company.name)}>
               <Glyph name="close" size={11} width={1.8} />
@@ -168,6 +181,7 @@ export function HomeView(): React.ReactNode {
           <span style={{ fontSize: 15, lineHeight: 1.45, color: 'var(--fg)', fontWeight: 400 }}>{alertsOn
             ? `Alerts are on for ${String(watched.length)} ${watched.length === 1 ? 'company' : 'companies'}. New roles also land here.`
             : 'Get a heads-up when a company you watch posts a new role.'}</span>
+          <span className="dsc" style={{ fontSize: 13 }}>{hotWatchLabel(checkedAt)}</span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 14, fontWeight: 500, color: 'var(--fg)' }}>
             <span className="u">{alertsOn ? 'Manage alerts' : 'Set up alerts'}</span><Glyph name="go" size={13} />
           </span>
@@ -175,6 +189,12 @@ export function HomeView(): React.ReactNode {
       </Panel>
     </div>
   </div>;
+}
+
+function hotWatchLabel(iso: string | null): string {
+  if (!iso) return 'Their job boards are checked every 15 minutes while Nightjar is open.';
+  const minutes = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  return `Boards checked every 15 minutes · last ${minutes < 1 ? 'just now' : `${String(minutes)} min ago`}`;
 }
 
 function initial(name: string): string {

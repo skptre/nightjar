@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { saveLocalValue } from '@/lib/storage';
+import { companyKey, sameCompany } from '@/lib/company-key';
 export interface WatchedCompany { slug: string; name: string; since: string }
 const key = 'nightjar_watched_companies';
 const event = 'nightjar:watchlist';
@@ -14,9 +15,14 @@ export function readWatchlist(): WatchedCompany[] {
       && typeof item.slug === 'string' && typeof item.name === 'string' && typeof item.since === 'string') : [];
   } catch { return []; }
 }
+/** The watched entry for a company, matched by slug or by name (one company can have several slugs). */
+export function findWatched(list: WatchedCompany[], slug: string, name: string): WatchedCompany | undefined {
+  return list.find(c => sameCompany(c, { company_slug: slug, company: name }));
+}
 export function toggleWatch(slug: string, name: string): void {
   const current = readWatchlist();
-  const next = current.some(c => c.slug === slug) ? current.filter(c => c.slug !== slug)
+  const existing = findWatched(current, slug, name);
+  const next = existing ? current.filter(c => c !== existing && companyKey(c.name) !== companyKey(name))
     : [...current, { slug, name, since: new Date().toISOString() }];
   saveLocalValue(key, JSON.stringify(next)); window.dispatchEvent(new Event(event));
 }

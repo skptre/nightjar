@@ -249,3 +249,17 @@ class TestMergedFromAccumulation:
         assert len(result) == 1
         assert lever.id in result[0].merged_from
         assert ashby.id in result[0].merged_from
+
+
+class TestSharedLandingUrl:
+    def test_two_jobs_on_one_board_sharing_a_careers_url_stay_apart(self) -> None:
+        url = "https://careers.example.com/jobs"
+        a = _posting(source_job_id="1", title="Software Intern", url=url)
+        b = _posting(source_job_id="2", title="Hardware Intern", url=url)
+        assert len(dedupe_postings([a, b])) == 2
+
+    def test_the_same_job_from_two_sources_still_merges_by_url(self) -> None:
+        url = "https://careers.example.com/jobs?gh_jid=7"
+        gh = _posting(source="greenhouse", source_job_id="7", url=url)
+        simplify = _posting(source="simplify", source_job_id="s7", title="Other words", url=url)
+        assert len(dedupe_postings([gh, simplify])) == 1

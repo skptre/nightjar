@@ -4,6 +4,11 @@ import { saveRecoveryCopy } from '@/backup/recovery';
 import { isTauri } from '@/lib/platform';
 import { checkForUpdates, useUpdater } from '@/updates/updater';
 import { maintenanceActive, trackWorkspaceTask, useWorkspacePaused } from '@/lib/maintenance';
+import { useNavigate } from 'react-router-dom';
+import { useToast } from './Toast';
+import { HOT_FINDS_EVENT, type HotFind } from '@/sync/hot-watch';
+import { setFeed } from '@/views/Feed/feed-store';
+import { companyKey } from '@/lib/company-key';
 
 // Save and backup failures surface as notices in the header area (see Layout).
 interface WorkspaceNotices { saveError: boolean; backupError: boolean }
@@ -20,6 +25,23 @@ export function useWorkspaceNotices(): WorkspaceNotices {
 export function WorkspaceServices(): React.ReactNode {
   const { db } = useDatabase(); const update = useUpdater();
   const paused = useWorkspacePaused();
+  const { toast } = useToast();
+  const navigate = useNavigate();
+  // Hot watch finds always show in the app, whether or not desktop alerts are on.
+  useEffect(() => {
+    const found = (event: Event): void => {
+      const finds = (event as CustomEvent<HotFind[]>).detail;
+      if (!finds?.length) return;
+      const companies = [...new Set(finds.map(find => find.company))];
+      const message = finds.length === 1 ? `New at ${finds[0]!.company}: ${finds[0]!.title}`
+        : `${String(finds.length)} new roles at ${companies.length === 1 ? companies[0]! : 'companies you watch'}`;
+      toast(message, 'info', { duration: 9000, actions: [{ label: 'View', onClick: () => {
+        setFeed({ companyFilter: companies.length === 1 ? companyKey(companies[0]) : null, search: '' }); navigate('/jobs');
+      } }] });
+    };
+    window.addEventListener(HOT_FINDS_EVENT, found);
+    return () => window.removeEventListener(HOT_FINDS_EVENT, found);
+  }, [toast, navigate]);
   useEffect(() => {
     const failed = (): void => setNotices({ saveError: true });
     window.addEventListener('nightjar:save-error', failed);

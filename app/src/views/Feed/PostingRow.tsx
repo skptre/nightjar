@@ -16,6 +16,8 @@ export interface PostingRowData {
   url: string;
   source: string;
   first_seen_at: string;
+  /** When the company posted it, from the job board; absent for some sources (Workday). */
+  posted_at?: string | null;
   closed_at: string | null;
   category: string | null;
   category_tags: CategoryValue[];
@@ -48,6 +50,16 @@ export function initial(name: string): string {
 function ageDays(iso: string): number {
   const diff = Date.now() - new Date(iso).getTime();
   return Number.isFinite(diff) ? Math.max(0, Math.floor(diff / 86400000)) : 0;
+}
+
+/**
+ * When the company posted the job. Falls back to when Nightjar first found it,
+ * for sources that don't say (or give a date in the future).
+ */
+export function postedAt(posting: Pick<PostingRowData, 'posted_at' | 'first_seen_at'>): string {
+  const posted = posting.posted_at ? Date.parse(posting.posted_at) : NaN;
+  if (Number.isFinite(posted) && posted <= Date.now() + 86400000) return new Date(posted).toISOString();
+  return posting.first_seen_at;
 }
 
 /** "2d", "3w", "4mo". */
@@ -146,7 +158,7 @@ export const PostingRow = memo(function PostingRow({ posting, open, anim, pop, d
           <span className={`jrow-cell c-pay ${posting.pay_label ? 'pay' : 'none'}`}>
             {posting.pay_label ?? <span className="pay-check">Check posting</span>}
           </span>
-          <span className="jrow-cell age">{ageShort(posting.first_seen_at)}</span>
+          <span className="jrow-cell age">{ageShort(postedAt(posting))}</span>
         </button>
         <Bookmark posting={posting} pop={pop} onToggle={() => onSave(posting.id)} />
       </div>

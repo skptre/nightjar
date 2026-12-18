@@ -136,17 +136,29 @@ describe('Feed View Data Layer', () => {
     });
 
     it('sorts newest first regardless of score', async () => {
-      await insertPosting(db, 'old-high', { score: 90, first_seen_at: '2026-08-10T00:00:00Z' });
-      await insertPosting(db, 'new-low', { score: 30, first_seen_at: '2026-08-13T00:00:00Z' });
-      await insertPosting(db, 'mid', { score: 60, first_seen_at: '2026-08-12T00:00:00Z' });
+      await insertPosting(db, 'old-high', { score: 90, data: { posted_at: '2026-08-10T00:00:00Z' } });
+      await insertPosting(db, 'new-low', { score: 30, data: { posted_at: '2026-08-13T00:00:00Z' } });
+      await insertPosting(db, 'mid', { score: 60, data: { posted_at: '2026-08-12T00:00:00Z' } });
 
       const results = await queryUntriaged(db);
       expect(results.map((r) => r.id)).toEqual(['new-low', 'mid', 'old-high']);
     });
 
+    it('sorts by when the company posted, not when Nightjar found it', async () => {
+      // Found today, but posted weeks ago: it belongs below a job posted yesterday.
+      await insertPosting(db, 'found-late', { first_seen_at: '2026-08-13T00:00:00Z', data: { posted_at: '2026-07-20T00:00:00Z' } });
+      await insertPosting(db, 'recent', { first_seen_at: '2026-08-12T00:00:00Z', data: { posted_at: '2026-08-12T00:00:00Z' } });
+      // No posted date (Workday): falls back to when it was found, offsets evened out.
+      await insertPosting(db, 'no-date', { first_seen_at: '2026-08-11T00:00:00Z', data: { posted_at: null } });
+      await insertPosting(db, 'offset', { data: { posted_at: '2026-08-12T20:00:00-05:00' } });
+
+      const results = await queryUntriaged(db);
+      expect(results.map((r) => r.id)).toEqual(['offset', 'recent', 'no-date', 'found-late']);
+    });
+
     it('does not hide unscored postings', async () => {
-      await insertPosting(db, 'scored', { score: 50, first_seen_at: '2026-08-10T00:00:00Z' });
-      await insertPosting(db, 'unscored', { score: null, first_seen_at: '2026-08-13T00:00:00Z' });
+      await insertPosting(db, 'scored', { score: 50, data: { posted_at: '2026-08-10T00:00:00Z' } });
+      await insertPosting(db, 'unscored', { score: null, data: { posted_at: '2026-08-13T00:00:00Z' } });
 
       const results = await queryUntriaged(db);
       expect(results.map((row) => row.id)).toEqual(['unscored', 'scored']);

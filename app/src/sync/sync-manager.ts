@@ -5,7 +5,8 @@ import { syncFeed, getLastSyncedAt, type SyncResult } from './feed-sync';
 import { fillDescriptions } from './description-fill';
 import { notifyWatchedJobs } from './watch-alerts';
 import { recomputeGuestCategories } from '@/classify/guest-classification';
-import { recomputePendingCategoryTaxonomy } from '@/classify/recompute';
+import { recomputeNewPostings, recomputePendingCategoryTaxonomy } from '@/classify/recompute';
+import { announceHotFinds, HOT_WATCH_INTERVAL_MS, runHotWatch } from './hot-watch';
 import { refreshJobDetails } from '@/details/cache';
 import { runAutoGhost } from '@/views/Pipeline/auto-ghost';
 import { isTauri, updateTrayInfo, GMAIL_ENABLED } from '@/lib/platform';
@@ -50,6 +51,11 @@ export class SyncManager {
   private onlineHandler: (() => void) | null = null;
   private syncIntervalMs: number = DEFAULT_SYNC_INTERVAL_MS;
   private lastSyncStartedAt = 0;
+  private hotWatching = false;
+  private lastHotWatchAt = 0;
+  private hotTimer: ReturnType<typeof setInterval> | null = null;
+  private watchlistHandler: (() => void) | null = null;
+  private watchlistDebounce: ReturnType<typeof setTimeout> | null = null;
 
   constructor(db: Database) {
     this.db = db;
@@ -98,6 +104,14 @@ export class SyncManager {
     this.intervalId = setInterval(() => {
       void this.doSync();
     }, this.syncIntervalMs);
+
+    // Hot watch has its own clock, so a failing feed never delays it.
+    this.hotTimer = setInterval(() => { void this.hotWatch(); }, 60_000);
+    this.watchlistHandler = (): void => {
+      if (this.watchlistDebounce) clearTimeout(this.watchlistDebounce);
+      this.watchlistDebounce = setTimeout(() => { void this.hotWatch(true); }, 1500);
+    };
+    window.addEventListener('nightjar:watchlist', this.watchlistHandler);
   }
 
   stop(): void {
@@ -114,11 +128,52 @@ export class SyncManager {
       window.removeEventListener('online', this.onlineHandler);
       this.onlineHandler = null;
     }
+    if (this.hotTimer !== null) {
+      clearInterval(this.hotTimer);
+      this.hotTimer = null;
+    }
+    if (this.watchlistHandler) {
+      window.removeEventListener('nightjar:watchlist', this.watchlistHandler);
+      this.watchlistHandler = null;
+    }
+    if (this.watchlistDebounce) clearTimeout(this.watchlistDebounce);
+  }
+
+  /**
+   * Read the job boards of watched companies, from this computer, at most every
+   * 15 minutes (or right away when the watchlist changes).
+   */
+  async hotWatch(force = false): Promise<void> {
+    if (this.hotWatching || maintenanceActive()) return;
+    if (!force && Date.now() - this.lastHotWatchAt < HOT_WATCH_INTERVAL_MS) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    this.hotWatching = true;
+    this.lastHotWatchAt = Date.now();
+    try {
+      const result = await trackWorkspaceTask(runHotWatch(this.db));
+      const ids = result.finds.map((find) => find.id);
+      if (ids.length) {
+        if (this.profile) await recomputeNewPostings(this.db, ids, this.profile);
+        else await recomputeGuestCategories(this.db);
+      }
+      if (ids.length || result.closed || result.merged) {
+        this.updateState({ dataRevision: this.state.dataRevision + 1 });
+      }
+      await announceHotFinds(result.finds);
+    } catch (error: unknown) {
+      console.warn('[nightjar] hot watch failed', error);
+    } finally {
+      this.hotWatching = false;
+      window.dispatchEvent(new Event('nightjar:hot-watch-ran'));
+    }
   }
 
   async doSync(): Promise<SyncResult | null> {
     if (maintenanceActive()) return null;
-    return trackWorkspaceTask(this.syncNow());
+    const result = await trackWorkspaceTask(this.syncNow());
+    // After the feed lands, so hot watch knows every board the feed has seen.
+    if (this.started) void this.hotWatch();
+    return result;
   }
 
   private async syncNow(): Promise<SyncResult | null> {

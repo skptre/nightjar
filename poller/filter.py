@@ -56,11 +56,20 @@ _STUDENT_ROLE_PATTERNS: list[re.Pattern[str]] = [
         r"\bnew\s+grad(?:uate)?s?\b",
         r"\brecent\s+grad(?:uate)?s?\b",
         r"\bgraduate\s+(?:program(?:me)?|trainee)\b",
-        r"\buniversity\s+(?:grad(?:uate)?|hire|recruit)",
-        r"\bcampus\s+(?:grad(?:uate)?|hire|recruit)",
+        # Not "recruit": that also matches "Campus Recruiter", a full-time staff job.
+        r"\buniversity\s+(?:grad(?:uate)?s?|hires?)\b",
+        r"\bcampus\s+(?:grad(?:uate)?s?|hires?)\b",
         r"\bfreshers?\b",
     ]
 ]
+
+
+# Employers sometimes leave a test or placeholder requisition live.
+_PLACEHOLDER_TITLE = re.compile(
+    r"\btest\s+(?:job|posting|requisition|req)\b|\bdo\s+not\s+(?:apply|use)\b"
+    r"|\bdummy\b|\bplaceholder\b",
+    re.IGNORECASE,
+)
 
 
 def is_student_role(title: str) -> bool:
@@ -70,6 +79,8 @@ def is_student_role(title: str) -> bool:
 
 
 def _is_student_posting(posting: Posting) -> bool:
+    if _PLACEHOLDER_TITLE.search(posting.title):
+        return False
     if is_student_role(posting.title):
         return True
     employment_type = posting.employment_type
@@ -236,20 +247,39 @@ _STATE_NAME_RE = re.compile(
 
 
 def is_us_location(location: str, locations: list[str]) -> bool:
-    all_locs = locations + ([location] if location else [])
+    """True when at least one of the posting's locations is in the United States.
 
-    if not all_locs or all(not loc.strip() for loc in all_locs):
+    Each location is judged on its own: pooling them let "IN" from
+    "IN-KA-Bengaluru" or "MD" from "Madrid, MD, es" pass as US states.
+    """
+    all_locs = [loc for loc in [*locations, location] if loc and loc.strip()]
+    return any(_location_is_us(loc) for loc in all_locs)
+
+
+def _location_is_us(location: str) -> bool:
+    parts = [part.strip() for part in re.split(r"[,;|]", location) if part.strip()]
+    last = parts[-1] if parts else ""
+    # "…, United States" / "(USA) WA Vancouver" / SmartRecruiters "…, DC, us"
+    if _US_COUNTRY_PATTERNS.search(location):
+        return True
+    # SmartRecruiters ends with a lowercase country code: "Madrid, MD, es".
+    if re.fullmatch(r"[a-z]{2}", last):
         return False
-
-    combined = " ; ".join(all_locs)
-
-    if _US_COUNTRY_PATTERNS.search(combined):
-        return True
-
-    if _STATE_ABBREV_RE.search(combined):
-        return True
-
-    return _STATE_NAME_RE.search(combined) is not None
+    # Workday "IN-KA-BENGALURU-NORTHGATE" starts with a country code.
+    prefix = _ISO_PREFIX.match(location)
+    if prefix:
+        return prefix.group(1) == "US"
+    if _FOREIGN_CITIES.search(location):
+        return False
+    # "Tijuana, Baja California, Mexico": the country comes last. A US town named
+    # after a country keeps its state last ("Brazil, IN", "Peru, IN").
+    if _NON_US_COUNTRIES.fullmatch(last) or _NON_US_ABBREVS.fullmatch(last):
+        return False
+    return bool(
+        _LEADING_STATE_RE.match(location)
+        or _STATE_ABBREV_RE.search(location)
+        or _STATE_NAME_RE.search(location)
+    )
 
 
 _NON_US_COUNTRIES = re.compile(
@@ -267,6 +297,21 @@ _NON_US_COUNTRIES = re.compile(
 )
 
 _NON_US_ABBREVS = re.compile(r"\b(?:UK|MX|AU|NZ|FR|CN|JP|SG|IE|NL|SE|NO|DK|FI|PL|BR|KR)\b")
+
+# Workday writes a country code with no spaces around the dash ("IN-KA-BENGALURU",
+# "DE-Berlin-Trion", "US-CA-Irvine"); a US state comes spaced ("CA - Irvine").
+_ISO_PREFIX = re.compile(r"^\s*([A-Z]{2})-(?=[A-Za-z0-9])")
+_LEADING_STATE_RE = re.compile(r"^\s*(" + "|".join(sorted(_US_STATES)) + r")\s+-\s")
+
+# Large cities outside the US whose names no well-known US place shares
+# (so not London, Paris, Dublin or Vancouver).
+_FOREIGN_CITIES = re.compile(
+    r"\b(?:bangalore|bengaluru|hyderabad|pune|chennai|mumbai|gurgaon|gurugram|noida|kolkata"
+    r"|ahmedabad|madrid|barcelona|amsterdam|munich|tijuana|guadalajara|monterrey|shanghai"
+    r"|beijing|shenzhen|tokyo|seoul|taipei|toronto|montreal|montréal|ottawa|tel\s+aviv|zurich"
+    r"|zürich|warsaw|krakow|kraków|bucharest|prague|s[ãa]o\s+paulo|bogot[áa]|mexico\s+city)\b",
+    re.IGNORECASE,
+)
 
 
 def is_explicitly_non_us(location: str, locations: list[str]) -> bool:

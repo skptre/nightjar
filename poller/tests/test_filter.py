@@ -296,3 +296,66 @@ class TestFilterFeedMapping:
         })
 
         assert result == {"keep": intern_us}
+
+
+class TestLocationLeaks:
+    """Real locations that used to slip through as US."""
+
+    def test_country_codes_that_look_like_states_are_not_us(self) -> None:
+        for loc in [
+            "IN-KA-BENGALURU-NORTHGATE ~ Sy No 2/2",  # IN = India, not Indiana
+            "IN - Bangalore",
+            "IN: Lilly Bengaluru",
+            "CA-QC-LONGUEUIL-J01 ~ 1000 Blvd Marie-Victorin",  # CA = Canada
+            "CA-Ontario-Toronto",
+            "DE-Berlin-Trion Building",  # DE = Germany, not Delaware
+            "Madrid, MD, es",  # SmartRecruiters: region, then country code
+            "Malaga, WA, au",
+            "Tijuana, Baja California, Mexico",
+            "Amsterdam, NH",
+        ]:
+            assert not is_us_location(loc, []), loc
+
+    def test_us_formats_stay_us(self) -> None:
+        for loc in [
+            "AZ - Phoenix",
+            "TX - Dallas (75240)",
+            "CA - Irvine",
+            "US-CA-San Jose",
+            "Washington DC, DC, us",
+            "(USA) IN BRAZIL 01629 WAL-MART",
+            "(USA) WA VANCOUVER 03145 NEIGHBORHOOD MARKET",
+            "Brazil, IN",
+            "New Mexico",
+            "New Berlin, WI",
+            "Boise, ID - Main Site",
+        ]:
+            assert is_us_location(loc, []), loc
+
+    def test_each_location_is_judged_on_its_own(self) -> None:
+        assert not is_us_location("", ["IN-KA-BENGALURU-NORTHGATE", "Madrid, MD, es"])
+        assert is_us_location("", ["London, United Kingdom", "New York, NY, United States"])
+
+
+class TestRoleLeaks:
+    def test_recruiters_are_not_student_roles(self) -> None:
+        for title in [
+            "Campus Recruiter, Technology",
+            "University Recruiter",
+            "Senior University Recruiter",
+            "Campus Recruiter Senior",
+        ]:
+            assert not is_student_role(title), title
+
+    def test_campus_hire_programs_still_count(self) -> None:
+        assert is_student_role("Software Engineer, University Grad")
+        assert is_student_role("Campus Hire - Software Engineer")
+        assert is_student_role("Recruiting Intern")
+
+    def test_placeholder_postings_are_dropped(self) -> None:
+        test_job = MagicMock()
+        test_job.title = "Campus Test Job - DSC103 - CAT J."
+        test_job.employment_type = "Intern"
+        real = MagicMock()
+        real.title = "Hardware Test Intern"
+        assert filter_student_roles([test_job, real]) == [real]

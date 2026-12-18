@@ -264,7 +264,7 @@ class TestStudentRoleExpansion:
         "Recent Graduates - Engineering",
         "Graduate Trainee",
         "University Hire",
-        "Campus Recruit",
+        "Campus Hire",
         "Freshers Program",
     ])
     def test_matches_student_role(self, title: str) -> None:
@@ -278,6 +278,7 @@ class TestStudentRoleExpansion:
         "Entry Level",
         "Early Career",
         "Junior Developer",
+        "Campus Recruiter",
     ])
     def test_rejects_non_student_role(self, title: str) -> None:
         assert not is_student_role(title), f"should not match: {title!r}"

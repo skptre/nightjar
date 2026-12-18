@@ -887,6 +887,33 @@ class TestDiscoveryIntegration:
         assert catalog["phoenix"].verification_status == "verified"
 
     @pytest.mark.asyncio()
+    async def test_boards_that_are_never_auto_added_are_not_checked(
+        self, tmp_path: Path,
+    ) -> None:
+        data_dir = tmp_path / "data"
+        data_dir.mkdir()
+        registry_path = tmp_path / "companies.yaml"
+        registry_path.write_text("[]\n", encoding="utf-8")
+        (data_dir / "feed.json").write_text(
+            json.dumps(
+                {
+                    "postings": {
+                        "1": {"url": "https://acme.wd5.myworkdayjobs.com/Careers/job/1"},
+                    }
+                }
+            ),
+            encoding="utf-8",
+        )
+        # The fake raises on any unexpected request, so a Workday check would fail here.
+        client = FakeDiscoveryClient()
+
+        await run_discovery(
+            data_dir=data_dir, registry_path=registry_path, client=client, now=NOW
+        )
+
+        assert not client.json_calls[1:]  # only the Common Crawl index list
+
+    @pytest.mark.asyncio()
     async def test_structured_directory_redirects_join_catalog_without_verification(
         self, tmp_path: Path,
     ) -> None:

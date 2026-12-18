@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol
 
 from poller.discovery.catalog import (
+    PROMOTABLE_ATS_TYPES,
     generate_registry_candidates,
     load_catalog,
     load_registry_candidates,
@@ -47,6 +48,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = ROOT_DIR / "data"
 # New boards taken from Common Crawl per weekly run, so they trickle in calmly.
 COMMON_CRAWL_WEEKLY_LIMIT = 1000
+DISCOVERY_HOST_BUDGET = 10_000
 
 
 class DiscoveryPipelineClient(Protocol):
@@ -188,7 +190,12 @@ async def _run_with_client(
     for candidate in existing_catalog:
         if candidate.verification_status in {"dead", "pending"} and candidate.key not in deduped:
             deduped[candidate.key] = candidate
-    new_candidates = sorted(deduped.values(), key=lambda candidate: candidate.key)[:max_candidates]
+    # Only boards that can be added automatically are worth a request: Workday
+    # boards are never auto-added (and its bot check refuses CI addresses).
+    new_candidates = sorted(
+        (c for c in deduped.values() if c.ats_type in PROMOTABLE_ATS_TYPES),
+        key=lambda candidate: candidate.key,
+    )[:max_candidates]
     if verify:
         verified_candidates = [
             await verify_candidate(client, candidate, now=now) for candidate in new_candidates
@@ -309,7 +316,9 @@ async def run_discovery(
             verify=verify,
             now=run_now,
         )
-    async with RateLimitedClient() as owned_client:
+    # One request per board (two for Ashby, whose name comes from its page):
+    # the default per-host cap of 500 would leave most boards unchecked.
+    async with RateLimitedClient(host_budget=DISCOVERY_HOST_BUDGET) as owned_client:
         return await _run_with_client(
             owned_client,
             data_dir=resolved_data,

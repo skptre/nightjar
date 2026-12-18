@@ -38,6 +38,8 @@ export interface FeedPosting {
   department?: string | null;
   compensation?: string;
   merged_from?: string[];
+  /** Short fixed-format summary extracted by the poller (details/highlights.ts). */
+  highlights?: unknown;
   source_metadata?: {
     sponsorship?: string;
     terms?: string[];

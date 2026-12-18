@@ -1,4 +1,5 @@
 import { JobDetail } from '@/components/JobDetail';
+import { parseHighlights, payTag } from '@/details/highlights';
 import { matchesGraduationStage } from './opportunity-stage';
 import { Glyph } from '@/components/Icon';
 import { saveJob, markJobApplied } from './job-actions';
@@ -60,7 +61,8 @@ export const CURRENT_JOBS_QUERY = `SELECT p.id, CASE WHEN json_valid(p.data) THE
               'title',json_extract(p.data,'$.title'), 'location',json_extract(p.data,'$.location'),
               'locations',json_extract(p.data,'$.locations'), 'url',json_extract(p.data,'$.url'),
               'source',json_extract(p.data,'$.source'), 'compensation',json_extract(p.data,'$.compensation'),
-              'description_status',json_extract(p.data,'$.description_status')) ELSE p.data END AS data,
+              'description_status',json_extract(p.data,'$.description_status'),
+              'highlights',json(json_extract(p.data,'$.highlights'))) ELSE p.data END AS data,
               p.first_seen_at, p.closed_at, p.category, p.category_tags,
               CASE WHEN json_valid(p.role_classification) THEN json_object('domain_tags',json_extract(p.role_classification,'$.domain_tags')) END AS role_classification,
               p.term, p.eligibility, p.score, p.score_breakdown,
@@ -98,7 +100,9 @@ function parsePostingRow(row: PostingQueryRow): PostingRowData | null {
       score: row.score,
       score_breakdown: row.score_breakdown,
       compensation: (parsed['compensation'] as string) ?? null,
-      pay_label: payFromColumns(row.pay_status ?? null, row.pay_ranges ?? null),
+      highlights: parseHighlights(parsed['highlights']),
+      // The poller's pay wins; the app's own reading of the description is the fallback.
+      pay_label: payTag(parseHighlights(parsed['highlights'])?.pay) ?? payFromColumns(row.pay_status ?? null, row.pay_ranges ?? null),
       description_available: row.has_description === 1,
       // description_text is intentionally absent: an absent value means "not yet
       // loaded", so the detail views fetch it on demand.

@@ -6,6 +6,7 @@ import { issueUrl } from '@/support/SupportSection';
 import { useWatchlist, toggleWatch } from '@/hooks/useWatchlist';
 import { pruneHeadings, type DescBlock } from '@/details/format';
 import { payLong } from '@/details/pay-label';
+import { authLabel, payLine, whoParts, type Highlights } from '@/details/highlights';
 import { useJobDetails } from '@/details/useJobDetails';
 import { ageLong, Bookmark, initial, isTracked, type BookmarkPop, type PostingAction, type PostingRowData } from '@/views/Feed/PostingRow';
 import { stageOf } from '@/views/Pipeline/stages';
@@ -17,6 +18,34 @@ export function DescriptionBlocks({ blocks }: { blocks: DescBlock[] }): React.Re
     if (block.kind === 'list') return <ul key={index} className="desc-ul">{(block.items ?? []).map((item, i) => <li key={i}>{item}</li>)}</ul>;
     return <p key={index} className="desc-p">{block.text}</p>;
   })}</>;
+}
+
+/** The fixed-format summary above the description. Each section says plainly when the posting is silent. */
+export function AtAGlance({ highlights }: { highlights: Highlights }): React.ReactNode {
+  const who = whoParts(highlights);
+  const auth = authLabel(highlights.auth);
+  return <section className="glance" aria-label="At a glance">
+    <div className="glance-sec">
+      <h3 className="glance-h">Responsibilities</h3>
+      {highlights.responsibilities?.length
+        ? <ul className="glance-list">{highlights.responsibilities.map((line, i) => <li key={i}>{line}</li>)}</ul>
+        : <p className="glance-none">See the full description below.</p>}
+    </div>
+    <div className="glance-sec">
+      <h3 className="glance-h">What they look for</h3>
+      {highlights.looks_for?.length
+        ? <ul className="glance-list">{highlights.looks_for.map((line, i) => <li key={i}>{line}</li>)}</ul>
+        : <p className="glance-none">No specific requirements listed.</p>}
+    </div>
+    <div className="glance-sec">
+      <h3 className="glance-h">Who can apply</h3>
+      {who.length ? <p className="glance-p">{who.join(' · ')}</p> : <p className="glance-none">Not stated in the posting.</p>}
+    </div>
+    <div className="glance-sec">
+      <h3 className="glance-h">Work authorization</h3>
+      {auth ? <p className={auth.warn ? 'glance-p glance-warn' : 'glance-p'}>{auth.text}</p> : <p className="glance-none">Not stated in the posting.</p>}
+    </div>
+  </section>;
 }
 
 /** The full posting, as it reads inside the sheet. */
@@ -38,7 +67,8 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: 
   // When the captured text is flagged incomplete or stale, say so above it.
   const uncertain = details ? ['partial', 'stale', 'unsupported', 'unavailable'].includes(details.acquisition) : false;
   const locations = postingLocations(posting.locations, posting.location);
-  const pay = (details ? payLong(details.compensation) : null) ?? posting.pay_label;
+  // The poller's pay first, then the app's own reading of the description, then the row's tag.
+  const pay = payLine(posting.highlights?.pay) ?? (details ? payLong(details.compensation) : null) ?? posting.pay_label;
   const apply = (): void => {
     void openExternal(posting.url).then(ok => { if (!ok) toast('If the employer page did not open, allow pop-ups and try again.', 'error'); });
   };
@@ -69,6 +99,7 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: 
       : <><span>Already sent your application?</span>
         <button type="button" className="link" onClick={() => onAction(posting.id, 'apply')}><span className="u">Mark applied</span><Glyph name="check" size={13} /></button></>}
     </div>
+    {posting.highlights && <AtAGlance highlights={posting.highlights} />}
     <div className="post-desc">
       {!details ? loaded.failed
         ? <p role="status" className="desc-note">Couldn’t load this description. You can still read it on the employer page.</p>
@@ -81,7 +112,7 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: 
           {uncertain && <p className="desc-note">{details.acquisition === 'stale'
             ? 'This is a previously captured description. Check the employer page for updates.'
             : 'This description may be incomplete. Check the employer page for the full requirements.'}</p>}
-          {!uncertain && highlights.authFlag && <p className="desc-note">{highlights.authFlag}</p>}
+          {!uncertain && !posting.highlights && highlights.authFlag && <p className="desc-note">{highlights.authFlag}</p>}
           <DescriptionBlocks blocks={pruneHeadings(blocks)} />
         </>}
     </div>

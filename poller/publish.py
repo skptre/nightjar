@@ -39,6 +39,7 @@ from typing import TYPE_CHECKING, Any
 
 from poller.canonical import CanonicalStore
 from poller.description_packs import read_description_pack, write_description_packs
+from poller.highlights import published as published_highlights
 from poller.store import load_feed
 
 if TYPE_CHECKING:
@@ -91,6 +92,10 @@ def listing_row(posting: Posting) -> dict[str, Any]:
     text = row.pop("description_text", "")
     # Refreshed on every successful observation; not a change clients care about.
     row.pop("last_seen_at", None)
+    if "highlights" in row:
+        shown = published_highlights(row.pop("highlights"))
+        if shown:
+            row["highlights"] = shown
     if text:
         row["description_sha256"] = _sha256(text.encode("utf-8"))
     return row

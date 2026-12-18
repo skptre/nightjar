@@ -36,6 +36,7 @@ from poller.filter import (
     filter_student_roles,
     filter_us_locations,
 )
+from poller.highlights import attach_highlights
 from poller.http import WORKDAY_LIMIT_GROUP, RateLimitedClient
 from poller.models import Posting, SourceHealth
 from poller.redaction import safe_error
@@ -735,6 +736,27 @@ async def run_pipeline(
         len(updated_feed),
         len(diff.expired_ids),
         len(diff.bootstrapped_ids),
+    )
+
+    # Highlights for open listings: reused while a description is unchanged, so
+    # only new or edited descriptions are read. A failure here never stops a run.
+    highlight_started = time.monotonic()
+    extracted = 0
+    for pid, posting in list(updated_feed.items()):
+        if posting.closed_at:
+            continue
+        try:
+            with_highlights = attach_highlights(posting, previous_feed.get(pid))
+        except Exception:  # noqa: BLE001 - one odd description must not cost the run
+            logger.exception("highlights failed for %s", pid)
+            continue
+        if with_highlights.highlights is not posting.highlights:
+            extracted += 1
+        updated_feed[pid] = with_highlights
+    logger.info(
+        "highlights: %d listings updated in %.1fs",
+        extracted,
+        time.monotonic() - highlight_started,
     )
 
     should_shard = len(updated_feed) >= SHARDING_THRESHOLD

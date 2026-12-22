@@ -2,8 +2,10 @@ import type { Database, SqlValue } from '@/db/database';
 import type { FeedPosting } from './feed-sync';
 import { readWatchlist, type WatchedCompany } from '@/hooks/useWatchlist';
 import { companyKey } from '@/lib/company-key';
+import { postingLocations } from '@/lib/location';
+import { timeAgo } from '@/lib/dates';
 import { isStudentPosting, isUsLocation } from './hot-watch-filter';
-import { parseAshbyUrl, parseGreenhouseUrl, parseLeverUrl, parseSmartRecruitersUrl } from './description-fetch';
+import { DescriptionFetcher, parseAshbyUrl, parseGreenhouseUrl, parseLeverUrl, parseSmartRecruitersUrl } from './description-fetch';
 import { notificationsGranted, sendNotice } from './notifications';
 
 /*
@@ -25,7 +27,16 @@ const MAX_CONCURRENT_BOARDS = 3;
 const LAST_CHECK_KEY = 'nightjar_hot_watch_checked_at';
 const SEEN_KEYS = 'nightjar_hot_watch_seen';
 const SEEN_CAP = 5000;
+const HEALTH_KEY = 'nightjar_hot_watch_health';
+/** Fired when a pass starts or ends, or when Home's hot watch line should change. */
+export const HOT_WATCH_EVENT = 'nightjar:hot-watch-ran';
 export const HOT_FINDS_EVENT = 'nightjar:hot-finds';
+/** A board that fails this many passes in a row counts as one we can't read. */
+const MAX_FAILS = 3;
+/** Pages of 100. Bosch-sized boards list over 4,000 jobs; past this, something is wrong. */
+const MAX_SR_PAGES = 120;
+const MAX_DESCRIPTIONS_PER_PASS = 12;
+const DAY_MS = 86_400_000;
 
 export type Provider = 'greenhouse' | 'lever' | 'ashby' | 'smartrecruiters';
 const PROVIDERS = new Set<string>(['greenhouse', 'lever', 'ashby', 'smartrecruiters']);
@@ -54,6 +65,7 @@ export interface HotFind {
   title: string;
   company: string;
   url: string;
+  postedAt: string | null;
 }
 
 export interface HotWatchResult {
@@ -82,6 +94,9 @@ interface IdentityRow {
   job_id: string | null;
   eu: string | number | boolean | null;
   closed_at: string | null;
+  title?: string | null;
+  location?: string | null;
+  status?: string | null;
 }
 
 interface Identity { provider: Provider; board: string; jobId: string; eu: boolean }
@@ -103,8 +118,23 @@ function identityOf(row: IdentityRow): Identity | null {
   return null;
 }
 
-async function identityRows(db: Database): Promise<IdentityRow[]> {
-  return db.query<IdentityRow>(`SELECT id, closed_at,
+/**
+ * The stored jobs that could belong to these companies. A plain text search
+ * narrows thousands of rows before any JSON is read, so a pass never holds up
+ * the views waiting on the same database; callers then match companies exactly.
+ */
+async function identityRows(db: Database, watched: WatchedCompany[]): Promise<IdentityRow[]> {
+  const hot = await db.query<{ company: string | null }>(
+    `SELECT DISTINCT json_extract(data,'$.company') AS company FROM postings_cache WHERE id >= 'hot-' AND id < 'hot.' AND json_valid(data)`);
+  const terms = new Set<string>();
+  for (const name of [...watched.flatMap((c) => [c.name, c.slug]), ...hot.map((h) => h.company ?? '')]) {
+    const word = name.toLowerCase().split(/[^\p{L}\p{N}]+/u).find((part) => part && part !== 'the');
+    if (word) terms.add(word);
+  }
+  if (!terms.size) return [];
+  const list = [...terms].slice(0, 200);
+  return db.query<IdentityRow>(`SELECT id, closed_at, a.status,
+      json_extract(data,'$.title') AS title, json_extract(data,'$.location') AS location,
       json_extract(data,'$.company') AS company, json_extract(data,'$.company_slug') AS slug,
       json_extract(data,'$.url') AS url, json_extract(data,'$.source') AS source,
       json_extract(data,'$.source_job_id') AS source_job_id,
@@ -112,16 +142,18 @@ async function identityRows(db: Database): Promise<IdentityRow[]> {
       json_extract(data,'$.source_metadata.ats_identity.board') AS board,
       json_extract(data,'$.source_metadata.ats_identity.job_id') AS job_id,
       json_extract(data,'$.source_metadata.ats_identity.eu') AS eu
-    FROM postings_cache WHERE json_valid(data)`);
+    FROM postings_cache LEFT JOIN applications a ON a.posting_id = id
+    WHERE json_valid(data) AND (${list.map(() => 'instr(lower(data), ?) > 0').join(' OR ')})`, list);
 }
 
 /** Every public board the feed has ever shown for the watched companies. */
 export function boardsFor(rows: IdentityRow[], watched: WatchedCompany[]): Board[] {
   const boards = new Map<string, Board>();
+  const keys = rows.map((row) => companyKey(row.company));
   for (const company of watched) {
     const key = companyKey(company.name);
-    for (const row of rows) {
-      if (row.slug !== company.slug && (!key || companyKey(row.company) !== key)) continue;
+    for (const [index, row] of rows.entries()) {
+      if (row.slug !== company.slug && (!key || keys[index] !== key)) continue;
       const identity = identityOf(row);
       if (!identity) continue;
       const id = `${identity.provider}:${identity.board.toLowerCase()}`;
@@ -165,9 +197,12 @@ function isoDate(value: unknown): string | null {
   return null;
 }
 
+/** Big boards run to several megabytes, so a slow connection needs real time. */
+const BOARD_TIMEOUT_MS = 45_000;
+
 async function getJson(url: string): Promise<unknown> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15_000);
+  const timer = setTimeout(() => controller.abort(), BOARD_TIMEOUT_MS);
   try {
     const response = await fetch(url, { signal: controller.signal });
     if (!response.ok) throw new Error(`${url} returned ${String(response.status)}`);
@@ -185,7 +220,8 @@ async function readGreenhouse(board: Board): Promise<BoardJob[]> {
   return asList(data.jobs).map((job) => {
     const location = normalizeLocation((job.location as Json | undefined)?.name);
     return { jobId: String(job.id), title: cleanTitle(job.title), location, locations: location ? [location] : [],
-      url: str(job.absolute_url) ?? '', postedAt: isoDate(job.first_published ?? job.updated_at),
+      url: str(job.absolute_url) ?? '', // Only the first-published time: the update time would pass an old job off as new.
+      postedAt: isoDate(job.first_published),
       employmentType: null, department: null };
   });
 }
@@ -217,7 +253,9 @@ async function readAshby(board: Board): Promise<BoardJob[]> {
 
 async function readSmartRecruiters(board: Board): Promise<BoardJob[]> {
   const jobs: BoardJob[] = [];
-  for (let offset = 0; offset < 1000; offset += 100) {
+  for (let pageNo = 0; ; pageNo++) {
+    if (pageNo >= MAX_SR_PAGES) throw new Error(`${board.board} lists more jobs than expected`);
+    const offset = pageNo * 100;
     const data = await getJson(`https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(board.board)}/postings?limit=100&offset=${String(offset)}`) as Json;
     const page = asList(data.content);
     for (const job of page) {
@@ -230,6 +268,7 @@ async function readSmartRecruiters(board: Board): Promise<BoardJob[]> {
     }
     const total = typeof data.totalFound === 'number' ? data.totalFound : 0;
     if (page.length < 100 || offset + 100 >= total) break;
+    await new Promise((resolve) => setTimeout(resolve, 60));
   }
   return jobs;
 }
@@ -261,6 +300,28 @@ export function hotSeenKeys(): Set<string> {
   return readSeen();
 }
 
+interface Health { fails: Record<string, number>; feedOnly: string[] }
+function readHealth(): Health {
+  try {
+    const value = JSON.parse(localStorage.getItem(HEALTH_KEY) ?? '{}') as Partial<Health>;
+    return { fails: value.fails && typeof value.fails === 'object' ? value.fails : {}, feedOnly: Array.isArray(value.feedOnly) ? value.feedOnly : [] };
+  } catch { return { fails: {}, feedOnly: [] }; }
+}
+
+/** Companies whose job board can't be read directly, or keeps failing: their roles arrive with the feed. */
+export function feedOnlyCompanies(): Set<string> {
+  return new Set(readHealth().feedOnly);
+}
+
+let preparing = false;
+/** True from launch or wake until the first pass is done. */
+export function hotWatchPreparing(): boolean { return preparing; }
+export function setHotWatchPreparing(value: boolean): void {
+  if (preparing === value) return;
+  preparing = value;
+  window.dispatchEvent(new Event(HOT_WATCH_EVENT));
+}
+
 export function hotWatchCheckedAt(): string | null {
   try { return localStorage.getItem(LAST_CHECK_KEY); } catch { return null; }
 }
@@ -286,12 +347,13 @@ function toPosting(id: string, board: Board, job: BoardJob, now: string): FeedPo
  * carries it: tracker entries move to the feed row and the hot row goes away.
  */
 export async function mergeHotRows(db: Database, rows?: IdentityRow[]): Promise<number> {
-  const all = rows ?? await identityRows(db);
+  const all = rows ?? await identityRows(db, []);
   const feedByKey = new Map<string, string>();
   for (const row of all) {
     if (row.id.startsWith(HOT_PREFIX) || row.id.startsWith('local-')) continue;
     const identity = identityOf(row);
-    if (identity) feedByKey.set(jobKey(identity.provider, identity.board, identity.jobId), row.id);
+    // A closed feed copy doesn't replace a job the board lists again.
+    if (identity && !row.closed_at) feedByKey.set(jobKey(identity.provider, identity.board, identity.jobId), row.id);
   }
   let merged = 0;
   for (const row of all) {
@@ -300,6 +362,8 @@ export async function mergeHotRows(db: Database, rows?: IdentityRow[]): Promise<
     const feedId = identity && feedByKey.get(jobKey(identity.provider, identity.board, identity.jobId));
     if (!feedId) continue;
     const tracked = await db.queryOne<{ n: number }>('SELECT COUNT(*) AS n FROM applications WHERE posting_id = ?', [feedId]);
+    // Both copies are in the tracker: keep each with its own notes.
+    if (tracked?.n && row.status) continue;
     const statements: { sql: string; params: SqlValue[] }[] = [];
     if (!tracked?.n) {
       statements.push(
@@ -320,7 +384,28 @@ export async function mergeHotRows(db: Database, rows?: IdentityRow[]): Promise<
 export interface HotWatchOptions {
   watched?: WatchedCompany[];
   fetcher?: BoardFetcher;
+  /** Reads a find's description, so it opens with something to read. Skipped when a test supplies its own boards. */
+  describe?: (id: string, board: Board, jobId: string) => Promise<string | null>;
   now?: Date;
+}
+
+const boardUrl = (board: Board, jobId: string): string => ({
+  greenhouse: `https://boards.greenhouse.io/${board.board}/jobs/${jobId}`,
+  lever: `https://jobs.${board.eu ? 'eu.' : ''}lever.co/${board.board}/${jobId}`,
+  ashby: `https://jobs.ashbyhq.com/${board.board}/${jobId}`,
+  smartrecruiters: `https://jobs.smartrecruiters.com/${board.board}/${jobId}`,
+})[board.provider];
+
+function boardDescriptions(): NonNullable<HotWatchOptions['describe']> {
+  const fetcher = new DescriptionFetcher();
+  return async (id, board, jobId) => (await fetcher.fetchOne({ id, url: boardUrl(board, jobId), source: board.provider,
+    source_job_id: jobId, company_slug: board.companySlug, ats: board.provider })).description;
+}
+
+/** The same role in the same place at the same company: probably one job listed twice. */
+function positionKey(company: string | null, title: string | null | undefined, location: string | null | undefined): string {
+  const words = (title ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  return `${companyKey(company)}|${words}|${postingLocations(location ? [location] : []).join(';').toLowerCase()}`;
 }
 
 /** One hot watch pass over every board of every watched company. */
@@ -331,17 +416,25 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
   const empty: HotWatchResult = { boards: 0, failedBoards: 0, finds: [], closed: 0, merged: 0 };
   if (!watched.length) return empty;
 
-  let rows = await identityRows(db);
+  let rows = await identityRows(db, watched);
   const merged = await mergeHotRows(db, rows);
-  if (merged) rows = await identityRows(db);
+  if (merged) rows = await identityRows(db, watched);
 
   const boards = boardsFor(rows, watched);
   const known = new Set<string>();
   const hotOpenByBoard = new Map<string, Map<string, string>>();
+  const hotClosed = new Map<string, { id: string; closedAt: string }>();
+  const openPositions = new Set<string>();
   for (const row of rows) {
+    if (!row.closed_at && !row.id.startsWith('local-')) openPositions.add(positionKey(row.company, row.title, row.location));
     const identity = identityOf(row);
     if (!identity) continue;
     const key = jobKey(identity.provider, identity.board, identity.jobId);
+    // A closed job isn't known: boards reopen roles. One in the tracker already has its place.
+    if (row.closed_at && !row.status) {
+      if (row.id.startsWith(HOT_PREFIX)) hotClosed.set(key, { id: row.id, closedAt: row.closed_at });
+      continue;
+    }
     known.add(key);
     if (row.id.startsWith(HOT_PREFIX) && !row.closed_at) {
       const boardId = `${identity.provider}:${identity.board.toLowerCase()}`;
@@ -353,8 +446,12 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
 
   const seen = readSeen();
   const finds: HotFind[] = [];
+  const toDescribe: { id: string; board: Board; jobId: string }[] = [];
+  const health = readHealth();
+  const fails: Record<string, number> = {};
   let failedBoards = 0;
   let closed = 0;
+  let reappeared = 0;
   const queue = [...boards];
   const lastHit = new Map<string, number>();
 
@@ -363,25 +460,43 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
       const wait = (lastHit.get(board.provider) ?? 0) + MIN_HOST_DELAY_MS - Date.now();
       if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
       lastHit.set(board.provider, Date.now());
+      const boardId = `${board.provider}:${board.board.toLowerCase()}`;
       let jobs: BoardJob[];
-      try { jobs = await fetcher(board); } catch { failedBoards++; continue; }
+      try { jobs = await fetcher(board); } catch {
+        failedBoards++;
+        fails[boardId] = (health.fails[boardId] ?? 0) + 1;
+        continue;
+      }
 
       const listed = new Set(jobs.map((job) => job.jobId));
       const statements: { sql: string; params: SqlValue[] }[] = [];
       // A hot find the board no longer lists has closed.
-      for (const [jobId, id] of hotOpenByBoard.get(`${board.provider}:${board.board.toLowerCase()}`) ?? []) {
+      for (const [jobId, id] of hotOpenByBoard.get(boardId) ?? []) {
         if (!listed.has(jobId)) { statements.push({ sql: 'UPDATE postings_cache SET closed_at = ? WHERE id = ?', params: [now, id] }); closed++; }
       }
       for (const job of jobs) {
         const key = jobKey(board.provider, board.board, job.jobId);
         if (known.has(key) || !job.title || !job.url) continue;
         if (!isStudentPosting(job.title, job.employmentType) || !isUsLocation(job.location, job.locations)) continue;
+        // The feed already shows this role under another listing, and it decides whether they are two.
+        if (openPositions.has(positionKey(board.companyName, job.title, job.location))) continue;
         known.add(key);
+        const reopened = hotClosed.get(key);
+        if (reopened) {
+          const away = Date.parse(now) - Date.parse(reopened.closedAt) >= DAY_MS;
+          statements.push({ sql: `UPDATE postings_cache SET closed_at = NULL${away ? ', first_seen_at = ?' : ''} WHERE id = ?`,
+            params: away ? [now, reopened.id] : [reopened.id] });
+          // Back after a day or more is news. A shorter gap is a board that blinked.
+          if (away) finds.push({ id: reopened.id, title: job.title, company: board.companyName, url: job.url, postedAt: job.postedAt });
+          else reappeared++;
+          continue;
+        }
         const id = HOT_PREFIX + await sha16(`${board.provider}:${board.companySlug}:${job.jobId}`);
         const posting = toPosting(id, board, job, now);
         statements.push({ sql: `INSERT OR IGNORE INTO postings_cache (id, data, description, first_seen_at, closed_at, synced_at)
           VALUES (?, ?, NULL, ?, NULL, ?)`, params: [id, JSON.stringify(posting), now, now] });
-        if (!seen.has(key)) { seen.add(key); finds.push({ id, title: job.title, company: board.companyName, url: job.url }); }
+        if (!seen.has(key)) { seen.add(key); finds.push({ id, title: job.title, company: board.companyName, url: job.url, postedAt: job.postedAt }); }
+        toDescribe.push({ id, board, jobId: job.jobId });
       }
       if (statements.length) await db.batch(statements);
     }
@@ -389,10 +504,34 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
   await Promise.all(Array.from({ length: Math.min(MAX_CONCURRENT_BOARDS, boards.length) }, work));
 
   writeSeen(seen);
+  const describe = options.describe ?? (options.fetcher ? null : boardDescriptions());
+  if (describe) {
+    for (const { id, board, jobId } of toDescribe.slice(0, MAX_DESCRIPTIONS_PER_PASS)) {
+      const text = await describe(id, board, jobId).catch(() => null);
+      if (text) await db.run("UPDATE postings_cache SET description = ?, data = json_set(data, '$.description_status', 'available') WHERE id = ?", [text, id]);
+    }
+  }
+  writeHealth(rows, watched, fails);
   if (failedBoards < boards.length) {
     try { localStorage.setItem(LAST_CHECK_KEY, now); } catch { /* shown as unknown */ }
   }
-  return { boards: boards.length, failedBoards, finds, closed, merged };
+  return { boards: boards.length, failedBoards, finds, closed: closed + reappeared, merged };
+}
+
+/** Remember failing boards, and which companies are better described as updating with the feed. */
+function writeHealth(rows: IdentityRow[], watched: WatchedCompany[], fails: Record<string, number>): void {
+  const feedOnly = watched.filter((company) => {
+    const key = companyKey(company.name);
+    const open = rows.filter((row) => !row.closed_at && !row.id.startsWith(HOT_PREFIX) && !row.id.startsWith('local-')
+      && (row.slug === company.slug || (key && companyKey(row.company) === key)));
+    const direct = open.filter((row) => {
+      const identity = identityOf(row);
+      return identity && (fails[`${identity.provider}:${identity.board.toLowerCase()}`] ?? 0) < MAX_FAILS;
+    });
+    // With nothing open there is nothing to judge by, unless no board was ever seen.
+    return open.length ? direct.length * 2 < open.length : boardsFor(rows, [company]).length === 0;
+  }).map((company) => company.slug);
+  try { localStorage.setItem(HEALTH_KEY, JSON.stringify({ fails, feedOnly })); } catch { /* the label waits for the next pass */ }
 }
 
 /** Tell the user: always in the app, and as a desktop notification when it is in the background. */
@@ -404,7 +543,7 @@ export async function announceHotFinds(finds: HotFind[]): Promise<void> {
     if (!await notificationsGranted()) return;
     const companies = [...new Set(finds.map((find) => find.company))];
     const body = finds.length === 1
-      ? `${finds[0]!.title} at ${finds[0]!.company}`
+      ? `${finds[0]!.title} at ${finds[0]!.company}${finds[0]!.postedAt ? `, posted ${timeAgo(finds[0]!.postedAt)}` : ''}`
       : `${String(finds.length)} new roles at ${companies.slice(0, 2).join(' and ')}${companies.length > 2 ? ` + ${String(companies.length - 2)} more` : ''}`;
     await sendNotice('New at a company you watch', body, 'nightjar-hot-watch');
   } catch { /* A failed notification never fails the watch. */ }

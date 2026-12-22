@@ -38,6 +38,7 @@ vi.mock('@/sync/sync-manager', () => ({
 }));
 
 vi.mock('@/lib/platform', () => ({
+  listenForTick: vi.fn(() => Promise.resolve(() => undefined)),
   listenForTraySync: vi.fn(() => Promise.resolve(() => undefined)),
 }));
 

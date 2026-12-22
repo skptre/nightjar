@@ -17,6 +17,7 @@ import {
   inferRequiresSponsorship,
 } from '@/profile/types';
 import type { Profile } from '@/profile/types';
+import { localDay } from '@/lib/dates';
 import { exportApplicationsCSV } from '@/export/export-csv';
 import { exportApplicationsJSON } from '@/export/export-json';
 import { exportPostingsJSON } from '@/export/export-postings';
@@ -37,10 +38,15 @@ const SECTIONS: { id: string; label: string; d: string }[] = [
   { id: 'appearance', label: 'Appearance', d: 'M8 2.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 0 1 0-11zM8 2.5v11' },
   { id: 'alerts', label: 'Alerts', d: 'M4 11V7.5a4 4 0 0 1 8 0V11l1 1.5H3zM6.5 14h3' },
   { id: 'workspace', label: 'Workspace', d: 'M2.5 4.5h11v3h-11zM3.5 7.5v6h9v-6M6.5 10h3' },
+  { id: 'shortcuts', label: 'Shortcuts', d: 'M2 4.5h12v7H2zM4.5 7h.1M7 7h.1M9.5 7h.1M11.5 7h.1M5 9.3h6' },
   { id: 'updates', label: 'Updates', d: 'M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3' },
   { id: 'support', label: 'Support', d: 'M8 13.5a5.5 5.5 0 1 0 0-11a5.5 5.5 0 0 0 0 11zM6.4 6.4a1.7 1.7 0 0 1 3.2.8c0 1.1-1.6 1.4-1.6 2.3M8 11.2v.1' },
   { id: 'data', label: 'Data', d: 'M3 4c0-1.1 2.2-2 5-2s5 .9 5 2-2.2 2-5 2-5-.9-5-2zM3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2' },
   { id: 'general', label: 'General', d: 'M3 5h6M11 5h2M3 11h2M7 11h6M9 3.5v3M5 9.5v3' },
+];
+const SHORTCUTS: [string[], string][] = [
+  [['/'], 'Search'], [['↑', '↓'], 'Move through jobs'], [['Enter'], 'Read the full description'], [['←', '→'], 'Previous or next posting while reading'],
+  [['S'], 'Save, or take a save back'], [['O'], 'Open the application page'], [['A'], 'Mark as applied'], [['X'], 'Not interested'], [['Esc'], 'Close'],
 ];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -58,7 +64,7 @@ export function SettingsView(): ReactNode {
   const placeRail = useCallback((n: number, instant = false): void => {
     const i = railiRef.current, b = railRef.current?.querySelectorAll<HTMLElement>('.rl')[n];
     if (!i || !b) return;
-    i.style.transition = instant ? 'none' : 'transform 520ms var(--spring)';
+    i.style.transition = instant ? 'none' : 'transform 200ms var(--out)';
     i.style.transform = `translateY(${String(b.offsetTop)}px)`;
   }, []);
   useLayoutEffect(() => placeRail(0, true), [placeRail]);
@@ -68,7 +74,7 @@ export function SettingsView(): ReactNode {
     if (!c || !sec) return;
     lock.current = true;
     setActive(n); placeRail(n);
-    animateScroll(c, Math.min(sec.offsetTop - 34, c.scrollHeight - c.clientHeight), 700, () => { lock.current = false; });
+    animateScroll(c, Math.min(sec.offsetTop - 34, c.scrollHeight - c.clientHeight), 260, () => { lock.current = false; });
   }, [sections, placeRail]);
   // Deep links such as /settings#updates land on their section.
   useEffect(() => {
@@ -108,6 +114,7 @@ export function SettingsView(): ReactNode {
             <AppearanceSection />
             <AlertsSection />
             <BackupSection />
+            <ShortcutsSection />
             <UpdateSection />
             <SupportSection />
             {GMAIL_ENABLED && isTauri() && <GmailSection />}
@@ -169,7 +176,7 @@ function ProfileSection(): ReactNode {
       <div><div className="lbl">Graduating</div><div className="dsc">Used to match roles to your timeline.</div></div>
       <button type="button" className="ghost sm" aria-expanded={gradOpen} onClick={() => setGradOpen(!gradOpen)}>
         {profile.graduation ? `${MONTHS_LONG[month] ?? ''} ${String(year)}` : 'Not set'}
-        <Glyph name="down" size={12} width={1.7} style={{ transform: gradOpen ? 'rotate(180deg)' : 'none', transition: 'transform 360ms var(--spring)' }} />
+        <Glyph name="down" size={12} width={1.7} style={{ transform: gradOpen ? 'rotate(180deg)' : 'none', transition: 'transform 180ms var(--out)' }} />
       </button>
     </div>
     <div className="exp" style={{ gridTemplateRows: gradOpen ? '1fr' : '0fr' }}><div>
@@ -253,6 +260,16 @@ const SWATCH = {
   light: { bg: '#f4f4f2', line: 'rgba(0,0,0,.2)', ink: '#0b0b0b', soft: 'rgba(0,0,0,.22)' },
 };
 
+function ShortcutsSection(): ReactNode {
+  return <section data-sec="shortcuts" id="shortcuts">
+    <h2 className="h2">Shortcuts</h2>
+    <p className="dsc" style={{ marginBottom: 14 }}>For going through jobs without the mouse.</p>
+    <dl className="keys">{SHORTCUTS.map(([keys, what]) => <div key={what}>
+      <dt>{keys.map(key => <kbd key={key}>{key}</kbd>)}</dt><dd>{what}</dd>
+    </div>)}</dl>
+  </section>;
+}
+
 function AppearanceSection(): ReactNode {
   const theme = useAppearance();
   const density = useDensity();
@@ -330,7 +347,7 @@ function AlertsSection(): ReactNode {
     <div className="srow">
       <div>
         <div className="lbl">New roles at companies you watch</div>
-        <div className="dsc">Nightjar checks their job boards every 15 minutes while it’s open and sends a desktop notification when it’s in the background. New roles always show in the app.</div>
+        <div className="dsc">Nightjar keeps watch on their job boards and sends a desktop notification when something new appears and you’re doing something else. New roles always show in the app.</div>
         <Link className="link" to="/" style={{ marginTop: 10, fontSize: 13, color: 'rgba(var(--fg-rgb),.7)' }}>
           <span className="u">{watched.length ? `Watching ${String(watched.length)} ${watched.length === 1 ? 'company' : 'companies'}` : 'Watch a company on Home'}</span><Glyph name="go" size={12} />
         </Link>
@@ -372,11 +389,11 @@ function GeneralSection(): ReactNode {
     <h2 className="h2">General</h2>
     <p className="dsc" style={{ marginBottom: 18 }}>How the desktop app behaves.</p>
     <div className="srow">
-      <div><div className="lbl">Open when you sign in</div><div className="dsc">Starts minimized so job checks and alerts keep running.</div></div>
+      <div><div className="lbl">Open when you sign in</div><div className="dsc">Starts quietly in the background.</div></div>
       <button type="button" className="sw" role="switch" aria-checked={autoLaunch} aria-label="Open when you sign in" disabled={loading} onClick={() => void toggle()}><span className="k" /></button>
     </div>
     <div className="srow">
-      <div><div className="lbl">Closing the window</div><div className="dsc">Closing quits Nightjar. Minimize it instead to keep checking for jobs in the background.</div></div>
+      <div><div className="lbl">Closing the window</div><div className="dsc">Nightjar stays on in the background and keeps watch. To stop it completely, choose Quit from the menu bar icon.</div></div>
     </div>
   </section>;
 }
@@ -393,13 +410,13 @@ function DataSection(): ReactNode {
   const handleExport = useCallback(async (type: 'csv' | 'json' | 'postings') => {
     setExporting(true);
     try {
-      const day = new Date().toISOString().slice(0, 10);
+      const day = localDay();
       const csv = [{ name: 'CSV', extensions: ['csv'] }], json = [{ name: 'JSON', extensions: ['json'] }];
       const [content, defaultName, filters] = type === 'csv'
         ? [await exportApplicationsCSV(db), `nightjar-applications-${day}.csv`, csv]
         : type === 'json'
           ? [await exportApplicationsJSON(db), `nightjar-applications-${day}.json`, json]
-          : [await exportPostingsJSON(db), `nightjar-postings-backup-${day}.json`, json];
+          : [await exportPostingsJSON(db), `nightjar-postings-${day}.json`, json];
       const result = await saveFile({ content, defaultName, filters });
       if (result) toast(`Exported ${defaultName}`);
     } catch (err: unknown) {
@@ -415,14 +432,14 @@ function DataSection(): ReactNode {
     <h2 className="h2">Your data</h2>
     <p className="dsc" style={{ marginBottom: 18 }}>Take it with you any time.</p>
     <div className="srow">
-      <div><div className="lbl">Export applications</div><div className="dsc">Your tracker as a spreadsheet or JSON.</div></div>
+      <div><div className="lbl">Export applications</div><div className="dsc">A record of your tracker to open elsewhere. Nightjar can’t read it back in, so use Workspace backup to move or restore.</div></div>
       <div style={{ display: 'flex', gap: 8 }}>
         <button type="button" className="ghost sm" disabled={exporting} onClick={() => void handleExport('csv')}>CSV</button>
         <button type="button" className="ghost sm" disabled={exporting} onClick={() => void handleExport('json')}>JSON</button>
       </div>
     </div>
     <div className="srow">
-      <div><div className="lbl">Export job listings</div><div className="dsc">Every posting saved on this device.</div></div>
+      <div><div className="lbl">Export job listings</div><div className="dsc">Every posting saved on this device, for use elsewhere.</div></div>
       <button type="button" className="ghost sm" disabled={exporting} onClick={() => void handleExport('postings')}>JSON</button>
     </div>
     <div className="srow">

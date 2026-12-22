@@ -6,7 +6,8 @@ import { fillDescriptions } from './description-fill';
 import { notifyWatchedJobs } from './watch-alerts';
 import { recomputeGuestCategories } from '@/classify/guest-classification';
 import { recomputeNewPostings, recomputePendingCategoryTaxonomy } from '@/classify/recompute';
-import { announceHotFinds, HOT_WATCH_INTERVAL_MS, runHotWatch } from './hot-watch';
+import { announceHotFinds, HOT_WATCH_EVENT, HOT_WATCH_INTERVAL_MS, runHotWatch, setHotWatchPreparing } from './hot-watch';
+import { readWatchlist } from '@/hooks/useWatchlist';
 import { refreshJobDetails } from '@/details/cache';
 import { runAutoGhost } from '@/views/Pipeline/auto-ghost';
 import { isTauri, updateTrayInfo, GMAIL_ENABLED } from '@/lib/platform';
@@ -36,6 +37,14 @@ const MAX_FILL_ROUNDS = 20;
 // Every data revision reloads the open view. Background batches share one refresh
 // per window instead of reloading the whole list each time.
 const REFRESH_MIN_MS = 10_000;
+// The clock ticks every minute. A longer jump means the computer slept.
+const TICK_MS = 60_000;
+const WAKE_GAP_MS = 150_000;
+// The feed waits this long, at most, for the watched companies to be checked first.
+const HOT_FIRST_MS = 5_000;
+// When every board fails (often Wi-Fi still coming back), try again soon.
+const HOT_RETRY_MS = 2 * 60_000;
+const MAX_PREPARING_TRIES = 3;
 
 export class SyncManager {
   private db: Database;
@@ -59,6 +68,8 @@ export class SyncManager {
   private refreshOwed = false;
   private hotWatching = false;
   private lastHotWatchAt = 0;
+  private failedPasses = 0;
+  private lastTickAt = 0;
   private hotTimer: ReturnType<typeof setInterval> | null = null;
   private watchlistHandler: (() => void) | null = null;
   private watchlistDebounce: ReturnType<typeof setTimeout> | null = null;
@@ -92,7 +103,8 @@ export class SyncManager {
   start(): void {
     if (this.started) return;
     this.started = true;
-    void this.doSync();
+    this.lastTickAt = Date.now();
+    this.checkEverything();
 
     this.visibilityHandler = (): void => {
       if (document.visibilityState !== 'visible') return;
@@ -103,7 +115,7 @@ export class SyncManager {
     document.addEventListener('visibilitychange', this.visibilityHandler);
 
     this.onlineHandler = (): void => {
-      void this.doSync();
+      this.checkEverything();
     };
     window.addEventListener('online', this.onlineHandler);
 
@@ -112,12 +124,34 @@ export class SyncManager {
     }, this.syncIntervalMs);
 
     // Hot watch has its own clock, so a failing feed never delays it.
-    this.hotTimer = setInterval(() => { void this.hotWatch(); }, 60_000);
+    this.hotTimer = setInterval(() => this.tick(), TICK_MS);
     this.watchlistHandler = (): void => {
       if (this.watchlistDebounce) clearTimeout(this.watchlistDebounce);
       this.watchlistDebounce = setTimeout(() => { void this.hotWatch(true); }, 1500);
     };
     window.addEventListener('nightjar:watchlist', this.watchlistHandler);
+  }
+
+  /** Watched companies first, then the feed. Neither ever holds up the app. */
+  private checkEverything(): void {
+    if (!readWatchlist().length) { void this.doSync(); return; }
+    setHotWatchPreparing(true);
+    const limit = new Promise<void>((resolve) => { setTimeout(resolve, HOT_FIRST_MS); });
+    void Promise.race([this.hotWatch(true), limit]).then(() => { if (this.started) void this.doSync(); });
+  }
+
+  /**
+   * Once a minute, from a timer here and from the desktop app itself (which keeps
+   * time while the window is closed). Works out what is due from the clock.
+   */
+  tick(): void {
+    if (!this.started) return;
+    const now = Date.now();
+    const slept = now - this.lastTickAt > WAKE_GAP_MS;
+    this.lastTickAt = now;
+    if (slept) { this.checkEverything(); return; }
+    void this.hotWatch();
+    if (this.lastSyncStartedAt && now - this.lastSyncStartedAt >= this.syncIntervalMs) void this.doSync();
   }
 
   stop(): void {
@@ -152,11 +186,16 @@ export class SyncManager {
   async hotWatch(force = false): Promise<void> {
     if (this.hotWatching || maintenanceActive()) return;
     if (!force && Date.now() - this.lastHotWatchAt < HOT_WATCH_INTERVAL_MS) return;
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { setHotWatchPreparing(false); return; }
     this.hotWatching = true;
     this.lastHotWatchAt = Date.now();
     try {
       const result = await trackWorkspaceTask(runHotWatch(this.db));
+      const unreachable = result.boards > 0 && result.failedBoards === result.boards;
+      this.failedPasses = unreachable ? this.failedPasses + 1 : 0;
+      if (unreachable) this.lastHotWatchAt = Date.now() - HOT_WATCH_INTERVAL_MS + HOT_RETRY_MS;
+      // No boards known yet (a first launch): look again once the feed has landed.
+      if (!result.boards) this.lastHotWatchAt = 0;
       const ids = result.finds.map((find) => find.id);
       if (ids.length) {
         if (this.profile) await recomputeNewPostings(this.db, ids, this.profile);
@@ -170,7 +209,8 @@ export class SyncManager {
       console.warn('[nightjar] hot watch failed', error);
     } finally {
       this.hotWatching = false;
-      window.dispatchEvent(new Event('nightjar:hot-watch-ran'));
+      if (!this.failedPasses || this.failedPasses >= MAX_PREPARING_TRIES) setHotWatchPreparing(false);
+      window.dispatchEvent(new Event(HOT_WATCH_EVENT));
     }
   }
 

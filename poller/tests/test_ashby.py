@@ -294,6 +294,28 @@ class TestAshbyNormalize:
         assert posting.last_seen_at == NOW
         assert posting.closed_at is None
 
+    @pytest.mark.parametrize(
+        ("workplace_type", "is_remote", "expected"),
+        [
+            # Ashby marks hybrid jobs remote too, so the named type decides.
+            ("Hybrid", True, "hybrid"),
+            ("OnSite", True, "onsite"),
+            ("Remote", True, "remote"),
+            (None, True, "remote"),
+            (None, False, "not_remote"),
+        ],
+    )
+    def test_workplace_type(
+        self, workplace_type: str | None, is_remote: bool, expected: str,
+    ) -> None:
+        job = {
+            **_load_fixture("compensation_board.json")["jobs"][0],
+            "workplaceType": workplace_type,
+            "isRemote": is_remote,
+        }
+        raw = AshbyAdapter()._parse_job(job, _make_company())
+        assert raw.workplace_type == expected
+
     def test_posting_id_deterministic(self) -> None:
         fixture = _load_fixture("compensation_board.json")
         adapter = AshbyAdapter()

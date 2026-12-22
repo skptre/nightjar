@@ -51,13 +51,22 @@ const STUDENT_ROLE_PATTERNS: RegExp[] = [
 
 const PLACEHOLDER_TITLE = /\btest\s+(?:job|posting|requisition|req)\b|\bdo\s+not\s+(?:apply|use)\b|\bdummy\b|\bplaceholder\b/i;
 
+/** Jobs that run an internship program rather than being one, and offers only a company's own interns can take. */
+const STAFF_TITLE = new RegExp([
+  '\\binternship\\s+(?:programs?\\s+)?(?:manager|coordinator|director)\\b',
+  '\\bintern\\s+programs?\\s+(?:manager|coordinator|director|lead|specialist)\\b',
+  '\\b(?:manager|specialist|coordinator|director|lead|partner)\\b[\\s,:–-]+(?:\\w+\\s+)?intern(?:ship)?s?\\s+(?:experience|skilling|success|&\\s*keep\\s+warm|to\\s+employment)\\b',
+  '\\bintern(?:s|ship)?\\s+(?:and|&)\\s+volunteer\\s+(?:supervisor|manager|coordinator|director)\\b',
+  '\\bintern\\s+conversion\\b',
+].join('|'), 'i');
+
 export function isStudentRole(title: string): boolean {
-  if (/\binternship\s+(?:program\s+)?(?:manager|coordinator|director)\b/i.test(title)) return false;
+  if (STAFF_TITLE.test(title)) return false;
   return STUDENT_ROLE_PATTERNS.some((pattern) => pattern.test(title));
 }
 
 export function isStudentPosting(title: string, employmentType?: string | null): boolean {
-  if (PLACEHOLDER_TITLE.test(title)) return false;
+  if (PLACEHOLDER_TITLE.test(title) || STAFF_TITLE.test(title)) return false;
   if (isStudentRole(title)) return true;
   return typeof employmentType === 'string' && /^(?:intern(?:ship)?|co[ -]?op|apprenticeship)$/i.test(employmentType.trim());
 }

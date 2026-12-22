@@ -1,4 +1,5 @@
 import type { PipelineStatus } from '@/outcomes/types';
+import { dayOf } from '@/lib/dates';
 
 // Each stored status keeps its own label; colors follow the six tracker stages
 // (Saved, Applied, Assessment, Interviewing, Offer, Closed).
@@ -33,7 +34,7 @@ export function toastDot(status: string): string {
 
 /** A stored due value ("2026-10-03" or a full ISO time) as a local date at noon. */
 export function dueDate(value: string): Date {
-  return new Date(`${value.slice(0, 10)}T12:00:00`);
+  return new Date(`${dayOf(value)}T12:00:00`);
 }
 
 function days(value: string): number {

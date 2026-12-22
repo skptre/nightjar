@@ -53,6 +53,8 @@ export function useKeyboard({
 
   const handleKeyDown = useCallback((e: KeyboardEvent): void => {
     const opts = optionsRef.current;
+    // Typing with an input method, or a shortcut that belongs to the system (Cmd+S, Ctrl+X), is never ours.
+    if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
 
     if (e.key === 'Escape') {
       opts.onEscape();
@@ -61,6 +63,9 @@ export function useKeyboard({
 
     if (opts.disabled || isInputFocused()) return;
     if (opts.postingIds.length === 0) return;
+
+    // Holding a key down repeats arrow moves, not saves or skips.
+    if (e.repeat && !['j', 'k', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
 
     const currentId = opts.postingIds[opts.selectedIndex];
 

@@ -12,6 +12,7 @@ import { feedSignature, loadFeed } from '@/views/Feed/feed-load';
 import { useToast } from './Toast';
 import { HOT_FINDS_EVENT, type HotFind } from '@/sync/hot-watch';
 import { feedSnapshot, setFeed } from '@/views/Feed/feed-store';
+import { trackVisits } from '@/lib/last-visit';
 import { companyKey } from '@/lib/company-key';
 
 // Save and backup failures surface as notices in the header area (see Layout).
@@ -27,6 +28,7 @@ export function useWorkspaceNotices(): WorkspaceNotices {
 }
 
 export function WorkspaceServices(): React.ReactNode {
+  useEffect(() => trackVisits(), []);
   const { db } = useDatabase(); const update = useUpdater();
   const paused = useWorkspacePaused();
   const { toast } = useToast();

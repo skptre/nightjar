@@ -56,7 +56,7 @@ function ToastPill({ item, onDone }: { item: ToastItem; onDone: (id: number) => 
       leave = setTimeout(() => {
         if (hover.current) { schedule(1200); return; }
         setLeaving(true);
-        done = setTimeout(() => onDone(item.id), 300);
+        done = setTimeout(() => onDone(item.id), 160);
       }, ms);
     };
     schedule(duration);
@@ -70,7 +70,7 @@ function ToastPill({ item, onDone }: { item: ToastItem; onDone: (id: number) => 
         : item.variant === 'success' && !item.actions?.length ? <Glyph name="check" size={13} width={1.9} /> : null}
       <span className="msg">{item.message}</span>
       {item.actions?.map((action) => <button key={action.label} type="button" className="tbtn"
-        onClick={() => { action.onClick(); setLeaving(true); setTimeout(() => onDone(item.id), 300); }}>{action.label}</button>)}
+        onClick={() => { action.onClick(); setLeaving(true); setTimeout(() => onDone(item.id), 160); }}>{action.label}</button>)}
     </div>
   );
 }

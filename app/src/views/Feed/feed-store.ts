@@ -12,6 +12,7 @@
 
 import type { Profile } from '@/profile/types';
 import { loadProfile } from '@/profile/profile-store';
+import type { WorkMode } from '@/details/highlights';
 import type { PostingRowData } from './PostingRow';
 
 const VIEW_MODE_KEY = 'nightjar_jobs_view_mode';
@@ -35,6 +36,7 @@ export interface FeedState {
   viewMode: 'for-you' | 'all';
   selectedCategories: Set<string>;
   selectedDomains: Set<string>;
+  selectedModes: Set<WorkMode>;
   search: string;
   locationFilter: string;
   companyFilter: string | null;
@@ -58,6 +60,7 @@ function initialState(): FeedState {
     viewMode: savedViewMode(),
     selectedCategories: new Set(),
     selectedDomains: new Set(),
+    selectedModes: new Set(),
     search: '',
     locationFilter: '',
     companyFilter: null,

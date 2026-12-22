@@ -17,7 +17,7 @@ let db: NightjarDB;
 beforeEach(async () => {
   resetFeedStore();
   localStorage.clear(); window.history.replaceState(null, '', '/'); state.open.mockClear();
-  state.lastSyncedAt = null; state.profile = null;
+  state.lastSyncedAt = null; state.profile = null; state.toast.mockClear();
   db = await NightjarDB.createInMemory(); state.db = db;
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
   HTMLElement.prototype.scrollTo = vi.fn();
@@ -29,7 +29,7 @@ beforeEach(async () => {
 afterEach(async () => { cleanup(); vi.unstubAllGlobals(); await db.close(); });
 it('opens a readable description, applies externally without claiming submission, and explicitly records an application', async () => {
   render(<FeedView />);
-  fireEvent.click(await screen.findByRole('button', { name: 'Avionics Software Intern' }));
+  fireEvent.click(await screen.findByRole('button', { name: /^Avionics Software Intern, / }));
   expect(await screen.findByText('Build flight simulation tools.')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Read full description' }));
   expect(screen.getByText(/Final source clause retained/)).toBeTruthy();
@@ -65,16 +65,16 @@ it('does not let a public feed close manually added tracker records', async () =
 });
 it('refreshes an open description while keeping newly arrived rows behind Show', async () => {
   const view = render(<MemoryRouter><FeedView /></MemoryRouter>);
-  fireEvent.click(await screen.findByRole('button', { name: 'Avionics Software Intern' }));
+  fireEvent.click(await screen.findByRole('button', { name: /^Avionics Software Intern, / }));
   await screen.findByText('Build flight simulation tools.');
   await db.run('UPDATE postings_cache SET description=? WHERE id=?', ['Responsibilities\nUpdated flight testing duties.', 'job']);
   await db.run('INSERT INTO postings_cache (id,data,first_seen_at,synced_at) VALUES (?,?,?,?)', ['new-job',
     JSON.stringify({ title: 'Propulsion Intern', company: 'Test Aerospace', source: 'test', locations: [] }), '2026-09-08', '2026-09-08']);
   state.lastSyncedAt = '2026-09-08'; view.rerender(<MemoryRouter><FeedView /></MemoryRouter>);
   expect(await screen.findByText('Updated flight testing duties.')).toBeTruthy();
-  expect(screen.queryByRole('button', { name: 'Propulsion Intern' })).toBeNull();
+  expect(screen.queryByRole('button', { name: /^Propulsion Intern, / })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: /1 new role available/ }));
-  expect(await screen.findByRole('button', { name: 'Propulsion Intern' })).toBeTruthy();
+  expect(await screen.findByRole('button', { name: /^Propulsion Intern, / })).toBeTruthy();
 });
 
 it('filters graduate jobs by graduation in For you while All jobs remains browsable', async () => {
@@ -83,23 +83,23 @@ it('filters graduate jobs by graduation in For you while All jobs remains browsa
   await db.run('INSERT INTO postings_cache (id,data,term,first_seen_at,synced_at) VALUES (?,?,?,?,?)', ['graduate',
     JSON.stringify({ title: 'Software Engineer New Grad', company: 'Test Aerospace', locations: [] }), 'new_grad', '2026-09-01', '2026-09-01']);
   const view = render(<MemoryRouter><FeedView /></MemoryRouter>);
-  await screen.findByRole('button', { name: 'Avionics Software Intern' });
+  await screen.findByRole('button', { name: /^Avionics Software Intern, / });
   // The feed starts fresh on All jobs, so every role is visible.
-  expect(await screen.findByRole('button', { name: 'Software Engineer New Grad' })).toBeTruthy();
+  expect(await screen.findByRole('button', { name: /^Software Engineer New Grad, / })).toBeTruthy();
   // For you hides a new-grad role when graduation is far off.
   fireEvent.click(screen.getByRole('button', { name: 'For you' }));
-  expect(screen.queryByRole('button', { name: 'Software Engineer New Grad' })).toBeNull();
+  expect(screen.queryByRole('button', { name: /^Software Engineer New Grad, / })).toBeNull();
   // Editing graduation to this cycle brings it back within For you.
   state.profile = { ...state.profile, graduation: `${nextYear}-05` };
   view.rerender(<MemoryRouter><FeedView /></MemoryRouter>);
-  expect(await screen.findByRole('button', { name: 'Software Engineer New Grad' })).toBeTruthy();
+  expect(await screen.findByRole('button', { name: /^Software Engineer New Grad, / })).toBeTruthy();
 });
 
 it('keeps an explicit industry filter when switching job views', async () => {
   state.profile = { graduation: '2029-05', target_categories: [], locations: [], degree_type: undefined } as unknown as Profile;
   await db.run('UPDATE postings_cache SET category_tags=?, role_classification=? WHERE id=?', ['["swe"]', '{"domain_tags":["aerospace"]}', 'job']);
   render(<MemoryRouter><FeedView /></MemoryRouter>);
-  await screen.findByRole('button', { name: 'Avionics Software Intern' });
+  await screen.findByRole('button', { name: /^Avionics Software Intern, / });
   fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
   fireEvent.click(screen.getByRole('button', { name: 'Aerospace' }));
   expect(feedSnapshot().selectedDomains.has('aerospace')).toBe(true);
@@ -109,4 +109,53 @@ it('keeps an explicit industry filter when switching job views', async () => {
   expect(localStorage.getItem('nightjar_jobs_view_mode')).toBe('for-you');
   fireEvent.click(screen.getByRole('button', { name: 'All jobs' }));
   expect(feedSnapshot().selectedDomains.has('aerospace')).toBe(true);
+});
+
+const lastUndo = (): { onClick: () => void } => (state.toast.mock.calls.at(-1)![2] as { actions: { onClick: () => void }[] }).actions[0]!;
+
+it('brings back notes and dates when un-saving a job is undone', async () => {
+  await db.run("INSERT INTO applications (posting_id,status,notes,next_action_at,created_at,updated_at) VALUES ('job','saved','Ask Dana','2027-01-04','2026-09-01','2026-09-01')");
+  render(<MemoryRouter><FeedView /></MemoryRouter>);
+  fireEvent.click(await screen.findByRole('button', { name: /^Remove bookmark/ }));
+  await waitFor(async () => expect(await db.queryOne('SELECT * FROM applications')).toBeUndefined());
+  await waitFor(() => expect(state.toast).toHaveBeenLastCalledWith('Removed from your tracker', 'success', expect.anything()));
+  lastUndo().onClick();
+  await waitFor(async () => expect(await db.queryOne('SELECT notes, next_action_at FROM applications')).toEqual({ notes: 'Ask Dana', next_action_at: '2027-01-04' }));
+});
+
+it('hides a job from its row and brings it back from Filters', async () => {
+  render(<MemoryRouter><FeedView /></MemoryRouter>);
+  const row = { name: /^Avionics Software Intern, / };
+  fireEvent.click(await screen.findByRole('button', row));
+  fireEvent.click(await screen.findByRole('button', { name: 'Not interested' }));
+  await waitFor(() => expect(screen.queryByRole('button', row)).toBeNull());
+  await waitFor(() => expect(state.toast).toHaveBeenLastCalledWith('Hidden: Avionics Software Intern', 'info', expect.anything()));
+  fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+  fireEvent.click(await screen.findByRole('button', { name: /^Show Avionics Software Intern/ }));
+  // Straight into the list, not behind a "1 new role" button.
+  expect(await screen.findByRole('button', row)).toBeTruthy();
+  expect(await db.queryOne('SELECT * FROM applications')).toBeUndefined();
+});
+
+it('undoes hiding a job from the message', async () => {
+  render(<MemoryRouter><FeedView /></MemoryRouter>);
+  const row = { name: /^Avionics Software Intern, / };
+  fireEvent.click(await screen.findByRole('button', row));
+  fireEvent.keyDown(document, { key: 'x' });
+  await waitFor(() => expect(screen.queryByRole('button', row)).toBeNull());
+  await waitFor(() => expect(state.toast).toHaveBeenLastCalledWith('Hidden: Avionics Software Intern', 'info', expect.anything()));
+  lastUndo().onClick();
+  expect(await screen.findByRole('button', row)).toBeTruthy();
+});
+
+it('filters by work mode, and says Found when the company gave no date', async () => {
+  await db.run('INSERT INTO postings_cache (id,data,first_seen_at,synced_at) VALUES (?,?,?,?)', ['remote',
+    JSON.stringify({ title: 'Data Intern', company: 'Acme', locations: ['DNP-BoB'], location: 'Remote - United States', posted_at: new Date().toISOString() }), '2026-09-01', '2026-09-01']);
+  render(<MemoryRouter><FeedView /></MemoryRouter>);
+  expect(await screen.findByRole('button', { name: /^Avionics Software Intern, .*found /i })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^Data Intern, Acme, Remote.*posted today/ })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Remote' }));
+  expect(screen.queryByRole('button', { name: /^Avionics/ })).toBeNull();
+  expect(screen.getByRole('button', { name: /^Data Intern/ })).toBeTruthy();
 });

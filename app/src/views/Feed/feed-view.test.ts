@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { NightjarDB } from '@/db/database';
 import { filterOptionsForProfile, getFeedEmptyState } from './FeedView';
-import { CURRENT_JOBS_QUERY } from './feed-load';
+import { CURRENT_JOBS_QUERY, parsePostingRow, sortNewest, type PostingQueryRow } from './feed-load';
 
 function makePostingData(overrides: Record<string, unknown> = {}): string {
   return JSON.stringify({
@@ -56,7 +56,9 @@ async function insertPosting(
 }
 
 async function queryUntriaged(db: NightjarDB): Promise<Array<{ id: string; score: number | null }>> {
-  return await db.query<{ id: string; score: number | null }>(CURRENT_JOBS_QUERY);
+  const rows = (await db.query<PostingQueryRow>(CURRENT_JOBS_QUERY)).flatMap((row) => parsePostingRow(row) ?? []);
+  sortNewest(rows);
+  return rows;
 }
 
 describe('Feed View Data Layer', () => {

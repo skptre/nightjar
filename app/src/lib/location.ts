@@ -200,7 +200,12 @@ export function formatLocation(value: string): string {
 }
 
 export function postingLocations(locations: readonly string[], fallback?: string | null): string[] {
-  const source = locations.length ? locations : fallback ? [fallback] : [];
+  const listed = placesIn(locations);
+  // Boards sometimes list only an internal code ("DNP-BoB") beside a location that reads fine.
+  return listed.length || !fallback ? listed : placesIn([fallback]);
+}
+
+function placesIn(source: readonly string[]): string[] {
   const unique = new Set<string>();
   const result: string[] = [];
   // Some boards pack several places into one field: "Atlanta, GA; Jackson, MS", "Alameda, CA, Albuquerque, NM".

@@ -4,9 +4,12 @@ use serde_json::Value as JsonValue;
 use sqlx::{Column, Row, TypeInfo, ValueRef};
 use std::process::Command;
 use std::sync::Mutex;
+use std::time::{Duration, SystemTime};
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
-use tauri::{Emitter, Manager};
+#[cfg(target_os = "macos")]
+use tauri::RunEvent;
+use tauri::{Emitter, Manager, WindowEvent};
 
 struct TrayMenuItems {
     sync_info: MenuItem<tauri::Wry>,
@@ -327,6 +330,7 @@ async fn close_nightjar_db(
 #[cfg(test)]
 mod tests {
     use super::{
+        tick_due,
         run_sqlite_batch, run_sqlite_query, validate_sql_batch, validate_sql_query,
         SqlBatchStatement,
     };
@@ -339,6 +343,17 @@ mod tests {
             .connect("sqlite::memory:")
             .await
             .expect("in-memory SQLite should open")
+    }
+
+    #[test]
+    fn ticks_each_minute_and_right_after_sleep() {
+        use std::time::Duration;
+        let secs = Duration::from_secs;
+        assert!(!tick_due(secs(15), secs(15)));
+        assert!(!tick_due(secs(45), secs(16)));
+        assert!(tick_due(secs(60), secs(15)));
+        assert!(tick_due(secs(40), secs(32)));
+        assert!(tick_due(secs(9_000), secs(8_990)));
     }
 
     #[test]
@@ -502,6 +517,65 @@ fn show_main_window(app: &tauri::AppHandle) {
     }
 }
 
+/// Closing the window puts it away. Nightjar keeps watching until it is quit.
+fn hide_main_window(window: &tauri::Window) {
+    #[cfg(target_os = "macos")]
+    if window.is_fullscreen().unwrap_or(false) {
+        // Hiding a full-screen window leaves an empty black space behind, so
+        // leave full screen first and hide once that animation has finished.
+        let window = window.clone();
+        let _ = window.set_fullscreen(false);
+        std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(900));
+            let _ = window.hide();
+        });
+        return;
+    }
+    let _ = window.hide();
+}
+
+const TICK: Duration = Duration::from_secs(60);
+const CLOCK_STEP: Duration = Duration::from_secs(15);
+
+/// True once a minute has passed, or as soon as the clock shows the computer slept.
+fn tick_due(since_tick: Duration, since_step: Duration) -> bool {
+    since_tick >= TICK || since_step >= CLOCK_STEP * 2
+}
+
+/// Keeps time for the app. Timers in a hidden page can be slowed or stopped,
+/// this thread is not, and it notices within seconds that the computer woke up.
+fn start_clock(app: tauri::AppHandle) {
+    std::thread::spawn(move || {
+        let mut last_tick = SystemTime::now();
+        let mut last_step = last_tick;
+        loop {
+            std::thread::sleep(CLOCK_STEP);
+            let now = SystemTime::now();
+            // A clock set backwards reads as zero, so start counting again from here.
+            let since_tick = now.duration_since(last_tick).unwrap_or(TICK);
+            let since_step = now.duration_since(last_step).unwrap_or_default();
+            last_step = now;
+            if tick_due(since_tick, since_step) {
+                last_tick = now;
+                let _ = app.emit("nightjar-tick", ());
+            }
+        }
+    });
+}
+
+/// macOS slows down apps with no visible window ("App Nap"). Ask it not to,
+/// while still letting the computer itself go to sleep.
+#[cfg(target_os = "macos")]
+fn stay_awake_when_hidden() {
+    use objc2_foundation::{NSActivityOptions, NSProcessInfo, NSString};
+    let activity = NSProcessInfo::processInfo().beginActivityWithOptions_reason(
+        NSActivityOptions::UserInitiatedAllowingIdleSystemSleep,
+        &NSString::from_str("Checking the job boards of watched companies"),
+    );
+    // Held for as long as the app runs.
+    std::mem::forget(activity);
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -528,7 +602,19 @@ pub fn run() {
             recovery::clear_recovery_copies,
             recovery::backup_before_migration
         ])
+        .on_window_event(|window, event| {
+            if let WindowEvent::CloseRequested { api, .. } = event {
+                if window.label() == "main" {
+                    api.prevent_close();
+                    hide_main_window(window);
+                }
+            }
+        })
         .setup(|app| {
+            #[cfg(target_os = "macos")]
+            stay_awake_when_hidden();
+            start_clock(app.handle().clone());
+
             if cfg!(debug_assertions) {
                 app.handle().plugin(
                     tauri_plugin_log::Builder::default()
@@ -599,7 +685,6 @@ pub fn run() {
                 })
                 .build(app)?;
 
-            // Let the normal close event tear down the WebView before app exit.
             if let Some(window) = app.get_webview_window("main") {
                 // Auto-launch with --minimized: start hidden, tray only
                 if std::env::args().any(|a| a == "--minimized") {
@@ -609,6 +694,13 @@ pub fn run() {
 
             Ok(())
         })
-        .run(tauri::generate_context!())
-        .expect("error while running tauri application");
+        .build(tauri::generate_context!())
+        .expect("error while running tauri application")
+        .run(|_app, _event| {
+            // Clicking the Dock icon, or a notification, brings the window back.
+            #[cfg(target_os = "macos")]
+            if let RunEvent::Reopen { .. } = _event {
+                show_main_window(_app);
+            }
+        });
 }

@@ -15,6 +15,31 @@ describe('work and field classification', () => {
     const text = 'Responsibilities\n\nCreate mechanical designs for spacecraft launch operations.';
     expect(classifyCategory('Summer Intern', text).category_tags).toEqual(['mechE']);
   });
+  it('ignores the recruiting team an internship is filed under', () => {
+    for (const department of ['Emerging Talent', 'Human Resources', 'University Recruiting', 'Talent Community']) {
+      expect(classifyCategory('Payment Risk Intern', null, undefined, { department }).category_tags).toEqual(['other']);
+    }
+    expect(classifyCategory('Human Resource Intern', null).category_tags).toEqual(['people']);
+  });
+  it.each([
+    ['Personal Trainer Internship', 'Conduct research on exercise plans.\n\nResearch client goals.'],
+    ['Landscape Architecture Intern', 'Develop software models of the site.\n\nPrepare civil drawings with software.'],
+    ['Customer Experience Associate', 'Use software tools to help customers.'],
+    ['Leadership Intern', 'Ensure compliance with company policy.'],
+  ])('does not label %s from a passing word in its duties', (title, duties) => {
+    expect(classifyCategory(title, `Responsibilities\n\n${duties}`).category_tags).toEqual(['other']);
+  });
+  it.each([
+    ['Data Science Intern', ['data-ml']],
+    ['Software Engineer Intern, Robotics', ['swe']],
+    ['Robotics Intern', ['mechE']],
+    ['Manufacturing Intern', ['mechE']],
+    ['Applied Science Internship - Student Science Recruiting', ['data-ml']],
+    ['Intern - Environmental (Summer 2027)', ['civil']],
+    ['Environmental, Health & Safety Intern', ['other']],
+  ])('labels %s by the job it names', (title, tags) => {
+    expect(classifyCategory(title, null).category_tags).toEqual(tags);
+  });
   it('leaves broad design and laboratory activities unresolved without occupational evidence', () => {
     const text = 'Responsibilities\n\nPerform testing and validation to support product design.\n\nAssist in developing laboratory testing.';
     expect(classifyCategory('Summer Intern', text).category).toBe('other');

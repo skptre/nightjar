@@ -1,17 +1,25 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDatabase } from '@/providers/DatabaseProvider';
 import { useToast } from '@/components/Toast';
 import { Glyph } from '@/components/Icon';
+import { DateField, NotesField, TextField } from '@/components/SavedFields';
+import { DescriptionBlocks } from '@/components/JobDetail';
 import { OutcomeDialog } from '@/outcomes/OutcomeDialog';
 import {
-  annotateLatestOutcome, restoreApplicationStatus, snapshotApplicationStatus, transitionApplicationStatus,
+  annotateLatestOutcome, removeApplication, restoreApplicationStatus, restoreRemovedApplication, snapshotApplicationStatus,
+  transitionApplicationStatus, updateManualApplication,
 } from '@/outcomes/outcome-service';
 import { statusNeedsOutcomePrompt, type OutcomeDetails, type PipelineStatus } from '@/outcomes/types';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
+import { isReadable, pruneHeadings } from '@/details/format';
+import { useJobDetails } from '@/details/useJobDetails';
+import { dayOf } from '@/lib/dates';
 import { openExternal } from '@/lib/platform';
-import { useTrackerQuery } from '@/lib/search';
+import { setTrackerQuery, trackerQuerySnapshot, useTrackerQuery } from '@/lib/search';
 import { Panel } from '@/motion/Panel';
 import { afterRender, playFlip, snapshotRows, tilt, useGlide, useLayer } from '@/motion/motion';
+import type { PostingRowData } from '@/views/Feed/PostingRow';
 import { relativeDue, shortDate, stageOf, STAGES, TONE_DOT, toastDot } from './stages';
 
 type Tab = 'All' | 'Saved' | 'Active' | 'Offer' | 'Closed';
@@ -23,6 +31,11 @@ const TABS: { tab: Tab; test: (status: string) => boolean }[] = [
   { tab: 'Closed', test: (s) => ['rejected', 'ghosted'].includes(s) },
 ];
 const MENU_H = STAGES.length * 40 + 12;
+/** Rows drawn at first, and added each time the list nears its end. */
+const PAGE = 120;
+type EditableField = 'notes' | 'applied_at' | 'next_action' | 'next_action_at' | 'deadline';
+const dueOf = (row: Row): string => dayOf(row.next_action_at) || dayOf(row.deadline);
+const isManual = (row: Row): boolean => row.id.startsWith('local-');
 const byId = (id: string): string => `[data-id="${id.replace(/["\\]/g, '\\$&')}"]`;
 
 interface Row {
@@ -45,6 +58,8 @@ export function PipelineView(): React.ReactNode {
   const [menu, setMenu] = useState<{ id: string; x: number; y: number; up: boolean } | null>(null);
   const [bump, setBump] = useState<{ id: string; n: number } | null>(null);
   const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState<Row | null>(null);
+  const [limit, setLimit] = useState(PAGE);
   const [outcome, setOutcome] = useState<{ row: Row; status: PipelineStatus } | null>(null);
   const lastOutcome = useRef<{ row: Row; status: PipelineStatus } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -57,7 +72,8 @@ export function PipelineView(): React.ReactNode {
   const segFrom = useRef<{ x: number; w: number } | null>(null);
   const flipSnap = useRef<Map<string, number> | null>(null);
   const glide = useGlide();
-  const layerOpen = adding || outcome !== null;
+  const formOpen = adding || editing !== null;
+  const layerOpen = formOpen || outcome !== null;
   useLayer(layerOpen);
   if (outcome) lastOutcome.current = outcome;
   const refresh = (): void => setRevision(n => n + 1);
@@ -80,31 +96,49 @@ export function PipelineView(): React.ReactNode {
   }, [db, revision]);
   useEffect(() => {
     if (!entrance) return;
-    const timer = setTimeout(() => setEntrance(null), 1200);
+    const timer = setTimeout(() => setEntrance(null), 500);
     return () => clearTimeout(timer);
   }, [entrance]);
-  // A link from Home lands on its application, opened and in view.
-  const scrolledTo = useRef(false);
-  useEffect(() => {
-    if (scrolledTo.current || loading || !expanded) return;
-    scrolledTo.current = true;
-    requestAnimationFrame(() => listRef.current?.querySelector(byId(expanded))?.scrollIntoView?.({ block: 'center', behavior: 'smooth' }));
-  }, [loading, expanded]);
+  // A link from Home lands on its application, opened and in view, whatever was being searched before.
+  const scrollTo = useRef<string | null>(expanded);
+  useLayoutEffect(() => { if (scrollTo.current && trackerQuerySnapshot()) setTrackerQuery(''); }, []);
 
-  const due = (row: Row): string | null => row.next_action_at || row.deadline;
   const searched = useMemo(() => rows.filter(row => `${row.company} ${row.title}`.toLowerCase().includes(query.trim().toLowerCase())), [rows, query]);
   const filtered = useMemo(() => searched.filter(row => TABS.find(t => t.tab === tab)!.test(row.status))
     .sort((a, b) => sort === 'company' ? a.company.localeCompare(b.company)
-      : sort === 'due' ? (due(a) || '9999').localeCompare(due(b) || '9999') : 0), [searched, tab, sort]);
-  const upcoming = rows.filter(row => due(row) && !['rejected', 'ghosted'].includes(row.status))
-    .sort((a, b) => due(a)!.localeCompare(due(b)!)).slice(0, 3);
+      : sort === 'due' ? (dueOf(a) || '9999').localeCompare(dueOf(b) || '9999') : 0), [searched, tab, sort]);
+  const upcoming = useMemo(() => rows.filter(row => dueOf(row) && !['rejected', 'ghosted'].includes(row.status))
+    .sort((a, b) => dueOf(a).localeCompare(dueOf(b))).slice(0, 3), [rows]);
+  // Draw a long list a page at a time; the row being opened is always included.
+  const expandedIndex = expanded ? filtered.findIndex(row => row.id === expanded) : -1;
+  const shown = filtered.slice(0, Math.max(limit, expandedIndex + 20));
+  useEffect(() => {
+    const id = scrollTo.current;
+    if (!id || loading || expandedIndex < 0) return;
+    scrollTo.current = null;
+    requestAnimationFrame(() => listRef.current?.querySelector(byId(id))?.scrollIntoView?.({ block: 'center', behavior: 'smooth' }));
+  }, [loading, expandedIndex]);
 
-  const update = useCallback(async (id: string, field: 'notes' | 'applied_at' | 'next_action' | 'next_action_at' | 'deadline', value: string): Promise<void> => {
+  const update = useCallback(async (id: string, field: EditableField, value: string): Promise<boolean> => {
     try {
       await db.run(`UPDATE applications SET ${field}=?, updated_at=? WHERE posting_id=?`, [value || null, new Date().toISOString(), id]);
-      setRevision(n => n + 1);
-    } catch { toast('Could not save your change. Please try again.', 'error'); }
+      setRows(current => current.map(row => row.id === id ? { ...row, [field]: value || null } : row));
+      return true;
+    } catch { toast('Could not save your change. It’s still here, so you can try again.', 'error'); return false; }
   }, [db, toast]);
+
+  const remove = useCallback(async (row: Row): Promise<void> => {
+    try {
+      const removed = await removeApplication(db, row.id);
+      setExpanded(null);
+      setRows(current => current.filter(r => r.id !== row.id));
+      toast(`Removed ${row.company} from your tracker`, 'success', { duration: 8000, actions: [{ label: 'Undo', onClick: () => {
+        void restoreRemovedApplication(db, removed).then(() => { refresh(); toast(`${row.company} is back in your tracker`); })
+          .catch(() => toast('Could not bring that back. Please try again.', 'error'));
+      } }] });
+    } catch { toast('Could not remove this application. Please try again.', 'error'); }
+  }, [db, toast]);
+  const toggle = useCallback((id: string): void => { glide.hide(); setExpanded(current => current === id ? null : id); }, [glide]);
 
   /** Tab change: the indicator travels to the new tab, rows that stay slide into place. */
   const pickTab = (next: Tab): void => {
@@ -114,9 +148,10 @@ export function PipelineView(): React.ReactNode {
     flipSnap.current = snapshotRows(listRef.current, '.trow');
     glide.hide();
     setMenu(null);
+    setLimit(PAGE);
     setEntrance(e => ({ prev: new Set(filtered.map(r => r.id)), name: e?.name === 'rowIn' ? 'rowIn2' : 'rowIn' }));
     setTab(next);
-    afterRender(() => { if (flipSnap.current && playFlip(listRef.current, '.trow', flipSnap.current, 620)) flipSnap.current = null; });
+    afterRender(() => { if (flipSnap.current && playFlip(listRef.current, '.trow', flipSnap.current, 300)) flipSnap.current = null; });
   };
   useLayoutEffect(() => {
     const from = segFrom.current, c = tabsRef.current, i = segiRef.current;
@@ -129,28 +164,51 @@ export function PipelineView(): React.ReactNode {
     i.style.opacity = '1';
     c.classList.add('sliding');
     void i.getBoundingClientRect();
-    i.style.transition = 'transform 520ms var(--spring), width 520ms var(--spring)';
+    i.style.transition = 'transform 220ms var(--out), width 220ms var(--out)';
     i.style.transform = `translateX(${String(b.offsetLeft)}px)`;
     i.style.width = `${String(b.offsetWidth)}px`;
-    const timer = setTimeout(() => { c.classList.remove('sliding'); i.style.opacity = '0'; }, 540);
+    const timer = setTimeout(() => { c.classList.remove('sliding'); i.style.opacity = '0'; }, 230);
     return () => clearTimeout(timer);
   }, [tab]);
 
   /** The stage menu lives at panel level, under its pill (or above it near the bottom). */
-  const toggleMenu = (e: React.MouseEvent<HTMLElement>, id: string): void => {
+  const menuFrom = useRef<HTMLElement | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeMenu = useCallback((focus = true): void => {
+    setMenu(null);
+    if (focus) menuFrom.current?.focus({ preventScroll: true });
+  }, []);
+  const toggleMenu = useCallback((e: React.MouseEvent<HTMLElement>, id: string): void => {
     e.stopPropagation();
     const panel = panelRef.current;
-    if (!panel || menu?.id === id) { setMenu(null); return; }
+    if (!panel || menuFrom.current?.getAttribute('aria-expanded') === 'true' && menuFrom.current === e.currentTarget) { setMenu(null); return; }
+    menuFrom.current = e.currentTarget;
     const pr = e.currentTarget.getBoundingClientRect(), mr = panel.getBoundingClientRect();
     let y = pr.bottom - mr.top + 8;
     const up = panel.offsetHeight > 0 && y + MENU_H > panel.offsetHeight - 12;
     if (up) y = pr.top - mr.top - 8 - MENU_H;
     setMenu({ id, x: pr.left - mr.left, y: Math.max(8, y), up });
+  }, []);
+  // The menu opens on the current stage and follows the arrow keys.
+  const menuId = menu?.id;
+  useLayoutEffect(() => {
+    if (menuId) menuRef.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus({ preventScroll: true });
+  }, [menuId]);
+  const onMenuKey = (e: React.KeyboardEvent<HTMLDivElement>): void => {
+    if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); closeMenu(); return; }
+    const items = [...e.currentTarget.querySelectorAll<HTMLElement>('[role="menuitemradio"]')];
+    const at = items.indexOf(document.activeElement as HTMLElement);
+    const next = e.key === 'ArrowDown' ? (at + 1) % items.length : e.key === 'ArrowUp' ? (at - 1 + items.length) % items.length
+      : e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1
+        : e.key.length === 1 && /\S/.test(e.key) ? items.findIndex((item, i) => i !== at && item.textContent?.toLowerCase().startsWith(e.key.toLowerCase())) : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    items[next]?.focus({ preventScroll: true });
   };
 
   /** Stage changes apply at once; the toast offers Undo, and notes for outcomes worth keeping. */
   const pickStage = async (row: Row, status: PipelineStatus): Promise<void> => {
-    setMenu(null);
+    closeMenu();
     if (row.status === status || busy) return;
     setBusy(true); setError(null);
     try {
@@ -187,17 +245,22 @@ export function PipelineView(): React.ReactNode {
     finally { setBusy(false); }
   };
 
-  const focusRow = (id: string): void => {
-    setExpanded(id);
-    listRef.current?.querySelector(byId(id))?.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+  /** Opens an application from a card, clearing a search or tab that would hide it. */
+  const focusRow = (row: Row): void => {
+    if (!filtered.some(r => r.id === row.id)) { setTrackerQuery(''); setTab('All'); }
+    scrollTo.current = expanded === row.id ? null : row.id;
+    setExpanded(row.id);
+    if (expanded === row.id) listRef.current?.querySelector(byId(row.id))?.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
   };
+  const closeForm = useCallback((): void => { setAdding(false); setEditing(null); }, []);
+  const showAll = (): void => { setTrackerQuery(''); pickTab('All'); };
   const menuRow = menu ? rows.find(r => r.id === menu.id) : null;
   const sheetOutcome = outcome ?? lastOutcome.current;
   let fresh = 0;
 
   return <div className="page page-enter">
     <Panel ref={panelRef} className={`tracker-panel depth ${layerOpen ? 'behind-soft' : ''}`} aria-label="Tracker" {...(layerOpen ? { inert: true } : {})}>
-      {menu && <button type="button" aria-label="Close menu" tabIndex={-1} onClick={() => setMenu(null)}
+      {menu && <button type="button" aria-label="Close menu" tabIndex={-1} onClick={() => closeMenu()}
         style={{ all: 'unset', position: 'absolute', inset: 0, zIndex: 10, cursor: 'default' }} />}
       <div className="list-head tracker-head" style={{ paddingBottom: 0 }}>
         <div className="title">
@@ -222,9 +285,9 @@ export function PipelineView(): React.ReactNode {
         <h2 className="kicker">Up next</h2>
         <div className="cards3">{loading ? [0, 1, 2].map(i => <div key={i} className="card" style={{ height: 132 }}><span className="sk" style={{ width: '40%' }} /><span className="sk" style={{ width: '80%', height: 14 }} /><span className="sk" style={{ width: '50%' }} /></div>)
           : upcoming.map((row, i) => {
-            const rel = relativeDue(due(row)!);
+            const rel = relativeDue(dueOf(row));
             return <button key={row.id} type="button" className="card tilt" onMouseMove={tilt.onMouseMove} onMouseLeave={tilt.onMouseLeave}
-              onClick={() => focusRow(row.id)} style={{ animation: 'rowIn 600ms var(--out) backwards', animationDelay: `${String(i * 50)}ms`, cursor: 'pointer' }}>
+              onClick={() => focusRow(row)} style={{ cursor: 'pointer' }}>
               <span className={`card-when ${rel.hot ? 'hot' : ''}`}>{rel.label}</span>
               <span className="card-next">{row.next_action || 'Application deadline'}</span>
               <span className="card-co"><span className="mark sm" aria-hidden="true">{row.company.charAt(0).toUpperCase()}</span><span>{row.company}</span></span>
@@ -255,67 +318,31 @@ export function PipelineView(): React.ReactNode {
         </div> : <div className="empty">
           <h2>{query ? 'Nothing matches that search.' : 'Nothing here yet.'}</h2>
           <p>{query ? 'Try a company or role name.' : `No applications are ${tab === 'Offer' ? 'at the offer stage' : tab === 'Closed' ? 'closed' : tab === 'Saved' ? 'only saved' : 'in progress'} right now.`}</p>
-          <div className="acts"><button type="button" className="ghost" onClick={() => pickTab('All')}>Show all</button></div>
+          <div className="acts"><button type="button" className="ghost" onClick={showAll}>{query ? 'Clear search' : 'Show all'}</button></div>
         </div>) : <div ref={listRef} className="list-scroll scroll fade-list" style={{ paddingBottom: 160 }}
-          onScroll={() => { if (menu) setMenu(null); }} onMouseMove={glide.onMouseMove} onMouseLeave={glide.onMouseLeave}>
+          onScroll={e => {
+            if (menu) setMenu(null);
+            const el = e.currentTarget;
+            if (limit < filtered.length && el.scrollTop + el.clientHeight * 2 > el.scrollHeight) setLimit(n => n + PAGE);
+          }} onMouseMove={glide.onMouseMove} onMouseLeave={glide.onMouseLeave}>
           <div className="list-inner">
             <div ref={glide.glideRef} className="glide" aria-hidden="true" />
-            {filtered.map((row, i) => {
-              const open = expanded === row.id;
-              const stage = stageOf(row.status);
-              const d = due(row);
-              const rel = d ? relativeDue(d) : null;
+            {shown.map((row, i) => {
               let anim: string | undefined;
               if (entrance) {
-                if (!entrance.prev) { if (i < 13) anim = `rowIn 560ms var(--out) ${String(i * 32)}ms backwards`; }
-                else if (!entrance.prev.has(row.id)) anim = `${entrance.name} 560ms var(--out) ${String(60 + fresh++ * 30)}ms backwards`;
+                if (!entrance.prev) { if (i < 9) anim = `rowIn 200ms var(--out) ${String(i * 16)}ms backwards`; }
+                else if (!entrance.prev.has(row.id)) anim = `${entrance.name} 220ms var(--out) ${String(Math.min(fresh++, 8) * 20)}ms backwards`;
               }
-              return <div key={row.id} className={`trow ${open ? 'open' : ''}`} data-id={row.id} data-glide data-noglide={open ? '' : undefined} style={anim ? { animation: anim } : undefined}>
-                <div className="trow-line cols tracker-cols" onClick={() => setExpanded(open ? null : row.id)}>
-                  <button type="button" className="trow-title" aria-expanded={open} onClick={e => { e.stopPropagation(); setExpanded(open ? null : row.id); }}>
-                    <span className="mark" aria-hidden="true">{row.company.charAt(0).toUpperCase()}</span>
-                    <span><span className="jrow-title">{row.title}</span><span className="jrow-co">{row.company}</span>{row.closed_at && <span className="closed-tag">Closed</span>}</span>
-                  </button>
-                  <div>
-                    <button type="button" className={`pill st-${stage.tone}`} aria-haspopup="menu" aria-expanded={menu?.id === row.id}
-                      aria-label={`Stage for ${row.company}: ${stage.label}`} disabled={busy} onClick={e => toggleMenu(e, row.id)}
-                      style={{ animation: bump?.id === row.id ? `pillPop${bump.n % 2 ? 'A' : 'B'} 520ms var(--bounce)` : undefined }}>
-                      <span className="stdot" style={{ background: TONE_DOT[stage.tone] }} />{stage.label}<Glyph name="down" size={10} width={1.5} />
-                    </button>
-                  </div>
-                  <span className={`trow-next c-next ${row.next_action ? '' : 'empty-next'}`}>{row.next_action || 'Add a next step'}</span>
-                  <span className={`trow-due c-due ${rel?.hot ? 'hot' : ''}`}>{d && rel ? `${shortDate(d)} · ${rel.rel}` : ''}</span>
-                </div>
-                <div className="exp" style={{ gridTemplateRows: open ? '1fr' : '0fr' }}><div>
-                  {open && <div className="trow-body fadein">
-                    <label><span className="flab">Next step</span>
-                      <EditableField label={`Next step for ${row.company}`} value={row.next_action} placeholder="What happens next?" onSave={v => void update(row.id, 'next_action', v)} /></label>
-                    <label><span className="flab">Due</span>
-                      <input className="fld sm" type="date" aria-label={`Due date for ${row.company}`} value={d?.slice(0, 10) ?? ''}
-                        onChange={e => void update(row.id, row.next_action_at || !row.deadline ? 'next_action_at' : 'deadline', e.target.value)} /></label>
-                    <label className="full"><span className="flab">Notes</span>
-                      <Notes key={`${row.id}-${row.notes ?? ''}`} value={row.notes} onSave={v => void update(row.id, 'notes', v)} /></label>
-                    <div className="trow-meta full">
-                      <span aria-label="Application milestones" style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center' }}>
-                        <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>Applied
-                          <input className="fld sm" type="date" style={{ width: 160, height: 34 }} aria-label={`Applied date for ${row.company}`} value={row.applied_at?.slice(0, 10) ?? ''} onChange={e => void update(row.id, 'applied_at', e.target.value)} /></label>
-                        {row.interview_count > 0 && <span>{row.interview_count} {row.interview_count === 1 ? 'interview' : 'interviews'}</span>}
-                        {row.offer_count > 0 && <span>{row.offer_count} {row.offer_count === 1 ? 'offer' : 'offers'}</span>}
-                        {row.closed_at && <span>Public posting closed. Your application stays here.</span>}
-                      </span>
-                      {row.url && <button type="button" className="link" onClick={() => void openExternal(row.url)}><span className="u">Open posting</span><Glyph name="ext" size={13} /></button>}
-                    </div>
-                  </div>}
-                </div></div>
-              </div>;
+              return <TrackerRow key={row.id} row={row} open={expanded === row.id} anim={anim} menuOpen={menu?.id === row.id}
+                pop={bump?.id === row.id ? bump.n : 0} onToggle={toggle} onMenu={toggleMenu} onUpdate={update} onRemove={remove} onEdit={setEditing} />;
             })}
           </div>
         </div>}
       </div>
 
-      {menu && menuRow && <div role="menu" aria-label={`Stage for ${menuRow.company}`} className="menu"
+      {menu && menuRow && <div ref={menuRef} role="menu" aria-label={`Stage for ${menuRow.company}`} className="menu" onKeyDown={onMenuKey}
         style={{ left: menu.x, top: menu.y, transformOrigin: menu.up ? '22px 100%' : '22px 0' }}>
-        {STAGES.map((s, k) => <button key={s.value} type="button" role="menuitemradio" aria-checked={s.value === menuRow.status} className="mi"
+        {STAGES.map((s, k) => <button key={s.value} type="button" role="menuitemradio" tabIndex={-1} aria-checked={s.value === menuRow.status} className="mi"
           style={{ animationDelay: `${String(40 + k * 24)}ms` }} onClick={() => void pickStage(menuRow, s.value)}>
           <span><span className="stdot" style={{ width: 7, height: 7, background: TONE_DOT[s.tone] }} />{s.label}</span>
           <Glyph name="check" size={12} width={1.8} className={s.value === menuRow.status ? 'tick' : ''} style={{ opacity: s.value === menuRow.status ? 1 : 0 }} />
@@ -323,8 +350,8 @@ export function PipelineView(): React.ReactNode {
       </div>}
     </Panel>
 
-    {layerOpen && <button type="button" className="scrim" aria-label="Close" tabIndex={-1} onClick={() => { if (!busy) { setAdding(false); setOutcome(null); } }} />}
-    <AddSheet open={adding} onClose={() => setAdding(false)} onAdded={(company, status) => {
+    {layerOpen && <button type="button" className="scrim" aria-label="Close" tabIndex={-1} onClick={() => { if (!busy) { setAdding(false); setEditing(null); setOutcome(null); } }} />}
+    <ApplicationSheet open={formOpen} editing={editing} onClose={closeForm} onEdited={company => { closeForm(); refresh(); toast(`${company} updated`); }} onAdded={(company, status) => {
       setAdding(false);
       setEntrance(e => ({ prev: new Set(filtered.map(r => r.id)), name: e?.name === 'rowIn' ? 'rowIn2' : 'rowIn' }));
       refresh();
@@ -335,43 +362,113 @@ export function PipelineView(): React.ReactNode {
   </div>;
 }
 
-function EditableField({ label, value, placeholder, onSave }: { label: string; value: string | null; placeholder: string; onSave: (value: string) => void }): React.ReactNode {
-  const [draft, setDraft] = useState(value ?? '');
-  useEffect(() => setDraft(value ?? ''), [value]);
-  return <input className="fld sm" aria-label={label} value={draft} placeholder={placeholder} onChange={e => setDraft(e.target.value)}
-    onBlur={() => { if (draft !== (value ?? '')) onSave(draft); }}
-    onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') setDraft(value ?? ''); }} />;
+interface TrackerRowProps {
+  row: Row; open: boolean; anim: string | undefined; menuOpen: boolean; pop: number;
+  onToggle: (id: string) => void; onMenu: (e: React.MouseEvent<HTMLElement>, id: string) => void;
+  onUpdate: (id: string, field: EditableField, value: string) => Promise<boolean>;
+  onRemove: (row: Row) => Promise<void>; onEdit: (row: Row) => void;
 }
 
-function Notes({ value, onSave }: { value: string | null; onSave: (value: string) => void }): React.ReactNode {
-  const [draft, setDraft] = useState(value ?? '');
-  return <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-start' }}>
-    <textarea className="fld" aria-label="Application notes" value={draft} onChange={e => setDraft(e.target.value)} style={{ height: 96 }}
-      placeholder="People you spoke with, questions to ask, things to remember…" />
-    <button type="button" className="ghost sm" disabled={draft === (value ?? '')} onClick={() => onSave(draft)}>Save notes</button>
+const TrackerRow = memo(function TrackerRow({ row, open, anim, menuOpen, pop, onToggle, onMenu, onUpdate, onRemove, onEdit }: TrackerRowProps): React.ReactNode {
+  const stage = stageOf(row.status);
+  const d = dueOf(row);
+  const rel = d ? relativeDue(d) : null;
+  return <div className={`trow ${open ? 'open' : ''}`} data-id={row.id} data-glide data-noglide={open ? '' : undefined} style={anim ? { animation: anim } : undefined}>
+    <div className="trow-line cols tracker-cols" onClick={() => onToggle(row.id)}>
+      <button type="button" className="trow-title" aria-expanded={open} onClick={e => { e.stopPropagation(); onToggle(row.id); }}>
+        <span className="mark" aria-hidden="true">{row.company.charAt(0).toUpperCase()}</span>
+        <span><span className="jrow-title">{row.title}</span><span className="sr-only"> at </span><span className="jrow-co">{row.company}</span>{row.closed_at && <span className="closed-tag">Closed</span>}</span>
+      </button>
+      <div>
+        <button type="button" className={`pill st-${stage.tone}`} aria-haspopup="menu" aria-expanded={menuOpen}
+          aria-label={`Stage for ${row.company}: ${stage.label}`} onClick={e => onMenu(e, row.id)}
+          style={{ animation: pop ? `pillPop${pop % 2 ? 'A' : 'B'} 180ms var(--out)` : undefined }}>
+          <span className="stdot" style={{ background: TONE_DOT[stage.tone] }} />{stage.label}<Glyph name="down" size={10} width={1.5} />
+        </button>
+      </div>
+      <span className={`trow-next c-next ${row.next_action ? '' : 'empty-next'}`}>{row.next_action || 'Add a next step'}</span>
+      <span className={`trow-due c-due ${rel?.hot ? 'hot' : ''}`}>{rel ? `${shortDate(d)} · ${rel.rel}` : ''}</span>
+    </div>
+    <div className="exp" style={{ gridTemplateRows: open ? '1fr' : '0fr' }}><div>
+      {open && <RowDetails row={row} due={d} onUpdate={onUpdate} onRemove={onRemove} onEdit={onEdit} />}
+    </div></div>
+  </div>;
+});
+
+function RowDetails({ row, due, onUpdate, onRemove, onEdit }: { row: Row; due: string } & Pick<TrackerRowProps, 'onUpdate' | 'onRemove' | 'onEdit'>): React.ReactNode {
+  const { toast } = useToast();
+  const [reading, setReading] = useState(false);
+  const manual = isManual(row);
+  const openPosting = (): void => { void openExternal(row.url).then(ok => { if (!ok) toast('Could not open this job link.', 'error'); }); };
+  return <div className="trow-body fadein">
+    <TextField id={`next-${row.id}`} name="Next step" label={`Next step for ${row.company}`} value={row.next_action} placeholder="What happens next?"
+      onSave={v => onUpdate(row.id, 'next_action', v)} />
+    <DateField id={`due-${row.id}`} name="Due" label={`Due date for ${row.company}`} value={due}
+      onSave={v => onUpdate(row.id, row.next_action_at || !row.deadline ? 'next_action_at' : 'deadline', v)} />
+    <NotesField id={`notes-${row.id}`} label={`Notes for ${row.company}`} value={row.notes} onSave={v => onUpdate(row.id, 'notes', v)} />
+    <DateField id={`applied-${row.id}`} name="Applied" label={`Applied date for ${row.company}`} value={dayOf(row.applied_at)} onSave={v => onUpdate(row.id, 'applied_at', v)} />
+    <div className="trow-facts" aria-label="Application milestones">
+      {row.interview_count > 0 && <span>{row.interview_count} {row.interview_count === 1 ? 'interview' : 'interviews'}</span>}
+      {row.offer_count > 0 && <span>{row.offer_count} {row.offer_count === 1 ? 'offer' : 'offers'}</span>}
+      {row.closed_at && <span>The posting has closed. Everything here stays.</span>}
+    </div>
+    {reading && <SavedDescription row={row} />}
+    <div className="trow-meta full">
+      <span className="trow-links">
+        {!manual && <button type="button" className="link" aria-expanded={reading} onClick={() => setReading(!reading)}><span className="u">{reading ? 'Hide description' : 'Read description'}</span></button>}
+        {row.url && <button type="button" className="link" onClick={openPosting}><span className="u">Open posting</span><Glyph name="ext" size={13} /></button>}
+        {manual && <button type="button" className="link" onClick={() => onEdit(row)}><span className="u">Edit details</span></button>}
+      </span>
+      <button type="button" className="txt" onClick={() => void onRemove(row)} aria-label={`Remove ${row.title} at ${row.company} from your tracker`}>Remove</button>
+    </div>
   </div>;
 }
 
-function AddSheet({ open, onClose, onAdded }: { open: boolean; onClose: () => void; onAdded: (company: string, status: PipelineStatus) => void }): React.ReactNode {
+/** The description Nightjar kept, readable offline and after the posting closes. */
+function SavedDescription({ row }: { row: Row }): React.ReactNode {
+  const posting = useMemo(() => ({ id: row.id, compensation: null }) as unknown as PostingRowData, [row.id]);
+  const { details, blocks, failed } = useJobDetails(posting);
+  const readable = pruneHeadings(blocks);
+  return <div className="trow-desc full scroll" tabIndex={0} role="region" aria-label={`Description of ${row.title}`}>
+    {!details && !failed ? <div role="status" aria-label="Loading description" style={{ display: 'grid', gap: 12, padding: '8px 0' }}>
+      {['92%', '80%', '64%'].map(w => <span key={w} className="sk" style={{ width: w }} />)}</div>
+      : isReadable(readable) ? <DescriptionBlocks blocks={readable} />
+        : <p className="desc-note" style={{ marginTop: 0 }}>{row.closed_at ? 'There’s no saved copy of this description.' : `No saved description yet. Read it on ${row.company}’s page.`}</p>}
+  </div>;
+}
+
+/** Add an application found elsewhere, or correct one that was added by hand. */
+function ApplicationSheet({ open, editing, onClose, onAdded, onEdited }: { open: boolean; editing: Row | null; onClose: () => void;
+  onAdded: (company: string, status: PipelineStatus) => void; onEdited: (company: string) => void }): React.ReactNode {
   const { db } = useDatabase(); const { toast } = useToast();
   const [form, setForm] = useState({ company: '', title: '', url: '' });
   const [stage, setStage] = useState<'saved' | 'applied'>('applied');
   const [busy, setBusy] = useState(false);
   const firstRef = useRef<HTMLInputElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  // Keep the wording steady while the sheet falls away.
+  const mode = useRef<Row | null>(null);
+  if (open) mode.current = editing;
+  const target = mode.current;
+  useDialogFocus(sheetRef, open, onClose);
   useEffect(() => {
     if (!open) return;
-    setForm({ company: '', title: '', url: '' }); setStage('applied');
+    setForm(editing ? { company: editing.company, title: editing.title, url: editing.url } : { company: '', title: '', url: '' });
+    setStage('applied');
     requestAnimationFrame(() => firstRef.current?.focus({ preventScroll: true }));
-    const onKey = (e: KeyboardEvent): void => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  }, [open, editing]);
   const locked = !form.company.trim() || !form.title.trim() || busy;
   const submit = (): void => {
     if (locked) return;
     const company = form.company.trim(), title = form.title.trim(), url = form.url.trim();
     if (url) {
       try { if (!['https:', 'http:'].includes(new URL(url).protocol)) throw new Error(); } catch { toast('Enter a full link, starting with https://', 'error'); return; }
+    }
+    if (target) {
+      setBusy(true);
+      void updateManualApplication(db, target.id, { company, title, url }).then(() => onEdited(company))
+        .catch(() => toast('Could not save those details. Please try again.', 'error')).finally(() => setBusy(false));
+      return;
     }
     const id = `local-${crypto.randomUUID()}`; const now = new Date().toISOString();
     const data = JSON.stringify({ id, company, title, url, source: 'manual', company_slug: '', location: '', locations: [], first_seen_at: now, closed_at: null });
@@ -380,30 +477,30 @@ function AddSheet({ open, onClose, onAdded }: { open: boolean; onClose: () => vo
       { sql: 'INSERT INTO applications (posting_id,status,applied_at,created_at,updated_at) VALUES (?,?,?,?,?)', params: [id, stage, stage === 'applied' ? now : null, now, now] }])
       .then(() => onAdded(company, stage)).catch(() => toast('Could not add the application. Please try again.', 'error')).finally(() => setBusy(false));
   };
-  return <div role="dialog" aria-modal="true" aria-label="Add an application" className={`sheet form-sheet ${open ? 'on' : ''}`} {...(!open ? { inert: true } : {})}>
+  return <div ref={sheetRef} role="dialog" aria-modal="true" aria-label={target ? 'Edit application' : 'Add an application'} className={`sheet form-sheet ${open ? 'on' : ''}`} {...(!open ? { inert: true } : {})}>
     <form onSubmit={e => { e.preventDefault(); submit(); }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <h2 className="sheet-title">Add an application</h2>
+        <h2 className="sheet-title">{target ? 'Edit application' : 'Add an application'}</h2>
         <button type="button" className="icb round" onClick={onClose} aria-label="Close"><Glyph name="close" size={13} /></button>
       </div>
-      <p className="sheet-sub">For roles you found somewhere else. Fill in the rest later.</p>
+      <p className="sheet-sub">{target ? 'Fix a typo or add the link.' : 'For roles you found somewhere else. Fill in the rest later.'}</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 16 }}>
         <label><span className="flab">Company</span><input ref={firstRef} className="fld" name="company" placeholder="Company name" value={form.company} onChange={e => setForm({ ...form, company: e.target.value })} /></label>
         <label><span className="flab">Role</span><input className="fld" name="title" placeholder="Position title" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} /></label>
       </div>
-      <label style={{ display: 'block', marginTop: 16 }}><span className="flab">Link to the posting <span style={{ color: 'rgba(var(--fg-rgb),.35)' }}>(optional)</span></span>
+      <label style={{ display: 'block', marginTop: 16 }}><span className="flab">Link to the posting <span className="dim">(optional)</span></span>
         <input className="fld" name="url" type="url" placeholder="https://" value={form.url} onChange={e => setForm({ ...form, url: e.target.value })} /></label>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 22, gap: 16, flexWrap: 'wrap' }}>
+      {!target && <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 22, gap: 16, flexWrap: 'wrap' }}>
         <span className="flab" style={{ margin: 0 }}>Where are you with it?</span>
         <div className="seg soft">
           {(['saved', 'applied'] as const).map(value => <button key={value} type="button" aria-pressed={stage === value} onClick={() => setStage(value)} style={{ height: 34, fontSize: 14 }}>
             <span className="stdot" style={{ width: 7, height: 7, background: TONE_DOT[value] }} />{value === 'saved' ? 'Saved' : 'Applied'}
           </button>)}
         </div>
-      </div>
+      </div>}
       <div className="sheet-actions">
         <button type="button" className="ghost" onClick={onClose}>Cancel</button>
-        <button type="submit" className="solid" style={{ height: 42 }} disabled={locked}>{busy ? 'Adding…' : 'Add to tracker'}</button>
+        <button type="submit" className="solid" style={{ height: 42 }} disabled={locked}>{busy ? 'Saving…' : target ? 'Save changes' : 'Add to tracker'}</button>
       </div>
     </form>
   </div>;

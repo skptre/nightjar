@@ -2,6 +2,7 @@ import type { Database, SqlValue } from '@/db/types';
 import { validateAndRepairProfile } from '@/profile/profile-store';
 import { isApplicationStatus } from '@/outcomes/types';
 import { FEED_SYNC_KEYS } from '@/sync/feed-sync';
+import { isStoredDate } from '@/lib/dates';
 
 export const MAX_BACKUP_BYTES = 256 * 1024 * 1024;
 export const SETTINGS_KEYS = ['nightjar_profile', 'nightjar_theme', 'nightjar_density',
@@ -20,6 +21,8 @@ type Row = Record<string, string | number | null>;
 export interface WorkspaceBackup {
   format: 'nightjar-workspace'; version: 1; created_at: string;
   settings: Record<string, string>; tables: Record<Table, Row[]>;
+  /** Values that couldn't be read and were left blank, so one bad field never blocks a whole restore. */
+  repaired?: number;
 }
 const tables = Object.keys(COLUMNS) as Table[];
 const primaryKeys: Record<Table, string> = { postings_cache: 'id', applications: 'posting_id',
@@ -53,6 +56,35 @@ function validateSettings(value: unknown): asserts value is Record<string, strin
   }
 }
 
+const USER_DATES = ['applied_at', 'deadline', 'next_action_at', 'outcome_at'] as const;
+const TEXT_FIELDS = ['company', 'company_slug', 'title', 'url', 'location', 'source', 'compensation', 'posted_at', 'description_status'] as const;
+
+/** Blanks dates that aren't dates and listing fields of the wrong type. Returns how many it changed. */
+function repairRow(table: Table, row: Record<string, unknown>): number {
+  let changed = 0;
+  if (table === 'applications') {
+    for (const key of USER_DATES) {
+      const value = row[key];
+      if (typeof value === 'string' && value && !isStoredDate(value)) { row[key] = null; changed++; }
+    }
+  }
+  if (table === 'postings_cache') {
+    const data = JSON.parse(row.data as string) as Record<string, unknown>;
+    const before = changed;
+    for (const key of TEXT_FIELDS) {
+      if (data[key] !== undefined && data[key] !== null && typeof data[key] !== 'string') { data[key] = key === 'company' || key === 'title' ? String(data[key] as unknown) : null; changed++; }
+    }
+    if (data.locations !== undefined && data.locations !== null
+      && !(Array.isArray(data.locations) && data.locations.every(place => typeof place === 'string'))) {
+      data.locations = typeof data.locations === 'string' ? [data.locations]
+        : Array.isArray(data.locations) ? data.locations.filter(place => typeof place === 'string') : [];
+      changed++;
+    }
+    if (changed !== before) row.data = JSON.stringify(data);
+  }
+  return changed;
+}
+
 export function parseWorkspaceBackup(text: string): WorkspaceBackup {
   if (new TextEncoder().encode(text).byteLength > MAX_BACKUP_BYTES) throw new Error('Backup exceeds the 256 MB limit.');
   const b: unknown = JSON.parse(text);
@@ -61,6 +93,7 @@ export function parseWorkspaceBackup(text: string): WorkspaceBackup {
   validateSettings(b.settings);
   if (Object.keys(b.tables).length !== tables.length) invalid();
   let total = 0;
+  let repaired = 0;
   for (const table of tables) {
     const rows = b.tables[table]; if (!Array.isArray(rows)) invalid();
     total += rows.length; if (total > 100000) throw new Error('Backup exceeds the supported 100,000 record limit.');
@@ -76,6 +109,7 @@ export function parseWorkspaceBackup(text: string): WorkspaceBackup {
       }
       const id = row[primaryKeys[table]]; if (id === null || id === '' || ids.has(id)) invalid(); ids.add(id);
       if (table === 'postings_cache' && (typeof row.data !== 'string' || !record(JSON.parse(row.data)) || typeof row.synced_at !== 'string')) invalid();
+      repaired += repairRow(table, row);
       if (table === 'applications' && (!isApplicationStatus(String(row.status))
         || typeof row.created_at !== 'string' || typeof row.updated_at !== 'string')) invalid();
       if (Object.hasOwn(row, 'interview_rounds') && (!Number.isInteger(row.interview_rounds) || Number(row.interview_rounds) < 0)) invalid();
@@ -89,6 +123,7 @@ export function parseWorkspaceBackup(text: string): WorkspaceBackup {
   const applicationIds = new Set(result.tables.applications.map(r => r.posting_id));
   if (result.tables.applications.some(r => !postingIds.has(r.posting_id))
     || result.tables.application_outcome_events.some(r => !applicationIds.has(r.posting_id))) invalid();
+  if (repaired) result.repaired = repaired;
   return result;
 }
 

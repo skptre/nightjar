@@ -87,6 +87,16 @@ describe('export', () => {
       );
     });
 
+    it('keeps text that looks like a formula as text', async () => {
+      await insertPosting('p1', { company: '=1+1', title: '@SUM(A1)', location: '-2+3', url: 'https://x.com' });
+      await insertApplication('p1', 'applied', { notes: '=HYPERLINK("http://x","y")', interview_rounds: 2 });
+      const row = (await exportApplicationsCSV(db)).split('\n')[1]!;
+      expect(row.startsWith("'=1+1,'@SUM(A1),applied")).toBe(true);
+      expect(row).toContain("'-2+3");
+      expect(row).toContain(`"'=HYPERLINK(""http://x"",""y"")"`);
+      expect(row).toContain(',2,');
+    });
+
     it('exports application rows with correct fields', async () => {
       await insertPosting('p1', {
         company: 'Ramp',

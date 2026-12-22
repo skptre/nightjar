@@ -10,6 +10,40 @@ from poller.filter import (
 )
 
 
+class TestStaffTitles:
+    def test_jobs_that_run_an_internship_program_are_not_internships(self) -> None:
+        for title in [
+            "Intern Program Manager (12 month contract)",
+            "Global Intern Program Manager",
+            "Program Manager, Intern Skilling & Mentorship",
+            "Business Program Manager, Global Intern Experience & Innovation",
+            "Senior Program Manager, Intern Experience",
+            "Senior Program Specialist - Intern & Keep Warm Programs",
+            "Senior Program Manager Internship to Employment",
+            "Intern and Volunteer Supervisor",
+            "Internship Coordinator",
+            "2026 Intern Conversion - 2027 FT: Senior Analyst, Merchandising Development Program",
+        ]:
+            assert not is_student_role(title), title
+
+    def test_interns_doing_manager_work_stay(self) -> None:
+        for title in [
+            "Technical Program Manager Intern 2027",
+            "Area Manager Intern - Summer 2027",
+            "Intern - Technical Program Manager, Program Management Office (PMO)",
+            "Intern, Engineering Program Management",
+            "Program Manager, Internship",
+            "Product Manager - Internship Program",
+            "Youth Success Specialist Intern (Spring 2027)",
+            "Program Intern, Talent Management",
+            "Volunteer/Intern: Content Marketing Manager",
+            "NEW GRAD - Recruiting Coordinator",
+            "Technical Recruiter - New Grad",
+            "Campus Recruiting Intern (Winter/Spring 2027)",
+        ]:
+            assert is_student_role(title), title
+
+
 class TestIsStudentRole:
     def test_intern(self) -> None:
         assert is_student_role("Software Engineering Intern")

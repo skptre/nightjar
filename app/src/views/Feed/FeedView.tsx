@@ -1,7 +1,7 @@
 import { JobDetail } from '@/components/JobDetail';
 import { matchesGraduationStage } from './opportunity-stage';
 import { Glyph } from '@/components/Icon';
-import { saveJob, markJobApplied } from './job-actions';
+import { hiddenJobs, saveJob, markJobApplied, showAgain, type HiddenJob } from './job-actions';
 import { DOMAIN_OPTIONS, matchesRoleSelection } from '@/classify/role-taxonomy';
 import {
   useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore,
@@ -10,6 +10,9 @@ import { useDatabase } from '@/providers/DatabaseProvider';
 import { useProfile } from '@/providers/ProfileProvider';
 import { useSync } from '@/providers/SyncProvider';
 import { useKeyboard } from '@/hooks/useKeyboard';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
+import { MODE_LABEL, type WorkMode } from '@/details/highlights';
+import { removeApplication, restoreRemovedApplication } from '@/outcomes/outcome-service';
 import { useDensity } from '@/hooks/useAppearance';
 import { openExternal } from '@/lib/platform';
 import { locationMatches } from '@/lib/location';
@@ -19,14 +22,14 @@ import { focusHeaderSearch } from '@/lib/search';
 import { useToast } from '@/components/Toast';
 import { Panel } from '@/motion/Panel';
 import {
-  afterRender, animateScroll, playFlip, snapshotRows, useGlide, useLayer, useScrollThumb, useTweenedNumber,
+  afterRender, animateScroll, playFlip, snapshotRows, useGlide, useLayer, useScrollThumb,
 } from '@/motion/motion';
 import type { Profile } from '@/profile/types';
-import { isTracked, postedAt, PostingRow, type BookmarkPop, type PostingAction, type PostingRowData } from './PostingRow';
+import { isTracked, postedAt, PostingRow, workMode, type BookmarkPop, type PostingAction, type PostingRowData } from './PostingRow';
 import {
   feedSnapshot, feedSubscribe, setFeed, setScrollTopSilent, type FeedState,
 } from './feed-store';
-import { feedSignature, loadFeed, setFeedViewing } from './feed-load';
+import { feedSignature, loadFeed, revealNextLoad, setFeedViewing } from './feed-load';
 import {
   CATEGORY_FILTER_GROUPS,
   CATEGORY_OPTIONS,
@@ -50,7 +53,7 @@ export function getFeedEmptyState(
   return { title: 'No jobs match these filters.', detail: null };
 }
 
-type FilterState = Pick<FeedState, 'viewMode' | 'selectedCategories' | 'selectedDomains' | 'companyFilter' | 'locationFilter'> & { search: string };
+type FilterState = Pick<FeedState, 'viewMode' | 'selectedCategories' | 'selectedDomains' | 'selectedModes' | 'companyFilter' | 'locationFilter'> & { search: string };
 
 function filterPostings(rows: PostingRowData[], f: FilterState, profile: Profile | null): PostingRowData[] {
   const query = f.search.trim().toLowerCase();
@@ -62,6 +65,10 @@ function filterPostings(rows: PostingRowData[], f: FilterState, profile: Profile
     // A company filter is a slug, or a company key that covers all of a company's slugs.
     if (f.companyFilter && posting.company_slug !== f.companyFilter && companyKey(posting.company) !== f.companyFilter) continue;
     if (!locationMatches(f.locationFilter, posting.locations, posting.location)) continue;
+    if (f.selectedModes.size) {
+      const mode = workMode(posting);
+      if (!mode || !f.selectedModes.has(mode)) continue;
+    }
     if (f.viewMode === 'for-you' && profile && posting.eligibility) {
       try {
         const eligibility = JSON.parse(posting.eligibility) as { verdict?: string };
@@ -84,6 +91,7 @@ function filterPostings(rows: PostingRowData[], f: FilterState, profile: Profile
   return result;
 }
 
+const MODES = Object.entries(MODE_LABEL) as [WorkMode, string][];
 const LIST_PAD = 10;
 const OVERSCAN = 8;
 const rowSelector = (id: string): string => `.jrow[data-id="${id.replace(/["\\]/g, '\\$&')}"]`;
@@ -97,7 +105,7 @@ export function FeedView(): React.ReactNode {
   const dataToken = dataRevision ?? lastSyncedAt;
   const feed = useSyncExternalStore(feedSubscribe, feedSnapshot);
   const {
-    rawRows, pendingRows, loaded, viewMode, selectedCategories, selectedDomains,
+    rawRows, pendingRows, loaded, viewMode, selectedCategories, selectedDomains, selectedModes,
     search, locationFilter, companyFilter, detailId, openId, selectedIndex,
   } = feed;
 
@@ -113,6 +121,7 @@ export function FeedView(): React.ReactNode {
   const innerRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const sheetScrollRef = useRef<HTMLDivElement>(null);
+  const [reading, setReading] = useState(false);
   const shellRef = useRef<HTMLDivElement>(null);
   const filtersRef = useRef<HTMLDivElement>(null);
   const flipSnap = useRef<Map<string, number> | null>(null);
@@ -164,18 +173,20 @@ export function FeedView(): React.ReactNode {
   }, [db, loadSignature, toast]);
 
   const postings = useMemo(
-    () => filterPostings(rawRows, { viewMode, selectedCategories, selectedDomains, companyFilter, locationFilter, search: deferredSearch }, profile),
-    [rawRows, deferredSearch, selectedCategories, selectedDomains, viewMode, profile, companyFilter, locationFilter],
+    () => filterPostings(rawRows, { viewMode, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, search: deferredSearch }, profile),
+    [rawRows, deferredSearch, selectedCategories, selectedDomains, selectedModes, viewMode, profile, companyFilter, locationFilter],
   );
   const postingIds = useMemo(() => postings.map((posting) => posting.id), [postings]);
+  const idsRef = useRef(postingIds);
+  idsRef.current = postingIds;
   const emptyState = getFeedEmptyState(rawRows.length, syncStatus);
-  const shownCount = useTweenedNumber(postings.length, 360);
+  const shownCount = postings.length;
 
   // Entrance animations apply right after a change, never to rows that scroll
   // into view later.
   useEffect(() => {
     if (!entrance) return;
-    const timer = setTimeout(() => setEntrance(null), 1200);
+    const timer = setTimeout(() => setEntrance(null), 500);
     return () => clearTimeout(timer);
   }, [entrance]);
   const firstLoad = useRef(!loaded);
@@ -275,17 +286,22 @@ export function FeedView(): React.ReactNode {
     afterRender(() => { if (flipSnap.current && playFlip(innerRef.current, '.jrow', flipSnap.current)) flipSnap.current = null; });
   }, [glide, resetListPosition]);
 
-  const toggleIn = (key: 'selectedCategories' | 'selectedDomains', value: string): void => {
-    const next = new Set(feedSnapshot()[key]);
+  const toggleIn = (key: 'selectedCategories' | 'selectedDomains' | 'selectedModes', value: string): void => {
+    const next = new Set<string>(feedSnapshot()[key]);
     if (next.has(value)) next.delete(value); else next.add(value);
     refilter({ [key]: next });
   };
-  const clearFilters = (): void => refilter({ viewMode: 'all', selectedCategories: new Set(), selectedDomains: new Set(), locationFilter: '', search: '', companyFilter: null });
+  const clearFilters = (): void => refilter({ viewMode: 'all', selectedCategories: new Set(), selectedDomains: new Set(), selectedModes: new Set(), locationFilter: '', search: '', companyFilter: null });
 
   // ── Actions ────────────────────────────────────────────────────────────────
-  const handleUndo = useCallback((postingId: string): void => {
-    void db.run('DELETE FROM applications WHERE posting_id = ?', [postingId]).then(() => bumpReload());
-  }, [db, bumpReload]);
+  // Jobs the user hid, listed in Filters so none is gone for good.
+  const [hidden, setHidden] = useState<HiddenJob[] | null>(null);
+  const loadHidden = useCallback((): void => { void hiddenJobs(db).then(setHidden).catch(() => setHidden(null)); }, [db]);
+  useEffect(() => { if (filtersOpen) loadHidden(); }, [filtersOpen, loadHidden]);
+  const bringBack = useCallback((ids: string[]): void => {
+    void showAgain(db, ids).then(() => { revealNextLoad(); bumpReload(); loadHidden(); })
+      .catch(() => toast('Could not bring that back. Please try again.', 'error'));
+  }, [db, bumpReload, loadHidden, toast]);
 
   const handleAction = useCallback((id: string, action: PostingAction): void => {
     const posting = rawRows.find((candidate) => candidate.id === id);
@@ -307,15 +323,24 @@ export function FeedView(): React.ReactNode {
       toast('Manage this saved application in Tracker.', 'info');
       return;
     }
+    // Hide it right away. In the full posting, move on to the next one.
+    const s = feedSnapshot();
+    if (s.detailId === id) {
+      const at = idsRef.current.indexOf(id);
+      const next = idsRef.current[at + 1] ?? idsRef.current[at - 1] ?? null;
+      setFeed({ detailId: next, openId: next });
+    } else if (s.openId === id) setFeed({ openId: null });
+    setFeed({ rawRows: s.rawRows.filter((row) => row.id !== id) });
     void db.run(
       `INSERT OR REPLACE INTO applications (posting_id, status, created_at, updated_at)
        VALUES (?, 'skipped', COALESCE((SELECT created_at FROM applications WHERE posting_id = ?), ?), ?)`,
       [id, id, now, now],
     ).then(() => {
       bumpReload();
-      toast(`Skipped “${posting.title}”`, 'info', { actions: [{ label: 'Undo', onClick: () => handleUndo(id) }] });
-    });
-  }, [db, rawRows, toast, bumpReload, handleUndo]);
+      toast(`Hidden: ${posting.title}`, 'info', { actions: [{ label: 'Undo', onClick: () => bringBack([id]) }] });
+    }).catch(() => { revealNextLoad(); bumpReload(); toast('Could not hide this job. Please try again.', 'error'); });
+  }, [db, rawRows, toast, bumpReload, bringBack]);
+  const hidePosting = useCallback((id: string): void => handleAction(id, 'skip'), [handleAction]);
 
   const applyPosting = useCallback((id: string): void => handleAction(id, 'open'), [handleAction]);
 
@@ -331,13 +356,16 @@ export function FeedView(): React.ReactNode {
     setPop((p) => ({ id, on, n: (p?.n ?? 0) + 1 }));
     // Show the new state right away; the reload confirms it.
     setFeed({ rawRows: feedSnapshot().rawRows.map((row) => row.id === id ? { ...row, application_status: on ? 'saved' : null } : row) });
-    const write = on ? saveJob(db, id)
-      : db.run("DELETE FROM applications WHERE posting_id = ? AND status = 'saved'", [id]);
-    void write.then(() => {
+    // Un-saving takes the job's notes and dates with it, so Undo has to bring those back too.
+    const write = on ? saveJob(db, id).then(() => null) : removeApplication(db, id);
+    void write.then((removed) => {
       bumpReload();
-      toast(on ? 'Saved to your tracker' : 'Removed from your tracker', 'success', on ? {} : {
-        actions: [{ label: 'Undo', onClick: () => { void saveJob(db, id).then(bumpReload); } }],
-      });
+      toast(on ? 'Saved to your tracker' : 'Removed from your tracker', 'success', removed ? {
+        actions: [{ label: 'Undo', onClick: () => {
+          void restoreRemovedApplication(db, removed).then(bumpReload)
+            .catch(() => toast('Could not bring that back. Please try again.', 'error'));
+        } }],
+      } : {});
     }).catch(() => { bumpReload(); toast('Could not save this change. Please try again.', 'error'); });
   }, [db, rawRows, toast, bumpReload]);
 
@@ -349,7 +377,7 @@ export function FeedView(): React.ReactNode {
     const P = page.getBoundingClientRect(), r = row.getBoundingClientRect();
     if (!r.width || !P.width || !sheet.offsetWidth) return false;
     const a = { x: r.left - P.left, y: r.top - P.top, w: r.width, h: r.height };
-    const b = { x: (page.clientWidth - sheet.offsetWidth) / 2, y: 22, w: sheet.offsetWidth, h: sheet.offsetHeight };
+    const b = { x: (page.clientWidth - sheet.offsetWidth) / 2, y: sheet.offsetTop, w: sheet.offsetWidth, h: sheet.offsetHeight };
     const put = (q: typeof a, radius: string): void => {
       shell.style.left = `${String(q.x)}px`; shell.style.top = `${String(q.y)}px`;
       shell.style.width = `${String(q.w)}px`; shell.style.height = `${String(q.h)}px`; shell.style.borderRadius = radius;
@@ -358,7 +386,7 @@ export function FeedView(): React.ReactNode {
     put(a, '16px');
     shell.style.opacity = '1';
     void shell.getBoundingClientRect();
-    shell.style.transition = `${['left', 'top', 'width', 'height', 'border-radius'].map((p) => `${p} 680ms var(--out)`).join(', ')}, opacity 220ms ease 500ms`;
+    shell.style.transition = `${['left', 'top', 'width', 'height', 'border-radius'].map((p) => `${p} 380ms var(--out)`).join(', ')}, opacity 140ms ease 280ms`;
     put(b, '28px');
     shell.style.opacity = '0';
     // The sheet starts just under its resting place and fades in over the shell.
@@ -395,7 +423,7 @@ export function FeedView(): React.ReactNode {
     const h = stride - 4 + (body?.offsetHeight ?? 160);
     const top = LIST_PAD + idx * stride;
     cancelScroll.current();
-    cancelScroll.current = animateScroll(L, top - (L.clientHeight * 0.4 - h / 2), 640);
+    cancelScroll.current = animateScroll(L, top - (L.clientHeight * 0.4 - h / 2), 260);
   }, [postingIds, stride]);
 
   const step = useCallback((dir: number): void => {
@@ -407,7 +435,14 @@ export function FeedView(): React.ReactNode {
     setFeed({ detailId: postingIds[n]!, openId: postingIds[n]!, selectedIndex: n });
     afterRender(runCenter);
   }, [postingIds, runCenter]);
-  useEffect(() => { sheetScrollRef.current?.scrollTo?.(0, 0); }, [detailId]);
+  useEffect(() => { sheetScrollRef.current?.scrollTo?.(0, 0); setReading(false); }, [detailId]);
+  // Past the title and Apply button, the bar takes over both.
+  const onSheetScroll = (e: React.UIEvent<HTMLDivElement>): void => {
+    sheetThumb.onScroll(e);
+    const el = e.currentTarget;
+    const actions = el.querySelector<HTMLElement>('.post-actions');
+    if (actions) setReading(el.scrollTop > 0 && actions.getBoundingClientRect().bottom < el.getBoundingClientRect().top + 8);
+  };
 
   /** Scrolls just enough to keep a row comfortably inside the list. */
   const ensureVisible = (index: number): void => {
@@ -416,8 +451,8 @@ export function FeedView(): React.ReactNode {
     const top = LIST_PAD + index * stride;
     const bottom = top + stride + 180;
     cancelScroll.current();
-    if (top < L.scrollTop + 30) cancelScroll.current = animateScroll(L, top - 30, 420);
-    else if (bottom > L.scrollTop + L.clientHeight * 0.8) cancelScroll.current = animateScroll(L, bottom - L.clientHeight * 0.8, 420);
+    if (top < L.scrollTop + 30) cancelScroll.current = animateScroll(L, top - 30, 180);
+    else if (bottom > L.scrollTop + L.clientHeight * 0.8) cancelScroll.current = animateScroll(L, bottom - L.clientHeight * 0.8, 180);
   };
 
   const toggleRow = useCallback((id: string): void => {
@@ -449,11 +484,14 @@ export function FeedView(): React.ReactNode {
     onEscape: handleEscape,
     disabled: filtersOpen,
   });
+  useDialogFocus(sheetRef, sheetOpen);
+  useDialogFocus(filtersRef, filtersOpen);
   // Arrows step through postings while the sheet is open; Enter opens the open row.
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       const el = document.activeElement as HTMLElement | null;
       if (el && ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
       const s = feedSnapshot();
       if (s.detailId && e.key === 'ArrowRight') { e.preventDefault(); step(1); }
       if (s.detailId && e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
@@ -473,9 +511,10 @@ export function FeedView(): React.ReactNode {
   const summary = [
     ...CATEGORY_OPTIONS.filter((o) => selectedCategories.has(o.value)).map((o) => o.shortLabel),
     ...DOMAIN_OPTIONS.filter((o) => selectedDomains.has(o.value)).map((o) => o.label),
+    ...MODES.filter(([mode]) => selectedModes.has(mode)).map(([, label]) => label),
   ];
   const companyName = companyFilter ? rawRows.find((r) => r.company_slug === companyFilter || companyKey(r.company) === companyFilter)?.company ?? companyFilter : null;
-  const nFilters = selectedCategories.size + selectedDomains.size + (companyFilter ? 1 : 0) + (locationFilter.trim() ? 1 : 0) + (viewMode === 'for-you' ? 1 : 0);
+  const nFilters = selectedCategories.size + selectedDomains.size + selectedModes.size + (companyFilter ? 1 : 0) + (locationFilter.trim() ? 1 : 0) + (viewMode === 'for-you' ? 1 : 0);
   const hasAnything = nFilters > 0 || Boolean(search);
   const countLabel = `${shownCount.toLocaleString('en-US')} ${shownCount === 1 ? 'role' : 'roles'}`
     + (companyName ? ` at ${companyName}` : '') + (summary.length ? ` · ${summary.join(', ')}` : '');
@@ -490,7 +529,7 @@ export function FeedView(): React.ReactNode {
   // "A little too narrow": find the one filter whose removal brings roles back.
   const narrow = useMemo(() => {
     if (postings.length || !rawRows.length) return null;
-    const base: FilterState = { viewMode, selectedCategories, selectedDomains, companyFilter, locationFilter, search };
+    const base: FilterState = { viewMode, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, search };
     const options: { label: string; patch: Partial<FeedState>; count: number }[] = [];
     const tryPatch = (label: string, patch: Partial<FeedState> & Partial<FilterState>): void => {
       options.push({ label, patch, count: filterPostings(rawRows, { ...base, ...patch } as FilterState, profile).length });
@@ -503,13 +542,17 @@ export function FeedView(): React.ReactNode {
       const next = new Set(selectedDomains); next.delete(value);
       tryPatch(DOMAIN_OPTIONS.find((o) => o.value === value)?.label ?? value, { selectedDomains: next });
     }
+    for (const mode of selectedModes) {
+      const next = new Set(selectedModes); next.delete(mode);
+      tryPatch(MODE_LABEL[mode], { selectedModes: next });
+    }
     if (companyFilter) tryPatch(companyName ?? 'the company', { companyFilter: null });
     if (locationFilter.trim()) tryPatch(`Location: ${locationFilter.trim()}`, { locationFilter: '' });
     if (search) tryPatch(`“${search}”`, { search: '' });
     if (viewMode === 'for-you') tryPatch('For you', { viewMode: 'all' });
     const best = options.filter((o) => o.count > 0).sort((a, b) => b.count - a.count)[0] ?? null;
     return { chips: options.map((o) => o.label), best };
-  }, [postings.length, rawRows, selectedCategories, selectedDomains, companyFilter, locationFilter, search, viewMode, profile, companyName]);
+  }, [postings.length, rawRows, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, search, viewMode, profile, companyName]);
 
   const loading = !loaded || (syncStatus === 'syncing' && rawRows.length === 0);
   let fresh = 0;
@@ -579,11 +622,11 @@ export function FeedView(): React.ReactNode {
                   const index = start + offset;
                   let anim: string | null = null;
                   if (entrance) {
-                    if (!entrance.prev) { if (index < 13) anim = `rowIn 560ms var(--out) ${String(index * 32)}ms backwards`; }
-                    else if (!entrance.prev.has(posting.id)) anim = `${entrance.name} 560ms var(--out) ${String(60 + fresh++ * 40)}ms backwards`;
+                    if (!entrance.prev) { if (index < 9) anim = `rowIn 200ms var(--out) ${String(index * 16)}ms backwards`; }
+                    else if (!entrance.prev.has(posting.id)) anim = `${entrance.name} 220ms var(--out) ${String(Math.min(fresh++, 8) * 20)}ms backwards`;
                   }
                   return <PostingRow key={posting.id} posting={posting} open={posting.id === openId} anim={anim} pop={pop}
-                    dataToken={dataToken} onToggle={toggleRow} onSave={toggleSave} onApply={applyPosting} onReadFull={openSheet} />;
+                    dataToken={dataToken} onToggle={toggleRow} onSave={toggleSave} onApply={applyPosting} onHide={hidePosting} onReadFull={openSheet} />;
                 })}
                 <div style={{ height: Math.max(0, total - offsetOf(end)) }} aria-hidden="true" />
               </div>
@@ -605,13 +648,16 @@ export function FeedView(): React.ReactNode {
           <div>
             <button type="button" className="icb round" onClick={() => step(-1)} disabled={sheetIdx <= 0} aria-label="Previous posting"><Glyph name="prev" size={14} /></button>
             <button type="button" className="icb round" onClick={() => step(1)} disabled={sheetIdx < 0 || sheetIdx >= postingIds.length - 1} aria-label="Next posting"><Glyph name="next" size={14} /></button>
-            {sheetIdx >= 0 && <span className="dim tnum" style={{ fontSize: 14, marginLeft: 6 }}>{(sheetIdx + 1).toLocaleString('en-US')} of {postingIds.length.toLocaleString('en-US')}</span>}
+            {reading && shownSheet ? <span className="reading-title fadein">{shownSheet.title}</span> : sheetIdx >= 0 && <span className="dim tnum" style={{ fontSize: 14, marginLeft: 6 }}>{(sheetIdx + 1).toLocaleString('en-US')} of {postingIds.length.toLocaleString('en-US')}</span>}
           </div>
-          <button type="button" className="icb round" onClick={closeSheet} aria-label="Close posting"><Glyph name="close" size={13} /></button>
+          <div>
+            {reading && shownSheet && <button type="button" className="solid sm fadein" onClick={() => applyPosting(shownSheet.id)}>Apply <Glyph name="ext" size={12} className="ext" /></button>}
+            <button type="button" className="icb round" onClick={closeSheet} aria-label="Close posting"><Glyph name="close" size={13} /></button>
+          </div>
         </div>
         <div className="sheet-scroll-wrap">
-          <div ref={sheetScrollRef} className="sheet-scroll scroll fade-sheet" onScroll={sheetThumb.onScroll}>
-            {shownSheet && <div key={shownSheet.id} className="sheet-body" style={{ animation: `${sheetAnim} 520ms var(--out) both` }}>
+          <div ref={sheetScrollRef} className="sheet-scroll scroll fade-sheet" onScroll={onSheetScroll}>
+            {shownSheet && <div key={shownSheet.id} className="sheet-body" style={{ animation: `${sheetAnim} 220ms var(--out) both` }}>
               <JobDetail posting={shownSheet} dataToken={dataToken} onAction={handleAction} pop={pop} onSave={() => toggleSave(shownSheet.id)} />
             </div>}
           </div>
@@ -650,6 +696,12 @@ export function FeedView(): React.ReactNode {
             <div className="chips">{DOMAIN_OPTIONS.map((option) => <button key={option.value} type="button" className="chip"
               aria-pressed={selectedDomains.has(option.value)} onClick={() => toggleIn('selectedDomains', option.value)}>{option.label}</button>)}</div>
           </section>
+          <section style={{ gap: 12 }}>
+            <h3>Work mode</h3>
+            <div className="chips">{MODES.map(([mode, label]) => <button key={mode} type="button" className="chip"
+              aria-pressed={selectedModes.has(mode)} onClick={() => toggleIn('selectedModes', mode)}>{label}</button>)}</div>
+            {selectedModes.size > 0 && <p className="dim filter-help">Jobs that don’t say are left out while this is on.</p>}
+          </section>
           <section style={{ gap: 10 }}>
             <h3>Location</h3>
             <p className="dim filter-help">Show roles whose listed city, state or remote location contains this text.</p>
@@ -659,6 +711,14 @@ export function FeedView(): React.ReactNode {
               {locationFilter && <button type="button" className="ghost sm" onClick={() => { setFeed({ locationFilter: '' }); resetListPosition(); }}>Clear</button>}
             </div>
           </section>
+          {hidden && hidden.length > 0 && <section style={{ gap: 10 }} aria-label="Hidden jobs">
+            <h3>Hidden jobs <span className="tnum">{hidden.length}</span></h3>
+            <ul className="hidden-list">{hidden.slice(0, 100).map((job) => <li key={job.id}>
+              <span><span className="hidden-title">{job.title}</span> <span className="dim">{job.company}</span></span>
+              <button type="button" className="txt" onClick={() => bringBack([job.id])} aria-label={`Show ${job.title} at ${job.company} again`}>Show again</button>
+            </li>)}</ul>
+            {hidden.length > 1 && <button type="button" className="ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => bringBack(hidden.map((job) => job.id))}>Show all again</button>}
+          </section>}
         </div>
         <div className="filters-foot">
           <button type="button" className="txt" style={{ fontSize: 15, color: 'rgba(var(--fg-rgb),.6)' }} disabled={!hasAnything}

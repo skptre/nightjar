@@ -51,6 +51,17 @@ export async function updateTrayInfo(lastSync: string, newCount: number): Promis
   }
 }
 
+/** The desktop app's own clock, which keeps time while the window is closed. */
+export async function listenForTick(callback: () => void): Promise<(() => void) | null> {
+  if (!isTauri()) return null;
+  try {
+    const { listen } = await import('@tauri-apps/api/event');
+    return await listen('nightjar-tick', () => callback());
+  } catch {
+    return null;
+  }
+}
+
 export async function listenForTraySync(callback: () => void): Promise<(() => void) | null> {
   if (!isTauri()) return null;
   try {

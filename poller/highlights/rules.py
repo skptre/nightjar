@@ -411,8 +411,30 @@ MODE_RX = [
         ),
     ),
 ]
+# "Remote" that says the opposite, or describes the company or a skill rather than this job.
+NOT_REMOTE = re.compile(
+    r"\bnot (?:be |offer(?:ed)? |eligible (?:for|to) )?(?:a |an |as a )?(?:fully |100% )?remote\b|"
+    r"\b(?:ability|able) to work remotely|\b(?:employees|team(?:mates|s)?|people|colleagues|staff) work(?:ing)? remotely|"
+    r"\bwhen working remotely|\bvariety of work arrangements|\b(?:local|distant) remote\b|\bremote distant\b|"
+    r"\bwork remotely (?:and|in small teams)\b",
+    re.I,
+)
+# "Work remotely up to two days per week" is a hybrid job.
+SOME_REMOTE = re.compile(
+    r"\b(?:work(?:ing)? remotely|remote work)\b[^.]{0,40}\b(?:[1-4]|one|two|three|four) days?\b|"
+    r"\b(?:in|from) (?:the |our )?office[^.]{0,60}\b[1-4] ?(?:-|–|to) ?[1-4] (?:times|days)\b",
+    re.I,
+)
+ALL_ONSITE = re.compile(
+    r"\b(?:based )?(?:on[- ]?site|in[- ]person|in[- ]office)\b[^.]{0,40}\b(?:5|five)(?: \(5\))? days|"
+    r"\b(?:100%|fully|full[- ]time,?) (?:on[- ]?site|in[- ]person)\b",
+    re.I,
+)
+SOFT_ONSITE = re.compile(
+    r"\bmay require\b|\bor hybrid\b|\bideally\b|\b[1-4] ?(?:-|–|to) ?5\b|\b[1-4]\+ days|^\d\.|\bflex\b", re.I
+)
 MODE_HEDGE = re.compile(
-    r"\b(?:may (?:offer|be)|many teams|options?|depending on|if (?:you|not|this|applicable)|listed as|who are not|"
+    r"\b(?:first (?:day|week|\w+ (?:days|weeks)) on[- ]?site|or in a hybrid|(?<!not )open to remote|remote[- ]first|remote or hybrid|hybrid or remote|may (?:offer|be)|many teams|options?|depending on|if (?:you|not|this|applicable)|listed as|who are not|"
     r"(?:office|on[- ]?site) or (?:hybrid|remote)|(?:hybrid|remote) or (?:office|on[- ]?site)|regardless of|"
     r"flexible work arrangements|sitting|monitor|dexterity|physical|culture|believe|values|thrives?)\b",
     re.I,
@@ -422,9 +444,18 @@ MODE_HEDGE = re.compile(
 def extract_mode(lines: list[str]) -> Fact | None:
     found: dict[str, str] = {}
     for line in lines:
+        # Asides such as "(remote or hybrid work will not be considered)" don't soften it.
+        if ALL_ONSITE.search(line) and not SOFT_ONSITE.search(re.sub(r"\([^)]*\)", "", line)):
+            return Fact("onsite", line)
+    for line in lines:
         if line.startswith("#LI-") or MODE_HEDGE.search(line):
             continue
+        if SOME_REMOTE.search(line):
+            found.setdefault("hybrid", line)
+            continue
         for mode, rx in MODE_RX:
+            if mode == "remote" and NOT_REMOTE.search(line):
+                continue
             if rx.search(line) and mode not in found:
                 found[mode] = line
     # "not remote, 100% onsite" names both; a hybrid statement usually also names the office.

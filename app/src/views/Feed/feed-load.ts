@@ -8,7 +8,7 @@ import { createUIYield } from '@/lib/background';
 import type { PostingRowData } from './PostingRow';
 import { currentLoadEpoch, feedSnapshot, nextLoadEpoch, profileSignature, setFeed } from './feed-store';
 
-interface PostingQueryRow {
+export interface PostingQueryRow {
   id: string;
   data: string;
   first_seen_at: string;
@@ -27,34 +27,26 @@ interface PostingQueryRow {
 }
 
 // The list needs only whether a description exists (a boolean); the full text is
-// fetched on demand by the row preview and the sheet. Pay comes from the details
-// cache as two small JSON fragments rather than the whole cached document.
-// Newest first by when the company posted it: datetime() evens out time zones.
+// fetched on demand by the row preview and the sheet. The details cache holds an
+// 11 KB document per job, so it is opened only for jobs whose pay the poller
+// didn't find. Building JSON or sorting in SQL costs more than doing it here.
 // Keep comments out of the SQL itself: the native app rejects any query with a semicolon.
-export const CURRENT_JOBS_QUERY = `SELECT p.id, CASE WHEN json_valid(p.data) THEN json_object(
-              'company',json_extract(p.data,'$.company'), 'company_slug',json_extract(p.data,'$.company_slug'),
-              'title',json_extract(p.data,'$.title'), 'location',json_extract(p.data,'$.location'),
-              'locations',json_extract(p.data,'$.locations'), 'url',json_extract(p.data,'$.url'),
-              'source',json_extract(p.data,'$.source'), 'compensation',json_extract(p.data,'$.compensation'),
-              'posted_at',json_extract(p.data,'$.posted_at'),
-              'description_status',json_extract(p.data,'$.description_status'),
-              'highlights',json(json_extract(p.data,'$.highlights'))) ELSE p.data END AS data,
+export const CURRENT_JOBS_QUERY = `SELECT p.id, p.data,
               p.first_seen_at, p.closed_at, p.category, p.category_tags,
               CASE WHEN json_valid(p.role_classification) THEN json_object('domain_tags',json_extract(p.role_classification,'$.domain_tags')) END AS role_classification,
               p.term, p.eligibility, p.score, p.score_breakdown,
-              (CASE WHEN p.description IS NOT NULL AND p.description != '' THEN 1 ELSE 0 END) AS has_description,
+              (CASE WHEN p.description IS NOT NULL THEN 1 ELSE 0 END) AS has_description,
               a.status AS application_status,
-              CASE WHEN json_valid(d.details_json) THEN json_extract(d.details_json, '$.compensation.status') END AS pay_status,
-              CASE WHEN json_valid(d.details_json) THEN json_extract(d.details_json, '$.compensation.ranges') END AS pay_ranges
+              CASE WHEN instr(p.data, '"pay"') = 0 AND json_valid(d.details_json) THEN json_extract(d.details_json, '$.compensation.status') END AS pay_status,
+              CASE WHEN instr(p.data, '"pay"') = 0 AND json_valid(d.details_json) THEN json_extract(d.details_json, '$.compensation.ranges') END AS pay_ranges
        FROM postings_cache p
        LEFT JOIN applications a ON p.id = a.posting_id
        LEFT JOIN job_details_cache d ON d.posting_id = p.id
        WHERE p.closed_at IS NULL
          AND p.id NOT LIKE 'local-%'
-         AND (a.posting_id IS NULL OR a.status != 'skipped')
-       ORDER BY COALESCE(datetime(json_extract(p.data,'$.posted_at')), datetime(p.first_seen_at)) DESC`;
+         AND (a.posting_id IS NULL OR a.status != 'skipped')`;
 
-function parsePostingRow(row: PostingQueryRow): PostingRowData | null {
+export function parsePostingRow(row: PostingQueryRow): PostingRowData | null {
   try {
     const parsed = JSON.parse(row.data) as Record<string, unknown>;
     return {
@@ -91,10 +83,20 @@ function parsePostingRow(row: PostingQueryRow): PostingRowData | null {
   }
 }
 
+/** Newest first by when the company posted it, whatever time zone the date came in. */
+export function sortNewest(rows: PostingRowData[]): void {
+  const at = new Map(rows.map((row) => [row, Date.parse(row.posted_at ?? '') || Date.parse(row.first_seen_at) || 0]));
+  rows.sort((a, b) => at.get(b)! - at.get(a)!);
+}
+
 /** What the loaded list depends on: synced data, ranking preferences, local changes. */
 export function feedSignature(dataToken: string | number | null, profile: Profile | null, reloadKey: number): string {
   return `${String(dataToken ?? '')}::${profileSignature(profile)}::${String(reloadKey)}`;
 }
+
+let reveal = false;
+/** The user asked for a job back, so the next load shows it instead of holding it behind "Show". */
+export function revealNextLoad(): void { reveal = true; }
 
 let viewing = false;
 /** While Jobs is on screen, a few new rows wait behind "Show" instead of moving the list. */
@@ -124,12 +126,14 @@ export function loadFeed(db: Database, signature: string): Promise<void> {
         if (posting) parsed.push(posting);
         await checkpoint();
       }
+      sortNewest(parsed);
       if (superseded()) return;
       const previous = feedSnapshot().rawRows;
       const known = new Set(previous.map((row) => row.id));
       const added = parsed.reduce((n, row) => n + (known.has(row.id) ? 0 : 1), 0);
       // A large jump is the first download still filling in, so show it directly.
-      const hold = viewing && previous.length > 0 && added > 0 && added <= Math.max(50, previous.length / 4);
+      const hold = viewing && !reveal && previous.length > 0 && added > 0 && added <= Math.max(50, previous.length / 4);
+      reveal = false;
       if (hold) {
         // Refresh existing rows in place; hold genuinely new rows behind "Show"
         // so nothing is inserted under the cursor.

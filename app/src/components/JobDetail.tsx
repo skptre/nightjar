@@ -6,9 +6,9 @@ import { issueUrl } from '@/support/SupportSection';
 import { useWatchlist, findWatched, toggleWatch } from '@/hooks/useWatchlist';
 import { isReadable, LABEL_VALUE, pruneHeadings, type DescBlock } from '@/details/format';
 import { payLong } from '@/details/pay-label';
-import { payLine } from '@/details/highlights';
+import { MODE_LABEL, payLine } from '@/details/highlights';
 import { useJobDetails } from '@/details/useJobDetails';
-import { ageLong, postedAt, Bookmark, initial, isTracked, type BookmarkPop, type PostingAction, type PostingRowData } from '@/views/Feed/PostingRow';
+import { ageLong, hasPostedDate, postedAt, workMode, Bookmark, initial, isTracked, type BookmarkPop, type PostingAction, type PostingRowData } from '@/views/Feed/PostingRow';
 import { stageOf } from '@/views/Pipeline/stages';
 import { postingLocations } from '@/lib/location';
 
@@ -45,7 +45,8 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: 
   // When the captured text is flagged incomplete or stale, say so above it.
   // "stale" only means the last re-check failed; the text is almost always still right.
   const uncertain = details ? ['partial', 'unsupported', 'unavailable'].includes(details.acquisition) : false;
-  const locations = postingLocations(posting.locations, posting.location);
+  const mode = workMode(posting);
+  const locations = postingLocations(posting.locations, posting.location).filter(place => place !== 'Remote' || !mode || mode === 'remote');
   // The poller's pay first, then the app's own reading of the description, then the row's tag.
   const pay = payLine(posting.highlights?.pay) ?? (details ? payLong(details.compensation) : null) ?? posting.pay_label;
   const apply = (): void => {
@@ -64,11 +65,10 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: 
     </div>
     <h2 ref={titleRef} tabIndex={-1} className="post-title">{posting.title}</h2>
     <div className="facts">
-      <div><span>{locations.length === 1 ? 'Location' : 'Locations'}</span><span>{locations.join('; ') || 'Not listed'}</span></div>
-      <div><span>Pay</span><span>{pay ?? <span className="pay-check">Check posting</span>}</span></div>
-      <div><span>Posted</span><span>{ageLong(postedAt(posting))}</span></div>
+      <div><span>{locations.length === 1 ? 'Location' : 'Locations'}</span><span>{[locations.join('; '), mode && !(mode === 'remote' && locations.some(l => l.startsWith('Remote'))) ? MODE_LABEL[mode] : ''].filter(Boolean).join(' · ') || 'Not listed'}</span></div>
+      <div><span>Pay</span><span>{pay ?? <span className="pay-check">Not stated here. Check the posting.</span>}</span></div>
+      <div><span>{hasPostedDate(posting) ? 'Posted' : 'Found'}</span><span>{ageLong(postedAt(posting))}</span></div>
     </div>
-    {!pay && <p className="pay-note">Pay isn’t confirmed here. Check the employer’s posting for details.</p>}
     <div className="post-actions">
       <button type="button" className="solid" onClick={apply}>Apply on {posting.company} <Glyph name="ext" size={13} className="ext" /></button>
       <Bookmark posting={posting} pop={pop} size={20} onToggle={onSave ?? (() => onAction(posting.id, 'save'))} />
@@ -77,6 +77,7 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: 
       ? <span>In your tracker · {stageOf(posting.application_status!).label}</span>
       : <><span>Already sent your application?</span>
         <button type="button" className="link" onClick={() => onAction(posting.id, 'apply')}><span className="u">Mark applied</span><Glyph name="check" size={13} /></button></>}
+      {!tracked && <button type="button" className="txt hide-job" onClick={() => onAction(posting.id, 'skip')}>Not interested</button>}
     </div>
     <div className="post-desc">
       {!details ? loaded.failed

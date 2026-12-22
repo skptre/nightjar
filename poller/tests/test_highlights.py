@@ -85,6 +85,38 @@ class TestFields:
         assert h is not None and h["mode"] == "remote"
 
 
+class TestWorkMode:
+    """Real sentences that used to be read the wrong way round."""
+
+    def _mode(self, text: str, **kwargs: Any) -> Any:
+        h = build_highlights(posting(text, **kwargs))
+        assert h is not None
+        return h.get("mode")
+
+    def test_remote_that_means_something_else(self) -> None:
+        for text, mode in {
+            "This is not a remote opportunity; it is 100% onsite.": "onsite",
+            "The location of this role is based onsite in Waltham, MA 5 days per week. "
+            "Your manager may grant you approval to work remotely "
+            "up to 2 days per week.": "onsite",
+            "This position permits interns to work remotely "
+            "a maximum of one day per week.": "hybrid",
+            "This is an onsite position in Milpitas and is not open to "
+            "remote work at this time.": "onsite",
+            "Location Requirement: Ability to work 100% onsite in Torrance, CA "
+            "(remote or hybrid work will not be considered)": "onsite",
+            "Demonstrated ability to work remotely via smartphone or laptop computer.": None,
+            "Planet is a global company with employees working remotely world wide.": None,
+            "This position can be remote or hybrid.": None,
+            "This is a remote internship opportunity, open to students in Ohio.": "remote",
+        }.items():
+            assert self._mode(text) == mode, text
+
+    def test_a_board_that_says_not_remote_overrules_the_text(self) -> None:
+        assert self._mode("You will work remotely.", workplace_type="not_remote") is None
+        assert self._mode("This is a hybrid role.", workplace_type="not_remote") == "hybrid"
+
+
 class TestPay:
     def _pay(self, text: str) -> Any:
         fact = extract_pay(sentences(clean(text)))

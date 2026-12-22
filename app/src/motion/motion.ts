@@ -79,7 +79,7 @@ export function useGlide(): {
     const st = last.current;
     if (st.row === row && st.y === y && st.h === h) return;
     const shown = g.style.opacity === '1';
-    g.style.transition = shown ? 'top 480ms var(--spring), height 480ms var(--spring), opacity 220ms ease' : 'opacity 220ms ease';
+    g.style.transition = shown ? 'top 180ms var(--out), height 180ms var(--out), opacity 150ms ease' : 'opacity 150ms ease';
     g.style.top = `${String(y)}px`;
     g.style.height = `${String(h)}px`;
     g.style.opacity = '1';
@@ -108,7 +108,7 @@ export const tilt = {
   },
   onMouseLeave(e: React.MouseEvent<HTMLElement>): void {
     const c = e.currentTarget;
-    c.style.transition = 'transform 900ms var(--bounce), border-color 220ms ease';
+    c.style.transition = 'transform 320ms var(--out), border-color 220ms ease';
     c.style.transform = '';
     c.style.setProperty('--so', '0');
   },
@@ -125,7 +125,7 @@ export function snapshotRows(container: HTMLElement | null, selector: string): M
 }
 
 /** FLIP: rows present in the snapshot animate from their old position. Returns true once applied. */
-export function playFlip(container: HTMLElement | null, selector: string, snap: Map<string, number> | null, duration = 640): boolean {
+export function playFlip(container: HTMLElement | null, selector: string, snap: Map<string, number> | null, duration = 300): boolean {
   if (!snap || !container) return true;
   const rows = Array.from(container.querySelectorAll<HTMLElement>(selector));
   const moved = rows.filter((r) => r.dataset.id && snap.has(r.dataset.id) && snap.get(r.dataset.id) !== r.offsetTop);
@@ -144,31 +144,8 @@ export function playFlip(container: HTMLElement | null, selector: string, snap: 
   return true;
 }
 
-/** Eased number that follows `value` (counts toward each new value). */
-export function useTweenedNumber(value: number, duration = 360, from?: number): number {
-  const [shown, setShown] = useState(from ?? value);
-  const current = useRef(from ?? value);
-  useEffect(() => {
-    const start = current.current;
-    if (start === value || prefersReducedMotion()) { current.current = value; setShown(value); return; }
-    let raf = 0;
-    const t0 = performance.now();
-    const run = (now: number): void => {
-      const k = Math.min(1, (now - t0) / duration);
-      const eased = duration > 600 ? 1 - Math.pow(2, -10 * k) : 1 - Math.pow(1 - k, 3);
-      const next = k >= 1 ? value : Math.round(start + (value - start) * eased);
-      current.current = next;
-      setShown(next);
-      if (k < 1) raf = requestAnimationFrame(run);
-    };
-    raf = requestAnimationFrame(run);
-    return () => cancelAnimationFrame(raf);
-  }, [value, duration]);
-  return shown;
-}
-
 /** Smoothly scrolls an element to `target` (ease-out cubic). Returns a cancel function. */
-export function animateScroll(el: HTMLElement, target: number, duration = 640, done?: () => void): () => void {
+export function animateScroll(el: HTMLElement, target: number, duration = 240, done?: () => void): () => void {
   const from = el.scrollTop;
   const max = Math.max(0, el.scrollHeight - el.clientHeight);
   const to = Math.max(0, Math.min(max, target));

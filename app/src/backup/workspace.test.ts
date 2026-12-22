@@ -73,3 +73,20 @@ it('automatic recovery keeps tracked postings and notes without copying the publ
   await restoreWorkspace(db, recovery);
   expect((await db.queryOne<{notes:string}>('SELECT notes FROM applications'))?.notes).toBe('private note');
 });
+
+it('leaves unreadable dates and listing fields blank instead of restoring nonsense or refusing the file', async () => {
+  const backup = JSON.parse(await createWorkspaceBackup(db));
+  backup.tables.applications[0].next_action_at = 'not-a-date';
+  backup.tables.applications[0].deadline = '0007-03-01';
+  backup.tables.applications[0].applied_at = '2026-12-18';
+  backup.tables.postings_cache[0].data = JSON.stringify({ title: 'Intern', locations: 'Boston, MA', url: 5 });
+  const parsed = parseWorkspaceBackup(JSON.stringify(backup));
+  expect(parsed.repaired).toBe(4);
+  expect(parsed.tables.applications[0]).toMatchObject({ next_action_at: null, deadline: null, applied_at: '2026-12-18', notes: 'private note' });
+  expect(JSON.parse(parsed.tables.postings_cache[0]!.data as string)).toEqual({ title: 'Intern', locations: ['Boston, MA'], url: null });
+});
+
+it('still makes a backup when an old bug left a broken date in the tracker', async () => {
+  await db.run("UPDATE applications SET next_action_at='0007-01-01'");
+  expect(parseWorkspaceBackup(await createWorkspaceBackup(db)).tables.applications[0]!.next_action_at).toBeNull();
+});

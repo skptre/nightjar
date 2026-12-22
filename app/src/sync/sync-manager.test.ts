@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Database } from '@/db/database';
 import { SyncManager } from './sync-manager';
+import { hotWatchPreparing, setHotWatchPreparing } from './hot-watch';
 import * as feed from './feed-sync';
 import * as details from '@/details/cache';
 
@@ -32,6 +33,40 @@ describe('SyncManager lifecycle', () => {
     await vi.advanceTimersByTimeAsync(300_000);
     expect(sync).toHaveBeenCalledTimes(2);
     manager.stop();
+  });
+
+  it('checks watched companies before the feed on launch, and again after the computer slept', async () => {
+    vi.useFakeTimers();
+    localStorage.setItem('nightjar_watched_companies', JSON.stringify([{ slug: 'a', name: 'A', since: '2026-12-01T00:00:00Z' }]));
+    const manager = new SyncManager({} as Database);
+    const order: string[] = [];
+    vi.spyOn(manager, 'hotWatch').mockImplementation(async () => { order.push('watch'); });
+    vi.spyOn(manager, 'doSync').mockImplementation(async () => { order.push('feed'); return null; });
+    manager.start();
+    expect(hotWatchPreparing()).toBe(true);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(order).toEqual(['watch', 'feed']);
+    order.length = 0;
+    // Eight hours asleep: no timer ran, only the clock moved.
+    vi.setSystemTime(Date.now() + 8 * 3_600_000);
+    manager.tick();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(order).toEqual(['watch', 'feed']);
+    manager.stop(); setHotWatchPreparing(false); localStorage.clear();
+  });
+
+  it('never makes the feed wait long for a slow job board', async () => {
+    vi.useFakeTimers();
+    localStorage.setItem('nightjar_watched_companies', JSON.stringify([{ slug: 'a', name: 'A', since: '2026-12-01T00:00:00Z' }]));
+    const manager = new SyncManager({} as Database);
+    vi.spyOn(manager, 'hotWatch').mockImplementation(() => new Promise(() => undefined));
+    const sync = vi.spyOn(manager, 'doSync').mockResolvedValue(null);
+    manager.start();
+    await vi.advanceTimersByTimeAsync(4_900);
+    expect(sync).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(200);
+    expect(sync).toHaveBeenCalledOnce();
+    manager.stop(); setHotWatchPreparing(false); localStorage.clear();
   });
 
   it('imports jobs before refreshing cached details', async () => {

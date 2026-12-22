@@ -98,6 +98,9 @@ class WorkableAdapter(SourceAdapter):
         workplace_type: str | None = None
         if remote or item.get("telecommuting"):
             workplace_type = "remote"
+        elif item.get("telecommuting") is False:
+            # On-site or hybrid; this API doesn't say which.
+            workplace_type = "not_remote"
 
         return RawPosting(
             source="workable",

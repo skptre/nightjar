@@ -153,4 +153,18 @@ describe('what counts as a heading', () => {
     expect(headings('2500 TIFFIN AVE, FINDLAY, OH 45840\nUnited States')).toEqual([]);
     expect(headings('Have an interest in sales and the ability to demonstrate leadership skills\nMore text.')).toEqual([]);
   });
+
+  it('drops sentences that only pointed at a link, and leftover markup', () => {
+    const text = (value: string): string => JSON.stringify(formatDescription(value));
+    const cleaned = text('We build robots.\n\n###\n\n* * *\n\n.\n\nTo learn about your right to work click here.\n\nApply today. Learn more at https://example.com/jobs.\n\nPowered by SmartRecruiters - Candidate Privacy Policy');
+    for (const gone of ['###', '* *', 'click here', 'Learn more', 'Powered by']) expect(cleaned).not.toContain(gone);
+    expect(cleaned).toContain('We build robots.');
+    expect(cleaned).toContain('Apply today.');
+  });
+
+  it('keeps real sentences that end in "here"', () => {
+    const cleaned = JSON.stringify(formatDescription('You are welcome here.\n\nYour ideas matter here.'));
+    expect(cleaned).toContain('You are welcome here.');
+    expect(cleaned).toContain('Your ideas matter here.');
+  });
 });

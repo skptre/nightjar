@@ -72,14 +72,28 @@ _PLACEHOLDER_TITLE = re.compile(
 )
 
 
+# Jobs that run an internship program rather than being one. "Program Manager Intern" and
+# "Project Manager, Internship" stay in: there the intern is the one doing the job.
+_STAFF_TITLE = re.compile(
+    r"\binternship\s+(?:programs?\s+)?(?:manager|coordinator|director)\b"
+    r"|\bintern\s+programs?\s+(?:manager|coordinator|director|lead|specialist)\b"
+    r"|\b(?:manager|specialist|coordinator|director|lead|partner)\b[\s,:–-]+(?:\w+\s+)?intern(?:ship)?s?\s+"
+    r"(?:experience|skilling|success|&\s*keep\s+warm|to\s+employment)\b"
+    r"|\bintern(?:s|ship)?\s+(?:and|&)\s+volunteer\s+(?:supervisor|manager|coordinator|director)\b"
+    # Full-time offers for a company's own past interns: nobody else can apply.
+    r"|\bintern\s+conversion\b",
+    re.IGNORECASE,
+)
+
+
 def is_student_role(title: str) -> bool:
-    if re.search(r"\binternship\s+(?:program\s+)?(?:manager|coordinator|director)\b", title, re.I):
+    if _STAFF_TITLE.search(title):
         return False
     return any(p.search(title) for p in _STUDENT_ROLE_PATTERNS)
 
 
 def _is_student_posting(posting: Posting) -> bool:
-    if _PLACEHOLDER_TITLE.search(posting.title):
+    if _PLACEHOLDER_TITLE.search(posting.title) or _STAFF_TITLE.search(posting.title):
         return False
     if is_student_role(posting.title):
         return True

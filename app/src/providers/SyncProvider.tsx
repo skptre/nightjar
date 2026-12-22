@@ -3,7 +3,7 @@ import { useDatabase } from '@/providers/DatabaseProvider';
 import { useProfile } from '@/providers/ProfileProvider';
 import { SyncManager, type SyncStatus } from '@/sync/sync-manager';
 import { DEFAULT_SYNC_INTERVAL_MS } from '@/profile/types';
-import { listenForTraySync } from '@/lib/platform';
+import { listenForTick, listenForTraySync } from '@/lib/platform';
 import { recomputeAll } from '@/classify/recompute';
 import { trackWorkspaceTask } from '@/lib/maintenance';
 
@@ -91,6 +91,11 @@ export function SyncProvider({ children }: { children: ReactNode }): ReactNode {
 
     let unlistenTray: (() => void) | null = null;
     let disposed = false;
+    let unlistenTick: (() => void) | null = null;
+    void listenForTick(() => manager.tick()).then((fn) => {
+      if (disposed) fn?.();
+      else unlistenTick = fn;
+    });
     void listenForTraySync(() => {
       void manager.doSync();
     }).then((fn) => {
@@ -102,6 +107,7 @@ export function SyncProvider({ children }: { children: ReactNode }): ReactNode {
       disposed = true;
       manager.stop();
       unlistenTray?.();
+      unlistenTick?.();
     };
   }, [manager]);
 

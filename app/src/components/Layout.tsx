@@ -31,7 +31,7 @@ export function Layout({ children }: { children: ReactNode }): ReactNode {
     const onKey = (e: KeyboardEvent): void => {
       const el = document.activeElement as HTMLElement | null;
       const typing = el && (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable);
-      if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); focusHeaderSearch(); }
+      if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && !e.isComposing) { e.preventDefault(); focusHeaderSearch(); }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -43,7 +43,7 @@ export function Layout({ children }: { children: ReactNode }): ReactNode {
       <Link to="/" aria-label="Nightjar home" style={{ textDecoration: 'none' }}><Brand /></Link>
       <NavCapsule pathname={location.pathname} />
       <div className="nj-end">
-        <NavLink to="/settings" aria-label="Settings" className={({ isActive }) => `pbtn ${isActive ? 'active' : ''}`}><Glyph name="user" width={1.5} /></NavLink>
+        <NavLink to="/settings" aria-label="Settings" className={({ isActive }) => `pbtn ${isActive ? 'active' : ''}`}><Glyph name="gear" width={1.4} /></NavLink>
       </div>
     </header>
     {notices.length > 0 && <div className="notices">{notices.map(n =>
@@ -115,18 +115,18 @@ function NavCapsule({ pathname }: { pathname: string }): ReactNode {
     p.style.opacity = '1';
     cap.classList.add('sliding');
     void p.getBoundingClientRect();
-    p.style.transition = 'transform 620ms var(--spring), width 620ms var(--spring)';
+    p.style.transition = 'transform 240ms var(--out), width 240ms var(--out)';
     p.style.transform = `translateX(${String(to.x)}px)`;
     p.style.width = `${String(to.w)}px`;
     if (pillTimer.current) clearTimeout(pillTimer.current);
-    pillTimer.current = setTimeout(() => { cap.classList.remove('sliding'); p.style.opacity = '0'; }, 640);
+    pillTimer.current = setTimeout(() => { cap.classList.remove('sliding'); p.style.opacity = '0'; }, 250);
   }, [active]);
   useEffect(() => () => { if (pillTimer.current) clearTimeout(pillTimer.current); }, []);
   const hoverTo = (el: HTMLElement): void => {
     const h = hovRef.current;
     if (!h) return;
     const shown = h.style.opacity === '1';
-    h.style.transition = shown ? 'transform 460ms var(--spring), width 460ms var(--spring), opacity 200ms ease' : 'opacity 200ms ease';
+    h.style.transition = shown ? 'transform 180ms var(--out), width 180ms var(--out), opacity 200ms ease' : 'opacity 200ms ease';
     h.style.transform = `translateX(${String(el.offsetLeft)}px)`;
     h.style.width = `${String(el.offsetWidth)}px`;
     h.style.opacity = '1';

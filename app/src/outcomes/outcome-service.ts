@@ -1,5 +1,5 @@
 import type { Database } from '@/db/database';
-import type { DatabaseTransaction } from '@/db/types';
+import type { DatabaseTransaction, SqlValue } from '@/db/types';
 import {
   outcomeForStatus,
   type ApplicationStatus,
@@ -212,4 +212,60 @@ export async function annotateLatestOutcome(db: Database, postingId: string, det
         [normalized.notes, normalized.interviewRounds ?? 0, event.id]);
     }
   });
+}
+
+type StoredRow = Record<string, SqlValue>;
+/** Everything removed with an application, so Undo brings all of it back. */
+export interface RemovedApplication {
+  postingId: string;
+  application: StoredRow;
+  events: StoredRow[];
+  suggestions: StoredRow[];
+  /** Only for applications the user added by hand: their job record goes too. */
+  posting: StoredRow | null;
+}
+
+/** Take a job out of the tracker, with its notes and history. Jobs from the feed stay in Jobs. */
+export async function removeApplication(db: Database, postingId: string): Promise<RemovedApplication> {
+  const application = await db.queryOne<StoredRow>('SELECT * FROM applications WHERE posting_id = ?', [postingId]);
+  if (!application) throw new Error(`Application not found: ${postingId}`);
+  const events = await db.query<StoredRow>('SELECT * FROM application_outcome_events WHERE posting_id = ? ORDER BY id', [postingId]);
+  const suggestions = await db.query<StoredRow>('SELECT * FROM gmail_suggestions WHERE posting_id = ?', [postingId]);
+  const manual = postingId.startsWith('local-');
+  const posting = manual ? await db.queryOne<StoredRow>('SELECT * FROM postings_cache WHERE id = ?', [postingId]) ?? null : null;
+  await db.transaction(async (transaction) => {
+    await transaction.run('DELETE FROM gmail_suggestions WHERE posting_id = ?', [postingId]);
+    await transaction.run('DELETE FROM application_outcome_events WHERE posting_id = ?', [postingId]);
+    await transaction.run('DELETE FROM applications WHERE posting_id = ?', [postingId]);
+    if (manual) {
+      await transaction.run('DELETE FROM job_details_cache WHERE posting_id = ?', [postingId]);
+      await transaction.run('DELETE FROM postings_cache WHERE id = ?', [postingId]);
+    }
+  });
+  return { postingId, application, events, suggestions, posting };
+}
+
+export async function restoreRemovedApplication(db: Database, removed: RemovedApplication): Promise<void> {
+  // Column names come from our own database rows, never from outside.
+  const insert = async (transaction: DatabaseTransaction, table: string, row: StoredRow, mode = 'INSERT'): Promise<void> => {
+    const columns = Object.keys(row);
+    await transaction.run(`${mode} INTO ${table} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`, columns.map((c) => row[c] ?? null));
+  };
+  await db.transaction(async (transaction) => {
+    if (removed.posting) await insert(transaction, 'postings_cache', removed.posting, 'INSERT OR IGNORE');
+    await insert(transaction, 'applications', removed.application, 'INSERT OR REPLACE');
+    for (const event of removed.events) await insert(transaction, 'application_outcome_events', event, 'INSERT OR IGNORE');
+    for (const suggestion of removed.suggestions) await insert(transaction, 'gmail_suggestions', suggestion, 'INSERT OR IGNORE');
+  });
+}
+
+/** Correct an application the user added by hand. */
+export async function updateManualApplication(
+  db: Database, postingId: string, details: { company: string; title: string; url: string },
+): Promise<void> {
+  if (!postingId.startsWith('local-')) throw new Error('Only applications you added can be edited.');
+  const row = await db.queryOne<{ data: string }>('SELECT data FROM postings_cache WHERE id = ?', [postingId]);
+  if (!row) throw new Error(`Application not found: ${postingId}`);
+  const data = { ...JSON.parse(row.data) as Record<string, unknown>, ...details };
+  await db.run('UPDATE postings_cache SET data = ? WHERE id = ?', [JSON.stringify(data), postingId]);
 }

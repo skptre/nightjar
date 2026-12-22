@@ -4,14 +4,14 @@ import { holdBackgroundWork } from '@/lib/background';
 import { prefersReducedMotion } from '@/motion/motion';
 import { wingPath } from '@/motion/wing-morph';
 
-// Launch sequence: the mark flaps in, the wordmark writes itself out, then the
+// Launch sequence, about a second: the mark flaps in, the wordmark writes itself out, then the
 // lockup docks into the header logo while Home rises underneath.
-const FLAP_AT = 200;
-const FLAP_MS = 1600;
-const DOCK_AT = 3700;
-const HOME_AT = 3950;
-const LOGO_AT = 4560;
-const DONE_AT = 4950;
+const FLAP_AT = 40;
+const FLAP_MS = 460;
+const DOCK_AT = 660;
+const HOME_AT = 700;
+const LOGO_AT = 1000;
+const DONE_AT = 1120;
 const SEEN_KEY = 'nj.booted';
 
 /** Desktop app launches only, once per session. `?startup` forces it for previews. */
@@ -65,9 +65,9 @@ export function Startup({ onDone }: { onDone: () => void }): React.ReactNode {
       const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
       const dy = (b.top + b.height / 2) - (a.top + a.height / 2);
       lock.animate([{ transform: 'none' }, { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${s.toFixed(3)})` }],
-        { duration: 900, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'forwards' });
+        { duration: 380, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'forwards' });
     }, DOCK_AT));
-    timers.push(setTimeout(() => lockRef.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }), LOGO_AT));
+    timers.push(setTimeout(() => lockRef.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: 'forwards' }), LOGO_AT));
     timers.push(setTimeout(finish, DONE_AT));
     // Any key or click skips straight to the app.
     const skip = (): void => { timers.forEach(clearTimeout); finish(); };

@@ -1,3 +1,4 @@
+import { dayOf } from '@/lib/dates';
 import type { Database } from '@/db/types';
 
 export interface ApplicationRow {
@@ -46,7 +47,9 @@ const CSV_COLUMNS: (keyof ApplicationRow)[] = [
 
 function escapeCSV(value: string | number | null | undefined): string {
   if (value === null || value === undefined) return '';
-  const str = String(value);
+  let str = String(value);
+  // Spreadsheets run cells that start like a formula. A leading apostrophe keeps them as text.
+  if (typeof value === 'string' && /^[\s]*[=+\-@\t\r]/.test(str)) str = `'${str}`;
   if (str.includes(',') || str.includes('"') || str.includes('\n') || str.includes('\r')) {
     return '"' + str.replace(/"/g, '""') + '"';
   }
@@ -54,9 +57,7 @@ function escapeCSV(value: string | number | null | undefined): string {
 }
 
 function formatDate(iso: string | null): string {
-  if (!iso) return '';
-  const match = /^(\d{4}-\d{2}-\d{2})/.exec(iso);
-  return match ? match[1]! : iso;
+  return dayOf(iso) || (iso ?? '');
 }
 
 export async function queryApplicationRows(db: Database): Promise<ApplicationRow[]> {

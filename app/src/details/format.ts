@@ -131,20 +131,40 @@ function isHeading(line: string, next: string | null): boolean {
   return false;
 }
 
+// Lines that only make sense with a link that didn't survive ("To learn more, click here.").
+const DEAD_LINK = /\b(?:click(?:ing)?|(?:learn|read|see|find)(?: out)? (?:more|about)|(?:is|are|be) (?:found|linked|available|viewed)|visit|sign up|refer to|view|download)\b[^.!?]*\bhere$/i;
+// What's left of a sentence once its address is removed: "Learn more at", "connect with us at".
+const DANGLING = /\b(?:at|to|on|via|visit|see|here|from|and|or|in|with)\s*[:(]?$/i;
+const VENDOR_FOOTER = /^powered by\b.{0,60}$/i;
+
+/** Drop the sentences of a line that point nowhere now. `cut` means an address was just removed from it. */
+function dropDeadLinks(line: string, cut: boolean): string {
+  if (!cut && !/\bhere\b\s*[.!)]*\s*(?:$|[A-Z])/i.test(line)) return line;
+  const [, lead = '', body = ''] = /^(\s*(?:[-–—•*▪·◦‣▸►]\s+)?)(.*)$/.exec(line) ?? [];
+  const kept = body.split(/(?<=[.!?])\s+/).filter((sentence) => {
+    const bare = sentence.replace(/[\s.!?):,]+$/, '');
+    return bare.length > 170 || !(DEAD_LINK.test(bare) || (cut && DANGLING.test(bare)));
+  });
+  return kept.length ? lead + kept.join(' ') : '';
+}
+
 function sanitize(text: string): string {
   let out = text.replace(/\r\n?/g, '\n');
   out = out.replace(/\[([^\]]+)]\((?:https?:|mailto:)[^)]*\)/gi, '$1'); // md links → label
-  out = out.replace(/\bhttps?:\/\/\S+/gi, '');
-  out = out.replace(/\bwww\.\S+/gi, '');
-  out = out.replace(/\b[\w.+-]+@[\w.-]+\.\w{2,}\b/gi, '');
+  // Addresses go, but the sentence's own punctuation stays; \u0000 marks where one was.
+  out = out.replace(/\b(?:https?:\/\/|www\.)\S*[^\s.,;:!?)\]]/gi, '\u0000');
+  out = out.replace(/\b[\w.+-]+@[\w.-]+\.\w{2,}\b/gi, '\u0000');
   out = out.replace(/#LI-[A-Za-z0-9]+/gi, '');          // LinkedIn tracking tags
   out = out.replace(/(?:\bread\s+more\b[ \t]*)+/gi, ''); // "Read more Read more" artifact
   const lines = out.split('\n');
   const kept: string[] = [];
   let prevSignificant = '';
   for (const raw of lines) {
-    const line = raw.replace(/[ \t]+$/, '');
+    const cut = raw.includes('\u0000');
+    const line = dropDeadLinks(raw.replace(/\u0000/g, '').replace(/\(\s*\)/g, '').replace(/(\S) {2,}/g, '$1 ').replace(/ +([.,;])(?=\s|$)/g, '$1').replace(/[ \t]+$/, ''), cut);
     const trimmed = line.trim();
+    // Leftover markup and separators ("###", "* * *", "."), and the job board's own footer.
+    if ((trimmed && !/[\p{L}\p{N}]/u.test(trimmed)) || VENDOR_FOOTER.test(trimmed)) { kept.push(''); continue; }
     if (/^#[A-Za-z][\w-]*$/.test(trimmed)) continue;    // bare hashtag line
     if (/^(?:apply now|click here|see (?:more|less)|show (?:more|less)|read less|learn more)$/i.test(trimmed)) continue;
     // Drop a line identical to the previous non-blank one (e.g. "Thought process" twice).

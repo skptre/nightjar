@@ -10,6 +10,8 @@ export function setTrackerQuery(value: string): void {
   listeners.forEach((listener) => listener());
 }
 
+export function trackerQuerySnapshot(): string { return trackerQuery; }
+
 export function useTrackerQuery(): string {
   return useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => trackerQuery);
 }

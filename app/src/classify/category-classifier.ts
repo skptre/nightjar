@@ -46,6 +46,9 @@ const domainRules: ReadonlyArray<{ value: DomainValue; pattern: RegExp }> = [
   { value: 'automotive', pattern: /\b(automotive|automobile|autonomous driving|self driving|electric vehicle|powertrain)\b/ },
 ];
 
+const SUBJECTS = new Set(['ai', 'ai intern', 'ai internship', 'agentic', 'agentic ai', 'robotics', 'environmental', 'structural', 'manufacturing',
+  'wireless', 'spacecraft', 'satellite', 'satellites', 'ground systems', 'cpu', 'gpu', 'financial', 'quantitative', 'brand', 'cyber', 'gis']);
+
 function findRoles(text: string, source: EvidenceSource): Match[] {
   const normalized = normalize(text);
   const matches: Match[] = [];
@@ -65,6 +68,21 @@ function findRoles(text: string, source: EvidenceSource): Match[] {
   // overlaps only part of it ('equity research' + 'research intern').
   const specializedResearch = /\b(equity research|ux research|user experience research|quantitative research|quant research)\b/.test(normalized);
   let resolved = specific.filter(match => !(specializedResearch && match.category === 'research')).filter(match => !(match.rule === 'assurance intern' && /quality assurance/.test(normalized)));
+  // "Data Science Intern" is not a science internship on top of a data one, nor is
+  // a university recruiting tag or "Future Talent Program" an HR job.
+  if (resolved.some(match => match.rule !== 'science intern')) resolved = resolved.filter(match => match.rule !== 'science intern');
+  if (source === 'title') {
+    if (/\b(?:talent (?:program|pipeline|community)|(?:university|campus|student science|early career) recruiting|quantum computing)\b/.test(normalized)) {
+      resolved = resolved.filter(match => !['talent', 'recruiting', 'computing'].includes(match.rule));
+    }
+    if (/\bsafety\b/.test(normalized)) resolved = resolved.filter(match => match.rule !== 'environmental');
+    // A subject says what the job is about, not what the job is: "Software Engineer,
+    // Robotics" is a software job. It only counts when nothing says more.
+    if (resolved.some(match => !SUBJECTS.has(match.rule) && match.category !== 'research')) {
+      resolved = resolved.filter(match => !SUBJECTS.has(match.rule));
+    }
+    if (resolved.some(match => match.category === 'research')) resolved = resolved.filter(match => !['structural', 'environmental'].includes(match.rule));
+  }
   // These activities alone don't establish a profession in a duties paragraph.
   if (source === 'description') {
     resolved = resolved.filter(match => !['operations', 'laboratory', 'product design'].includes(match.rule));
@@ -124,6 +142,48 @@ function employerFields(description: string | null, company?: string): Array<{te
     .map(text => ({ text, source: 'employer' as const }));
 }
 
+// Jobs outside every role here. Duties would only mislabel them: a trainer who
+// "researches" exercises isn't a researcher.
+const OTHER_OCCUPATION = /\b(?:landscape architect\w*|landscape design\w*|interior (?:design|architect)\w*|architectural|architecture (?:intern|and|planning)|personal train\w*|photograph\w*|stylist|makeup|mechanic|press operator|technician|store (?:executive|leadership|manager)|area manager|merchandis\w*|surveyor|teacher|teaching|tutor|editor|volunteer|journalis\w*|newsroom|news|ehs|health (?:and )?safety|safety|culinary|hospitality|box office|athlete)\b/;
+
+// Words that turn up in any job's duties ("conduct research", "software tools",
+// "ensure compliance"). One mention is no evidence; two separate duties are.
+const EVERYDAY = new Set(['hardware', 'software', 'computing', 'compliance', 'finance', 'financial', 'marketing', 'sales', 'accounting',
+  'analytics', 'statistics', 'data analysis', 'data quality', 'data management', 'data visualization', 'data governance', 'data integration',
+  'mechanical', 'electrical', 'electronics', 'optical', 'thermal', 'chemical', 'civil', 'investment', 'investments', 'talent', 'communications',
+  'legal', 'contracts', 'logistics', 'inventory', 'sourcing', 'purchasing', 'procurement', 'supply chain', 'scientific', 'physics', 'chemistry',
+  'biology', 'molecular', 'insurance', 'banking', 'tax', 'audit', 'auditing', 'advisory', 'consulting', 'valuation', 'trading', 'chip', 'silicon',
+  'semiconductor', 'genai', 'gen ai', 'generative ai', 'llm', 'llms', 'large language model', 'large language models', 'artificial intelligence', 'nlp',
+  'project management', 'project manager', 'program management', 'program manager', 'product management', 'product manager', 'business development',
+  'social media', 'human resources', 'recruiting', 'recruitment', 'user experience', 'user interface', 'information technology', 'information systems',
+  'salesforce', 'sap', 'public policy', 'software engineer', 'data scientist', 'risk management', 'customer support', 'publicity', 'designer',
+  'manufacturing', 'materials science', 'tooling', 'wireless', 'transportation', 'traffic', 'highway', 'environmental', 'structural', 'quantitative', 'brand', 'partnerships']);
+// Making the thing is the job; using it isn't.
+const MAKES_IT = /\b(?:develop|build|design|implement|writ|creat|program|cod)(?:e|es|ing|s)?\b(?: [a-z0-9+#]+){0,4} (?:software|hardware|firmware|mechanical|electrical)\b/;
+const NEVER_FROM_DUTIES = new Set(['ai', 'spacecraft', 'satellite', 'satellites', 'ground systems', 'agentic', 'research', 'robotics', 'cyber', 'cpu', 'gpu', 'bridge', 'soc', 'analog']);
+
+/** Roles the duties really describe: at most the two best supported, and nothing for a stray word. */
+function rolesFromDuties(duties: string[]): Match[] {
+  const byRole = new Map<CategoryValue, { score: number; matches: Match[] }>();
+  for (const duty of duties) {
+    const makesIt = MAKES_IT.test(normalize(duty));
+    const inDuty = new Map<CategoryValue, Match>();
+    for (const match of findRoles(duty, 'description')) {
+      if (NEVER_FROM_DUTIES.has(match.rule)) continue;
+      const best = inDuty.get(match.category);
+      if (!best || (EVERYDAY.has(best.rule) && !EVERYDAY.has(match.rule))) inDuty.set(match.category, match);
+    }
+    for (const [category, match] of inDuty) {
+      const entry = byRole.get(category) ?? { score: 0, matches: [] };
+      entry.score += EVERYDAY.has(match.rule) && !(makesIt && ['swe', 'hardware', 'mechE', 'ECE'].includes(category)) ? 1 : 2;
+      entry.matches.push(match);
+      byRole.set(category, entry);
+    }
+  }
+  const ranked = [...byRole.values()].filter(entry => entry.score >= 2).sort((a, b) => b.score - a.score);
+  return ranked.filter(entry => entry.score * 3 >= ranked[0]!.score * 2).slice(0, 2).flatMap(entry => entry.matches);
+}
+
 function roleEvidence(match: Match): RoleEvidence {
   return { axis: 'role', value: match.category, source: match.source, text: match.text, rule: match.rule };
 }
@@ -143,8 +203,9 @@ export function classifyCategory(
       start: standalone.index, end: standalone.index + standalone[0].length});
   }
   const occupationMatches = context.occupational_category ? findRoles(context.occupational_category, 'occupation') : [];
-  const departmentMatches = context.department ? findRoles(context.department, 'department') : [];
-  const dutyMatches = duties.flatMap(text => findRoles(text, 'description'));
+  // Internships are often filed under the recruiting team, which says nothing about the work.
+  const departmentMatches = context.department ? findRoles(context.department, 'department').filter(match => !['people', 'operations'].includes(match.category)) : [];
+  const dutyMatches = OTHER_OCCUPATION.test(normalize(title)) ? [] : rolesFromDuties(duties);
   let matches = titleMatches.length ? titleMatches
     : occupationMatches.length ? occupationMatches
       : dutyMatches.length ? dutyMatches : departmentMatches;

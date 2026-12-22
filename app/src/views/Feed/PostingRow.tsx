@@ -3,7 +3,7 @@ import { memo, useState } from 'react';
 import { Glyph } from '@/components/Icon';
 import { type CategoryValue } from '@/classify/types';
 import { previewLines, useJobDetails } from '@/details/useJobDetails';
-import { authLabel, MODE_LABEL, whoCanApply, type Highlights } from '@/details/highlights';
+import { authLabel, MODE_LABEL, whoCanApply, type Highlights, type WorkMode } from '@/details/highlights';
 import { locationSummary, postingLocations } from '@/lib/location';
 
 export interface PostingRowData {
@@ -57,9 +57,18 @@ function ageDays(iso: string): number {
  * for sources that don't say (or give a date in the future).
  */
 export function postedAt(posting: Pick<PostingRowData, 'posted_at' | 'first_seen_at'>): string {
+  return companyDate(posting) ?? posting.first_seen_at;
+}
+
+type Dated = Pick<PostingRowData, 'posted_at' | 'first_seen_at'>;
+function companyDate(posting: Dated): string | null {
   const posted = posting.posted_at ? Date.parse(posting.posted_at) : NaN;
-  if (Number.isFinite(posted) && posted <= Date.now() + 86400000) return new Date(posted).toISOString();
-  return posting.first_seen_at;
+  return Number.isFinite(posted) && posted <= Date.now() + 86400000 ? new Date(posted).toISOString() : null;
+}
+
+/** Whether the date shown is the company's, or only when Nightjar found the job. */
+export function hasPostedDate(posting: Dated): boolean {
+  return companyDate(posting) !== null;
 }
 
 /** "2d", "3w", "4mo". */
@@ -86,12 +95,21 @@ export function ageLong(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
+/** On-site, hybrid or remote: what the posting says, or Remote when that is the only location listed. */
+export function workMode(posting: Pick<PostingRowData, 'highlights' | 'locations' | 'location'>): WorkMode | null {
+  if (posting.highlights?.mode) return posting.highlights.mode;
+  const places = postingLocations(posting.locations, posting.location);
+  return places.length && places.every(place => place.startsWith('Remote')) ? 'remote' : null;
+}
+
 export function cityLabel(posting: PostingRowData): string {
   const place = locationSummary(posting.locations, posting.location);
-  const mode = posting.highlights?.mode;
-  if (!mode) return place;
+  const mode = workMode(posting);
+  // "Remote, TX" already says it.
+  if (!mode || (mode === 'remote' && place.startsWith('Remote'))) return place;
   // The work mode alone beats "Not listed · On-site" or "Remote · Remote".
-  if (place === 'Not listed' || (mode === 'remote' && place === 'Remote')) return MODE_LABEL[mode];
+  // A board's "Remote" next to a posting that asks people in: the posting is right.
+  if (place === 'Not listed' || place === 'Remote') return MODE_LABEL[mode];
   return `${place} · ${MODE_LABEL[mode]}`;
 }
 
@@ -112,7 +130,7 @@ export interface BookmarkPop { id: string; on: boolean; n: number }
 export function popAnim(pop: BookmarkPop | null, id: string): { bm: string; ring: string } {
   if (!pop || pop.id !== id) return { bm: 'none', ring: 'none' };
   const k = pop.n % 2 ? 'A' : 'B';
-  return { bm: `${pop.on ? 'bmPop' : 'bmOff'}${k} 520ms ease both`, ring: pop.on ? `ring${k} 560ms var(--out) both` : 'none' };
+  return { bm: `${pop.on ? 'bmPop' : 'bmOff'}${k} 320ms ease both`, ring: pop.on ? `ring${k} 360ms var(--out) both` : 'none' };
 }
 
 export function Bookmark({ posting, pop, size = 18, onToggle }: { posting: PostingRowData; pop: BookmarkPop | null; size?: number; onToggle: () => void }): React.ReactNode {
@@ -135,11 +153,12 @@ interface PostingRowProps {
   onToggle: (id: string) => void;
   onSave: (id: string) => void;
   onApply: (id: string) => void;
+  onHide: (id: string) => void;
   onReadFull: (id: string, row: HTMLElement | null) => void;
 }
 
 /** A job row that opens in place to show highlights, with the full posting a click away. */
-export const PostingRow = memo(function PostingRow({ posting, open, anim, pop, dataToken, onToggle, onSave, onApply, onReadFull }: PostingRowProps): React.ReactNode {
+export const PostingRow = memo(function PostingRow({ posting, open, anim, pop, dataToken, onToggle, onSave, onApply, onHide, onReadFull }: PostingRowProps): React.ReactNode {
   // Load the preview the first time the row opens, and keep it while it folds away.
   const [armed, setArmed] = useState(open);
   if (open && !armed) setArmed(true);
@@ -149,49 +168,50 @@ export const PostingRow = memo(function PostingRow({ posting, open, anim, pop, d
   const groups = previewGroups(posting.highlights, extracted ? [] : previewLines(loaded.highlights, loaded.blocks));
   const title = posting.title || 'Untitled role';
   const allLocations = postingLocations(posting.locations, posting.location);
+  const place = cityLabel(posting);
+  const age = ageShort(postedAt(posting));
+  const dated = hasPostedDate(posting);
   const settled = extracted || loaded.details !== null || loaded.failed;
   return <div role="listitem" className={`jrow ${open ? 'open' : ''}`} data-id={posting.id} data-glide data-noglide={open ? '' : undefined}
     style={anim ? { animation: anim } : undefined}>
     <div className="rz">
       <div className="jrow-line">
-        <button type="button" className="jrow-main cols jobs-cols" aria-expanded={open} aria-label={title} onClick={() => onToggle(posting.id)}>
+        <button type="button" className="jrow-main cols jobs-cols" aria-expanded={open}
+          aria-label={`${title}, ${posting.company}, ${place}, ${posting.pay_label ?? 'pay not listed'}, ${dated ? 'posted' : 'found'} ${ageLong(postedAt(posting)).toLowerCase()}`} onClick={() => onToggle(posting.id)}>
           <span className="jrow-role">
             <span className="mark" aria-hidden="true">{initial(posting.company)}</span>
             <span><span className="jrow-title">{title}</span><span className="jrow-co">{posting.company}</span></span>
           </span>
-          <span className="jrow-cell c-loc" title={allLocations.join('; ') || 'Location not listed'}>{cityLabel(posting)}</span>
+          <span className="jrow-cell c-loc" title={allLocations.join('; ') || 'Location not listed'}>{place}</span>
           <span className={`jrow-cell c-pay ${posting.pay_label ? 'pay' : 'none'}`}>
             {posting.pay_label ?? <span className="pay-check">Check posting</span>}
           </span>
-          <span className="jrow-cell age">{ageShort(postedAt(posting))}</span>
+          <span className="jrow-cell age" title={dated ? undefined : 'The company doesn’t give a posting date, so this is when Nightjar found it.'}>
+            {!dated && <span className="found">Found </span>}{age}
+          </span>
         </button>
         <Bookmark posting={posting} pop={pop} onToggle={() => onSave(posting.id)} />
       </div>
       <div className="exp" style={{ gridTemplateRows: open ? '1fr' : '0fr' }}>
         <div>
-          <div className="jrow-body" data-body aria-hidden={!open} style={{ opacity: open ? 1 : 0 }}>
+          {armed && <div className="jrow-body" data-body aria-hidden={!open} style={{ opacity: open ? 1 : 0 }}>
             {!settled ? <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 560 }} aria-label="Loading highlights" role="status">
               <span className="sk" style={{ width: '92%' }} /><span className="sk" style={{ width: '78%' }} /><span className="sk" style={{ width: '64%' }} />
-            </div> : groups.length ? <div className="hl-groups">{groups.map((group, g) => <div key={group.label} className="hl-group">
-              <p className="hl hl-label" style={open
-                ? { opacity: 1, transform: 'none', transitionDelay: `${String(110 + g * 110)}ms` }
-                : { opacity: 0, transform: 'translateY(10px)', transitionDelay: '0ms' }}>{group.label}</p>
-              <ul className="hl-list">{[...group.lines.map(text => ({ text, warn: false })), ...(group.note ? [group.note] : [])].map((line, k) => <li key={k} className={`hl ${line.warn ? 'hl-warn' : ''}`} style={open
-                ? { opacity: 1, transform: 'none', transitionDelay: `${String(140 + g * 110 + k * 55)}ms` }
-                : { opacity: 0, transform: 'translateY(10px)', transitionDelay: '0ms' }}>{line.text}</li>)}</ul>
+            </div> : groups.length ? <div className="hl-groups">{groups.map(group => <div key={group.label} className="hl-group">
+              <p className="hl-label">{group.label}</p>
+              <ul className="hl-list">{[...group.lines.map(text => ({ text, warn: false })), ...(group.note ? [group.note] : [])].map((line, k) => <li key={k} className={line.warn ? 'hl-warn' : undefined}>{line.text}</li>)}</ul>
             </div>)}</div>
-              : <p className="dsc hl" style={{ margin: 0 }}>{loaded.blocks.length
+              : <p className="dsc" style={{ margin: 0 }}>{loaded.blocks.length
                 ? 'No quick summary for this one. The full description has the details.'
                 : 'The full story is on the company site. You can still save it and apply there.'}</p>}
-            <div className="hl hl-cta" style={open
-              ? { opacity: 1, transform: 'none', transitionDelay: `${String(110 + Math.max(groups.length, 1) * 110 + 30)}ms` }
-              : { opacity: 0, transform: 'translateY(10px)', transitionDelay: '0ms' }}>
+            <div className="hl-cta">
               <button type="button" className="solid" tabIndex={open ? 0 : -1} onClick={() => onApply(posting.id)}>Apply <Glyph name="ext" size={13} className="ext" /></button>
               <button type="button" className="link" tabIndex={open ? 0 : -1} onClick={e => onReadFull(posting.id, e.currentTarget.closest('.jrow'))}>
                 <span className="u">Read full description</span><Glyph name="go" size={14} />
               </button>
+              {!isTracked(posting.application_status) && <button type="button" className="txt hide-job" tabIndex={open ? 0 : -1} onClick={() => onHide(posting.id)}>Not interested</button>}
             </div>
-          </div>
+          </div>}
         </div>
       </div>
     </div>

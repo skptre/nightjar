@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NightjarDB } from '@/db/database';
 import { isStudentPosting, isUsLocation } from './hot-watch-filter';
-import { boardsFor, mergeHotRows, runHotWatch, type Board, type BoardJob } from './hot-watch';
+import { boardsFor, feedOnlyCompanies, readBoard, mergeHotRows, runHotWatch, type Board, type BoardJob } from './hot-watch';
 import { findWatched, toggleWatch, readWatchlist } from '@/hooks/useWatchlist';
 
 describe('feed scope rules on the device', () => {
@@ -120,6 +120,82 @@ describe('hot watch', () => {
     expect(await mergeHotRows(db)).toBe(1);
     expect(await db.query("SELECT id FROM postings_cache WHERE id LIKE 'hot-%'")).toEqual([]);
     expect(await db.query('SELECT posting_id FROM applications')).toEqual([{ posting_id: 'feed2' }]);
+  });
+
+  it('reopens a job the board lists again, and calls it news only after a day away', async () => {
+    const listing = [job('new-1', 'Software Intern')];
+    const at = (iso: string, jobs: BoardJob[]) => runHotWatch(db, { watched, fetcher: async () => jobs, now: new Date(iso) });
+    await at('2026-12-18T12:00:00Z', listing);
+    expect((await at('2026-12-18T12:15:00Z', [job('known-1', 'x')])).closed).toBe(1);
+    // The board blinked: back an hour later, quietly.
+    const blink = await at('2026-12-18T13:15:00Z', listing);
+    expect(blink.finds).toEqual([]);
+    expect(await db.queryOne('SELECT closed_at, first_seen_at FROM postings_cache WHERE id LIKE \'hot-%\''))
+      .toEqual({ closed_at: null, first_seen_at: '2026-12-18T12:00:00.000Z' });
+    await at('2026-12-18T14:00:00Z', [job('known-1', 'x')]);
+    const back = await at('2026-12-21T14:00:00Z', listing);
+    expect(back.finds.map((f) => f.title)).toEqual(['Software Intern']);
+    expect(await db.query('SELECT id FROM postings_cache WHERE id LIKE \'hot-%\' AND closed_at IS NULL')).toHaveLength(1);
+  });
+
+  it('shows a role again when only a closed feed copy of it is stored', async () => {
+    await db.run("UPDATE postings_cache SET closed_at='2026-12-10' WHERE id='feed1'");
+    const result = await runHotWatch(db, { watched, fetcher: async () => [job('known-1', 'AI Research Intern')] });
+    expect(result.finds).toHaveLength(1);
+    expect(await mergeHotRows(db)).toBe(0);
+  });
+
+  it('does not add a role the feed already shows in the same place', async () => {
+    const [id, raw] = feedRow('list1', 'kira-learning', 'Kira Learning', 'https://example.com/apply/9');
+    await db.run('INSERT INTO postings_cache (id,data,first_seen_at,synced_at) VALUES (?,?,?,?)',
+      [id, JSON.stringify({ ...JSON.parse(raw) as object, title: 'Software Intern', location: 'New York, NY' }), '2026-12-01', '2026-12-01']);
+    const result = await runHotWatch(db, { watched, fetcher: async () =>
+      [job('n1', 'Software Intern'), job('n2', 'Software Intern', 'Austin, TX')] });
+    expect(result.finds.map((f) => f.url)).toEqual(['https://jobs.ashbyhq.com/kira/n2']);
+  });
+
+  it('stores a description with a new find', async () => {
+    await runHotWatch(db, { watched, fetcher: async () => [job('n1', 'Software Intern')], describe: async () => 'You will build things.' });
+    expect(await db.queryOne("SELECT description FROM postings_cache WHERE id LIKE 'hot-%'")).toEqual({ description: 'You will build things.' });
+  });
+
+  it('labels a company as updating with the feed once its board keeps failing, and clears it after a success', async () => {
+    await db.run("DELETE FROM postings_cache WHERE id='simplify1'");
+    const fail = async () => { throw new Error('404'); };
+    await runHotWatch(db, { watched, fetcher: fail });
+    expect(feedOnlyCompanies().size).toBe(0);
+    await runHotWatch(db, { watched, fetcher: fail });
+    await runHotWatch(db, { watched, fetcher: fail });
+    expect([...feedOnlyCompanies()]).toEqual(['kira-learning']);
+    await runHotWatch(db, { watched, fetcher: async () => [] });
+    expect(feedOnlyCompanies().size).toBe(0);
+  });
+
+  it('labels a company with no readable job board', async () => {
+    const [id, data] = feedRow('wd1', 'boeing', 'Boeing', 'https://boeing.wd1.myworkdayjobs.com/x/job/1');
+    await db.run('INSERT INTO postings_cache (id,data,first_seen_at,synced_at) VALUES (?,?,?,?)', [id, data, '2026-12-01', '2026-12-01']);
+    await runHotWatch(db, { watched: [{ slug: 'boeing', name: 'Boeing', since: '2026-12-01T00:00:00Z' }], fetcher: async () => [] });
+    expect([...feedOnlyCompanies()]).toEqual(['boeing']);
+  });
+
+  it('reads every page of a large SmartRecruiters board', async () => {
+    const total = 1250;
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const offset = Number(new URL(url).searchParams.get('offset'));
+      const content = Array.from({ length: Math.min(100, total - offset) }, (_, i) => ({ id: String(offset + i), name: `Role ${String(offset + i)}` }));
+      return new Response(JSON.stringify({ totalFound: total, content }));
+    }));
+    const jobs = await readBoard({ provider: 'smartrecruiters', board: 'BoschGroup', eu: false, companySlug: 'bosch', companyName: 'Bosch' });
+    expect(new Set(jobs.map((j) => j.jobId)).size).toBe(total);
+    vi.unstubAllGlobals();
+  });
+
+  it('never passes a Greenhouse update time off as the posting time', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ jobs: [
+      { id: 1, title: 'Intern', absolute_url: 'https://x.co/1', updated_at: '2026-12-20T00:00:00Z' }] }))));
+    const [first] = await readBoard({ provider: 'greenhouse', board: 'x', eu: false, companySlug: 'x', companyName: 'X' });
+    expect(first?.postedAt).toBeNull();
+    vi.unstubAllGlobals();
   });
 
   it('does nothing without a watchlist', async () => {

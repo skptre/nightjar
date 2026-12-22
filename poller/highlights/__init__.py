@@ -6,7 +6,7 @@ sees the same thing. Every field is optional: a fact the posting doesn't state
 clearly is left out, and the app shows its fallback instead of a guess.
 
     {
-      "v": 2,                          # extraction version (re-extract when it changes)
+      "v": 3,                          # extraction version (re-extract when it changes)
       "src": "<16 hex>",               # hash of the description it came from
       "responsibilities": [str, ...],  # up to 2 one-line duties, in the company's words
       "looks_for": [str, ...],         # up to 3, most concrete requirements first
@@ -44,13 +44,14 @@ from poller.highlights.rules import (
 if TYPE_CHECKING:
     from poller.models import Posting
 
-HIGHLIGHTS_VERSION = 2
+HIGHLIGHTS_VERSION = 3
 AUTH_NAMES = {
     "citizen": "citizen",
     "restricted": "us_person",
     "no_sponsorship": "no_sponsorship",
     "sponsorship": "sponsorship",
 }
+NOT_REMOTE = "not_remote"
 ATS_MODES = {
     "onsite": "onsite",
     "on-site": "onsite",
@@ -106,6 +107,9 @@ def build_highlights(posting: Posting) -> dict[str, Any] | None:
     # The job board's own field beats reading the text.
     ats_mode = ATS_MODES.get(str(posting.workplace_type or "").strip().lower())
     mode = ats_mode or (str(found.value) if (found := extract_mode(lines)) else None)
+    # A board that marks a job "not remote" overrules a stray "work remotely" in the text.
+    if mode == "remote" and posting.workplace_type == NOT_REMOTE:
+        mode = None
     if mode in {"onsite", "hybrid", "remote"}:
         out["mode"] = mode
 

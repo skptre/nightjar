@@ -100,12 +100,16 @@ class AshbyAdapter(SourceAdapter):
 
         employment_type = job.get("employmentType") or None
         department = job.get("department") or None
+        # isRemote is true for hybrid jobs too, so workplaceType decides when it's set.
         is_remote = job.get("isRemote")
+        stated = str(job.get("workplaceType") or "").strip().lower()
         workplace_type: str | None = None
-        if is_remote is True:
+        if stated in {"onsite", "hybrid", "remote"}:
+            workplace_type = stated
+        elif is_remote is True:
             workplace_type = "remote"
         elif is_remote is False:
-            workplace_type = "onsite"
+            workplace_type = "not_remote"
 
         return RawPosting(
             source="ashby",

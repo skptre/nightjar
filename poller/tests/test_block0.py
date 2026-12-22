@@ -659,7 +659,7 @@ class TestAshbyClassification:
         raw = adapter._parse_job(job, company)
         assert raw.workplace_type == "remote"
 
-    def test_is_remote_false_gives_onsite(self) -> None:
+    def test_is_remote_false_gives_not_remote(self) -> None:
         from poller.sources.ashby import AshbyAdapter
 
         adapter = AshbyAdapter()
@@ -670,7 +670,7 @@ class TestAshbyClassification:
         )
         job = self._make_ashby_job(isRemote=False)
         raw = adapter._parse_job(job, company)
-        assert raw.workplace_type == "onsite"
+        assert raw.workplace_type == "not_remote"
 
     def test_is_remote_none_gives_none(self) -> None:
         from poller.sources.ashby import AshbyAdapter

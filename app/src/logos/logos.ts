@@ -65,7 +65,8 @@ export function useLogo(name: string): string | null {
 }
 
 async function sha256(bytes: ArrayBuffer): Promise<string> {
-  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))).map((b) => b.toString(16).padStart(2, '0')).join('');
+  // Hashed as a typed array: Node 20's crypto turns down a bare buffer from another realm, as in the tests.
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array(bytes)))).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 function dataUrl(bytes: ArrayBuffer): string {

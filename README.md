@@ -8,7 +8,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/status-early_beta-f4f4f2?style=flat-square&labelColor=0b0b0b" alt="Status: early beta" />
-    <img src="https://img.shields.io/badge/desktop-Windows-f4f4f2?style=flat-square&labelColor=0b0b0b" alt="Desktop: Windows" />
+    <img src="https://img.shields.io/badge/desktop-Windows%20%7C%20macOS-f4f4f2?style=flat-square&labelColor=0b0b0b" alt="Desktop: Windows and macOS" />
     <img src="https://img.shields.io/badge/Tauri_2-React_19-f4f4f2?style=flat-square&labelColor=0b0b0b" alt="Tauri 2 and React 19" />
     <img src="https://img.shields.io/badge/poller-Python_3.12-f4f4f2?style=flat-square&labelColor=0b0b0b" alt="Poller: Python 3.12" />
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f4f4f2?style=flat-square&labelColor=0b0b0b" alt="License: MIT" /></a>
@@ -139,11 +139,12 @@ A few of the problems that shaped the design:
 
 ## Get Nightjar
 
-**The first public Windows release is being prepared.** Once it is published,
+**The first public release is being prepared.** Once it is published, Windows and Mac
 installers will be available on the [Releases page](https://github.com/skptre/nightjar/releases).
 
-1. Download the Windows `setup.exe` from a published release.
-2. Run the installer and open Nightjar.
+1. Download the `setup.exe` for Windows or the `.dmg` for Mac from a published release.
+2. Install and open Nightjar. The [install guide](docs/beta-release.md) covers the
+   first-time warning your system may show.
 3. Set your preferences, browse jobs and save your first opportunity.
 
 You don't need a Nightjar account, and you don't need Python, Node.js or Rust to
@@ -152,7 +153,7 @@ Use Settings to refresh jobs or check for a new version.
 
 > **Early beta:** performance and loading are still being tuned, and clean-install
 > and upgrade checks are part of release validation. See the
-> [release checklist](docs/beta-release.md) for the current limits.
+> [release guide](docs/beta-release.md) for the checks.
 
 ## Your data
 
@@ -225,3 +226,5 @@ issues.
 ## License
 
 [MIT](LICENSE) · Copyright 2026 Yash Singh
+
+Company names and logos belong to their owners. They're shown only to identify who posted a job.

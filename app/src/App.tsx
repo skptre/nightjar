@@ -4,13 +4,18 @@ import { FeedView } from '@/views/Feed/FeedView';
 import { PipelineView } from '@/views/Pipeline/PipelineView';
 import { SettingsView } from '@/views/Settings/SettingsView';
 import { HomeView } from '@/views/Home/HomeView';
+import { useProfile } from '@/providers/ProfileProvider';
+import { ProfileSetup } from '@/profile/ProfileSetup';
 import { WorkspaceServices } from '@/components/WorkspaceServices';
 
 export function App(): React.ReactNode {
+  const { settingUp } = useProfile();
   return (
     <Layout>
       <WorkspaceServices />
-      <Routes>
+      <ProfileSetup />
+      {/* Setup covers everything, so nothing underneath should answer to the keyboard. */}
+      {!settingUp && <Routes>
         <Route path="/" element={<HomeView />} />
         <Route path="/jobs" element={<FeedView />} />
         <Route path="/applications" element={<PipelineView />} />
@@ -20,7 +25,7 @@ export function App(): React.ReactNode {
         <Route path="/companies/*" element={<Navigate to="/" replace />} />
         <Route path="/insights" element={<Navigate to="/" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      </Routes>}
     </Layout>
   );
 }

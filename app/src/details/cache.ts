@@ -31,7 +31,7 @@ export async function refreshJobDetails(db: Database, profile: Profile | null): 
       profile?.authorization_path ?? null, DETAILS_VERSION]);
   let statements: Parameters<Database['batch']>[0] = [];
   let changed = 0;
-  const checkpoint = createUIYield();
+  const checkpoint = createUIYield(true);
   for (let offset = 0; offset < pending.length; offset += 25) {
     const ids = pending.slice(offset, offset + 25).map(row => row.id);
     const rows = await db.query<{ id: string; data: string; description: string | null }>(

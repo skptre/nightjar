@@ -49,6 +49,24 @@ describe('Layout sync status', () => {
     expect(screen.queryByText(/cached/i)).toBeNull();
   });
 
+  it('warns about old listings only once a check has finished without newer ones', () => {
+    const days = (n: number): string => new Date(Date.now() - n * 86_400_000).toISOString();
+    localStorage.setItem('nightjar_feed_published_at', days(3));
+    const warning = (): HTMLElement | null => screen.queryByText(/Newer ones may be missing/);
+
+    testState.status = 'syncing';
+    testState.lastSyncedAt = days(3);
+    renderLayout();
+    expect(warning()).toBeNull();
+    cleanup();
+
+    testState.status = 'idle';
+    testState.lastSyncedAt = new Date().toISOString();
+    renderLayout();
+    expect(warning()).not.toBeNull();
+    localStorage.removeItem('nightjar_feed_published_at');
+  });
+
   it('uses a concise offline message without cache terminology', () => {
     testState.online = false;
 

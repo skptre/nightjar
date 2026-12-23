@@ -32,7 +32,8 @@ env:
   NIGHTJAR_WORKDAY_SLOW: "1"
   # Paused collectors: their jobs stay in the feed unchanged and the health
   # check leaves them out. Workday shows GitHub's addresses a Cloudflare bot
-  # check on almost every board (Dec 17), so it waits for another way in.
+  # check on almost every board (Dec 17), so it is collected on a home
+  # connection instead (mac-collector/) and picked up by the merge job.
   NIGHTJAR_PAUSED_FAMILIES: workday
 
 jobs:
@@ -49,7 +50,7 @@ jobs:
           - { family: ashby, timeout: 25 }
           - { family: other, timeout: 20 }
           - { family: simplify, timeout: 12 }
-          # workday is paused: see NIGHTJAR_PAUSED_FAMILIES above.
+          # workday comes from mac-collector/: see NIGHTJAR_PAUSED_FAMILIES above.
     steps:
       - uses: actions/checkout@v7
 
@@ -132,6 +133,13 @@ jobs:
           path: collections
           merge-multiple: true
 
+      - name: Pick up Workday from the Mac collector
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: bash .github/scripts/mac-collection.sh fetch
+
       - name: Merge, filter and describe
         id: poller
         continue-on-error: true
@@ -145,6 +153,7 @@ jobs:
             echo "::error::No collector produced results."
             exit 1
           fi
+          files+=(mac/workday.json*) # nothing when there is none (nullglob)
           args=(--once --fail-on-degraded --collections "${files[@]}")
           for key in ${APPROVE_DROP//,/ }; do args+=(--approve-drop "$key"); done
           uv run python -m poller "${args[@]}"
@@ -175,6 +184,14 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/collector-store.sh save
+
+      # Only after the store is saved, so a failed run leaves it for the next one.
+      - name: Clear the merged Workday collection
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: bash .github/scripts/mac-collection.sh done
 
       # Insurance: if the release asset is ever lost, yesterday's stores are here.
       - name: Back up collector store

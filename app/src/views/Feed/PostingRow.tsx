@@ -1,9 +1,10 @@
+import { CompanyMark } from '@/components/CompanyMark';
 import type { DomainValue } from '@/classify/role-taxonomy';
 import { memo, useState } from 'react';
 import { Glyph } from '@/components/Icon';
 import { type CategoryValue } from '@/classify/types';
 import { previewLines, useJobDetails } from '@/details/useJobDetails';
-import { authLabel, MODE_LABEL, whoCanApply, type Highlights, type WorkMode } from '@/details/highlights';
+import { permissionNote, MODE_LABEL, whoCanApply, type Highlights, type WorkMode } from '@/details/highlights';
 import { locationSummary, postingLocations } from '@/lib/location';
 
 export interface PostingRowData {
@@ -31,6 +32,8 @@ export interface PostingRowData {
   pay_label?: string | null;
   /** Poller-extracted highlights; absent for listings synced before they existed. */
   highlights?: Highlights | null;
+  /** What the community list says, for when the description doesn't. Used for matching only. */
+  listed?: Pick<Highlights, 'degrees' | 'auth'> | undefined;
   description_available?: boolean;
   description_text?: string | null;
   description_status?: string | undefined;
@@ -41,10 +44,6 @@ export type PostingAction = 'save' | 'skip' | 'apply' | 'open';
 
 export function isTracked(status: string | null | undefined): boolean {
   return Boolean(status && !['new', 'skipped'].includes(status));
-}
-
-export function initial(name: string): string {
-  return (name.trim().charAt(0) || '·').toUpperCase();
 }
 
 function ageDays(iso: string): number {
@@ -121,7 +120,7 @@ export function previewGroups(h: Highlights | null | undefined, fallback: string
   if (h?.responsibilities?.length) groups.push({ label: 'Responsibilities', lines: h.responsibilities });
   if (h?.looks_for?.length) groups.push({ label: 'What they look for', lines: h.looks_for });
   if (!groups.length && fallback.length) groups.push({ label: 'From the description', lines: fallback });
-  const who = whoCanApply(h), auth = authLabel(h?.auth);
+  const who = whoCanApply(h), auth = permissionNote(h);
   if (who || auth) groups.push({ label: 'Who can apply', lines: who ? [who] : [], note: auth });
   return groups;
 }
@@ -179,7 +178,7 @@ export const PostingRow = memo(function PostingRow({ posting, open, anim, pop, d
         <button type="button" className="jrow-main cols jobs-cols" aria-expanded={open}
           aria-label={`${title}, ${posting.company}, ${place}, ${posting.pay_label ?? 'pay not listed'}, ${dated ? 'posted' : 'found'} ${ageLong(postedAt(posting)).toLowerCase()}`} onClick={() => onToggle(posting.id)}>
           <span className="jrow-role">
-            <span className="mark" aria-hidden="true">{initial(posting.company)}</span>
+            <CompanyMark name={posting.company} />
             <span><span className="jrow-title">{title}</span><span className="jrow-co">{posting.company}</span></span>
           </span>
           <span className="jrow-cell c-loc" title={allLocations.join('; ') || 'Location not listed'}>{place}</span>

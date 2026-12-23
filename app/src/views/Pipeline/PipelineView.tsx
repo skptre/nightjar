@@ -1,3 +1,5 @@
+import { CompanyMark } from '@/components/CompanyMark';
+import { AS_TYPED } from '@/lib/input';
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDatabase } from '@/providers/DatabaseProvider';
@@ -5,6 +7,7 @@ import { useToast } from '@/components/Toast';
 import { Glyph } from '@/components/Icon';
 import { DateField, NotesField, TextField } from '@/components/SavedFields';
 import { DescriptionBlocks } from '@/components/JobDetail';
+import { ImportSheet } from '@/import/ImportSheet';
 import { OutcomeDialog } from '@/outcomes/OutcomeDialog';
 import {
   annotateLatestOutcome, removeApplication, restoreApplicationStatus, restoreRemovedApplication, snapshotApplicationStatus,
@@ -20,6 +23,7 @@ import { setTrackerQuery, trackerQuerySnapshot, useTrackerQuery } from '@/lib/se
 import { Panel } from '@/motion/Panel';
 import { afterRender, playFlip, snapshotRows, tilt, useGlide, useLayer } from '@/motion/motion';
 import type { PostingRowData } from '@/views/Feed/PostingRow';
+import { trackerChanged } from '@/views/Feed/feed-store';
 import { relativeDue, shortDate, stageOf, STAGES, TONE_DOT, toastDot } from './stages';
 
 type Tab = 'All' | 'Saved' | 'Active' | 'Offer' | 'Closed';
@@ -52,12 +56,16 @@ export function PipelineView(): React.ReactNode {
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [revision, setRevision] = useState(0);
-  const [tab, setTab] = useState<Tab>(() => new URLSearchParams(window.location.search).get('view') === 'saved' ? 'Saved' : 'All');
+  const [tab, setTab] = useState<Tab>(() => {
+    const view = new URLSearchParams(window.location.search).get('view');
+    return TABS.find(t => t.tab.toLowerCase() === view)?.tab ?? 'All';
+  });
   const [sort, setSort] = useState<'recent' | 'company' | 'due'>('recent');
   const [expanded, setExpanded] = useState<string | null>(() => new URLSearchParams(window.location.search).get('job'));
   const [menu, setMenu] = useState<{ id: string; x: number; y: number; up: boolean } | null>(null);
   const [bump, setBump] = useState<{ id: string; n: number } | null>(null);
   const [adding, setAdding] = useState(false);
+  const [importing, setImporting] = useState(() => new URLSearchParams(window.location.search).has('import'));
   const [editing, setEditing] = useState<Row | null>(null);
   const [limit, setLimit] = useState(PAGE);
   const [outcome, setOutcome] = useState<{ row: Row; status: PipelineStatus } | null>(null);
@@ -73,10 +81,11 @@ export function PipelineView(): React.ReactNode {
   const flipSnap = useRef<Map<string, number> | null>(null);
   const glide = useGlide();
   const formOpen = adding || editing !== null;
-  const layerOpen = formOpen || outcome !== null;
+  const layerOpen = formOpen || importing || outcome !== null;
   useLayer(layerOpen);
   if (outcome) lastOutcome.current = outcome;
-  const refresh = (): void => setRevision(n => n + 1);
+  /** Reread the tracker, and let Home and Jobs know. */
+  const refresh = useCallback((statuses?: Record<string, string | null>): void => { setRevision(n => n + 1); trackerChanged(statuses); }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -132,12 +141,13 @@ export function PipelineView(): React.ReactNode {
       const removed = await removeApplication(db, row.id);
       setExpanded(null);
       setRows(current => current.filter(r => r.id !== row.id));
+      trackerChanged({ [row.id]: null });
       toast(`Removed ${row.company} from your tracker`, 'success', { duration: 8000, actions: [{ label: 'Undo', onClick: () => {
-        void restoreRemovedApplication(db, removed).then(() => { refresh(); toast(`${row.company} is back in your tracker`); })
+        void restoreRemovedApplication(db, removed).then(() => { refresh({ [row.id]: row.status }); toast(`${row.company} is back in your tracker`); })
           .catch(() => toast('Could not bring that back. Please try again.', 'error'));
       } }] });
     } catch { toast('Could not remove this application. Please try again.', 'error'); }
-  }, [db, toast]);
+  }, [db, toast, refresh]);
   const toggle = useCallback((id: string): void => { glide.hide(); setExpanded(current => current === id ? null : id); }, [glide]);
 
   /** Tab change: the indicator travels to the new tab, rows that stay slide into place. */
@@ -216,7 +226,7 @@ export function PipelineView(): React.ReactNode {
       await transitionApplicationStatus(db, row.id, status);
       setBump(b => ({ id: row.id, n: (b?.n ?? 0) + 1 }));
       setRows(current => current.map(r => r.id === row.id ? { ...r, status } : r));
-      refresh();
+      refresh({ [row.id]: status });
       toast(`${row.company} moved to ${stageOf(status).label}`, 'success', {
         dot: toastDot(status),
         actions: [
@@ -224,7 +234,7 @@ export function PipelineView(): React.ReactNode {
           { label: 'Undo', onClick: () => {
             void restoreApplicationStatus(db, snapshot).then(() => {
               setBump(b => ({ id: row.id, n: (b?.n ?? 0) + 1 }));
-              refresh();
+              refresh({ [row.id]: snapshot.status });
               toast(`Moved back to ${stageOf(snapshot.status).label}`, 'success', { dot: toastDot(snapshot.status) });
             }).catch(() => toast('Could not undo that move.', 'error'));
           } },
@@ -252,6 +262,14 @@ export function PipelineView(): React.ReactNode {
     setExpanded(row.id);
     if (expanded === row.id) listRef.current?.querySelector(byId(row.id))?.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
   };
+  // "?import" opens the sheet once; coming back to this page shouldn't open it again.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('import')) return;
+    url.searchParams.delete('import');
+    window.history.replaceState(window.history.state, '', url);
+  }, []);
+  const closeImport = useCallback((): void => setImporting(false), []);
   const closeForm = useCallback((): void => { setAdding(false); setEditing(null); }, []);
   const showAll = (): void => { setTrackerQuery(''); pickTab('All'); };
   const menuRow = menu ? rows.find(r => r.id === menu.id) : null;
@@ -290,7 +308,7 @@ export function PipelineView(): React.ReactNode {
               onClick={() => focusRow(row)} style={{ cursor: 'pointer' }}>
               <span className={`card-when ${rel.hot ? 'hot' : ''}`}>{rel.label}</span>
               <span className="card-next">{row.next_action || 'Application deadline'}</span>
-              <span className="card-co"><span className="mark sm" aria-hidden="true">{row.company.charAt(0).toUpperCase()}</span><span>{row.company}</span></span>
+              <span className="card-co"><CompanyMark name={row.company} size="sm" /><span>{row.company}</span></span>
             </button>;
           })}</div>
       </section>}
@@ -315,11 +333,12 @@ export function PipelineView(): React.ReactNode {
           <h2>Your next chapter starts with a save.</h2>
           <p>Bookmark roles in Jobs and they land here, ready to track from saved to offer.</p>
           <div className="acts"><Link className="solid" to="/jobs" style={{ height: 42 }}>Browse jobs</Link><button type="button" className="ghost" onClick={() => setAdding(true)}>Add one yourself</button></div>
+          <button type="button" className="link" style={{ marginTop: 22 }} onClick={() => setImporting(true)}><span className="u">Import from Simplify, Huntr, Teal or a spreadsheet</span></button>
         </div> : <div className="empty">
           <h2>{query ? 'Nothing matches that search.' : 'Nothing here yet.'}</h2>
           <p>{query ? 'Try a company or role name.' : `No applications are ${tab === 'Offer' ? 'at the offer stage' : tab === 'Closed' ? 'closed' : tab === 'Saved' ? 'only saved' : 'in progress'} right now.`}</p>
           <div className="acts"><button type="button" className="ghost" onClick={showAll}>{query ? 'Clear search' : 'Show all'}</button></div>
-        </div>) : <div ref={listRef} className="list-scroll scroll fade-list" style={{ paddingBottom: 160 }}
+        </div>) : <div ref={listRef} className="list-scroll scroll" style={{ paddingBottom: 160 }}
           onScroll={e => {
             if (menu) setMenu(null);
             const el = e.currentTarget;
@@ -350,8 +369,9 @@ export function PipelineView(): React.ReactNode {
       </div>}
     </Panel>
 
-    {layerOpen && <button type="button" className="scrim" aria-label="Close" tabIndex={-1} onClick={() => { if (!busy) { setAdding(false); setEditing(null); setOutcome(null); } }} />}
-    <ApplicationSheet open={formOpen} editing={editing} onClose={closeForm} onEdited={company => { closeForm(); refresh(); toast(`${company} updated`); }} onAdded={(company, status) => {
+    {layerOpen && <button type="button" className="scrim" aria-label="Close" tabIndex={-1} onClick={() => { if (!busy) { setAdding(false); setEditing(null); setOutcome(null); setImporting(false); } }} />}
+    <ImportSheet open={importing} onClose={closeImport} onChanged={() => refresh()} />
+    <ApplicationSheet open={formOpen} onImport={() => { setAdding(false); setImporting(true); }} editing={editing} onClose={closeForm} onEdited={company => { closeForm(); refresh(); toast(`${company} updated`); }} onAdded={(company, status) => {
       setAdding(false);
       setEntrance(e => ({ prev: new Set(filtered.map(r => r.id)), name: e?.name === 'rowIn' ? 'rowIn2' : 'rowIn' }));
       refresh();
@@ -376,7 +396,7 @@ const TrackerRow = memo(function TrackerRow({ row, open, anim, menuOpen, pop, on
   return <div className={`trow ${open ? 'open' : ''}`} data-id={row.id} data-glide data-noglide={open ? '' : undefined} style={anim ? { animation: anim } : undefined}>
     <div className="trow-line cols tracker-cols" onClick={() => onToggle(row.id)}>
       <button type="button" className="trow-title" aria-expanded={open} onClick={e => { e.stopPropagation(); onToggle(row.id); }}>
-        <span className="mark" aria-hidden="true">{row.company.charAt(0).toUpperCase()}</span>
+        <CompanyMark name={row.company} />
         <span><span className="jrow-title">{row.title}</span><span className="sr-only"> at </span><span className="jrow-co">{row.company}</span>{row.closed_at && <span className="closed-tag">Closed</span>}</span>
       </button>
       <div>
@@ -438,7 +458,7 @@ function SavedDescription({ row }: { row: Row }): React.ReactNode {
 }
 
 /** Add an application found elsewhere, or correct one that was added by hand. */
-function ApplicationSheet({ open, editing, onClose, onAdded, onEdited }: { open: boolean; editing: Row | null; onClose: () => void;
+function ApplicationSheet({ open, editing, onClose, onImport, onAdded, onEdited }: { open: boolean; editing: Row | null; onClose: () => void; onImport: () => void;
   onAdded: (company: string, status: PipelineStatus) => void; onEdited: (company: string) => void }): React.ReactNode {
   const { db } = useDatabase(); const { toast } = useToast();
   const [form, setForm] = useState({ company: '', title: '', url: '' });
@@ -485,11 +505,11 @@ function ApplicationSheet({ open, editing, onClose, onAdded, onEdited }: { open:
       </div>
       <p className="sheet-sub">{target ? 'Fix a typo or add the link.' : 'For roles you found somewhere else. Fill in the rest later.'}</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 16 }}>
-        <label><span className="flab">Company</span><input ref={firstRef} className="fld" name="company" placeholder="Company name" value={form.company} onChange={e => setForm({ ...form, company: e.target.value })} /></label>
-        <label><span className="flab">Role</span><input className="fld" name="title" placeholder="Position title" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} /></label>
+        <label><span className="flab">Company</span><input ref={firstRef} className="fld" name="company" placeholder="Company name" {...AS_TYPED} value={form.company} onChange={e => setForm({ ...form, company: e.target.value })} /></label>
+        <label><span className="flab">Role</span><input className="fld" name="title" placeholder="Position title" {...AS_TYPED} value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} /></label>
       </div>
       <label style={{ display: 'block', marginTop: 16 }}><span className="flab">Link to the posting <span className="dim">(optional)</span></span>
-        <input className="fld" name="url" type="url" placeholder="https://" value={form.url} onChange={e => setForm({ ...form, url: e.target.value })} /></label>
+        <input className="fld" name="url" type="url" placeholder="https://" {...AS_TYPED} value={form.url} onChange={e => setForm({ ...form, url: e.target.value })} /></label>
       {!target && <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 22, gap: 16, flexWrap: 'wrap' }}>
         <span className="flab" style={{ margin: 0 }}>Where are you with it?</span>
         <div className="seg soft">
@@ -499,6 +519,7 @@ function ApplicationSheet({ open, editing, onClose, onAdded, onEdited }: { open:
         </div>
       </div>}
       <div className="sheet-actions">
+        {!target && <button type="button" className="link" style={{ marginRight: 'auto' }} onClick={onImport}><span className="u">Import a whole tracker</span></button>}
         <button type="button" className="ghost" onClick={onClose}>Cancel</button>
         <button type="submit" className="solid" style={{ height: 42 }} disabled={locked}>{busy ? 'Saving…' : target ? 'Save changes' : 'Add to tracker'}</button>
       </div>

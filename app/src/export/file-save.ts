@@ -7,6 +7,8 @@ export interface SaveFileOptions {
 }
 
 export async function saveFile(options: SaveFileOptions): Promise<string | null> {
+  // Without this mark, Excel reads accents in a CSV as gibberish.
+  if (options.filters[0]?.extensions[0] === 'csv') options = { ...options, content: `\uFEFF${options.content}` };
   if (isTauri()) {
     return saveTauri(options);
   }
@@ -50,4 +52,9 @@ async function saveBrowser(options: SaveFileOptions): Promise<string | null> {
   URL.revokeObjectURL(url);
 
   return options.defaultName;
+}
+
+/** The name a file ended up with: the save dialog lets it be renamed. */
+export function savedName(path: string): string {
+  return path.split(/[\\/]/).pop() || path;
 }

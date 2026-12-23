@@ -1,12 +1,13 @@
 import type { Database } from '@/db/database';
-import type { Profile } from '@/profile/types';
+import { classifyCategory } from '@/classify/category-classifier';
+import { classifyTerm } from '@/classify/term-classifier';
 import { parseCategoryTags } from '@/classify/types';
 import { parseRoleDomains } from '@/classify/role-taxonomy';
 import { parseHighlights, payTag } from '@/details/highlights';
 import { payFromColumns } from '@/details/pay-label';
-import { createUIYield } from '@/lib/background';
+import { createUIYield, holdBackgroundWork } from '@/lib/background';
 import type { PostingRowData } from './PostingRow';
-import { currentLoadEpoch, feedSnapshot, nextLoadEpoch, profileSignature, setFeed } from './feed-store';
+import { currentLoadEpoch, feedSnapshot, nextLoadEpoch, setFeed } from './feed-store';
 
 export interface PostingQueryRow {
   id: string;
@@ -46,9 +47,44 @@ export const CURRENT_JOBS_QUERY = `SELECT p.id, p.data,
          AND p.id NOT LIKE 'local-%'
          AND (a.posting_id IS NULL OR a.status != 'skipped')`;
 
+const LISTED_DEGREE: Record<string, string> = { "bachelor's": 'BS', "master's": 'MS', phd: 'PhD', mba: 'MBA' };
+/** Degrees and visa rules from the community list a job came from. */
+function listedFacts(metadata: unknown): PostingRowData['listed'] {
+  const source = metadata as { degrees?: unknown; sponsorship?: unknown } | null | undefined;
+  if (!source) return undefined;
+  const degrees = Array.isArray(source.degrees) ? source.degrees.flatMap((d) => LISTED_DEGREE[String(d).toLowerCase()] ?? []) : [];
+  const text = String(source.sponsorship ?? '');
+  const auth = /citizenship/i.test(text) ? 'citizen' : /does(?:n't| not) offer/i.test(text) ? 'no_sponsorship' : /^offers/i.test(text) ? 'sponsorship' : undefined;
+  return degrees.length || auth ? { ...(degrees.length ? { degrees } : {}), ...(auth ? { auth } : {}) } : undefined;
+}
+
+type Guess = Pick<PostingQueryRow, 'category' | 'category_tags' | 'role_classification' | 'term'>;
+// The list reloads several times during a first launch; each title is read once.
+const guesses = new Map<string, Guess>();
+
+/**
+ * A job that just arrived, before the background pass has read its description:
+ * place it by its title, so a first launch can match and filter right away.
+ */
+function firstGuess(parsed: Record<string, unknown>): Guess {
+  const title = typeof parsed['title'] === 'string' ? parsed['title'] : '';
+  const metadata = parsed['source_metadata'] as Record<string, unknown> | null | undefined;
+  const department = typeof parsed['department'] === 'string' ? parsed['department'].trim() : '';
+  const found = classifyCategory(title, null, metadata?.['category'] as string | undefined,
+    { ...metadata, company: parsed['company'] as string, ...(department ? { department } : {}) });
+  return { category: found.category, category_tags: JSON.stringify(found.category_tags), role_classification: JSON.stringify(found),
+    term: classifyTerm(title, null, parsed['posted_at'] as string | null).term };
+}
+
 export function parsePostingRow(row: PostingQueryRow): PostingRowData | null {
   try {
     const parsed = JSON.parse(row.data) as Record<string, unknown>;
+    if (!row.category) {
+      const key = `${row.id}|${String(parsed['title'])}`;
+      let guess = guesses.get(key);
+      if (!guess) guesses.set(key, guess = firstGuess(parsed));
+      row = { ...row, ...guess };
+    }
     return {
       id: row.id,
       company: (parsed['company'] as string) ?? '',
@@ -70,6 +106,7 @@ export function parsePostingRow(row: PostingQueryRow): PostingRowData | null {
       score_breakdown: row.score_breakdown,
       compensation: (parsed['compensation'] as string) ?? null,
       highlights: parseHighlights(parsed['highlights']),
+      listed: listedFacts(parsed['source_metadata']),
       // The poller's pay wins; the app's own reading of the description is the fallback.
       pay_label: payTag(parseHighlights(parsed['highlights'])?.pay) ?? payFromColumns(row.pay_status ?? null, row.pay_ranges ?? null),
       description_available: row.has_description === 1,
@@ -89,9 +126,9 @@ export function sortNewest(rows: PostingRowData[]): void {
   rows.sort((a, b) => at.get(b)! - at.get(a)!);
 }
 
-/** What the loaded list depends on: synced data, ranking preferences, local changes. */
-export function feedSignature(dataToken: string | number | null, profile: Profile | null, reloadKey: number): string {
-  return `${String(dataToken ?? '')}::${profileSignature(profile)}::${String(reloadKey)}`;
+/** What the loaded list depends on: synced data and local changes. The profile only changes how it is ranked. */
+export function feedSignature(dataToken: string | number | null, reloadKey: number): string {
+  return `${String(dataToken ?? '')}::${String(reloadKey)}`;
 }
 
 let reveal = false;
@@ -101,6 +138,9 @@ export function revealNextLoad(): void { reveal = true; }
 let viewing = false;
 /** While Jobs is on screen, a few new rows wait behind "Show" instead of moving the list. */
 export function setFeedViewing(value: boolean): void { viewing = value; }
+
+// Enough of a first list to browse while the rest is read.
+const FIRST_ROWS = 1000;
 
 let inflight: { db: Database; signature: string; epoch: number; promise: Promise<void> } | null = null;
 
@@ -115,6 +155,8 @@ export function loadFeed(db: Database, signature: string): Promise<void> {
   if (inflight?.db === db && inflight.signature === signature && inflight.epoch === currentLoadEpoch()) return inflight.promise;
   const epoch = nextLoadEpoch();
   const superseded = (): boolean => epoch !== currentLoadEpoch();
+  // Someone is looking at an empty list, so everything else waits for it.
+  const release = snapshot.rawRows.length ? null : holdBackgroundWork();
   const promise = (async () => {
     try {
       const rows = await db.query<PostingQueryRow>(CURRENT_JOBS_QUERY);
@@ -124,11 +166,17 @@ export function loadFeed(db: Database, signature: string): Promise<void> {
         if (superseded()) return;
         const posting = parsePostingRow(row);
         if (posting) parsed.push(posting);
+        // Rows are stored newest first on a first download, so these are the ones to show first.
+        if (release && parsed.length === FIRST_ROWS && !row.category) {
+          const first = [...parsed];
+          sortNewest(first);
+          setFeed({ rawRows: first, loaded: true });
+        }
         await checkpoint();
       }
       sortNewest(parsed);
       if (superseded()) return;
-      const previous = feedSnapshot().rawRows;
+      const previous = release ? [] : feedSnapshot().rawRows;
       const known = new Set(previous.map((row) => row.id));
       const added = parsed.reduce((n, row) => n + (known.has(row.id) ? 0 : 1), 0);
       // A large jump is the first download still filling in, so show it directly.
@@ -152,6 +200,7 @@ export function loadFeed(db: Database, signature: string): Promise<void> {
       setFeed({ loaded: true, loadedSignature: signature });
       throw error;
     } finally {
+      release?.();
       if (inflight?.epoch === epoch) inflight = null;
     }
   })();

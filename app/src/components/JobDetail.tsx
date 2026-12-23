@@ -1,3 +1,4 @@
+import { CompanyMark } from '@/components/CompanyMark';
 import { useEffect, useRef } from 'react';
 import { useToast } from './Toast';
 import { Glyph } from './Icon';
@@ -8,7 +9,7 @@ import { isReadable, LABEL_VALUE, pruneHeadings, type DescBlock } from '@/detail
 import { payLong } from '@/details/pay-label';
 import { MODE_LABEL, payLine } from '@/details/highlights';
 import { useJobDetails } from '@/details/useJobDetails';
-import { ageLong, hasPostedDate, postedAt, workMode, Bookmark, initial, isTracked, type BookmarkPop, type PostingAction, type PostingRowData } from '@/views/Feed/PostingRow';
+import { ageLong, hasPostedDate, postedAt, workMode, Bookmark, isTracked, type BookmarkPop, type PostingAction, type PostingRowData } from '@/views/Feed/PostingRow';
 import { stageOf } from '@/views/Pipeline/stages';
 import { postingLocations } from '@/lib/location';
 
@@ -24,19 +25,23 @@ export function DescriptionBlocks({ blocks }: { blocks: DescBlock[] }): React.Re
 }
 
 /** The full posting, as it reads inside the sheet. */
-export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: {
+export function JobDetail({ posting, onAction, dataToken, pop = null, onSave, active = true, hold = false }: {
   posting: PostingRowData; onClose?: () => void; onAction: (id: string, action: PostingAction) => void;
   // Changes when the underlying feed data could have changed (e.g. a sync wrote a new description).
   dataToken?: string | number | null;
   pop?: BookmarkPop | null; onSave?: () => void;
+  /** On screen, rather than being made ready. */
+  active?: boolean;
+  /** Keep the description back while the card is moving. */
+  hold?: boolean;
 }): React.ReactNode {
   const { toast } = useToast();
   const watched = useWatchlist();
   const following = Boolean(findWatched(watched, posting.company_slug, posting.company));
-  const loaded = useJobDetails(posting, dataToken, () => toast('Could not load the description. You can still open the employer page.', 'error'));
+  const loaded = useJobDetails(posting, dataToken, () => { if (active) toast('Could not load the description. You can still open the employer page.', 'error'); });
   const { details, blocks } = loaded;
   const titleRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { titleRef.current?.focus({ preventScroll: true }); }, [posting.id]);
+  useEffect(() => { if (active) titleRef.current?.focus({ preventScroll: true }); }, [posting.id, active]);
   const tracked = isTracked(posting.application_status);
   const hasWords = Boolean(details?.document && details.document.trim());
   // Text that lost its structure is not shown: a clean pointer beats a wall of text.
@@ -55,7 +60,7 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: 
 
   return <article aria-label={`Details for ${posting.title}`}>
     <div className="post-co">
-      <span className="mark md" aria-hidden="true" style={{ width: 30, height: 30, fontSize: 13 }}>{initial(posting.company)}</span>
+      <CompanyMark name={posting.company} size="md" style={{ width: 30, height: 30, fontSize: 13 }} />
       <span>{posting.company}</span>
       {posting.closed_at && <span className="closed-tag">Posting closed</span>}
       {posting.company_slug && <button type="button" className="icb" aria-pressed={following} aria-label={`${following ? 'Unfollow' : 'Follow'} ${posting.company}`}
@@ -66,7 +71,7 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: 
     <h2 ref={titleRef} tabIndex={-1} className="post-title">{posting.title}</h2>
     <div className="facts">
       <div><span>{locations.length === 1 ? 'Location' : 'Locations'}</span><span>{[locations.join('; '), mode && !(mode === 'remote' && locations.some(l => l.startsWith('Remote'))) ? MODE_LABEL[mode] : ''].filter(Boolean).join(' · ') || 'Not listed'}</span></div>
-      <div><span>Pay</span><span>{pay ?? <span className="pay-check">Not stated here. Check the posting.</span>}</span></div>
+      <div><span>Pay</span><span>{pay ?? <span className="pay-check">Check posting</span>}</span></div>
       <div><span>{hasPostedDate(posting) ? 'Posted' : 'Found'}</span><span>{ageLong(postedAt(posting))}</span></div>
     </div>
     <div className="post-actions">
@@ -80,7 +85,7 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave }: 
       {!tracked && <button type="button" className="txt hide-job" onClick={() => onAction(posting.id, 'skip')}>Not interested</button>}
     </div>
     <div className="post-desc">
-      {!details ? loaded.failed
+      {!details || hold ? loaded.failed
         ? <p role="status" className="desc-note">Description isn’t available here yet. Read it on {posting.company}’s page.</p>
         : <div role="status" aria-label="Loading description" style={{ display: 'flex', flexDirection: 'column', gap: 12, paddingTop: 22 }}>
           {['94%', '88%', '72%', '90%', '60%'].map((w, i) => <span key={i} className="sk" style={{ width: w }} />)}

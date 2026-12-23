@@ -83,7 +83,7 @@ describe('export', () => {
       const lines = csv.split('\n');
       expect(lines).toHaveLength(1);
       expect(lines[0]).toBe(
-        'company,title,status,applied_at,deadline,location,url,category,eligibility_verdict,score,notes,next_action,next_action_at,outcome,outcome_at,interview_rounds,outcome_notes,created_at,updated_at',
+        'Company,Job Title,Stage,Date Applied,Location,Job URL,Next Step,Next Step Due,Deadline,Notes,Interview Rounds,Outcome,Outcome Date,Outcome Notes,Added,Updated',
       );
     });
 
@@ -91,7 +91,7 @@ describe('export', () => {
       await insertPosting('p1', { company: '=1+1', title: '@SUM(A1)', location: '-2+3', url: 'https://x.com' });
       await insertApplication('p1', 'applied', { notes: '=HYPERLINK("http://x","y")', interview_rounds: 2 });
       const row = (await exportApplicationsCSV(db)).split('\n')[1]!;
-      expect(row.startsWith("'=1+1,'@SUM(A1),applied")).toBe(true);
+      expect(row.startsWith("'=1+1,'@SUM(A1),Applied")).toBe(true);
       expect(row).toContain("'-2+3");
       expect(row).toContain(`"'=HYPERLINK(""http://x"",""y"")"`);
       expect(row).toContain(',2,');
@@ -119,12 +119,9 @@ describe('export', () => {
       const row = lines[1]!;
       expect(row).toContain('Ramp');
       expect(row).toContain('SWE Intern');
-      expect(row).toContain('applied');
+      expect(row).toContain('Applied');
       expect(row).toContain('2026-08-10');
       expect(row).toContain('NYC');
-      expect(row).toContain('swe');
-      expect(row).toContain('eligible');
-      expect(row).toContain('85.5');
     });
 
     it('properly escapes commas in titles', async () => {
@@ -181,7 +178,7 @@ describe('export', () => {
       });
       await insertApplication('p4', 'applied', {
         applied_at: '2026-08-15T14:30:00Z',
-        deadline: '2026-09-01T00:00:00Z',
+        deadline: '2026-09-01',
       });
 
       const rows = await queryApplicationRows(db);
@@ -300,7 +297,7 @@ describe('export', () => {
         company: 'Example Co', title: 'Intern', location: 'Remote', url: 'https://example.com/1',
       });
       await insertApplication('history-1', 'rejected', {
-        applied_at: '2026-09-01T00:00:00Z',
+        applied_at: '2026-09-01T12:00:00Z',
         outcome: 'rejection',
         outcome_at: '2026-09-10T00:00:00Z',
         interview_rounds: 1,

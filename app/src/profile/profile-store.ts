@@ -125,6 +125,9 @@ export function validateAndRepairProfile(raw: unknown): Profile | null {
   if (raw['degree_type'] === 'bachelors' || raw['degree_type'] === 'masters' || raw['degree_type'] === 'phd') {
     result.degree_type = raw['degree_type'];
   }
+  if (raw['looking_for'] === 'internship' || raw['looking_for'] === 'new_grad' || raw['looking_for'] === 'both') {
+    result.looking_for = raw['looking_for'];
+  }
   if (raw['authorization_path'] === 'cpt' || raw['authorization_path'] === 'opt' || raw['authorization_path'] === 'stem_opt') {
     result.authorization_path = raw['authorization_path'];
   }

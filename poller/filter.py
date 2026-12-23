@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import re
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -305,7 +306,12 @@ _NON_US_COUNTRIES = re.compile(
     r"|india|china|japan|south\s+korea|singapore|hong\s+kong|taiwan|philippines"
     r"|australia|new\s+zealand"
     r"|israel|united\s+arab\s+emirates|saudi\s+arabia|qatar|egypt|nigeria|kenya"
-    r"|south\s+africa|turkey|russia|ukraine"
+    r"|south\s+africa|turkey|t[üu]rkiye|russia|ukraine"
+    r"|malaysia|thailand|viet\s?nam|indonesia|korea|pakistan|bangladesh|sri\s+lanka|macau"
+    r"|bulgaria|serbia|croatia|slovakia|slovenia|lithuania|latvia|estonia|luxembourg|malta"
+    r"|cyprus|costa\s+rica|guatemala|el\s+salvador|honduras|ecuador|uruguay|paraguay|bolivia"
+    r"|dominican\s+republic|morocco|tunisia|ghana|ethiopia|bahrain|kuwait|oman|jordan"
+    r"|kazakhstan|azerbaijan|armenia"
     r")\b",
     re.IGNORECASE,
 )
@@ -343,6 +349,25 @@ def is_explicitly_non_us(location: str, locations: list[str]) -> bool:
     if has_us:
         return False
     return bool(_NON_US_COUNTRIES.search(combined) or _NON_US_ABBREVS.search(combined))
+
+
+def keep_known_places(postings: list[Posting], previous: dict[str, Posting]) -> list[Posting]:
+    """A job still listed keeps its last known place when this time it can't be read.
+
+    Otherwise one failed detail page would make a listed US job look gone.
+    """
+    kept: list[Posting] = []
+    for posting in postings:
+        old = previous.get(posting.id)
+        if (
+            old is not None
+            and old.closed_at is None
+            and not is_us_location(posting.location, posting.locations)
+            and not is_explicitly_non_us(posting.location, posting.locations)
+        ):
+            posting = replace(posting, location=old.location, locations=list(old.locations))
+        kept.append(posting)
+    return kept
 
 
 def filter_us_locations(postings: list[Posting]) -> list[Posting]:

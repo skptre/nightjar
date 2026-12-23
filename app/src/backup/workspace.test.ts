@@ -90,3 +90,14 @@ it('still makes a backup when an old bug left a broken date in the tracker', asy
   await db.run("UPDATE applications SET next_action_at='0007-01-01'");
   expect(parseWorkspaceBackup(await createWorkspaceBackup(db)).tables.applications[0]!.next_action_at).toBeNull();
 });
+
+it('repairs impossible timestamps, in applications and in their history', async () => {
+  const backup = JSON.parse(await createWorkspaceBackup(db));
+  Object.assign(backup.tables.applications[0], { applied_at: '0007-03-01T00:00:00Z', next_action_at: '2026-02-31T12:00:00Z',
+    outcome_at: '2026-12-01T09:30:00.000Z', created_at: '0007-03-01T00:00:00Z', updated_at: '2026-12-02T08:00:00.000Z' });
+  backup.tables.application_outcome_events = [{ id: 1, posting_id: backup.tables.applications[0].posting_id, outcome: 'interview', occurred_at: '2026-02-31T12:00:00Z', interview_rounds: 1, notes: null }];
+  const parsed = parseWorkspaceBackup(JSON.stringify(backup));
+  expect(parsed.tables.applications[0]).toMatchObject({ applied_at: null, next_action_at: null, outcome_at: '2026-12-01T09:30:00.000Z',
+    created_at: '2026-12-02T08:00:00.000Z', updated_at: '2026-12-02T08:00:00.000Z' });
+  expect(parsed.tables.application_outcome_events[0]!.occurred_at).toBe(backup.created_at);
+});

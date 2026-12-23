@@ -60,14 +60,21 @@ const USER_DATES = ['applied_at', 'deadline', 'next_action_at', 'outcome_at'] as
 const TEXT_FIELDS = ['company', 'company_slug', 'title', 'url', 'location', 'source', 'compensation', 'posted_at', 'description_status'] as const;
 
 /** Blanks dates that aren't dates and listing fields of the wrong type. Returns how many it changed. */
-function repairRow(table: Table, row: Record<string, unknown>): number {
+function repairRow(table: Table, row: Record<string, unknown>, madeAt: string): number {
   let changed = 0;
+  // Dates every row must have fall back to the closest one that is real.
+  const required = (key: string, ...others: unknown[]): void => {
+    if (typeof row[key] !== 'string' || isStoredDate(row[key])) return;
+    row[key] = others.find(other => typeof other === 'string' && isStoredDate(other)) ?? madeAt;
+  };
   if (table === 'applications') {
     for (const key of USER_DATES) {
       const value = row[key];
       if (typeof value === 'string' && value && !isStoredDate(value)) { row[key] = null; changed++; }
     }
+    required('created_at', row.updated_at); required('updated_at', row.created_at);
   }
+  if (table === 'application_outcome_events') required('occurred_at');
   if (table === 'postings_cache') {
     const data = JSON.parse(row.data as string) as Record<string, unknown>;
     const before = changed;
@@ -109,7 +116,7 @@ export function parseWorkspaceBackup(text: string): WorkspaceBackup {
       }
       const id = row[primaryKeys[table]]; if (id === null || id === '' || ids.has(id)) invalid(); ids.add(id);
       if (table === 'postings_cache' && (typeof row.data !== 'string' || !record(JSON.parse(row.data)) || typeof row.synced_at !== 'string')) invalid();
-      repaired += repairRow(table, row);
+      repaired += repairRow(table, row, b.created_at);
       if (table === 'applications' && (!isApplicationStatus(String(row.status))
         || typeof row.created_at !== 'string' || typeof row.updated_at !== 'string')) invalid();
       if (Object.hasOwn(row, 'interview_rounds') && (!Number.isInteger(row.interview_rounds) || Number(row.interview_rounds) < 0)) invalid();

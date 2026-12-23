@@ -843,6 +843,81 @@ def extract_auth(lines: list[str]) -> Fact | None:
     return None
 
 
+# Whether F-1 students may take the job, kept apart from sponsorship: most employers that
+# don't sponsor still take CPT and OPT, and some say outright that they don't.
+F1_STATUS = re.compile(r"\bF-?1\b(?![- ]?scores?)(?!\s*[,)]\s*(?:precision|recall|to assess))")
+CPT = re.compile(r"\bCPT\b|\bcurricular practical\b", re.I)
+OPT = re.compile(r"\b(?:OPT|O\.P\.T\.)(?![- ]?(?:in|out)\b)\b|(?i:\b(?:optional|occupational) practical\b)")
+STEM_OPT = re.compile(r"\bSTEM[- ](?:OPT\b|optional practical training)(?: training plans?)?", re.I)
+STUDENT_CONTEXT = re.compile(
+    r"\b(?:visas?|sponsor\w*|immigration|practical training|work authori[sz]\w*|authori[sz]ed|international|"
+    r"students?|candidates|eligible|accepted|welcome|H-?1B|(?:CPT|OPT) support|(?:support|offer|use) (?:CPT|OPT))\b",
+    re.I,
+)
+STUDENT_NO = re.compile(
+    r"\b(?:not|cannot|can't|won't|doesn't|don't|unable|unavailable|without|no)\b|\bnow or in the future\b",
+    re.I,
+)
+STUDENT_YES = re.compile(
+    r"\b(?:accepted|welcome|invited to apply|may be considered|(?:are|is|be) eligible (?:if|to work)|"
+    r"eligible to work|(?:we|can|and|happy to) (?:accept|support|offer|sponsor|welcome)|including (?:through|F-?1)|"
+    r"authori[sz]ed to work (?:\w+ )?(?:under|through)|ability to use|must have approved|including approved)\b",
+    re.I,
+)
+# Says something about later sponsorship, or about one degree only: not a rule for every student.
+STUDENT_UNCLEAR = re.compile(
+    r"\bregardless of\b|\btransitions? from\b|\bonly for master|holders? who (?:require|need)", re.I
+)
+F1_REFUSED = re.compile(
+    r"\bnot eligible (?:for hire|to apply)\b|\bnot eligible for (?:hire )?F-?1\b|"
+    r"\b(?:not|cannot|unable to) (?:interview or )?(?:hire|accept|consider|employ)\b",
+    re.I,
+)
+
+
+def extract_student(text: str) -> dict[str, bool]:
+    """{"cpt": bool, "opt": bool}: only what the posting states, each left out when it doesn't."""
+    if not (CPT.search(text) or OPT.search(text) or F1_STATUS.search(text)):
+        return {}
+    flat = re.sub(r"\b(e\.g|i\.e|etc|ex|U\.S)\.(?=[\s,)]|$)", lambda m: m[1].replace(".", ""), text)
+    flat = flat.replace("U.S.", "US").replace("e.g.", "eg").replace("i.e.", "ie")
+    parts = [p.strip() for p in re.split(r"(?<=[.!?;])\s+|\n+|, or (?=who (?:will|may|can)\b)", flat) if p.strip()]
+    found: dict[str, set[bool]] = {"cpt": set(), "opt": set()}
+    for i, part in enumerate(parts):
+        sentence = STEM_OPT.sub("STEM", part)
+        cpt, opt = bool(CPT.search(sentence)), bool(OPT.search(sentence))
+        f1 = bool(F1_STATUS.search(sentence))
+        if not (cpt or opt or f1) or STUDENT_UNCLEAR.search(sentence):
+            continue
+        if not STUDENT_CONTEXT.search(sentence):
+            continue
+        # "Sponsorship is not available. This includes CPT and OPT."
+        if i and re.match(r"(?:this|which) (?:also )?includes\b", sentence, re.I):
+            sentence = f"{parts[i - 1]} {sentence}"
+        named = re.search(
+            r"(?:CPT|OPT|training \((?:CPT|OPT)\))\)?(?: \w+){0,2} (?:is|are) (?:accepted|welcome)", sentence, re.I
+        )
+        if named:
+            answer = True
+        elif STUDENT_NO.search(sentence):
+            answer = False
+        elif STUDENT_YES.search(sentence):
+            answer = True
+        else:
+            continue
+        if not (cpt or opt):
+            # A bare "F-1" among sponsorship examples isn't a refusal; "not eligible for hire" is.
+            if answer or not F1_REFUSED.search(sentence):
+                continue
+            cpt = opt = True
+        if cpt:
+            found["cpt"].add(answer)
+        if opt:
+            found["opt"].add(answer)
+    # A posting that says both is one we can't read, so it stays unstated.
+    return {name: next(iter(answers)) for name, answers in found.items() if len(answers) == 1}
+
+
 GPA = re.compile(
     r"\b(?:GPA|grade point average)\b[^.\n]{0,50}?\b([234]\.\d{1,2})\b|"
     r"\b([234]\.\d{1,2})\s*(?:/\s*4\.0\s*)?(?:cumulative\s+)?(?:GPA|grade point|or (?:higher|above|better))",

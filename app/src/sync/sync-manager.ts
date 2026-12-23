@@ -1,12 +1,10 @@
 import type { Database } from '@/db/database';
-import type { Profile } from '@/profile/types';
 import { DEFAULT_SYNC_INTERVAL_MS } from '@/profile/types';
 import { syncFeed, getLastSyncedAt, type SyncResult } from './feed-sync';
 import { fillDescriptions } from './description-fill';
 import { notifyWatchedJobs } from './watch-alerts';
 import { recomputeGuestCategories } from '@/classify/guest-classification';
-import { recomputeNewPostings, recomputePendingCategoryTaxonomy } from '@/classify/recompute';
-import { announceHotFinds, HOT_WATCH_EVENT, HOT_WATCH_INTERVAL_MS, runHotWatch, setHotWatchPreparing } from './hot-watch';
+import { announceHotFinds, HOT_WATCH_EVENT, HOT_WATCH_INTERVAL_MS, HOT_WATCH_NOW_EVENT, refreshWatchStatuses, runHotWatch, setHotWatchPreparing } from './hot-watch';
 import { readWatchlist } from '@/hooks/useWatchlist';
 import { refreshJobDetails } from '@/details/cache';
 import { runAutoGhost } from '@/views/Pipeline/auto-ghost';
@@ -36,7 +34,7 @@ const FOREGROUND_SYNC_MIN_MS = 60_000;
 const MAX_FILL_ROUNDS = 20;
 // Every data revision reloads the open view. Background batches share one refresh
 // per window instead of reloading the whole list each time.
-const REFRESH_MIN_MS = 10_000;
+const REFRESH_MIN_MS = 20_000;
 // The clock ticks every minute. A longer jump means the computer slept.
 const TICK_MS = 60_000;
 const WAKE_GAP_MS = 150_000;
@@ -48,7 +46,6 @@ const MAX_PREPARING_TRIES = 3;
 
 export class SyncManager {
   private db: Database;
-  private profile: Profile | null = null;
   private syncing = false;
   private started = false;
   private intervalId: ReturnType<typeof setInterval> | null = null;
@@ -67,6 +64,7 @@ export class SyncManager {
   private lastRefreshAt = 0;
   private refreshOwed = false;
   private hotWatching = false;
+  private hotAgain = false;
   private lastHotWatchAt = 0;
   private failedPasses = 0;
   private lastTickAt = 0;
@@ -76,10 +74,6 @@ export class SyncManager {
 
   constructor(db: Database) {
     this.db = db;
-  }
-
-  setProfile(profile: Profile | null): void {
-    this.profile = profile;
   }
 
   onStateChange(listener: SyncListener): void {
@@ -126,10 +120,12 @@ export class SyncManager {
     // Hot watch has its own clock, so a failing feed never delays it.
     this.hotTimer = setInterval(() => this.tick(), TICK_MS);
     this.watchlistHandler = (): void => {
+      if (!maintenanceActive()) void refreshWatchStatuses(this.db).catch(() => { /* the pass below works it out too */ });
       if (this.watchlistDebounce) clearTimeout(this.watchlistDebounce);
       this.watchlistDebounce = setTimeout(() => { void this.hotWatch(true); }, 1500);
     };
     window.addEventListener('nightjar:watchlist', this.watchlistHandler);
+    window.addEventListener(HOT_WATCH_NOW_EVENT, this.hotNow);
   }
 
   /** Watched companies first, then the feed. Neither ever holds up the app. */
@@ -154,7 +150,10 @@ export class SyncManager {
     if (this.lastSyncStartedAt && now - this.lastSyncStartedAt >= this.syncIntervalMs) void this.doSync();
   }
 
+  private hotNow = (): void => { void this.hotWatch(true); };
+
   stop(): void {
+    window.removeEventListener(HOT_WATCH_NOW_EVENT, this.hotNow);
     this.started = false;
     if (this.intervalId !== null) {
       clearInterval(this.intervalId);
@@ -184,9 +183,15 @@ export class SyncManager {
    * 15 minutes (or right away when the watchlist changes).
    */
   async hotWatch(force = false): Promise<void> {
-    if (this.hotWatching || maintenanceActive()) return;
+    if (maintenanceActive()) return;
+    // A company added during a pass isn't part of it, so it gets one of its own right after.
+    if (this.hotWatching) { this.hotAgain ||= force; return; }
     if (!force && Date.now() - this.lastHotWatchAt < HOT_WATCH_INTERVAL_MS) return;
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) { setHotWatchPreparing(false); return; }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setHotWatchPreparing(false);
+      window.dispatchEvent(new Event(HOT_WATCH_EVENT));
+      return;
+    }
     this.hotWatching = true;
     this.lastHotWatchAt = Date.now();
     try {
@@ -198,8 +203,7 @@ export class SyncManager {
       if (!result.boards) this.lastHotWatchAt = 0;
       const ids = result.finds.map((find) => find.id);
       if (ids.length) {
-        if (this.profile) await recomputeNewPostings(this.db, ids, this.profile);
-        else await recomputeGuestCategories(this.db);
+        await recomputeGuestCategories(this.db);
       }
       if (ids.length || result.closed || result.merged) {
         this.updateState({ dataRevision: this.state.dataRevision + 1 });
@@ -211,6 +215,7 @@ export class SyncManager {
       this.hotWatching = false;
       if (!this.failedPasses || this.failedPasses >= MAX_PREPARING_TRIES) setHotWatchPreparing(false);
       window.dispatchEvent(new Event(HOT_WATCH_EVENT));
+      if (this.hotAgain) { this.hotAgain = false; if (this.started) void this.hotWatch(true); }
     }
   }
 
@@ -250,8 +255,7 @@ export class SyncManager {
       if (ghosted > 0) {
         console.log(`[nightjar] auto-ghosted ${String(ghosted)} stale application(s)`);
       }
-      const guestChanged = !this.profile ? await recomputeGuestCategories(this.db) : 0;
-      if (ghosted || guestChanged) this.updateState({dataRevision: this.state.dataRevision + 1});
+      if (ghosted) this.updateState({dataRevision: this.state.dataRevision + 1});
 
       if (!result.skipped && result.newPostingIds.length > 0) {
         await notifyWatchedJobs(this.db, result.newPostingIds);
@@ -310,8 +314,11 @@ export class SyncManager {
         })
         : null;
       // Local enrichment and category migration must also work on offline launches.
-      const detailsChanged = await refreshJobDetails(this.db, this.profile);
-      const classified = this.profile ? await recomputePendingCategoryTaxonomy(this.db, this.profile) : 0;
+      // Details first: a job whose description changed is marked for sorting again,
+      // so the other order would sort every new job twice. Until its turn comes,
+      // the list places a job by its title.
+      const detailsChanged = await refreshJobDetails(this.db, null);
+      const classified = await recomputeGuestCategories(this.db);
       if (detailsChanged || classified) this.dataChanged();
       if (!fill || fill.filled === 0 || fill.remaining === 0) break;
     }

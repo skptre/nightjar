@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import re
 from typing import TYPE_CHECKING, Any
@@ -22,6 +23,7 @@ WORKDAY_PAGE_DELAY_MIN = 1.0
 WORKDAY_PAGE_DELAY_MAX = 2.0
 WORKDAY_THROTTLE_RETRIES = 3
 WORKDAY_THROTTLE_DELAY = 3.0
+WORKDAY_MAX_UNUSABLE = 3
 WORKDAY_RESULT_CAP = 2000
 # A facet must list at least this share of a capped search to split it.
 WORKDAY_MIN_FACET_COVERAGE = 0.9
@@ -77,12 +79,24 @@ def _extract_location(bullet_fields: list[str]) -> str:
     return ""
 
 
+def _count_slack(expected: int) -> int:
+    """How far a big board's own count may run ahead of what it lists.
+
+    Jobs come and go while hundreds of rows are paged. A job missed this way is
+    not closed: closing takes a second run without it.
+    """
+    return 0 if expected < 200 else max(2, expected // 200)
+
+
 class WorkdayAdapter(SourceAdapter):
     # Locations resolved from detail pages on earlier runs, by job path. Set by the
     # caller; a job already resolved needs no detail request (Workday's 429s come
     # from detail requests). After fetch, ``resolved_locations`` holds the entries
     # for jobs still listed, so the cache never outgrows the board.
     known_locations: dict[str, Any] = {}  # read-only default; set per instance
+
+    def __init__(self) -> None:
+        self._unusable: set[str] = set()
 
     async def fetch(
         self,
@@ -95,6 +109,7 @@ class WorkdayAdapter(SourceAdapter):
         self.potentially_truncated = False
         self.resolved_locations: dict[str, Any] = {}
         self._discovered: dict[str, RawPosting] = {}
+        self._unusable = set()
         try:
             rows = await self._fetch_partition(client, company, host, site, api_url, {})
         except RateLimitedError:
@@ -104,6 +119,10 @@ class WorkdayAdapter(SourceAdapter):
                 raise
             self.potentially_truncated = True
             rows = list(self._discovered.values())
+        # A few rows without a link are jobs nobody can open; many mean the
+        # response changed and can't be trusted to be whole.
+        if len(self._unusable) > max(WORKDAY_MAX_UNUSABLE, len(rows) // 100):
+            self.potentially_truncated = True
         semaphore = asyncio.Semaphore(4)
 
         async def resolve(raw: RawPosting) -> None:
@@ -115,7 +134,6 @@ class WorkdayAdapter(SourceAdapter):
                 return
             path = raw.raw_data.get("externalPath", "")
             if not isinstance(path, str) or not path.startswith("/job/"):
-                self.potentially_truncated = True
                 return
             cached = self.known_locations.get(path)
             if (
@@ -153,24 +171,30 @@ class WorkdayAdapter(SourceAdapter):
                     elif not is_us_location(locations[0], [locations[0]]):
                         locations[0] = f"{locations[0]}, {country_name}"
                 if not locations:
-                    self.potentially_truncated = True
                     return
                 raw.locations = normalize_locations(locations)
                 raw.location = raw.locations[0]
                 raw.raw_data["resolved_country"] = country_name
-                if not is_us_location(raw.location, raw.locations) and not is_explicitly_non_us(
-                    raw.location, raw.locations
+                # Workday names the country itself, so any country settles it.
+                if (
+                    country_name
+                    or is_us_location(raw.location, raw.locations)
+                    or is_explicitly_non_us(raw.location, raw.locations)
                 ):
-                    self.potentially_truncated = True
-                else:
                     self.resolved_locations[path] = {
                         "locations": list(raw.locations),
                         "country": country_name,
                     }
-            except (SourceFetchError, SourceParseError, ValueError, TypeError, AttributeError):
-                # Keep every usable discovery, but never confirm absence from a
-                # response whose location-dependent eligibility is unresolved.
-                self.potentially_truncated = True
+            except (
+                SourceFetchError,
+                SourceParseError,
+                ValueError,
+                TypeError,
+                AttributeError,
+            ) as exc:
+                # The job is listed, so the board is still complete; the merge
+                # keeps the place it had (filter.keep_known_places).
+                logger.info("[workday:%s] place unread: %s", company.slug, type(exc).__name__)
 
         await asyncio.gather(*(resolve(raw) for raw in rows))
         return rows
@@ -239,7 +263,11 @@ class WorkdayAdapter(SourceAdapter):
                 )
 
             expected = max(guard.expected, total) if isinstance(total, int) else guard.expected
-            if not job_postings and offset < expected:
+            slack = _count_slack(expected)
+            if not job_postings and 0 < expected - len(guard.seen) <= slack:
+                # Workday's own count runs a job or two ahead of its list.
+                guard.expected, total = len(guard.seen), len(guard.seen)
+            elif not job_postings and offset < expected:
                 job_postings = await self._retry_throttled_page(
                     client,
                     api_url,
@@ -257,15 +285,19 @@ class WorkdayAdapter(SourceAdapter):
                     if hasattr(self, "_discovered"):
                         self._discovered[raw.source_job_id] = raw
                 except (KeyError, TypeError, AttributeError, ValueError) as exc:
-                    self.potentially_truncated = True
+                    page_ids.append(self._note_unusable(job))
                     logger.warning(
                         "[workday:%s] skipping malformed job: %s",
                         company.slug,
                         exc,
                     )
 
-            if len(page_ids) != len(job_postings):
-                self.potentially_truncated = True
+            if (
+                page_ids
+                and guard.seen.issuperset(page_ids)
+                and guard.expected - len(guard.seen) <= _count_slack(guard.expected)
+            ):
+                break  # jobs moved up a page while we read: only repeats are left
             if guard.observe(page_ids, total, terminal=not job_postings):
                 break
             offset += len(job_postings)
@@ -328,7 +360,7 @@ class WorkdayAdapter(SourceAdapter):
                 first_page_ids.add(raw.source_job_id)
                 unique[raw.source_job_id] = raw
             except (KeyError, TypeError, AttributeError, ValueError):
-                self.potentially_truncated = True
+                self._note_unusable(job)
         if await self._serves_past_cap(
             client, company, host, site, api_url, applied, first_page_ids
         ):
@@ -424,7 +456,7 @@ class WorkdayAdapter(SourceAdapter):
             await self._page_through(
                 client, company, host, site, api_url, applied, total, first_page_ids, unique
             )
-        if len(unique) < total:
+        if len(unique) + len(self._unusable) < total - _count_slack(total):
             self.potentially_truncated = True
         logger.info(
             "[workday:%s] %d of %d postings from the partitioned search",
@@ -433,6 +465,12 @@ class WorkdayAdapter(SourceAdapter):
             total,
         )
         return list(unique.values())
+
+    def _note_unusable(self, job: Any) -> str:
+        """Remember a row that is not an openable job, under an id of its own."""
+        key = "unusable:" + json.dumps(job, sort_keys=True, default=str)
+        self._unusable.add(key)
+        return key
 
     async def _serves_past_cap(
         self,

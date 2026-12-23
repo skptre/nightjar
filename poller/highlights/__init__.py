@@ -6,7 +6,7 @@ sees the same thing. Every field is optional: a fact the posting doesn't state
 clearly is left out, and the app shows its fallback instead of a guess.
 
     {
-      "v": 3,                          # extraction version (re-extract when it changes)
+      "v": 4,                          # extraction version (re-extract when it changes)
       "src": "<16 hex>",               # hash of the description it came from
       "responsibilities": [str, ...],  # up to 2 one-line duties, in the company's words
       "looks_for": [str, ...],         # up to 3, most concrete requirements first
@@ -14,6 +14,7 @@ clearly is left out, and the app shows its fallback instead of a guess.
       "degrees": ["BS", "MS"],
       "majors": ["computer science", ...],
       "auth": "citizen" | "us_person" | "no_sponsorship" | "sponsorship",
+      "cpt": bool, "opt": bool,        # whether F-1 students on each are accepted, when stated
       "mode": "onsite" | "hybrid" | "remote",
       "pay": {"min": 45, "max": 55, "unit": "hour", "estimated": false}
     }
@@ -38,13 +39,14 @@ from poller.highlights.rules import (
     extract_majors,
     extract_mode,
     extract_pay,
+    extract_student,
     sentences,
 )
 
 if TYPE_CHECKING:
     from poller.models import Posting
 
-HIGHLIGHTS_VERSION = 3
+HIGHLIGHTS_VERSION = 4
 AUTH_NAMES = {
     "citizen": "citizen",
     "restricted": "us_person",
@@ -103,6 +105,7 @@ def build_highlights(posting: Posting) -> dict[str, Any] | None:
     auth = extract_auth(lines)
     if auth and str(auth.value) in AUTH_NAMES:
         out["auth"] = AUTH_NAMES[str(auth.value)]
+    out.update(extract_student(text))
 
     # The job board's own field beats reading the text.
     ats_mode = ATS_MODES.get(str(posting.workplace_type or "").strip().lower())

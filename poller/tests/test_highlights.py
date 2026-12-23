@@ -280,3 +280,68 @@ class TestAnyHeading:
             "Experience with Python and SQL",
             "Knowledge of circuit design",
         ]
+
+
+# Real wording, one line per company. CPT, OPT: True accepted, False refused, None not said.
+@pytest.mark.parametrize(
+    ("text", "cpt", "opt"),
+    [
+        (
+            "This is not a position for which sponsorship will be provided. Individuals "
+            "with temporary visas such as E, F-1(including those with OPT or CPT) , H-1, "
+            "H-2, L-1, B, "
+            "J or TN, or who need sponsorship for work authorization now or in the future, are not "
+            "eligible for hire.",
+            False,
+            False,
+        ),
+        (
+            "- This role is not eligible for CPT, OPT or sponsorship now or in the future",
+            False,
+            False,
+        ),
+        ("This position is not eligible for F-1 or J-1 students.", False, False),
+        (
+            "Work visa sponsorship is not available for this role. This includes participation in "
+            "Curricular Practical Training (CPT), Optional Practical Training (OPT).",
+            False,
+            False,
+        ),
+        (
+            "Illumio does not provide immigration sponsorship; however, candidates "
+            "including eligible "
+            "F-1 students who obtain appropriate CPT or OPT authorization, may be considered.",
+            True,
+            True,
+        ),
+        (
+            "Work authorization in the United States is required (CPT/OPT is accepted) - visa "
+            "sponsorship is unavailable",
+            True,
+            True,
+        ),
+        ("We accept students eligible for CPT/OPT and we sponsor work visas.", True, True),
+        (
+            "Open to candidates authorized to work without sponsorship, or who will be "
+            "authorized to "
+            "work through F-1 Curricular Practical Training (CPT). We are unable to support F-1 "
+            "Optional Practical Training (OPT) for this internship.",
+            True,
+            False,
+        ),
+        ("Not eligible for immigration sponsorship (e.g., H-1B, TN, F-1 OPT).", None, False),
+        ("We offer competitive pay and support CPT.", True, None),
+        # Not a rule for every student, or not about visas at all.
+        ("We will not provide sponsorship or participate in STEM OPT.", None, None),
+        ("Not sponsoring visas (including transitions from F-1 CPT/OPT status).", None, None),
+        ("F1 Visa on CPT accepted only for masters-level students.", None, None),
+        ("Run post-training (CPT, SFT, RL) and report the F1 score.", None, None),
+        ("We are unable to sponsor visas for this position.", None, None),
+    ],
+)
+def test_student_visas_are_read_apart_from_sponsorship(
+    text: str, cpt: bool | None, opt: bool | None
+) -> None:
+    h = build_highlights(posting(text))
+    assert h is not None
+    assert (h.get("cpt"), h.get("opt")) == (cpt, opt)

@@ -125,6 +125,13 @@ function parse(raw: string): string {
     if (country) return `${cityCase(coded[3]!)}, ${country}`;
   }
 
+  // "USA-MI-Ann Arbor-KLA", "USA HI Schofield", "USA_NC_Holly Springs_161 Tradition Trail"
+  const labelled = /^USA[-_ ]([A-Z]{2})[-_ ]([A-Za-z][A-Za-z .'’]+?)(?:\s*[-_].*)?$/.exec(text);
+  if (labelled && labelled[1]! in STATES) {
+    const city = cityAt([labelled[2]!.trim()], 0);
+    if (city) return usPlace(city, labelled[1]!);
+  }
+
   // "United States-California-Palo Alto", "USA-RESEARCH TRIANGLE PARK", "Melville_NY", "United States > Madison : 1 Exact Lane"
   text = text.replace(/^(United States|USA|US)-(?=[A-Z][A-Za-z ]{2,})/, '$1, ').replace(/^((?:United States|USA|US), [A-Z][a-z]+(?: [A-Z][a-z]+)*)-/, '$1, ')
     .replace(/_(?=[A-Z])/g, ', ').replace(/ [>:] /g, ', ');

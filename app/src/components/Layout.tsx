@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useSync } from '@/providers/SyncProvider';
+import { AS_TYPED } from '@/lib/input';
 import { useNetworkStatus } from '@/hooks/useNetworkStatus';
 import { applyAppearance, useAppearance } from '@/hooks/useAppearance';
 import { getFeedFreshness } from '@/sync/feed-sync';
@@ -61,9 +62,16 @@ export function Layout({ children }: { children: ReactNode }): ReactNode {
   </div>;
 }
 
+const openedAt = Date.now();
+/** Back after a while away: the check that fixes old listings is running or about to, so there is nothing to warn about. */
+function catchingUp(lastSyncedAt: string | null, status: string): boolean {
+  if (Date.now() - (Date.parse(lastSyncedAt ?? '') || 0) < 60 * 60 * 1000) return false;
+  return status === 'syncing' || Date.now() - openedAt < 10_000;
+}
+
 /** Calm, specific notices with a next step. Shown above the page, which slides down to make room. */
 function useNotices(pathname: string): Notice[] {
-  const { status, refreshJobs } = useSync();
+  const { status, lastSyncedAt, refreshJobs } = useSync();
   const { online } = useNetworkStatus();
   const update = useUpdater();
   const { saveError, backupError } = useWorkspaceNotices();
@@ -76,7 +84,7 @@ function useNotices(pathname: string): Notice[] {
     const published = freshness.updatedAt ? new Date(freshness.updatedAt) : null;
     const valid = published && Number.isFinite(published.getTime());
     const stale = valid && Date.now() - published.getTime() > 48 * 60 * 60 * 1000;
-    if (stale) {
+    if (stale && !catchingUp(lastSyncedAt, status)) {
       const when = valid ? published.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : null;
       list.push({ id: 'stale', dot: 'var(--st-assess)', role: 'status',
         text: `Showing jobs published ${when ?? 'a while ago'}. Newer ones may be missing.`,
@@ -156,7 +164,7 @@ function HeaderSearch({ pathname, onEnter }: { pathname: string; onEnter: () => 
   };
   return <label className="cap-search" onMouseEnter={onEnter}>
     <Glyph name="search" size={15} />
-    <input id={SEARCH_INPUT_ID} className="srch" type="search" value={value} autoComplete="off" spellCheck={false}
+    <input id={SEARCH_INPUT_ID} className="srch" type="search" value={value} {...AS_TYPED}
       placeholder={tracker ? 'Search applications' : 'Search'} aria-label={tracker ? 'Search applications' : 'Search roles or companies'}
       onChange={e => set(e.target.value)}
       onKeyDown={e => { if (e.key === 'Escape') { set(''); e.currentTarget.blur(); } }} />

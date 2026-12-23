@@ -174,6 +174,13 @@ def test_a_steady_drop_is_accepted_after_three_runs_and_a_collapse_never_is() ->
         warning, collapsed = _review_drop(collapsed, 9844, 12, f"run-{run}")
     assert warning is not None and warning.endswith("until approved")
 
+    # The board loaded in full and no longer lists them: a season ending, so it confirms.
+    ended = SourceHealth()
+    for run in range(3):
+        assert warning is not None
+        warning, ended = _review_drop(ended, 49, 4, f"run-{run}", delisted=True)
+    assert warning is None
+
 
 @pytest.mark.asyncio
 async def test_invalid_secret_fails_before_any_request(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -348,16 +355,9 @@ async def test_workday_resolves_us_country_before_discarding_multi_location_stud
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize(
-    "info,partial",
-    [
-        ({"location": "Lemont", "additionalLocations": ["Batavia"]}, True),
-        ({"location": "2 Locations", "country": {"descriptor": "United States of America"}}, False),
-    ],
-)
-async def test_workday_unresolved_details_cannot_confirm_absence(
-    info: dict[str, object], partial: bool
-) -> None:
+async def test_an_unread_place_keeps_the_job_without_doubting_the_board() -> None:
+    from poller.filter import filter_us_locations, keep_known_places
+
     company = make_company(source_type="workday", board_token="acme.wd5.myworkdayjobs.com/Jobs")
     client = AsyncMock()
     client.post_json.return_value = {
@@ -370,10 +370,20 @@ async def test_workday_unresolved_details_cannot_confirm_absence(
             }
         ],
     }
-    client.get_json.return_value = {"jobPostingInfo": info}
+    client.get_json.return_value = {
+        "jobPostingInfo": {"location": "Lemont", "additionalLocations": ["Batavia"]}
+    }
     adapter = WorkdayAdapter()
-    assert len(await adapter.fetch(client, company, company.sources[0])) == 1
-    assert adapter.potentially_truncated is partial
+    rows = await adapter.fetch(client, company, company.sources[0])
+    assert not adapter.potentially_truncated
+    listed = [adapter.normalize(rows[0], company, "2026-12-22T00:00:00Z")]
+    assert filter_us_locations(listed) == []
+    known = replace(listed[0], location="Lemont, IL", locations=["Lemont, IL"])
+    kept = keep_known_places(listed, {known.id: known})
+    assert filter_us_locations(kept)[0].locations == ["Lemont, IL"]
+    # A place that is read and abroad still ends the listing.
+    moved = [replace(listed[0], location="Penang, Malaysia", locations=["Penang, Malaysia"])]
+    assert filter_us_locations(keep_known_places(moved, {known.id: known})) == []
 
 
 @pytest.mark.asyncio

@@ -3,6 +3,7 @@ import type { Database } from '@/db/database';
 import { SyncManager } from './sync-manager';
 import { hotWatchPreparing, setHotWatchPreparing } from './hot-watch';
 import * as feed from './feed-sync';
+import * as guest from '@/classify/guest-classification';
 import * as details from '@/details/cache';
 
 describe('SyncManager lifecycle', () => {
@@ -76,10 +77,12 @@ describe('SyncManager lifecycle', () => {
       return { newPostingIds: [], updatedCount: 0, closedCount: 0, totalCount: 0, skipped: false, error: 'Offline' };
     });
     vi.spyOn(details, 'refreshJobDetails').mockImplementation(async () => { order.push('details'); return 0; });
+    // Refreshing details marks changed jobs for sorting, so sorting first would do it twice.
+    vi.spyOn(guest, 'recomputeGuestCategories').mockImplementation(async () => { order.push('sort'); return 0; });
     const db = { query: vi.fn().mockResolvedValue([]), queryOne: vi.fn().mockResolvedValue(undefined),
       batch: vi.fn().mockResolvedValue(undefined), run: vi.fn().mockResolvedValue(undefined) } as unknown as Database;
     await new SyncManager(db).doSync();
-    expect(order).toEqual(['feed', 'details']);
+    expect(order).toEqual(['feed', 'details', 'sort']);
   });
 
   it('does not invalidate the visible feed when an unchanged sync only updates its timestamp', async () => {

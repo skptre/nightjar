@@ -4,6 +4,11 @@ import { useAutosave, type SaveStatus } from '@/hooks/useAutosave';
 
 type Save = (value: string) => Promise<boolean>;
 
+/** On a Mac an empty date field shows today's date, which reads as an answer. This says "No date" until it's being filled in. */
+export function DateBox({ empty, children }: { empty: boolean; children: React.ReactNode }): React.ReactNode {
+  return <span className={`date-box ${empty ? 'undated' : ''}`}>{children}</span>;
+}
+
 /** The same quiet confirmation next to every field that saves itself. */
 export function SaveNote({ status, onRetry }: { status: SaveStatus; onRetry?: () => void }): React.ReactNode {
   return <span className={`save-note ${status}`} role="status">
@@ -96,8 +101,8 @@ export function DateField({ id, name, label, value, onSave, className = '' }: {
   };
   return <div className={`field ${className}`}>
     <div className="field-top"><label className="flab" htmlFor={id}>{name}</label>
-      {problem ? <span className="save-note error" role="status">Not a full date, so nothing changed</span> : <SaveNote status={status} onRetry={commit} />}</div>
-    <input ref={input} id={id} className="fld sm" type="date" min="2000-01-01" max="2100-12-31" aria-label={label} value={draft}
-      onChange={e => change(e.target.value)} onBlur={leave} onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
+      {problem ? <span className="save-note error" role="status">Use a full date, like 12/30/2026</span> : <SaveNote status={status} onRetry={commit} />}</div>
+    <DateBox empty={!draft}><input ref={input} id={id} className="fld sm" type="date" min="2000-01-01" max="2100-12-31" aria-label={label} value={draft}
+      onChange={e => change(e.target.value)} onBlur={leave} onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); }} /></DateBox>
   </div>;
 }

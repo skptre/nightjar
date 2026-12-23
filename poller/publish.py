@@ -8,6 +8,8 @@ Layout of the output directory (deployed to GitHub Pages as-is)::
     details/<bucket>-<sha>.json  description packs, fetched lazily
     details/index-<sha>.json   which pack holds each description bucket
     companies/<sha256>.json    company display names and typical opening months
+    logos/index-<sha>.json     which picture each company uses, by normalized name
+    logos/<sha16>.webp         the pictures, named by the start of their own hash
 
 Every file except the manifest is named by the SHA-256 of its bytes, so it never
 changes once published and caches forever.
@@ -54,6 +56,9 @@ FIRST_CHUNK_SIZE = 250
 CHUNK_SIZE = 2000
 # Static pages published alongside the feed when present in the data directory.
 PASSTHROUGH_FILES = ("index.html", "health.json")
+# The reviewed logo set lives with the app, which ships it; the feed carries the same one.
+LOGO_INDEX = Path("app/src/logos/index.json")
+LOGO_DIR = Path("app/public/logos")
 
 
 @dataclass(frozen=True)
@@ -133,6 +138,22 @@ def _write_addressed(
     return {"path": relative, "sha256": digest}
 
 
+def _write_logos(out_dir: Path, root: Path) -> dict[str, str] | None:
+    """Publish the app's logo set, so companies added later reach installed copies too."""
+    index_path = root / LOGO_INDEX
+    if not index_path.is_file():
+        return None
+    index: dict[str, str] = json.loads(index_path.read_bytes())
+    (out_dir / "logos").mkdir(parents=True, exist_ok=True)
+    published: dict[str, str] = {}
+    for key, name in sorted(index.items()):
+        source = root / LOGO_DIR / f"{name}.webp"
+        if source.is_file() and _sha256(source.read_bytes()).startswith(name):
+            shutil.copyfile(source, out_dir / "logos" / source.name)
+            published[key] = name
+    return _write_addressed(out_dir, "logos", _encode(published), prefix="index-")
+
+
 def publish_site(
     postings: Mapping[str, Posting],
     store: CanonicalStore,
@@ -141,6 +162,7 @@ def publish_site(
     now: datetime,
     companies: Iterable[Company] | None = None,
     passthrough_dir: Path | None = None,
+    logo_root: Path | None = None,
 ) -> PublishResult:
     """Advance the published version if listings changed, then write the whole site.
 
@@ -232,6 +254,8 @@ def publish_site(
             **_write_addressed(out_dir, "companies", _encode(dict(sorted(meta.items())))),
             "count": len(meta),
         }
+    if logo_root is not None and (logos := _write_logos(out_dir, logo_root)):
+        manifest["logos"] = logos
     (out_dir / "manifest.json").write_bytes(_encode(manifest))
 
     if passthrough_dir is not None:
@@ -308,6 +332,10 @@ def verify_site(out_dir: Path) -> dict[str, int]:
 
     if "companies" in manifest:
         _read_verified(out_dir, manifest["companies"])
+    if "logos" in manifest:
+        for name in _read_verified(out_dir, manifest["logos"]).values():
+            if not (out_dir / "logos" / f"{name}.webp").is_file():
+                raise ValueError(f"missing logo {name}")
 
     return {
         "version": version,
@@ -339,6 +367,7 @@ def main() -> None:
             now=datetime.now(UTC),
             companies=load_boards(args.registry, args.data_dir),
             passthrough_dir=args.data_dir,
+            logo_root=Path(__file__).resolve().parent.parent,
         )
     report = verify_site(args.out)
     print(json.dumps({"publish": result.__dict__, "verified": report}, sort_keys=True))

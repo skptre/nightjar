@@ -272,9 +272,9 @@ async fn execute_sql_batch(
         }
     };
 
-    run_sqlite_batch(&pool, statements).await.map_err(|error| {
+    run_sqlite_batch(&pool, statements).await.map_err(|_error| {
         #[cfg(debug_assertions)]
-        eprintln!("Nightjar database batch failed: {error}");
+        eprintln!("Nightjar database batch failed: {_error}");
         "Nightjar database batch failed".to_string()
     })
 }
@@ -303,9 +303,9 @@ async fn execute_sql_query(
 
     run_sqlite_query(&pool, query, values)
         .await
-        .map_err(|error| {
+        .map_err(|_error| {
             #[cfg(debug_assertions)]
-            eprintln!("Nightjar database query failed: {error}");
+            eprintln!("Nightjar database query failed: {_error}");
             "Nightjar database query failed".to_string()
         })
 }
@@ -576,6 +576,32 @@ fn stay_awake_when_hidden() {
     std::mem::forget(activity);
 }
 
+/// WebKit draws web views at about 60 frames a second, and at 30 in Low Power
+/// Mode, whatever the screen can do. Follow the screen instead. Native apps do
+/// the same. The switch is not public API, so every step checks that it exists;
+/// without it the app simply draws at WebKit's own pace.
+#[cfg(target_os = "macos")]
+fn follow_screen_refresh(window: &tauri::WebviewWindow) {
+    use objc2::{msg_send, rc::Retained, runtime::{AnyClass, AnyObject}, sel};
+    use objc2_foundation::{NSArray, NSString};
+    let _ = window.with_webview(|webview| unsafe {
+        let view = webview.inner().cast::<AnyObject>();
+        let Some(class) = AnyClass::get(c"WKPreferences") else { return };
+        if view.is_null() || !class.metaclass().responds_to(sel!(_features)) || !class.responds_to(sel!(_setEnabled:forFeature:)) {
+            return;
+        }
+        let config: Retained<AnyObject> = msg_send![&*view, configuration];
+        let preferences: Retained<AnyObject> = msg_send![&*config, preferences];
+        let features: Retained<NSArray<AnyObject>> = msg_send![class, _features];
+        for feature in features.iter() {
+            let key: Retained<NSString> = msg_send![&*feature, key];
+            if key.to_string() == "PreferPageRenderingUpdatesNear60FPSEnabled" {
+                let _: () = msg_send![&*preferences, _setEnabled: false, forFeature: &*feature];
+            }
+        }
+    });
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -613,6 +639,10 @@ pub fn run() {
         .setup(|app| {
             #[cfg(target_os = "macos")]
             stay_awake_when_hidden();
+            #[cfg(target_os = "macos")]
+            if let Some(window) = app.get_webview_window("main") {
+                follow_screen_refresh(&window);
+            }
             start_clock(app.handle().clone());
 
             if cfg!(debug_assertions) {

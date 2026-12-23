@@ -36,6 +36,7 @@ from poller.filter import (
     filter_feed_mapping,
     filter_student_roles,
     filter_us_locations,
+    keep_known_places,
 )
 from poller.highlights import attach_highlights
 from poller.http import WORKDAY_LIMIT_GROUP, RateLimitedClient
@@ -45,6 +46,7 @@ from poller.registry import (
     classify_tier_distribution,
     update_source_activity,
 )
+from poller.remote_descriptions import apply_descriptions, describe_workday
 from poller.sources import get_adapter
 from poller.sources.workday import WorkdayAdapter, build_public_url, parse_board_token
 from poller.store import (
@@ -63,7 +65,8 @@ logger = logging.getLogger(__name__)
 # A source that loses half its jobs at once is held back from closing them. If the
 # lower count then holds steady for a few runs it is real (a season ending, a
 # board pruned) and is accepted. A fall to almost nothing looks like a broken
-# source instead, so that one waits for someone to approve it.
+# source instead, so that one waits for someone to approve it, unless the board
+# itself loaded in full and simply no longer lists those jobs.
 DROP_CONFIRM_RUNS = 3
 DROP_AUTO_ACCEPT_SHARE = 0.2
 DROP_STEADY_TOLERANCE = 0.1
@@ -71,11 +74,15 @@ DROP_STEADY_TOLERANCE = 0.1
 WORKDAY_MAX_CONCURRENT_BOARDS = 6
 # Stop starting Workday boards after this long so the job ends inside its timeout.
 WORKDAY_START_BUDGET_SECONDS = 10 * 60
+# At home nothing waits for the result, so every board gets its turn.
+WORKDAY_HOME_BUDGET_SECONDS = 60 * 60
 
 
-def _drop_warning(previous_count: int | None, current_count: int) -> str | None:
+def _drop_warning(
+    previous_count: int | None, current_count: int, delisted: bool = False
+) -> str | None:
     if previous_count is not None and previous_count >= 20 and current_count <= previous_count / 2:
-        if current_count < previous_count * DROP_AUTO_ACCEPT_SHARE:
+        if current_count < previous_count * DROP_AUTO_ACCEPT_SHARE and not delisted:
             return (
                 f"Suspicious result drop: {previous_count} -> {current_count}; "
                 "closures blocked until approved"
@@ -88,10 +95,14 @@ def _drop_warning(previous_count: int | None, current_count: int) -> str | None:
 
 
 def _review_drop(
-    health: SourceHealth, previous_count: int | None, current_count: int, run_id: str
+    health: SourceHealth,
+    previous_count: int | None,
+    current_count: int,
+    run_id: str,
+    delisted: bool = False,
 ) -> tuple[str | None, SourceHealth]:
     """Return the drop warning still in force, and health updated with the confirmation count."""
-    warning = _drop_warning(previous_count, current_count)
+    warning = _drop_warning(previous_count, current_count, delisted)
     if warning is None or warning.endswith("until approved"):
         return warning, health
     if health.pending_drop_run != run_id:
@@ -362,11 +373,20 @@ async def collect(
     skip_registry_candidates: bool,
     data_dir: Path,
     families: set[str] | None = None,
+    workday_budget: float | None = None,
 ) -> Collection:
     """Fetch the given boards (and Simplify) without changing the feed or state."""
     collection = Collection(families=sorted(families) if families else [])
     collection.attempted = [f"{source.type}:{company.slug}" for company, source in tasks]
     location_cache = dict(state.workday_locations)
+    # Stalest first: if time runs out, it is never the same boards that miss out.
+    tasks = sorted(
+        tasks,
+        key=lambda task: (
+            state.sources.get(f"{task[1].type}:{task[0].slug}", SourceHealth()).last_polled_at
+            or ""
+        ),
+    )
     if tasks:
         loaded = dict(state.http_cache)
         async with RateLimitedClient() as client:
@@ -376,7 +396,9 @@ async def collect(
                 1 if client.slow_workday else WORKDAY_MAX_CONCURRENT_BOARDS
             )
 
-            workday_deadline = time.monotonic() + WORKDAY_START_BUDGET_SECONDS
+            workday_deadline = time.monotonic() + (
+                WORKDAY_START_BUDGET_SECONDS if workday_budget is None else workday_budget
+            )
 
             async def poll(
                 company: Any, source: Any
@@ -608,7 +630,7 @@ async def run_pipeline(
     current_postings: list[Posting] = []
 
     for postings in fetch_results.values():
-        current_postings.extend(postings)
+        current_postings.extend(keep_known_places(postings, previous_feed))
 
     if collection.simplify is not None:
         current_postings.extend(collection.simplify.postings)
@@ -638,12 +660,35 @@ async def run_pipeline(
             else f"{posting.source}:{posting.company_slug}"
         )
         current_counts[key] = current_counts.get(key, 0) + 1
+    listed_ids = {posting.id for posting in current_postings}
+    listed_counts: dict[str, int] = {}
+    still_listed: dict[str, int] = {}
+    for posting in current_postings:
+        key = f"{posting.source}:{posting.company_slug}"
+        listed_counts[key] = listed_counts.get(key, 0) + 1
+    for posting in previous_feed.values():
+        if posting.closed_at is None and posting.id in listed_ids:
+            key = f"{posting.source}:{posting.company_slug}"
+            still_listed[key] = still_listed.get(key, 0) + 1
     for key in list(complete_keys):
         if key in approved:
             continue
+        before = previous_counts.get(key, 0)
+        # The rest of the board is there and these jobs are not on it: the season
+        # closed. Jobs still listed but no longer kept would be our own filter failing.
+        delisted = (
+            listed_counts.get(key, 0) >= before
+            and still_listed.get(key, 0) < before * DROP_AUTO_ACCEPT_SHARE
+        )
         holder = state.sources if key == "simplify:__meta__" else updated_sources
+        # The board's own poll time names the run: a parallel collector starts
+        # before the merge does, and both must count as one confirmation.
         warning, holder[key] = _review_drop(
-            holder[key], previous_counts.get(key), current_counts.get(key, 0), now_str
+            holder[key],
+            previous_counts.get(key),
+            current_counts.get(key, 0),
+            holder[key].last_polled_at or now_str,
+            delisted,
         )
         if warning:
             health = holder[key]
@@ -657,7 +702,7 @@ async def run_pipeline(
         reported_sources["simplify:__meta__"] = state.sources["simplify:__meta__"]
     # A drop that did not show up again this run is no longer being confirmed.
     for health in reported_sources.values():
-        if health.pending_drop_run not in (None, now_str):
+        if health.pending_drop_run not in (None, now_str, health.last_polled_at):
             health.pending_drop_count = None
             health.pending_drop_runs = 0
             health.pending_drop_run = None
@@ -689,6 +734,10 @@ async def run_pipeline(
         if key not in complete_keys and posting.closed_at is None:
             current_postings.append(posting)
 
+    current_postings, described_ids = apply_descriptions(
+        current_postings, collection, state.description_attempts
+    )
+    fresh_description_ids |= described_ids
     current_postings = filter_student_roles(current_postings)
     current_postings = filter_us_locations(current_postings)
     current_postings = dedupe_postings(
@@ -863,6 +912,7 @@ async def run_collector(
     approved_drop_keys: set[str] | None = None,
     force_poll: bool = False,
     skip_registry_candidates: bool = False,
+    describe: bool = False,
     now: datetime | None = None,
 ) -> Collection:
     """Collect one ATS family and write its results for the merge step. Changes no data."""
@@ -897,7 +947,17 @@ async def run_collector(
         skip_registry_candidates=skip_registry_candidates,
         data_dir=resolved_data,
         families={family},
+        workday_budget=WORKDAY_HOME_BUDGET_SECONDS if describe else None,
     )
+    if describe and family == "workday":
+        async with RateLimitedClient() as client:
+            await describe_workday(
+                collection,
+                load_feed(resolved_data / "feed.json"),
+                state.description_attempts,
+                client,
+                now_str,
+            )
     collection.save(out_path)
     logger.info("collector %s: %d results written to %s", family, len(collection.results), out_path)
     return collection
@@ -930,6 +990,11 @@ def main() -> None:
     )
     parser.add_argument("--collection-out", type=Path)
     parser.add_argument(
+        "--describe",
+        action="store_true",
+        help="With --collect workday: fetch job descriptions too, not only listings",
+    )
+    parser.add_argument(
         "--collections",
         type=Path,
         nargs="+",
@@ -957,6 +1022,7 @@ def main() -> None:
                 approved_drop_keys=set(args.approve_drop),
                 force_poll=args.force,
                 skip_registry_candidates=args.skip_registry_candidates,
+                describe=args.describe,
             )
         )
         return

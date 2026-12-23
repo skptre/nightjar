@@ -2,12 +2,15 @@ import type { CategoryValue } from '@/classify/types';
 export { CATEGORY_GROUPS, CATEGORY_OPTIONS } from '@/classify/types';
 
 export const WORK_AUTH_OPTIONS = [
-  { value: 'us_citizen', label: 'US Citizen', requiresSponsorship: false },
-  { value: 'permanent_resident', label: 'Permanent Resident', requiresSponsorship: false },
-  { value: 'f1_opt_cpt', label: 'F-1 (OPT/CPT)', requiresSponsorship: true },
+  { value: 'us_citizen', label: 'US citizen', requiresSponsorship: false },
+  { value: 'permanent_resident', label: 'Green card', requiresSponsorship: false },
+  { value: 'f1_opt_cpt', label: 'F-1 student (CPT, OPT)', requiresSponsorship: true },
   { value: 'h1b', label: 'H-1B', requiresSponsorship: true },
   { value: 'other', label: 'Other', requiresSponsorship: null },
 ] as const;
+
+/** Stored when someone would rather not say; nothing is ruled out on a guess. */
+export const NOT_SAID = 'unknown';
 
 export type WorkAuth = (typeof WORK_AUTH_OPTIONS)[number]['value'];
 
@@ -51,7 +54,15 @@ export const SYNC_INTERVAL_OPTIONS = [
 
 export const DEFAULT_SYNC_INTERVAL_MS = 300_000;
 
+export type LookingFor = 'internship' | 'new_grad' | 'both';
+export const LOOKING_FOR_OPTIONS = [
+  { value: 'internship', label: 'Internships' },
+  { value: 'new_grad', label: 'New grad roles' },
+  { value: 'both', label: 'Both' },
+] as const satisfies readonly { value: LookingFor; label: string }[];
+
 export interface Profile {
+  looking_for?: LookingFor | undefined;
   degree_type?: DegreeType | undefined;
   graduation: string;
   grad_window: [string, string];
@@ -99,6 +110,11 @@ export function computeGradWindow(graduation: string): [string, string] {
     `${String(startYear)}-${pad(startMonth)}`,
     `${String(endYear)}-${pad(endMonth)}`,
   ];
+}
+
+/** Whether a stored graduation is a real month. */
+export function hasGraduation(graduation: string | undefined): graduation is string {
+  return /^\d{4}-(0[1-9]|1[0-2])$/.test(graduation ?? '');
 }
 
 export function inferRequiresSponsorship(workAuth: string): boolean | null {

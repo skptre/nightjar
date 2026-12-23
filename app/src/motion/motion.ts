@@ -79,8 +79,9 @@ export function useGlide(): {
     const st = last.current;
     if (st.row === row && st.y === y && st.h === h) return;
     const shown = g.style.opacity === '1';
-    g.style.transition = shown ? 'top 180ms var(--out), height 180ms var(--out), opacity 150ms ease' : 'opacity 150ms ease';
-    g.style.top = `${String(y)}px`;
+    g.style.transition = shown ? 'transform 180ms var(--out), opacity 150ms ease' : 'opacity 150ms ease';
+    // Moved by transform, which the graphics chip animates by itself; the height only changes between unlike rows.
+    g.style.transform = `translateY(${String(y)}px)`;
     g.style.height = `${String(h)}px`;
     g.style.opacity = '1';
     last.current = { row, y, h };
@@ -91,6 +92,32 @@ export function useGlide(): {
   }, [glideTo]);
   const hide = useCallback((): void => glideTo(null), [glideTo]);
   return useMemo(() => ({ glideRef, onMouseMove, onMouseLeave: hide, hide }), [onMouseMove, hide]);
+}
+
+/**
+ * Rows lean back and dim over the last stretch of the list, straightening as they
+ * scroll up into view. Only the row or two inside that stretch carry a style: as a
+ * scroll-driven animation on every row, each one stayed a layer of its own, and
+ * opening a job had to move all of them at once.
+ */
+export function tiltRows(scroller: HTMLElement | null): void {
+  if (!scroller || prefersReducedMotion()) return;
+  const view = scroller.clientHeight, bottom = scroller.scrollTop + view;
+  if (!view) return;
+  const rows = [...scroller.querySelectorAll<HTMLElement>('.rz')].map((el) => {
+    const row = el.parentElement!;
+    return { el, top: row.offsetTop + (row.offsetParent as HTMLElement).offsetTop, height: el.offsetHeight };
+  });
+  for (const { el, top, height } of rows) {
+    const progress = Math.max(0, Math.min(1, (bottom - top) / ((view + height) * 0.19)));
+    // Seen straight on, leaning back by an angle is a squeeze by its cosine.
+    const transform = progress < 1 ? `scaleY(${Math.cos((1 - progress) * 16 * Math.PI / 180).toFixed(4)})` : '';
+    const opacity = progress < 1 ? (0.35 + 0.65 * progress).toFixed(3) : '';
+    if (el.dataset.lean === opacity || (!opacity && !el.dataset.lean)) continue;
+    el.dataset.lean = opacity;
+    el.style.transform = transform;
+    el.style.opacity = opacity;
+  }
 }
 
 /** Cards lean toward the pointer and catch a soft light where it sits. */
@@ -169,8 +196,11 @@ export function useScrollThumb(): { thumbRef: React.RefObject<HTMLDivElement | n
     if (!th) return;
     const ratio = c.clientHeight / c.scrollHeight;
     if (ratio >= 1) return;
-    th.style.top = `${(c.scrollTop / c.scrollHeight * 100).toFixed(2)}%`;
-    th.style.height = `${(ratio * 100).toFixed(2)}%`;
+    // Sized once and moved by transform, so following the scroll never lays the page out again.
+    const track = c.clientHeight - 28, h = Math.max(24, track * ratio);
+    const height = `${h.toFixed(0)}px`;
+    if (th.style.height !== height) th.style.height = height;
+    th.style.transform = `translateY(${(c.scrollTop / (c.scrollHeight - c.clientHeight) * (track - h)).toFixed(1)}px)`;
     th.style.opacity = '.5';
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => { th.style.opacity = '0'; }, 900);

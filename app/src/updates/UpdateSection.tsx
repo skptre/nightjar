@@ -9,12 +9,10 @@ export function UpdateSection(): React.ReactNode {
   const { db } = useDatabase(); const update = useUpdater();
   const busy = ['checking', 'backing-up', 'downloading', 'installing'].includes(update.phase);
   const notes = update.notes.split('\n').map(line => line.replace(/^\s*[-*•]\s*/, '').trim()).filter(Boolean).slice(0, 6);
-  return <section data-sec="updates" id="updates" aria-labelledby="updates-heading">
-    <h2 id="updates-heading" className="h2">Updates</h2>
-    <p className="dsc" style={{ marginBottom: 18 }}>{isTauri() ? 'Nightjar checks when it opens and every six hours. You decide when to install.' : 'App updates come with the installed desktop version.'}</p>
+  return <section id="updates" aria-label="Updates">
     <div className="srow">
       <div><div className="lbl">Nightjar {APP_VERSION}</div>
-        <div className="dsc">{update.phase === 'checking' ? 'Looking for a newer version…' : update.message || 'Up to date as far as we know.'}{update.progress !== null && ` ${String(update.progress)}%`}</div></div>
+        <div className="dsc">{update.phase === 'checking' ? 'Looking for a newer version…' : update.message || (isTauri() ? 'Checks for updates by itself. You decide when to install.' : 'Updates come with the desktop app.')}{update.progress !== null && ` ${String(update.progress)}%`}</div></div>
       {isTauri() && <button type="button" className="ghost sm" disabled={busy} onClick={() => void checkForUpdates()}>
         {update.phase === 'checking' && <Glyph name="spin" size={13} width={1.8} className="spin" />}
         {update.phase === 'checking' ? 'Checking…' : update.phase === 'available' ? 'Check again' : 'Check for updates'}

@@ -1,7 +1,6 @@
 import { createContext, useContext, useState, useCallback, type ReactNode } from 'react';
 import type { Profile } from '@/profile/types';
 import { clearProfile, loadProfile, saveProfile } from '@/profile/profile-store';
-import { ProfileSetup } from '@/profile/ProfileSetup';
 import { setFeed } from '@/views/Feed/feed-store';
 
 interface ProfileContextValue {
@@ -9,6 +8,9 @@ interface ProfileContextValue {
   updateProfile: (updates: Partial<Profile>) => void;
   beginProfileSetup: () => void;
   deleteProfile: () => void;
+  /** Setup is on screen: on the first launch, or when asked for. */
+  settingUp: boolean;
+  finishSetup: (profile: Profile | null) => void;
 }
 
 const ONBOARDING_DISMISSED_KEY = 'nightjar_onboarding_dismissed';
@@ -22,7 +24,7 @@ export function useProfile(): ProfileContextValue {
 
 export function ProfileProvider({ children }: { children: ReactNode }): ReactNode {
   const [profile, setProfile] = useState<Profile | null>(() => loadProfile());
-  const [showSetup, setShowSetup] = useState(false);
+  const [settingUp, setSettingUp] = useState(() => !loadProfile() && localStorage.getItem(ONBOARDING_DISMISSED_KEY) !== 'true');
 
   const updateProfile = useCallback(
     (updates: Partial<Profile>) => {
@@ -36,34 +38,29 @@ export function ProfileProvider({ children }: { children: ReactNode }): ReactNod
     [],
   );
 
-  const handleSetupComplete = useCallback(
-    (newProfile: Profile) => {
-      saveProfile(newProfile);
-      localStorage.setItem(ONBOARDING_DISMISSED_KEY, 'true');
-      setProfile(newProfile);
+  /** Leave setup, with the answers or without them. Either way it won't open by itself again. */
+  const finishSetup = useCallback((next: Profile | null): void => {
+    localStorage.setItem(ONBOARDING_DISMISSED_KEY, 'true');
+    if (next) {
+      saveProfile(next);
+      setProfile(next);
       setFeed({ viewMode: 'for-you' });
-      setShowSetup(false);
-    },
-    [],
-  );
+    }
+    setSettingUp(false);
+  }, []);
 
   const beginProfileSetup = useCallback((): void => {
-    setShowSetup(true);
+    setSettingUp(true);
   }, []);
 
   const deleteProfile = useCallback((): void => {
     clearProfile();
-    localStorage.removeItem(ONBOARDING_DISMISSED_KEY);
     setProfile(null);
     setFeed({ viewMode: 'all', selectedCategories: new Set(), selectedDomains: new Set() });
-    setShowSetup(false);
   }, []);
 
-  if (showSetup) {
-    return <ProfileSetup initialProfile={profile} onComplete={handleSetupComplete} onBack={() => setShowSetup(false)} />;
-  }
   return (
-    <ProfileContext.Provider value={{ profile, updateProfile, beginProfileSetup, deleteProfile }}>
+    <ProfileContext.Provider value={{ profile, updateProfile, beginProfileSetup, deleteProfile, settingUp, finishSetup }}>
       {children}
     </ProfileContext.Provider>
   );

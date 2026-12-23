@@ -5,6 +5,8 @@ import { NightjarDB } from '@/db/database';
 import { clearUnsavedDrafts } from '@/hooks/useAutosave';
 import { setTrackerQuery, trackerQuerySnapshot } from '@/lib/search';
 import { PipelineView } from './PipelineView';
+import { feedSnapshot, resetFeedStore } from '@/views/Feed/feed-store';
+import { feedSignature, loadFeed } from '@/views/Feed/feed-load';
 
 const state = vi.hoisted(() => ({ db: null as unknown, toast: vi.fn() }));
 vi.mock('@/providers/DatabaseProvider', () => ({ useDatabase: () => ({ db: state.db }) }));
@@ -49,7 +51,7 @@ it('puts back the saved date when an unfinished one is left behind, and clears i
   const applied = await screen.findByLabelText('Applied date for Acme') as HTMLInputElement;
   fireEvent.change(applied, { target: { value: '0002-12-01' } }); fireEvent.blur(applied);
   expect(applied.value).toBe('2026-12-01');
-  expect(screen.getByText(/Not a full date/)).toBeTruthy();
+  expect(screen.getByText(/Use a full date/)).toBeTruthy();
   fireEvent.change(applied, { target: { value: '' } }); fireEvent.blur(applied);
   await waitFor(async () => expect((await app<{ d: string | null }>('SELECT applied_at d FROM applications'))?.d).toBeNull());
 });
@@ -167,4 +169,26 @@ it('draws a long tracker a page at a time', async () => {
     { sql: "INSERT INTO applications (posting_id,status,created_at,updated_at) VALUES (?,'saved',?,?)", params: [`p${String(i)}`, 'x', 'x'] }]).flat());
   const { container } = view();
   await waitFor(() => expect(container.querySelectorAll('.trow').length).toBe(120));
+});
+
+it('keeps Jobs in step when an application is removed, brought back or moved', async () => {
+  resetFeedStore();
+  await add('a', 'Acme', {}, 'saved');
+  await loadFeed(db, feedSignature(0, feedSnapshot().reloadKey));
+  const inJobs = (): string | null | undefined => feedSnapshot().rawRows.find((row) => row.id === 'a')?.application_status;
+  expect(inJobs()).toBe('saved');
+  const before = feedSnapshot().reloadKey;
+  view(); await open('Acme');
+  fireEvent.click(await screen.findByRole('button', { name: /^Remove Acme Intern/ }));
+  await waitFor(() => expect(inJobs()).toBeNull());
+  // And the list is reread from the database, which agrees.
+  expect(feedSnapshot().reloadKey).toBeGreaterThan(before);
+  await loadFeed(db, feedSignature(0, feedSnapshot().reloadKey));
+  expect(inJobs()).toBeNull();
+  const [, , options] = state.toast.mock.calls.at(-1) as [string, string, { actions: { onClick: () => void }[] }];
+  act(() => options.actions[0]!.onClick());
+  await waitFor(() => expect(inJobs()).toBe('saved'));
+  fireEvent.click(await screen.findByRole('button', { name: 'Stage for Acme: Saved' }));
+  fireEvent.click(await screen.findByRole('menuitemradio', { name: 'Applied' }));
+  await waitFor(() => expect(inJobs()).toBe('applied'));
 });

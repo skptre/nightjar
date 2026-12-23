@@ -99,6 +99,7 @@ class RateLimitedClient:
         self._host_budget = host_budget
         self._rate_limited: set[str] = set()
         self._limit_strikes: dict[str, int] = {}
+        self._bot_checked: set[str] = set()
         if slow_workday is None:
             slow_workday = os.environ.get(WORKDAY_SLOW_ENV, "") not in ("", "0")
         self.slow_workday = slow_workday
@@ -152,8 +153,9 @@ class RateLimitedClient:
         return sorted(self._rate_limited)
 
     def _check_rate_limit(self, host: str, source: str, company_slug: str) -> None:
-        if self.limit_group(host) in self._rate_limited:
-            raise RateLimitedError(source, company_slug, f"{host} is rate-limiting this run")
+        # A site that showed a bot check is left alone for the rest of the run.
+        if host in self._bot_checked or self.limit_group(host) in self._rate_limited:
+            raise RateLimitedError(source, company_slug, f"{host} is refusing this run")
 
     def _strike(self, host: str) -> None:
         """Count a refusal; WORKDAY_BREAKER_STRIKES in a row stop Workday this run."""
@@ -259,6 +261,7 @@ class RateLimitedClient:
         self._check_rate_limit(host, source, company_slug)
         for attempt in range(MAX_RETRIES):
             async with lock:
+                self._check_rate_limit(host, source, company_slug)
                 await self._enforce_host_delay(host)
                 self._record_request(host, source, company_slug)
 
@@ -298,6 +301,7 @@ class RateLimitedClient:
                 if challenged is not None:
                     # Bot checks are refusals too: a run of them means Workday is
                     # checking this whole address, so stop asking for this run.
+                    self._bot_checked.add(host)
                     self._strike(host)
                     raise challenged
                 if response.status_code == 429 or response.status_code >= 500:
@@ -366,6 +370,7 @@ class RateLimitedClient:
                     f"host budget exceeded for {host} ({self._host_budget} requests)",
                 )
             async with lock:
+                self._check_rate_limit(host, source, company_slug)
                 await self._enforce_host_delay(host)
                 self._record_request(host, source, company_slug)
                 client = await self._get_client()
@@ -404,6 +409,7 @@ class RateLimitedClient:
                 if challenged is not None:
                     # Bot checks are refusals too: a run of them means Workday is
                     # checking this whole address, so stop asking for this run.
+                    self._bot_checked.add(host)
                     self._strike(host)
                     raise challenged
                 if response.status_code == 429 or response.status_code >= 500:
@@ -507,6 +513,7 @@ class RateLimitedClient:
                     if challenged is not None:
                         # Bot checks are refusals too: a run of them means Workday is
                         # checking this whole address, so stop asking for this run.
+                        self._bot_checked.add(host)
                         self._strike(host)
                         raise challenged
                     if response.status_code == 429 or response.status_code >= 500:
@@ -565,6 +572,7 @@ class RateLimitedClient:
         self._check_rate_limit(host, source, company_slug)
         for attempt in range(MAX_RETRIES):
             async with lock:
+                self._check_rate_limit(host, source, company_slug)
                 await self._enforce_host_delay(host)
                 self._record_request(host, source, company_slug)
 
@@ -587,6 +595,7 @@ class RateLimitedClient:
                 if challenged is not None:
                     # Bot checks are refusals too: a run of them means Workday is
                     # checking this whole address, so stop asking for this run.
+                    self._bot_checked.add(host)
                     self._strike(host)
                     raise challenged
                 if response.status_code == 429 or response.status_code >= 500:

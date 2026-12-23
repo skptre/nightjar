@@ -1,117 +1,150 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { CompanyMark } from '@/components/CompanyMark';
+import { AS_TYPED } from '@/lib/input';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDatabase } from '@/providers/DatabaseProvider';
+import { useProfile } from '@/providers/ProfileProvider';
 import { useSync } from '@/providers/SyncProvider';
-import { useWatchlist, toggleWatch } from '@/hooks/useWatchlist';
+import { useWatchedKeys, useWatchlist, toggleWatch } from '@/hooks/useWatchlist';
 import { Glyph } from '@/components/Icon';
+import { useToast } from '@/components/Toast';
+import { forYou } from '@/match/match';
 import { Panel } from '@/motion/Panel';
 import { tilt, useGlide } from '@/motion/motion';
-import { hasPostedDate, initial, postedAt } from '@/views/Feed/PostingRow';
-import { setFeed } from '@/views/Feed/feed-store';
-import { relativeDue, dueDate } from '@/views/Pipeline/stages';
+import { removeApplication } from '@/outcomes/outcome-service';
+import { saveJob } from '@/views/Feed/job-actions';
+import { Bookmark, cityLabel, hasPostedDate, isTracked, postedAt, type BookmarkPop, type PostingRowData } from '@/views/Feed/PostingRow';
+import { feedSnapshot, feedSubscribe, markStatuses, setFeed, trackerChanged } from '@/views/Feed/feed-store';
 import { companyKey, sameCompany } from '@/lib/company-key';
-import { feedOnlyCompanies, HOT_WATCH_EVENT, hotWatchCheckedAt, hotWatchPreparing } from '@/sync/hot-watch';
+import { HOT_WATCH_EVENT, HOT_WATCH_NOW_EVENT, hotWatchPreparing, watchStatuses, type WatchStatus } from '@/sync/hot-watch';
 import { useAwaySince } from '@/lib/last-visit';
-import { dayOf, timeAgo } from '@/lib/dates';
+import { timeAgo } from '@/lib/dates';
 import type { Database } from '@/db/database';
+import { nextSteps, stageCounts, type TrackedJob } from './next-steps';
 
 interface CompanyCount { name: string; slug: string; count: number }
-interface TrackedJob { id: string; company: string; status: string; next: string | null; due: string | null }
-interface NewRole { id: string; company: string; slug: string; title: string; first_seen_at: string; posted_at: string | null; status: string | null }
-interface HomeData { companies: CompanyCount[]; tracked: TrackedJob[]; recent: NewRole[] }
 
 const RECENT_DAYS = 7;
-const ROLES_SHOWN = 6;
-const text = (path: string): string => `json_extract(p.data,'$.${path}')`;
+const NEWS_SHOWN = 4;
+const PICKS_SHOWN = 5;
+const STEPS_SHOWN = 3;
 
-async function loadHome(db: Database, since: string): Promise<HomeData> {
-  const valid = "json_valid(p.data) AND p.id NOT LIKE 'local-%'";
-  const [companies, tracked, recent] = await Promise.all([
-    db.query<CompanyCount>(`SELECT ${text('company')} AS name, ${text('company_slug')} AS slug, COUNT(*) AS count
-      FROM postings_cache p WHERE p.closed_at IS NULL AND ${valid} GROUP BY 1, 2`),
-    db.query<TrackedJob>(`SELECT p.id, CASE WHEN json_valid(p.data) THEN ${text('company')} END AS company, a.status,
-      a.next_action AS next, COALESCE(NULLIF(a.next_action_at,''), a.deadline) AS due
-      FROM applications a JOIN postings_cache p ON p.id = a.posting_id`),
-    db.query<NewRole>(`SELECT p.id, ${text('company')} AS company, ${text('company_slug')} AS slug, ${text('title')} AS title,
-      ${text('posted_at')} AS posted_at, p.first_seen_at, a.status
-      FROM postings_cache p LEFT JOIN applications a ON a.posting_id = p.id
-      WHERE p.first_seen_at > ? AND p.closed_at IS NULL AND ${valid} ORDER BY p.first_seen_at DESC`, [since]),
-  ]);
-  return { companies, tracked, recent };
+function loadTracked(db: Database): Promise<TrackedJob[]> {
+  return db.query<Omit<TrackedJob, 'closed'> & { closed: number }>(`SELECT p.id, a.status,
+    COALESCE(CASE WHEN json_valid(p.data) THEN json_extract(p.data,'$.company') END, '') AS company,
+    COALESCE(CASE WHEN json_valid(p.data) THEN json_extract(p.data,'$.title') END, '') AS title,
+    a.next_action AS next, a.next_action_at AS nextAt, a.deadline, a.updated_at AS updated,
+    CASE WHEN p.closed_at IS NULL THEN 0 ELSE 1 END AS closed
+    FROM applications a JOIN postings_cache p ON p.id = a.posting_id WHERE a.status NOT IN ('new','skipped')`)
+    .then((rows) => rows.map((row) => ({ ...row, closed: row.closed === 1 })));
 }
 
 export function HomeView(): React.ReactNode {
   const { db } = useDatabase();
+  const { toast } = useToast();
+  const { profile, beginProfileSetup } = useProfile();
   const { lastSyncedAt, status: syncStatus, dataRevision } = useSync();
-  const dataToken = dataRevision ?? lastSyncedAt;
   const navigate = useNavigate();
   const watched = useWatchlist();
+  const watchedKeys = useWatchedKeys();
   const awaySince = useAwaySince();
-  const [data, setData] = useState<HomeData | null>(null);
-  const loading = data === null;
+  const feed = useSyncExternalStore(feedSubscribe, feedSnapshot);
+  const [tracked, setTracked] = useState<TrackedJob[] | null>(null);
   const [error, setError] = useState(false);
   const [adding, setAdding] = useState(false);
   const [query, setQuery] = useState('');
   const [leaving, setLeaving] = useState<string | null>(null);
+  const [pop, setPop] = useState<BookmarkPop | null>(null);
+  // Jobs saved from here stay in place, bookmarked, instead of vanishing under the cursor.
+  const [kept, setKept] = useState<ReadonlySet<string>>(new Set());
   const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const updates = useGlide();
+  const picksGlide = useGlide();
+  const newsGlide = useGlide();
   const watchGlide = useGlide();
   useEffect(() => () => { if (leaveTimer.current) clearTimeout(leaveTimer.current); }, []);
   const [, setHotTick] = useState(0);
+  const [retrying, setRetrying] = useState(false);
   useEffect(() => {
-    const ran = (): void => setHotTick(tick => tick + 1);
+    const ran = (): void => { setHotTick(tick => tick + 1); setRetrying(false); };
     window.addEventListener(HOT_WATCH_EVENT, ran);
-    const minute = setInterval(ran, 60_000);
+    const minute = setInterval(() => setHotTick(tick => tick + 1), 60_000);
     return () => { window.removeEventListener(HOT_WATCH_EVENT, ran); clearInterval(minute); };
   }, []);
-  const watching = watched.length > 0;
   useEffect(() => {
     let cancelled = false;
-    // Nothing recent to read when no company is watched.
-    const since = watching ? new Date(Date.now() - RECENT_DAYS * 86400000).toISOString() : '9999';
-    loadHome(db, since).then(next => { if (!cancelled) { setData(next); setError(false); } })
-      .catch(() => { if (!cancelled) { setError(true); setData(current => current ?? { companies: [], tracked: [], recent: [] }); } });
+    loadTracked(db).then(next => { if (!cancelled) { setTracked(next); setError(false); } })
+      .catch(() => { if (!cancelled) { setError(true); setTracked(current => current ?? []); } });
     return () => { cancelled = true; };
-  }, [db, dataToken, watching]);
+  }, [db, dataRevision, feed.reloadKey]);
+
+  const rows = feed.pendingRows ?? feed.rawRows;
+  // An empty list right after launch usually means the first jobs are still arriving.
+  const loadingJobs = !feed.loaded || (rows.length === 0 && syncStatus === 'syncing');
 
   // Keyed by company name: one company can reach the feed under several slugs.
   const companies = useMemo(() => {
     const map = new Map<string, CompanyCount>();
-    for (const row of data?.companies ?? []) {
-      const key = companyKey(row.name);
-      if (!row.slug || !key) continue;
+    for (const row of rows) {
+      const key = companyKey(row.company);
+      if (!row.company_slug || !key) continue;
       const entry = map.get(key);
-      if (entry) entry.count += row.count; else map.set(key, { ...row });
+      if (entry) entry.count++; else map.set(key, { name: row.company, slug: row.company_slug, count: 1 });
     }
     return map;
-  }, [data]);
+  }, [rows]);
   const openAt = (company: { slug: string; name: string }): number =>
     companies.get(companyKey(company.name))?.count ?? [...companies.values()].find(c => c.slug === company.slug)?.count ?? 0;
-  const attention = useMemo(() => (data?.tracked ?? []).filter(job => dayOf(job.due) && !['rejected', 'ghosted', 'skipped', 'new'].includes(job.status))
-    .filter(job => dueDate(job.due!).getTime() < Date.now() + 8 * 86400000)
-    .sort((a, b) => a.due!.localeCompare(b.due!)).slice(0, 3), [data]);
-  const newRoles = useMemo(() => (data?.recent ?? []).filter(role => role.status !== 'skipped'
-    && watched.some(company => role.first_seen_at > company.since && sameCompany(company, { company_slug: role.slug, company: role.company })))
-    .sort((a, b) => postedAt(b).localeCompare(postedAt(a))), [data, watched]);
+  const steps = useMemo(() => nextSteps(tracked ?? []), [tracked]);
+  const counts = useMemo(() => stageCounts(tracked ?? []), [tracked]);
+
+  const newRoles = useMemo(() => {
+    if (!watched.length) return [];
+    const since = new Date(Date.now() - RECENT_DAYS * 86400000).toISOString();
+    return rows.filter(role => role.first_seen_at > since
+      && watched.some(company => role.first_seen_at > company.since && sameCompany(company, role)))
+      .sort((a, b) => postedAt(b).localeCompare(postedAt(a)));
+  }, [rows, watched]);
   const whileAway = useMemo(() => awaySince ? newRoles.filter(role => role.first_seen_at > awaySince) : [], [newRoles, awaySince]);
-  const roles = whileAway.length ? whileAway : newRoles;
-  const saved = useMemo(() => (data?.tracked ?? []).filter(job => job.status === 'saved').length, [data]);
-  const openCount = useMemo(() => (data?.companies ?? []).reduce((sum, row) => sum + row.count, 0), [data]);
+  const news = whileAway.length ? whileAway : newRoles;
+
+  // The best open jobs for this person that they haven't dealt with yet.
+  const matches = useMemo(() => profile ? forYou(rows, profile, { watched: watchedKeys }) : [], [rows, profile, watchedKeys]);
+  const picks = useMemo(() => {
+    const inNews = new Set(news.slice(0, NEWS_SHOWN).map(role => role.id));
+    const open = matches.filter(({ posting }) => (!isTracked(posting.application_status) || kept.has(posting.id)) && !inNews.has(posting.id));
+    return open.slice(0, PICKS_SHOWN);
+  }, [matches, news, kept]);
+
   const suggestions = [...companies.values()]
     .filter(c => !watched.some(w => sameCompany(w, { company_slug: c.slug, company: c.name })) && c.name.toLowerCase().includes(query.trim().toLowerCase()))
     .sort((a, b) => query ? a.name.localeCompare(b.name) : b.count - a.count).slice(0, query ? 6 : 3);
+  const statusOf = watchStatuses();
+  const watchStates = watched.map(company => statusOf(company.slug));
+  const tryAgain = (): void => { setRetrying(true); window.dispatchEvent(new Event(HOT_WATCH_NOW_EVENT)); };
   const alertsOn = localStorage.getItem('nightjar_watch_alerts') === 'true';
-  const goCompany = (name: string): void => { setFeed({ companyFilter: companyKey(name), search: '' }); navigate('/jobs'); };
-  const openRole = (role: NewRole): void => {
-    setFeed({ companyFilter: companyKey(role.company), search: '', viewMode: 'all', detailId: role.id, openId: role.id });
+  const goCompany = (name: string): void => { setFeed({ companyFilter: companyKey(name), search: '', viewMode: 'all' }); navigate('/jobs'); };
+  const openRole = (role: PostingRowData, viewMode: 'all' | 'for-you'): void => {
+    setFeed({ companyFilter: viewMode === 'all' ? companyKey(role.company) : null, search: '', viewMode, detailId: role.id, openId: role.id });
     navigate('/jobs');
   };
-  const feedOnly = feedOnlyCompanies();
+  const seeAll = (): void => setFeed({ viewMode: profile ? 'for-you' : 'all', companyFilter: null, search: '' });
+  const toggleSave = (role: PostingRowData): void => {
+    if (isTracked(role.application_status) && role.application_status !== 'saved') { toast('Manage this application in Tracker.', 'info'); return; }
+    const on = role.application_status !== 'saved';
+    setPop(p => ({ id: role.id, on, n: (p?.n ?? 0) + 1 }));
+    setKept(ids => new Set(ids).add(role.id));
+    // The bookmark answers the click; the reload after the save confirms it.
+    markStatuses({ [role.id]: on ? 'saved' : null });
+    void (on ? saveJob(db, role.id) : removeApplication(db, role.id)).then(() => { trackerChanged(); toast(on ? 'Saved to your tracker' : 'Removed from your tracker'); })
+      .catch(() => { trackerChanged({ [role.id]: role.application_status ?? null }); toast('Could not save this change. Please try again.', 'error'); });
+  };
   const unwatch = (slug: string, name: string): void => {
     watchGlide.hide();
     setLeaving(slug);
     leaveTimer.current = setTimeout(() => { toggleWatch(slug, name); setLeaving(null); }, 220);
   };
+  // Worth saying only when the list may be behind; otherwise the page speaks for itself.
+  const checking = syncStatus === 'syncing' && Date.now() - (Date.parse(lastSyncedAt ?? '') || 0) > 60 * 60 * 1000;
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
   return <div className="page page-enter">
@@ -120,49 +153,60 @@ export function HomeView(): React.ReactNode {
         <div className="home-scroll scroll">
           <div className="home-top">
             <h1 className="h1">{today}</h1>
-            <span>{updatedLabel(lastSyncedAt, syncStatus)}</span>
+            {checking && <span>Checking for new jobs…</span>}
           </div>
-          {error && <p role="alert" className="kicker">Couldn’t load your workspace. Reopen this page to try again.</p>}
+          {error && <p role="alert" className="kicker">Couldn’t load your tracker. Reopen this page to try again.</p>}
 
-          <section aria-label="Needs attention" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 className="kicker">Needs attention this week</h2>
-            {loading ? <div className="cards3">{[0, 1, 2].map(i => <div key={i} className="card" style={{ height: 132 }}><span className="sk" style={{ width: '40%' }} /><span className="sk" style={{ width: '80%', height: 14 }} /><span className="sk" style={{ width: '50%' }} /></div>)}</div>
-              : attention.length ? <div className="cards3">{attention.map(job => {
-                const rel = relativeDue(job.due!);
-                return <Link key={job.id} className="card tilt" to={`/applications?job=${encodeURIComponent(job.id)}`}
-                  onMouseMove={tilt.onMouseMove} onMouseLeave={tilt.onMouseLeave}>
-                  <span className={`card-when ${rel.hot ? 'hot' : ''}`}>{rel.label}</span>
-                  <span className="card-next">{job.next || 'Application deadline'}</span>
-                  <span className="card-co"><span className="mark sm" aria-hidden="true">{initial(job.company)}</span><span>{job.company}</span></span>
-                </Link>;
-              })}</div>
-              : <div className="quiet">
-                <div><strong>You have room to explore.</strong><p>Nothing due in your tracker this week.</p></div>
-                <Link className="link" to="/jobs"><span className="u">Browse jobs</span><Glyph name="go" size={14} /></Link>
-              </div>}
-          </section>
+          {tracked && tracked.length > 0 && <nav className="stages" aria-label="Your applications">
+            {counts.map(stage => <Link key={stage.label} to={stage.to} className={stage.count ? '' : 'none'}>
+              <strong className="tnum">{stage.count.toLocaleString('en-US')}</strong><span>{stage.label}</span>
+            </Link>)}
+          </nav>}
 
-          <section aria-label={whileAway.length ? 'While you were away' : 'New at companies you watch'} onMouseMove={updates.onMouseMove} onMouseLeave={updates.onMouseLeave}
-            style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 4, perspective: 900 }}>
-            <h2 className="kicker" style={{ marginBottom: 8 }}>{whileAway.length ? 'While you were away' : roles.length ? 'New at companies you watch' : 'Pick up where you left off'}</h2>
-            <div ref={updates.glideRef} className="glide" aria-hidden="true" style={{ left: -16, right: -16 }} />
-            {roles.slice(0, ROLES_SHOWN).map(role => <button key={role.id} type="button" className="hrow" data-glide onClick={() => openRole(role)}>
-              <span className="mark lg" aria-hidden="true">{initial(role.company)}</span>
-              <span className="hrow-text"><span>{role.title}</span>
+          {steps.length > 0 && <section aria-label="Needs attention" className="home-sec">
+            <div className="home-head"><h2 className="kicker">Needs attention</h2>
+              {steps.length > STEPS_SHOWN && <Link className="link" to="/applications"><span className="u">{steps.length - STEPS_SHOWN} more in Tracker</span></Link>}</div>
+            <div className="cards3">{steps.slice(0, STEPS_SHOWN).map(step => <Link key={step.key} className="card tilt" to={step.to}
+              onMouseMove={tilt.onMouseMove} onMouseLeave={tilt.onMouseLeave}>
+              <span className={`card-when ${step.hot ? 'hot' : ''}`}>{step.when}</span>
+              <span className="card-next">{step.what}</span>
+              {step.company !== null && <span className="card-co"><CompanyMark name={step.company} size="sm" /><span>{step.company}</span></span>}
+            </Link>)}</div>
+          </section>}
+
+          {news.length > 0 && <section aria-label={whileAway.length ? 'While you were away' : 'New at companies you watch'} className="home-sec rows" onMouseMove={newsGlide.onMouseMove} onMouseLeave={newsGlide.onMouseLeave}>
+            <div className="home-head"><h2 className="kicker">{whileAway.length ? 'While you were away' : 'New at companies you watch'}</h2></div>
+            <div ref={newsGlide.glideRef} className="glide" aria-hidden="true" style={{ left: -16, right: -16 }} />
+            {news.slice(0, NEWS_SHOWN).map(role => <button key={role.id} type="button" className="hrow" data-glide onClick={() => openRole(role, 'all')}>
+              <CompanyMark name={role.company} size="lg" />
+              <span className="hrow-text two"><span>{role.title}</span>
                 <span>{role.company} · {hasPostedDate(role) ? 'posted' : 'found'} {timeAgo(postedAt(role))}</span></span>
               <Glyph name="go" className="go" />
             </button>)}
-            {roles.length > ROLES_SHOWN && <p className="dsc more">And {roles.length - ROLES_SHOWN} more. Pick a company under Watching to see them all.</p>}
-            {saved > 0 && <Link className="hrow" data-glide to="/applications?view=saved">
-              <span className="mark lg" aria-hidden="true"><Glyph name="bookmark" width={1.5} /></span>
-              <span className="hrow-text"><span>{saved} saved {saved === 1 ? 'role' : 'roles'}</span><span>Ready when you are</span></span>
-              <Glyph name="go" className="go" />
-            </Link>}
-            <Link className="hrow" data-glide to="/jobs" onClick={() => setFeed({ companyFilter: null })}>
-              <span className="mark lg" aria-hidden="true"><Glyph name="lines" width={1.5} /></span>
-              <span className="hrow-text"><span className="tnum">{loading || !openCount ? 'All open roles' : `${openCount.toLocaleString('en-US')} open roles`}</span><span>Browse, or narrow to your field</span></span>
-              <Glyph name="go" className="go" />
-            </Link>
+            {news.length > NEWS_SHOWN && <p className="dsc more">And {news.length - NEWS_SHOWN} more. Pick a company under Watching to see them all.</p>}
+          </section>}
+
+          <section aria-label="For you" className="home-sec rows" onMouseMove={picksGlide.onMouseMove} onMouseLeave={picksGlide.onMouseLeave}>
+            <div className="home-head"><h2 className="kicker">For you</h2>
+              {(matches.length > 0 || !profile) && rows.length > 0 && <Link className="link" to="/jobs" onClick={seeAll}>
+                <span className="u">{profile ? `See all ${matches.length.toLocaleString('en-US')}` : `Browse all ${rows.length.toLocaleString('en-US')}`}</span></Link>}</div>
+            <div ref={picksGlide.glideRef} className="glide" aria-hidden="true" style={{ left: -16, right: -16 }} />
+            {!profile ? <div className="quiet">
+              <div><strong>See the jobs that fit you first.</strong><p>Three quick questions: what you want to do, when you graduate, and where you’d like to be.</p></div>
+              <button type="button" className="solid" onClick={beginProfileSetup}>Get started</button>
+            </div> : loadingJobs ? <div role="status" aria-label="Loading jobs">{Array.from({ length: 4 }, (_, i) => <div key={i} className="hrow">
+              <span className="mark lg" /><span className="hrow-text two" style={{ gap: 9 }}><span className="sk" style={{ width: `${String(34 + (i * 13) % 24)}%` }} /><span className="sk" style={{ width: '18%' }} /></span></div>)}</div>
+              : picks.length ? picks.map(({ posting }) => <div key={posting.id} className="hrow pick" data-glide>
+                <button type="button" className="pick-main" onClick={() => openRole(posting, 'for-you')}>
+                  <CompanyMark name={posting.company} size="lg" />
+                  <span className="hrow-text two"><span>{posting.title}</span><span>{[posting.company, cityLabel(posting), posting.pay_label].filter(Boolean).join(' · ')}</span></span>
+                  <span className="pick-when">{timeAgo(postedAt(posting))}</span>
+                </button>
+                <Bookmark posting={posting} pop={pop} onToggle={() => toggleSave(posting)} />
+              </div>)
+                : <div className="quiet"><div><strong>{matches.length ? 'You’re all caught up.' : 'Nothing fits all of that today.'}</strong>
+                  <p>{matches.length ? 'Every job that fits you is already in your tracker.' : 'New jobs arrive every hour. Fewer roles or a wider search in Settings brings more in.'}</p></div>
+                <Link className="link" to="/settings#you"><span className="u">Edit preferences</span><Glyph name="go" size={14} /></Link></div>}
           </section>
         </div>
       </Panel>
@@ -176,7 +220,7 @@ export function HomeView(): React.ReactNode {
           </button>
         </div>
         {adding && <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <input className="fld sm" autoFocus aria-label="Find a company to watch" placeholder="Find a company" value={query}
+          <input className="fld sm" autoFocus aria-label="Find a company to watch" placeholder="Find a company" {...AS_TYPED} value={query}
             onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === 'Escape') setAdding(false); }} />
           {suggestions.map(company => <button key={company.slug} type="button" className="sug" onClick={() => { toggleWatch(company.slug, company.name); setAdding(false); setQuery(''); }}>
             <span>{company.name}</span><span>{company.count} open</span>
@@ -186,23 +230,25 @@ export function HomeView(): React.ReactNode {
         </div>}
         <div className="watch-list scroll" onMouseMove={e => { if (!leaving) watchGlide.onMouseMove(e); }} onMouseLeave={watchGlide.onMouseLeave}>
           <div ref={watchGlide.glideRef} className="glide" aria-hidden="true" style={{ borderRadius: 14 }} />
-          {watched.length === 0 && !adding && <p className="dsc" style={{ margin: '4px 0' }}>Keep the companies you care about close. Their new roles show up here.</p>}
-          {watched.map(company => <div key={company.slug} className="wrow" data-glide
+          {watched.length === 0 && !adding && <p className="dsc" style={{ margin: '4px 0' }}>New roles from companies you watch show up here.</p>}
+          {watched.map((company, i) => <div key={company.slug} className="wrow" data-glide
             style={leaving === company.slug ? { animation: 'wFold 220ms var(--out) forwards' } : undefined}>
-            <span className="mark md" aria-hidden="true">{initial(company.name)}</span>
-            <button type="button" className="wrow-name" onClick={() => goCompany(company.name)} style={{ border: 0, background: 'transparent', padding: 0, textAlign: 'left' }}>
-              <span>{company.name}</span><span>{openAt(company)} open {openAt(company) === 1 ? 'role' : 'roles'}{feedOnly.has(company.slug) ? ' · updates with the feed' : ''}</span>
+            <CompanyMark name={company.name} size="md" />
+            <button type="button" className="wrow-name" title={watchDetail(watchStates[i]!)} onClick={() => goCompany(company.name)} style={{ border: 0, background: 'transparent', padding: 0, textAlign: 'left' }}>
+              <span>{company.name}</span><span>{loadingJobs ? '\u00a0' : `${String(openAt(company))} open ${openAt(company) === 1 ? 'role' : 'roles'}${watchNote(watchStates[i]!)}`}</span>
             </button>
             <button type="button" className="icb x" aria-label={`Stop watching ${company.name}`} onClick={() => unwatch(company.slug, company.name)}>
               <Glyph name="close" size={11} width={1.8} />
             </button>
           </div>)}
         </div>
+        {!hotWatchPreparing() && watchStates.some(state => state.kind === 'retrying') && <button type="button" className="link watch-retry" disabled={retrying} onClick={tryAgain}>
+          <span className="u">{retrying ? 'Trying again…' : 'Try again now'}</span></button>}
         {watched.length > 0 && <Link className="alert link" to="/settings#alerts" style={{ position: 'relative', zIndex: 1 }}>
           <span style={{ fontSize: 15, lineHeight: 1.45, color: 'var(--fg)', fontWeight: 400 }}>{alertsOn
             ? `Alerts are on for ${String(watched.length)} ${watched.length === 1 ? 'company' : 'companies'}. New roles also land here.`
             : 'Get a heads-up when a company you watch posts a new role.'}</span>
-          <span className="dsc" style={{ fontSize: 13 }}>{hotWatchPreparing() ? 'Getting this ready…' : hotWatchLabel(hotWatchCheckedAt())}</span>
+          <span className="dsc" style={{ fontSize: 13 }}>{hotWatchPreparing() ? 'Getting this ready…' : watchLabel(watchStates)}</span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 14, fontWeight: 500, color: 'var(--fg)' }}>
             <span className="u">{alertsOn ? 'Manage alerts' : 'Set up alerts'}</span><Glyph name="go" size={13} />
           </span>
@@ -212,14 +258,19 @@ export function HomeView(): React.ReactNode {
   </div>;
 }
 
-/** Says when the boards were last read only while that is recent enough to mean something. */
-function hotWatchLabel(iso: string | null): string {
-  const minutes = iso ? (Date.now() - Date.parse(iso)) / 60000 : Infinity;
-  return minutes < 60 ? `Nightjar keeps watch on their job boards. Last look ${timeAgo(iso)}.` : 'Nightjar keeps watch on their job boards.';
+/** What a watched company's row adds when it isn't simply being checked. */
+function watchNote({ kind, partial }: WatchStatus): string {
+  return kind === 'feed' ? ' · slower updates' : kind !== 'retrying' ? '' : partial ? ' · one job board isn’t answering' : ' · job board isn’t answering';
+}
+function watchDetail({ kind, checkedAt }: WatchStatus): string | undefined {
+  if (kind === 'feed') return 'Nightjar can’t read this company’s job board directly, so its roles arrive with the job list.';
+  return checkedAt ? `Last checked ${timeAgo(checkedAt)}` : kind === 'retrying' ? 'Not checked yet' : undefined;
 }
 
-function updatedLabel(iso: string | null, status: string): string {
-  if (!iso) return status === 'error' ? 'Couldn’t check for jobs' : status === 'syncing' ? 'Checking for jobs…' : 'No job check yet';
-  const ago = timeAgo(iso);
-  return ago ? `Jobs updated ${/^[A-Z]/.test(ago) ? `on ${ago}` : ago}` : '';
+/** Speaks only for the companies whose boards are really read, and says when only while that is recent. */
+function watchLabel(states: WatchStatus[]): string {
+  if (states.every(state => state.kind === 'feed')) return 'New roles at these companies arrive with the job list.';
+  const oldest = states.filter(state => state.kind === 'direct').map(state => state.checkedAt ?? '').sort()[0];
+  const some = states.some(state => state.kind === 'feed') ? 'Nightjar keeps watch on the job boards it can read.' : 'Nightjar keeps watch on their job boards.';
+  return oldest && Date.now() - Date.parse(oldest) < 60 * 60_000 ? `${some} Last look ${timeAgo(oldest)}.` : some;
 }

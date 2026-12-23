@@ -141,6 +141,10 @@ class Collection:
     # Due sources not polled this run (rate limit or time budget): unchanged,
     # first in line next run. Never counted as failures.
     deferred: list[str] = field(default_factory=list)
+    # Job descriptions this collector fetched itself ({posting id: fields}) and
+    # the outcome of each try, for hosts the merge step's address is refused by.
+    descriptions: dict[str, dict[str, Any]] = field(default_factory=dict)
+    description_attempts: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     @classmethod
     def combine(cls, parts: Iterable[Collection]) -> Collection:
@@ -155,6 +159,8 @@ class Collection:
             combined.workday_locations.update(part.workday_locations)
             combined.families.extend(part.families)
             combined.deferred.extend(part.deferred)
+            combined.descriptions.update(part.descriptions)
+            combined.description_attempts.update(part.description_attempts)
         keys = [r.key for r in combined.results]
         if len(keys) != len(set(keys)):
             raise ValueError("a source was collected by more than one collector")
@@ -179,6 +185,8 @@ class Collection:
             "request_counts": self.request_counts,
             "workday_locations": self.workday_locations,
             "deferred": self.deferred,
+            "descriptions": self.descriptions,
+            "description_attempts": self.description_attempts,
         }
 
     @classmethod
@@ -203,6 +211,8 @@ class Collection:
             workday_locations=dict(data.get("workday_locations", {})),
             families=list(data.get("families", [])),
             deferred=list(data.get("deferred", [])),
+            descriptions=dict(data.get("descriptions", {})),
+            description_attempts=dict(data.get("description_attempts", {})),
         )
 
     def save(self, path: Path) -> None:

@@ -1,4 +1,5 @@
 import { setDensity, useDensity, setTheme, useAppearance, type Theme, type Density } from '@/hooks/useAppearance';
+import { AS_TYPED } from '@/lib/input';
 import { Glyph } from '@/components/Icon';
 import { requestNotificationPermission } from '@/sync/notifications';
 import { useWatchlist } from '@/hooks/useWatchlist';
@@ -10,6 +11,8 @@ import { useToast } from '@/components/Toast';
 import { isTauri, GMAIL_ENABLED } from '@/lib/platform';
 import {
   WORK_AUTH_OPTIONS,
+  LOOKING_FOR_OPTIONS,
+  hasGraduation,
   DEGREE_TYPE_OPTIONS,
   type DegreeType,
   CATEGORY_GROUPS,
@@ -21,7 +24,7 @@ import { localDay } from '@/lib/dates';
 import { exportApplicationsCSV } from '@/export/export-csv';
 import { exportApplicationsJSON } from '@/export/export-json';
 import { exportPostingsJSON } from '@/export/export-postings';
-import { saveFile } from '@/export/file-save';
+import { saveFile, savedName } from '@/export/file-save';
 import type { GmailAuthState } from '@/integrations/types';
 import { getAuthState, startOAuthFlow, disconnectGmail } from '@/integrations/gmail-auth';
 import { clearAllGmailData } from '@/integrations/gmail-service';
@@ -34,15 +37,11 @@ import { Panel } from '@/motion/Panel';
 import { animateScroll, useScrollThumb } from '@/motion/motion';
 
 const SECTIONS: { id: string; label: string; d: string }[] = [
-  { id: 'profile', label: 'Profile', d: 'M8 8a2.75 2.75 0 1 0 0-5.5A2.75 2.75 0 0 0 8 8zM2.75 14c.8-2.6 2.9-4 5.25-4s4.45 1.4 5.25 4' },
-  { id: 'appearance', label: 'Appearance', d: 'M8 2.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 0 1 0-11zM8 2.5v11' },
+  { id: 'you', label: 'You', d: 'M8 8a2.75 2.75 0 1 0 0-5.5A2.75 2.75 0 0 0 8 8zM2.75 14c.8-2.6 2.9-4 5.25-4s4.45 1.4 5.25 4' },
   { id: 'alerts', label: 'Alerts', d: 'M4 11V7.5a4 4 0 0 1 8 0V11l1 1.5H3zM6.5 14h3' },
-  { id: 'workspace', label: 'Workspace', d: 'M2.5 4.5h11v3h-11zM3.5 7.5v6h9v-6M6.5 10h3' },
-  { id: 'shortcuts', label: 'Shortcuts', d: 'M2 4.5h12v7H2zM4.5 7h.1M7 7h.1M9.5 7h.1M11.5 7h.1M5 9.3h6' },
-  { id: 'updates', label: 'Updates', d: 'M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3' },
-  { id: 'support', label: 'Support', d: 'M8 13.5a5.5 5.5 0 1 0 0-11a5.5 5.5 0 0 0 0 11zM6.4 6.4a1.7 1.7 0 0 1 3.2.8c0 1.1-1.6 1.4-1.6 2.3M8 11.2v.1' },
-  { id: 'data', label: 'Data', d: 'M3 4c0-1.1 2.2-2 5-2s5 .9 5 2-2.2 2-5 2-5-.9-5-2zM3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2' },
-  { id: 'general', label: 'General', d: 'M3 5h6M11 5h2M3 11h2M7 11h6M9 3.5v3M5 9.5v3' },
+  { id: 'appearance', label: 'Appearance', d: 'M8 2.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 0 1 0-11zM8 2.5v11' },
+  { id: 'data', label: 'Your data', d: 'M3 4c0-1.1 2.2-2 5-2s5 .9 5 2-2.2 2-5 2-5-.9-5-2zM3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2' },
+  { id: 'about', label: 'About', d: 'M8 13.5a5.5 5.5 0 1 0 0-11a5.5 5.5 0 0 0 0 11zM8 7.4v3.4M8 5.1v.1' },
 ];
 const SHORTCUTS: [string[], string][] = [
   [['/'], 'Search'], [['↑', '↓'], 'Move through jobs'], [['Enter'], 'Read the full description'], [['←', '→'], 'Previous or next posting while reading'],
@@ -58,7 +57,7 @@ export function SettingsView(): ReactNode {
   const [active, setActive] = useState(0);
   const lock = useRef(false);
   const thumb = useScrollThumb();
-  const sections = SECTIONS.filter(s => s.id !== 'general' || isTauri());
+  const sections = SECTIONS;
 
   // The rail indicator follows the section you are reading.
   const placeRail = useCallback((n: number, instant = false): void => {
@@ -68,19 +67,21 @@ export function SettingsView(): ReactNode {
     i.style.transform = `translateY(${String(b.offsetTop)}px)`;
   }, []);
   useLayoutEffect(() => placeRail(0, true), [placeRail]);
-  const goTo = useCallback((n: number): void => {
+  const goTo = useCallback((n: number, target?: HTMLElement): void => {
     const c = scrollRef.current;
-    const sec = c?.querySelector<HTMLElement>(`[data-sec="${sections[n]!.id}"]`);
+    const sec = target ?? c?.querySelector<HTMLElement>(`[data-sec="${sections[n]!.id}"]`);
     if (!c || !sec) return;
     lock.current = true;
     setActive(n); placeRail(n);
-    animateScroll(c, Math.min(sec.offsetTop - 34, c.scrollHeight - c.clientHeight), 260, () => { lock.current = false; });
+    const top = sec.getBoundingClientRect().top - c.getBoundingClientRect().top + c.scrollTop;
+    animateScroll(c, Math.min(top - 34, c.scrollHeight - c.clientHeight), 260, () => { lock.current = false; });
   }, [sections, placeRail]);
-  // Deep links such as /settings#updates land on their section.
+  // Deep links such as /settings#updates land on that part of its section.
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    const n = sections.findIndex(s => s.id === id);
-    if (n > 0) requestAnimationFrame(() => goTo(n));
+    const target = id ? scrollRef.current?.querySelector<HTMLElement>(`[id="${CSS.escape(id)}"]`) : null;
+    const n = sections.findIndex(s => s.id === target?.closest<HTMLElement>('[data-sec]')?.dataset.sec);
+    if (target && (n > 0 || target.id !== 'you')) requestAnimationFrame(() => goTo(n, target));
   }, []);  // eslint-disable-line react-hooks/exhaustive-deps
   const onScroll = (e: React.UIEvent<HTMLDivElement>): void => {
     thumb.onScroll(e);
@@ -96,8 +97,7 @@ export function SettingsView(): ReactNode {
   return <div className="page page-enter">
     <Panel className="settings" aria-label="Settings">
       <nav className="rail" aria-label="Settings sections">
-        <h1 className="h1" style={{ fontSize: 30, margin: '0 0 4px 12px' }}>Settings</h1>
-        <p className="dim" style={{ margin: '0 0 26px 12px', fontSize: 14 }}>Everything stays on this device.</p>
+        <h1 className="h1" style={{ fontSize: 30, margin: '0 0 24px 12px' }}>Settings</h1>
         <div ref={railRef} className="rail-list">
           <span ref={railiRef} className="raili" aria-hidden="true" />
           {sections.map((s, n) => <button key={s.id} type="button" className="rl" aria-current={n === active} onClick={() => goTo(n)}>
@@ -105,21 +105,15 @@ export function SettingsView(): ReactNode {
             {s.label}
           </button>)}
         </div>
-        <span className="rail-ver dim" style={{ marginTop: 'auto', paddingLeft: 12, fontSize: 13 }}>Nightjar {APP_VERSION}</span>
       </nav>
-      <div style={{ position: 'relative', flexGrow: 1, minWidth: 0, zIndex: 1 }}>
-        <div ref={scrollRef} className="set-scroll scroll fade-settings" onScroll={onScroll}>
+      <div className="set-area" style={{ position: 'relative', flexGrow: 1, minWidth: 0, zIndex: 1 }}>
+        <div ref={scrollRef} className="set-scroll scroll" onScroll={onScroll}>
           <div className="set-col">
             <ProfileSection />
-            <AppearanceSection />
             <AlertsSection />
-            <BackupSection />
-            <ShortcutsSection />
-            <UpdateSection />
-            <SupportSection />
-            {GMAIL_ENABLED && isTauri() && <GmailSection />}
+            <AppearanceSection />
             <DataSection />
-            {isTauri() && <GeneralSection />}
+            <AboutSection />
           </div>
         </div>
         <div className="thumb-track" aria-hidden="true"><div ref={thumb.thumbRef} className="thumb" /></div>
@@ -144,12 +138,11 @@ function ProfileSection(): ReactNode {
   const [gradOpen, setGradOpen] = useState(false);
   const [resetting, setResetting] = useState(false);
   if (!profile) {
-    return <section data-sec="profile" id="profile">
-      <h2 className="h2">Your preferences</h2>
-      <p className="dsc" style={{ marginBottom: 18 }}>Tell Nightjar a little about you and For you ranks roles to fit.</p>
+    return <section data-sec="you" id="you">
+      <h2 className="h2" style={{ marginBottom: 18 }}>You</h2>
       <div className="srow">
-        <div><div className="lbl">Personalize your jobs</div><div className="dsc">Graduation and work authorization start For you. Degree, roles and locations refine it. Your answers stay on this device.</div></div>
-        <button type="button" className="solid sm" onClick={beginProfileSetup}>Personalize</button>
+        <div><div className="lbl">See the jobs that fit you first</div><div className="dsc">Three quick questions.</div></div>
+        <button type="button" className="solid sm" onClick={beginProfileSetup}>Get started</button>
       </div>
     </section>;
   }
@@ -157,25 +150,30 @@ function ProfileSection(): ReactNode {
     updateProfile(patch);
     savedPulse();
   };
-  const [yearStr, monthStr] = (profile.graduation || `${String(new Date().getFullYear() + 1)}-05`).split('-');
+  const [yearStr, monthStr] = (hasGraduation(profile.graduation) ? profile.graduation : `${String(new Date().getFullYear() + 1)}-05`).split('-');
   const year = Number(yearStr), month = Number(monthStr) - 1;
   const setGrad = (y: number, m: number): void => {
     const graduation = `${String(y)}-${String(m + 1).padStart(2, '0')}`;
     save({ graduation, grad_window: computeGradWindow(graduation) });
   };
   const auth = WORK_AUTH_OPTIONS.find(o => o.value === profile.work_auth);
-  const sponsorKnown = auth ? auth.requiresSponsorship : null;
+  const sponsorKnown = auth ? auth.requiresSponsorship : false;
   const thisYear = new Date().getFullYear();
   const locations = profile.locations ?? [];
-  return <section data-sec="profile" id="profile">
+  return <section data-sec="you" id="you">
     <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, marginBottom: 18 }}>
-      <div><h2 className="h2">Your preferences</h2><p className="dsc">Jobs are ranked with these. Changes apply right away.</p></div>
+      <h2 className="h2">You</h2>
       {pulse}
     </div>
     <div className="srow">
-      <div><div className="lbl">Graduating</div><div className="dsc">Used to match roles to your timeline.</div></div>
+      <div><div className="lbl">Looking for</div></div>
+      <div className="seg" role="group" aria-label="Looking for">{LOOKING_FOR_OPTIONS.map(o => <button key={o.value} type="button" aria-pressed={(profile.looking_for ?? 'both') === o.value}
+        onClick={() => save({ looking_for: o.value })}>{o.label}</button>)}</div>
+    </div>
+    <div className="srow">
+      <div><div className="lbl">Graduating</div><div className="dsc">Leaves out jobs meant for other years.</div></div>
       <button type="button" className="ghost sm" aria-expanded={gradOpen} onClick={() => setGradOpen(!gradOpen)}>
-        {profile.graduation ? `${MONTHS_LONG[month] ?? ''} ${String(year)}` : 'Not set'}
+        {hasGraduation(profile.graduation) ? `${MONTHS_LONG[month] ?? ''} ${String(year)}` : 'Not set'}
         <Glyph name="down" size={12} width={1.7} style={{ transform: gradOpen ? 'rotate(180deg)' : 'none', transition: 'transform 180ms var(--out)' }} />
       </button>
     </div>
@@ -187,19 +185,19 @@ function ProfileSection(): ReactNode {
           <button type="button" className="ghost sm" style={{ width: 38, padding: 0 }} aria-label="Later year" disabled={year >= thisYear + 7} onClick={() => setGrad(year + 1, month)}>›</button>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0, 1fr))', gap: 8 }}>
-          {MONTHS.map((label, k) => <button key={label} type="button" className="chip sm" style={{ padding: 0 }} aria-pressed={k === month} onClick={() => setGrad(year, k)}>{label}</button>)}
+          {MONTHS.map((label, k) => <button key={label} type="button" className="chip sm" style={{ padding: 0 }} aria-pressed={hasGraduation(profile.graduation) && k === month} onClick={() => setGrad(year, k)}>{label}</button>)}
         </div>
       </div>
     </div></div>
     <div className="srow">
-      <div><div className="lbl">Degree (optional)</div><div className="dsc">Matching roles rank higher when a posting states a degree. Leave it unset if you’re unsure.</div></div>
+      <div><div className="lbl">Working toward</div><div className="dsc">Leaves out jobs that ask for a different degree.</div></div>
       <div className="seg"><button type="button" aria-pressed={!profile.degree_type} onClick={() => save({ degree_type: undefined })}>Not set</button>{DEGREE_TYPE_OPTIONS.map(o => <button key={o.value} type="button" aria-pressed={profile.degree_type === o.value}
         onClick={() => save({ degree_type: o.value as DegreeType })}>{o.label}</button>)}</div>
     </div>
     <div className="srow stack">
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16 }}>
-        <div className="lbl">Work authorization</div>
-        <span className="dim" style={{ fontSize: 14 }}>{profile.requires_sponsorship ? 'Needs sponsorship' : 'No sponsorship needed'}</span>
+        <div className="lbl">Working in the US</div>
+        {auth && <span className="dim" style={{ fontSize: 14 }}>{profile.requires_sponsorship ? 'Needs sponsorship' : 'No sponsorship needed'}</span>}
       </div>
       <div className="chips" style={{ marginTop: 14 }}>{WORK_AUTH_OPTIONS.map(o => <button key={o.value} type="button" className="chip sm" aria-pressed={profile.work_auth === o.value}
         onClick={() => { const s = inferRequiresSponsorship(o.value); save({ work_auth: o.value, requires_sponsorship: s ?? profile.requires_sponsorship }); }}>{o.label}</button>)}</div>
@@ -213,10 +211,10 @@ function ProfileSection(): ReactNode {
     </div>
     <div className="srow stack">
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16 }}>
-        <div className="lbl">Roles you’re interested in (optional)</div>
+        <div className="lbl">Roles</div>
         <span className="dim tnum" style={{ fontSize: 14 }}>{profile.target_categories.length} selected</span>
       </div>
-      <div className="dsc">Choose roles to focus For you. Leave them empty to see all eligible roles.</div>
+      <div className="dsc">For you shows only these. Pick none to see every role.</div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 14 }}>{CATEGORY_GROUPS.map(group => <div key={group.label} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         <span className="chip-group-label">{group.label}</span>
         <div className="chips">{group.options.map(o => {
@@ -229,12 +227,12 @@ function ProfileSection(): ReactNode {
     </div>
     <div className="srow stack">
       <div className="lbl">Locations</div>
-      <div className="dsc">A city, state or Remote. Matching locations rank higher in For you; other locations remain visible. Press Enter to add.</div>
+      <div className="dsc">A city, a state or Remote. These come first; other places still show.</div>
       <div className="chips" style={{ marginTop: 14, alignItems: 'center' }}>
         {locations.map(loc => <span key={loc} className="loc-chip fadein">{loc}
           <button type="button" className="locx" aria-label={`Remove ${loc}`} onClick={() => save({ locations: locations.filter(l => l !== loc) })}><Glyph name="close" size={9} width={2} /></button>
         </span>)}
-        <input className="loc-input" aria-label="Add a location" placeholder="Add a location" onKeyDown={e => {
+        <input className="loc-input" aria-label="Add a location" placeholder="Add a location" {...AS_TYPED} onKeyDown={e => {
           if (e.key !== 'Enter') return;
           const v = e.currentTarget.value.trim();
           if (v && !locations.some(loc => loc.toLocaleLowerCase() === v.toLocaleLowerCase())) save({ locations: [...locations, v] });
@@ -244,11 +242,14 @@ function ProfileSection(): ReactNode {
       {locations.length > 0 && <button type="button" className="ghost sm" style={{ alignSelf: 'flex-start', marginTop: 12 }} onClick={() => save({ locations: [] })}>Clear locations</button>}
     </div>
     <div className="srow">
-      <div><div className="lbl">Start over</div><div className="dsc">Clear these preferences. Your tracker and notes stay.</div></div>
+      <div><div className="lbl">Start over</div><div className="dsc">Go through the questions again, or clear your answers. Your tracker stays.</div></div>
       {resetting ? <div style={{ display: 'flex', gap: 8 }}>
         <button type="button" className="ghost sm danger-line" onClick={() => { deleteProfile(); setResetting(false); }}>Clear preferences</button>
         <button type="button" className="ghost sm" onClick={() => setResetting(false)}>Cancel</button>
-      </div> : <button type="button" className="ghost sm" onClick={() => setResetting(true)}>Clear…</button>}
+      </div> : <div style={{ display: 'flex', gap: 8 }}>
+        <button type="button" className="ghost sm" onClick={beginProfileSetup}>Ask me again</button>
+        <button type="button" className="ghost sm" onClick={() => setResetting(true)}>Clear…</button>
+      </div>}
     </div>
   </section>;
 }
@@ -261,13 +262,12 @@ const SWATCH = {
 };
 
 function ShortcutsSection(): ReactNode {
-  return <section data-sec="shortcuts" id="shortcuts">
-    <h2 className="h2">Shortcuts</h2>
-    <p className="dsc" style={{ marginBottom: 14 }}>For going through jobs without the mouse.</p>
+  return <div id="shortcuts">
+    <h3 className="set-sub">Keyboard shortcuts</h3>
     <dl className="keys">{SHORTCUTS.map(([keys, what]) => <div key={what}>
       <dt>{keys.map(key => <kbd key={key}>{key}</kbd>)}</dt><dd>{what}</dd>
     </div>)}</dl>
-  </section>;
+  </div>;
 }
 
 function AppearanceSection(): ReactNode {
@@ -276,7 +276,7 @@ function AppearanceSection(): ReactNode {
   const [pulse, savedPulse] = useSavedPulse();
   return <section data-sec="appearance" id="appearance">
     <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, marginBottom: 18 }}>
-      <div><h2 className="h2">Appearance</h2><p className="dsc">Pick a look. It changes as you click.</p></div>
+      <h2 className="h2">Appearance</h2>
       {pulse}
     </div>
     <div className="srow stack">
@@ -321,6 +321,7 @@ function AppearanceSection(): ReactNode {
           </div>)}
       </div>
     </div>
+    <ShortcutsSection />
   </section>;
 }
 
@@ -337,30 +338,30 @@ function AlertsSection(): ReactNode {
     void requestNotificationPermission().then(permission => {
       if (permission === 'granted') {
         localStorage.setItem('nightjar_watch_alerts', 'true'); setEnabled(true);
-        toast(`Alerts are on for ${String(watched.length)} ${watched.length === 1 ? 'company' : 'companies'}`);
+        toast(watched.length ? `Alerts are on for ${String(watched.length)} ${watched.length === 1 ? 'company' : 'companies'}` : 'Alerts are on. Watch a company to start getting them.');
       } else toast('Notifications are blocked. Allow them in your system settings.', 'info');
     }).catch(() => toast('Notifications are unavailable here. Updates still appear on Home.', 'info')).finally(() => setBusy(false));
   };
   return <section data-sec="alerts" id="alerts">
-    <h2 className="h2">Alerts</h2>
-    <p className="dsc" style={{ marginBottom: 18 }}>A quiet heads-up, never a stream of pings.</p>
+    <h2 className="h2" style={{ marginBottom: 18 }}>Alerts</h2>
     <div className="srow">
       <div>
         <div className="lbl">New roles at companies you watch</div>
-        <div className="dsc">Nightjar keeps watch on their job boards and sends a desktop notification when something new appears and you’re doing something else. New roles always show in the app.</div>
+        <div className="dsc">Nightjar keeps watch and sends a desktop notification when something new appears and you’re doing something else. New roles always show in the app.</div>
         <Link className="link" to="/" style={{ marginTop: 10, fontSize: 13, color: 'rgba(var(--fg-rgb),.7)' }}>
           <span className="u">{watched.length ? `Watching ${String(watched.length)} ${watched.length === 1 ? 'company' : 'companies'}` : 'Watch a company on Home'}</span><Glyph name="go" size={12} />
         </Link>
       </div>
       <button type="button" className="sw" role="switch" aria-checked={enabled} aria-label="Alerts for watched companies"
-        disabled={busy || (!enabled && watched.length === 0)} onClick={toggle}><span className="k" /></button>
+        disabled={busy} onClick={toggle}><span className="k" /></button>
     </div>
+    {isTauri() && <BackgroundRows />}
   </section>;
 }
 
-/* ── General (desktop) ───────────────────────────────── */
+/* ── In the background (desktop) ─────────────────────── */
 
-function GeneralSection(): ReactNode {
+function BackgroundRows(): ReactNode {
   const { toast } = useToast();
   const [autoLaunch, setAutoLaunch] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -385,17 +386,15 @@ function GeneralSection(): ReactNode {
     } catch { toast('Could not change launch on startup. Your previous setting is unchanged.', 'error'); }
     finally { setLoading(false); }
   };
-  return <section data-sec="general" id="general">
-    <h2 className="h2">General</h2>
-    <p className="dsc" style={{ marginBottom: 18 }}>How the desktop app behaves.</p>
+  return <>
     <div className="srow">
-      <div><div className="lbl">Open when you sign in</div><div className="dsc">Starts quietly in the background.</div></div>
+      <div><div className="lbl">Open when you sign in</div><div className="dsc">Starts quietly in the background, so it can keep watch.</div></div>
       <button type="button" className="sw" role="switch" aria-checked={autoLaunch} aria-label="Open when you sign in" disabled={loading} onClick={() => void toggle()}><span className="k" /></button>
     </div>
     <div className="srow">
       <div><div className="lbl">Closing the window</div><div className="dsc">Nightjar stays on in the background and keeps watch. To stop it completely, choose Quit from the menu bar icon.</div></div>
     </div>
-  </section>;
+  </>;
 }
 
 /* ── Data ────────────────────────────────────────────── */
@@ -418,7 +417,7 @@ function DataSection(): ReactNode {
           ? [await exportApplicationsJSON(db), `nightjar-applications-${day}.json`, json]
           : [await exportPostingsJSON(db), `nightjar-postings-${day}.json`, json];
       const result = await saveFile({ content, defaultName, filters });
-      if (result) toast(`Exported ${defaultName}`);
+      if (result) toast(`Exported ${savedName(result)}`);
     } catch (err: unknown) {
       toast(`Export failed: ${err instanceof Error ? err.message : 'Unknown error'}`, 'error');
     } finally { setExporting(false); }
@@ -429,35 +428,46 @@ function DataSection(): ReactNode {
     catch (err: unknown) { toast(`Delete failed: ${err instanceof Error ? err.message : 'Unknown error'}`, 'error'); setClearing(false); }
   }, [db, toast]);
   return <section data-sec="data" id="data">
-    <h2 className="h2">Your data</h2>
-    <p className="dsc" style={{ marginBottom: 18 }}>Take it with you any time.</p>
+    <h2 className="h2" style={{ marginBottom: 18 }}>Your data</h2>
     <div className="srow">
-      <div><div className="lbl">Export applications</div><div className="dsc">A record of your tracker to open elsewhere. Nightjar can’t read it back in, so use Workspace backup to move or restore.</div></div>
+      <div><div className="lbl">Import applications</div><div className="dsc">From Simplify, Huntr, Teal or a spreadsheet.</div></div>
+      <Link className="ghost sm" to="/applications?import">Import…</Link>
+    </div>
+    <div className="srow">
+      <div><div className="lbl">Export applications</div><div className="dsc">CSV opens in any spreadsheet. Either one imports back into Nightjar.</div></div>
       <div style={{ display: 'flex', gap: 8 }}>
-        <button type="button" className="ghost sm" disabled={exporting} onClick={() => void handleExport('csv')}>CSV</button>
-        <button type="button" className="ghost sm" disabled={exporting} onClick={() => void handleExport('json')}>JSON</button>
+        <button type="button" className="ghost sm" disabled={exporting} aria-label="Export applications as CSV" onClick={() => void handleExport('csv')}>CSV</button>
+        <button type="button" className="ghost sm" disabled={exporting} aria-label="Export applications as JSON" onClick={() => void handleExport('json')}>JSON</button>
       </div>
     </div>
     <div className="srow">
-      <div><div className="lbl">Export job listings</div><div className="dsc">Every posting saved on this device, for use elsewhere.</div></div>
-      <button type="button" className="ghost sm" disabled={exporting} onClick={() => void handleExport('postings')}>JSON</button>
+      <div><div className="lbl">Export job listings</div><div className="dsc">Every posting saved here{isTauri() ? '. The app keeps them, with everything else, in one file called nightjar.db' : ''}.</div></div>
+      <button type="button" className="ghost sm" disabled={exporting} aria-label="Export job listings as JSON" onClick={() => void handleExport('postings')}>JSON</button>
     </div>
-    <div className="srow">
-      <div><div className="lbl">Where it lives</div><div className="dsc">{isTauri() ? 'A single database file in the app data folder.' : 'In this browser. Export a copy before clearing browser data.'}</div></div>
-      {isTauri() && <code className="code">nightjar.db</code>}
-    </div>
-    <div className="danger-box">
+    <BackupSection />
+    <div className="danger-box" style={{ marginTop: 28 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap' }}>
         <div><div className="lbl">Delete everything on this device</div><div className="dsc">Profile, tracker, notes, saved jobs and recovery copies. Files you exported are kept.</div></div>
         <button type="button" className="ghost sm danger-line" onClick={() => { setDeleting(!deleting); setConfirmText(''); }}>{deleting ? 'Cancel' : 'Delete…'}</button>
       </div>
       <div className="exp" style={{ gridTemplateRows: deleting ? '1fr' : '0fr' }}><div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, paddingTop: 16 }} {...(!deleting ? { inert: true } : {})}>
-          <input className="danger-input" aria-label="Type delete to confirm" placeholder="Type “delete” to confirm" value={confirmText} onChange={e => setConfirmText(e.target.value)} />
+          <input className="danger-input" aria-label="Type delete to confirm" placeholder="Type “delete” to confirm" {...AS_TYPED} value={confirmText} onChange={e => setConfirmText(e.target.value)} />
           <button type="button" className="danger" disabled={confirmText.trim().toLowerCase() !== 'delete' || clearing} onClick={() => void handleClearData()}>{clearing ? 'Deleting…' : 'Delete everything'}</button>
         </div>
       </div></div>
     </div>
+  </section>;
+}
+
+/* ── About ───────────────────────────────────────────── */
+
+function AboutSection(): ReactNode {
+  return <section data-sec="about" id="about">
+    <h2 className="h2" style={{ marginBottom: 18 }}>About</h2>
+    <UpdateSection />
+    <SupportSection />
+    {GMAIL_ENABLED && isTauri() && <GmailSection />}
   </section>;
 }
 
@@ -491,8 +501,8 @@ function GmailSection(): ReactNode {
     } catch (err: unknown) { toast(err instanceof Error ? err.message : 'Failed to disconnect', 'error'); }
     finally { setLoading(false); }
   };
-  return <section data-sec="gmail" id="gmail">
-    <h2 className="h2">Gmail</h2>
+  return <div id="gmail">
+    <h3 className="set-sub">Gmail</h3>
     <p className="dsc" style={{ marginBottom: 18 }}>Scan your inbox for interviews, offers and rejections from companies you applied to. Email content never leaves this computer.</p>
     <div className="srow">
       <div><div className="lbl">{authState.connected ? `Connected${authState.email ? ` as ${authState.email}` : ''}` : 'Not connected'}</div>
@@ -512,5 +522,5 @@ function GmailSection(): ReactNode {
         }}>Save</button>
       </div>
     </div>
-  </section>;
+  </div>;
 }

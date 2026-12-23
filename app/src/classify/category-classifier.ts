@@ -188,6 +188,9 @@ function roleEvidence(match: Match): RoleEvidence {
   return { axis: 'role', value: match.category, source: match.source, text: match.text, rule: match.rule };
 }
 
+const NOT_FROM_LIST = /\b(?:safety intern|teaching|teacher|tutor|hospitality)\b/;
+const BUSINESS_TEAMS = new Set<CategoryValue>(['sales', 'marketing', 'legal']);
+
 export function classifyCategory(
   title: string,
   description: string | null,
@@ -206,9 +209,12 @@ export function classifyCategory(
   // Internships are often filed under the recruiting team, which says nothing about the work.
   const departmentMatches = context.department ? findRoles(context.department, 'department').filter(match => !['people', 'operations'].includes(match.category)) : [];
   const dutyMatches = OTHER_OCCUPATION.test(normalize(title)) ? [] : rolesFromDuties(duties);
+  // A sales team's duties talk about the technology it sells. When the employer files the
+  // job under a business team, that outweighs technical words in the duties.
+  const businessTeam = departmentMatches.length > 0 && departmentMatches.every(match => BUSINESS_TEAMS.has(match.category));
   let matches = titleMatches.length ? titleMatches
     : occupationMatches.length ? occupationMatches
-      : dutyMatches.length ? dutyMatches : departmentMatches;
+      : dutyMatches.length && !(businessTeam && dutyMatches[0]!.category !== departmentMatches[0]!.category) ? dutyMatches : departmentMatches;
   // A generic research title leaves its specialization to explicit duties.
   if (titleMatches.length && titleMatches.every(match => match.category === 'research')) {
     const specialized = dutyMatches.filter(match => !['research', 'other'].includes(match.category));
@@ -220,7 +226,8 @@ export function classifyCategory(
   const warnings: string[] = [];
   if (simplifyCategory && !mapped) warnings.push(`Unmapped source category: ${simplifyCategory}`);
   if (mapped && matches.length && !matches.some(match => match.category === mapped)) warnings.push(`Source category disagrees: ${simplifyCategory}`);
-  if (!matches.length && mapped && mapped !== 'other') {
+  // A community list files a "Safety Intern" under data as readily as under engineering.
+  if (!matches.length && mapped && mapped !== 'other' && !NOT_FROM_LIST.test(normalize(title))) {
     matches = [{category:mapped, rule:`simplify:${simplifyCategory}`, priority:0, source:'source-category', text:simplifyCategory!, start:0, end:0}];
   }
   const evidence = matches.map(roleEvidence);

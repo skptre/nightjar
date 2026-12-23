@@ -11,6 +11,12 @@ describe('work and field classification', () => {
     expect(classifyCategory('Software Engineer Intern - Hardware in the Loop', null).category_tags).toEqual(['swe']);
     expect(classifyCategory('Hardware Engineer Intern - Hardware in the Loop', null).category_tags).toEqual(['hardware']);
   });
+  it('files an account manager under sales, however technical the product', () => {
+    const duties = 'Responsibilities\n- Design and build software-driven data center networking hardware solutions with customers\n- Develop software demos';
+    expect(classifyCategory('Intern - Associate Account Manager', duties, undefined, { department: 'Sales' }).category_tags).toEqual(['sales']);
+    expect(classifyCategory('Summer Associate Intern', duties, undefined, { department: 'Sales' }).category_tags).toEqual(['sales']);
+    expect(classifyCategory('Safety Intern', null, 'AI/ML/Data').category).toBe('other');
+  });
   it('does not create an operations profession from the use of a mechanical design', () => {
     const text = 'Responsibilities\n\nCreate mechanical designs for spacecraft launch operations.';
     expect(classifyCategory('Summer Intern', text).category_tags).toEqual(['mechE']);

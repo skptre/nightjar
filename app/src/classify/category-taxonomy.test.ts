@@ -377,7 +377,6 @@ describe('cached category migration', () => {
 
     try {
       const manager = new SyncManager(db);
-      manager.setProfile(makeProfile(['aero']));
       expect(await manager.doSync()).toBeNull();
 
       const row = await db.queryOne<{ category: string; category_tags: string }>(

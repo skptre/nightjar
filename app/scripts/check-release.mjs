@@ -10,4 +10,8 @@ assert.equal(config.identifier, 'com.nightjar.app', 'Changing app identity can o
 assert.equal(config.bundle.createUpdaterArtifacts, true);
 assert.ok(config.plugins.updater.pubkey.length > 40, 'Updater public key is missing');
 assert.deepEqual(config.plugins.updater.endpoints, ['https://github.com/skptre/nightjar/releases/latest/download/latest.json']);
+const mac = JSON.parse(fs.readFileSync('src-tauri/tauri.macos.conf.json','utf8'));
+// Without the plain app beside the dmg there is no Mac update package, and updates would stop.
+assert.deepEqual(mac.bundle.targets, ['app', 'dmg']);
+assert.ok(mac.bundle.macOS.signingIdentity, 'Apple silicon refuses to open an app with no signature at all');
 console.log(`Release configuration verified: ${config.version}`);

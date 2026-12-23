@@ -10,7 +10,6 @@
 // outlive the data it mirrors. resetFeedStore() exists for the same reason in
 // tests, where a single JS context renders the feed many times.
 
-import type { Profile } from '@/profile/types';
 import { loadProfile } from '@/profile/profile-store';
 import type { WorkMode } from '@/details/highlights';
 import type { PostingRowData } from './PostingRow';
@@ -45,8 +44,8 @@ export interface FeedState {
   openId: string | null;
   selectedIndex: number;
   scrollTop: number;
-  // Load bookkeeping: the last signature we loaded for (feed version + relevant
-  // profile fields + local-mutation counter). A remount with the same signature
+  // Load bookkeeping: the last signature we loaded for (feed version +
+  // local-mutation counter). A remount with the same signature
   // is served from cache instead of re-querying.
   loadedSignature: string | null;
   reloadKey: number;
@@ -100,6 +99,22 @@ export function setFeed(patch: Partial<FeedState>): void {
   emit();
 }
 
+/** Show these jobs with these tracker stages, ahead of the database. */
+export function markStatuses(statuses: Record<string, string | null>): void {
+  const mark = (rows: PostingRowData[]): PostingRowData[] => rows.map((row) =>
+    Object.hasOwn(statuses, row.id) ? { ...row, application_status: statuses[row.id]! } : row);
+  setFeed({ rawRows: mark(state.rawRows), pendingRows: state.pendingRows && mark(state.pendingRows) });
+}
+
+/**
+ * The tracker changed somewhere other than Jobs. The affected jobs show it at
+ * once, so nobody can act on a stale bookmark, and the list is then reread.
+ */
+export function trackerChanged(statuses: Record<string, string | null> = {}): void {
+  if (Object.keys(statuses).length) markStatuses(statuses);
+  setFeed({ reloadKey: state.reloadKey + 1 });
+}
+
 /**
  * Record the scroll offset WITHOUT notifying — scroll fires many times a second
  * and nothing needs to react to it except a one-time restore on remount, so a
@@ -125,26 +140,4 @@ export function resetFeedStore(): void {
   state = initialState();
   epoch += 1;
   emit();
-}
-
-/**
- * The subset of profile fields that affect a posting's stored score/eligibility
- * columns. When these change the feed must reload to pick up recomputed values;
- * cosmetic profile fields (notifications, sync interval) must not force a reload.
- */
-export function profileSignature(profile: Profile | null): string {
-  if (!profile) return 'guest';
-  return JSON.stringify([
-    profile.graduation,
-    profile.degree_type ?? null,
-    profile.grad_window,
-    profile.work_auth,
-    profile.requires_sponsorship,
-    profile.authorization_path ?? null,
-    profile.target_categories,
-    profile.locations,
-    profile.excluded_companies,
-    profile.tiers,
-    profile.scoring_adjustments ?? null,
-  ]);
 }

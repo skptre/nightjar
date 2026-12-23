@@ -1,4 +1,5 @@
 import type { Database } from './types';
+import { resetLogos } from '@/logos/logos';
 import { isTauri } from '@/lib/platform';
 import { withWorkspacePaused } from '@/lib/maintenance';
 
@@ -35,5 +36,6 @@ async function clearWorkspace(db: Database): Promise<void> {
     }
   });
   clearOwnedStorage(localStorage);
+  resetLogos();
   clearOwnedStorage(sessionStorage);
 }

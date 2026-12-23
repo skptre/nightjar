@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { authLabel, parseHighlights, payLine, payTag, whoCanApply } from './highlights';
+import { authLabel, parseHighlights, permissionNote, payLine, payTag, whoCanApply } from './highlights';
 
 describe('parseHighlights', () => {
   it('keeps well-formed fields', () => {
@@ -64,5 +64,20 @@ describe('who can apply', () => {
     expect(authLabel('citizen')).toEqual({ text: 'US citizens only', warn: true });
     expect(authLabel('sponsorship')?.warn).toBe(false);
     expect(authLabel(undefined)).toBeNull();
+  });
+});
+
+describe('visa rules', () => {
+  it('says what the posting says about CPT and OPT, apart from sponsorship', () => {
+    expect(permissionNote({ auth: 'no_sponsorship' })).toEqual({ text: 'No visa sponsorship', warn: true });
+    expect(permissionNote({ auth: 'no_sponsorship', cpt: false, opt: false })?.text).toBe('No visa sponsorship · CPT and OPT not accepted');
+    expect(permissionNote({ cpt: true, opt: true })).toEqual({ text: 'CPT and OPT accepted', warn: false });
+    expect(permissionNote({ cpt: true, opt: false })?.text).toBe('CPT accepted, OPT not accepted');
+    expect(permissionNote({ opt: false })?.text).toBe('OPT not accepted');
+    expect(permissionNote({ auth: 'citizen', cpt: false, opt: false })?.text).toBe('US citizens only');
+    expect(permissionNote({ grad: 'Junior' })).toBeNull();
+  });
+  it('reads only real yes or no values', () => {
+    expect(parseHighlights({ cpt: false, opt: 'no' })).toEqual({ cpt: false });
   });
 });

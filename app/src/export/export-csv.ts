@@ -1,5 +1,6 @@
 import { dayOf } from '@/lib/dates';
 import type { Database } from '@/db/types';
+import { stageOf } from '@/views/Pipeline/stages';
 
 export interface ApplicationRow {
   company: string;
@@ -23,26 +24,24 @@ export interface ApplicationRow {
   updated_at: string;
 }
 
-const CSV_COLUMNS: (keyof ApplicationRow)[] = [
-  'company',
-  'title',
-  'status',
-  'applied_at',
-  'deadline',
-  'location',
-  'url',
-  'category',
-  'eligibility_verdict',
-  'score',
-  'notes',
-  'next_action',
-  'next_action_at',
-  'outcome',
-  'outcome_at',
-  'interview_rounds',
-  'outcome_notes',
-  'created_at',
-  'updated_at',
+/** Plain column names, so the file reads well in a spreadsheet and other trackers recognise it. */
+const CSV_COLUMNS: [header: string, value: (row: ApplicationRow) => string | number | null][] = [
+  ['Company', (r) => r.company],
+  ['Job Title', (r) => r.title],
+  ['Stage', (r) => stageOf(r.status).label],
+  ['Date Applied', (r) => r.applied_at],
+  ['Location', (r) => r.location],
+  ['Job URL', (r) => r.url],
+  ['Next Step', (r) => r.next_action],
+  ['Next Step Due', (r) => r.next_action_at],
+  ['Deadline', (r) => r.deadline],
+  ['Notes', (r) => r.notes],
+  ['Interview Rounds', (r) => r.interview_rounds],
+  ['Outcome', (r) => r.outcome],
+  ['Outcome Date', (r) => r.outcome_at],
+  ['Outcome Notes', (r) => r.outcome_notes],
+  ['Added', (r) => r.created_at],
+  ['Updated', (r) => r.updated_at],
 ];
 
 function escapeCSV(value: string | number | null | undefined): string {
@@ -131,11 +130,10 @@ export async function queryApplicationRows(db: Database): Promise<ApplicationRow
   });
 }
 
+/** The tracker as a spreadsheet. Import reads this same file back. */
 export async function exportApplicationsCSV(db: Database): Promise<string> {
-  const rows = await queryApplicationRows(db);
-  const header = CSV_COLUMNS.join(',');
-  const lines = rows.map((row) =>
-    CSV_COLUMNS.map((col) => escapeCSV(row[col])).join(','),
-  );
-  return [header, ...lines].join('\n');
+  // Jobs marked "Not interested" share the table but were never applications.
+  const rows = (await queryApplicationRows(db)).filter((row) => row.status !== 'skipped' && row.status !== 'new');
+  return [CSV_COLUMNS.map(([header]) => header).join(','),
+    ...rows.map((row) => CSV_COLUMNS.map(([, value]) => escapeCSV(value(row))).join(','))].join('\n');
 }

@@ -1,3 +1,4 @@
+import { refreshLogos } from '@/logos/logos';
 import type { Database, SqlValue } from '@/db/database';
 import { isTauri } from '@/lib/platform';
 
@@ -104,6 +105,7 @@ export interface Manifest {
   deltas: DeltaRef[];
   details: FileRef;
   companies?: ChunkRef;
+  logos?: FileRef;
 }
 
 interface Delta {
@@ -136,7 +138,7 @@ const NATIVE_FEED_BATCH_SIZE = 200;
 const PRODUCTION_FEED_BASE_URL = 'https://skptre.github.io/nightjar';
 const FETCH_TIMEOUT_MS = 15_000;
 const RETRY_DELAYS_MS = [250, 750] as const;
-const ADDRESSED_PATH = /^(?:snapshot|deltas|companies)\/[a-f0-9]{64}\.json$|^details\/index-[a-f0-9]{64}\.json$/;
+const ADDRESSED_PATH = /^(?:snapshot|deltas|companies)\/[a-f0-9]{64}\.json$|^(?:details|logos)\/index-[a-f0-9]{64}\.json$/;
 
 function readKey(key: string): string | null {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -242,7 +244,8 @@ function isManifest(value: unknown): value is Manifest {
     && typeof m.generated_at === 'string' && typeof m.count === 'number'
     && typeof m.snapshot === 'object' && m.snapshot !== null && Array.isArray(m.snapshot.chunks)
     && m.snapshot.chunks.every(isFileRef) && Array.isArray(m.deltas) && m.deltas.every(isFileRef)
-    && isFileRef(m.details) && (m.companies === undefined || isFileRef(m.companies));
+    && isFileRef(m.details) && (m.companies === undefined || isFileRef(m.companies))
+    && (m.logos === undefined || isFileRef(m.logos));
 }
 
 export async function fetchManifest(baseUrl: string): Promise<Manifest> {
@@ -454,6 +457,11 @@ export async function syncFeed(db: Database, options: SyncOptions = {}): Promise
   } catch (err: unknown) {
     return finalizeLocalCache(db, failure(err instanceof Error ? err.message : 'Feed sync failed'));
   }
+
+  // Logos are decoration: they load after the listings, and a failure waits for the next sync.
+  void refreshLogos(baseUrl, manifest.logos, async () => (await db.query<{ company: string }>(
+    `SELECT DISTINCT json_extract(data, '$.company') AS company FROM postings_cache WHERE closed_at IS NULL`)).map((r) => r.company).filter(Boolean), fetchVerified)
+    .catch((error: unknown) => { console.warn('[nightjar] logos not refreshed', error); });
 
   writeKey(EPOCH_KEY, manifest.epoch);
   writeKey(VERSION_KEY, String(manifest.version));

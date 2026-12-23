@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { saveLocalValue } from '@/lib/storage';
 import { companyKey, sameCompany } from '@/lib/company-key';
 export interface WatchedCompany { slug: string; name: string; since: string }
@@ -29,4 +29,14 @@ export function toggleWatch(slug: string, name: string): void {
 export function useWatchlist(): WatchedCompany[] {
   useSyncExternalStore(subscribe, () => localStorage.getItem(key));
   return readWatchlist();
+}
+/** Watched companies as company keys, steady between renders. */
+export function useWatchedKeys(): ReadonlySet<string> {
+  const stored = useSyncExternalStore(subscribe, () => localStorage.getItem(key));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  return useMemo(() => new Set(readWatchlist().map(company => companyKey(company.name))), [stored]);
+}
+/** Watch several companies at once, keeping any already watched. */
+export function watchAll(companies: { slug: string; name: string }[]): void {
+  for (const { slug, name } of companies) if (!findWatched(readWatchlist(), slug, name)) toggleWatch(slug, name);
 }

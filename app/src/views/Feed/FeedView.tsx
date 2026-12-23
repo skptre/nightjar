@@ -1,5 +1,7 @@
 import { JobDetail } from '@/components/JobDetail';
-import { matchesGraduationStage } from './opportunity-stage';
+import { AS_TYPED } from '@/lib/input';
+import { forYou } from '@/match/match';
+import { useWatchedKeys } from '@/hooks/useWatchlist';
 import { Glyph } from '@/components/Icon';
 import { hiddenJobs, saveJob, markJobApplied, showAgain, type HiddenJob } from './job-actions';
 import { DOMAIN_OPTIONS, matchesRoleSelection } from '@/classify/role-taxonomy';
@@ -22,10 +24,10 @@ import { focusHeaderSearch } from '@/lib/search';
 import { useToast } from '@/components/Toast';
 import { Panel } from '@/motion/Panel';
 import {
-  afterRender, animateScroll, playFlip, snapshotRows, useGlide, useLayer, useScrollThumb,
+  afterRender, animateScroll, playFlip, snapshotRows, tiltRows, useGlide, useLayer, useScrollThumb,
 } from '@/motion/motion';
 import type { Profile } from '@/profile/types';
-import { isTracked, postedAt, PostingRow, workMode, type BookmarkPop, type PostingAction, type PostingRowData } from './PostingRow';
+import { isTracked, PostingRow, workMode, type BookmarkPop, type PostingAction, type PostingRowData } from './PostingRow';
 import {
   feedSnapshot, feedSubscribe, setFeed, setScrollTopSilent, type FeedState,
 } from './feed-store';
@@ -55,45 +57,30 @@ export function getFeedEmptyState(
 
 type FilterState = Pick<FeedState, 'viewMode' | 'selectedCategories' | 'selectedDomains' | 'selectedModes' | 'companyFilter' | 'locationFilter'> & { search: string };
 
-function filterPostings(rows: PostingRowData[], f: FilterState, profile: Profile | null): PostingRowData[] {
+function filterPostings(rows: PostingRowData[], f: FilterState, profile: Profile | null, watched: ReadonlySet<string>): PostingRowData[] {
   const query = f.search.trim().toLowerCase();
-  const roles = f.viewMode === 'for-you' && f.selectedCategories.size === 0 && profile?.target_categories.length
-    ? new Set(profile.target_categories) : f.selectedCategories;
-  const result: PostingRowData[] = [];
-  for (const posting of rows) {
-    if (f.viewMode === 'for-you' && !matchesGraduationStage(posting, profile?.graduation)) continue;
+  // For you starts from the jobs that suit the profile, best first. Roles picked in Filters replace the profile's.
+  const from = f.viewMode === 'for-you' && profile
+    ? forYou(rows, profile, { watched, anyRole: f.selectedCategories.size > 0 }).map((item) => item.posting) : rows;
+  return from.filter((posting) => {
     // A company filter is a slug, or a company key that covers all of a company's slugs.
-    if (f.companyFilter && posting.company_slug !== f.companyFilter && companyKey(posting.company) !== f.companyFilter) continue;
-    if (!locationMatches(f.locationFilter, posting.locations, posting.location)) continue;
+    if (f.companyFilter && posting.company_slug !== f.companyFilter && companyKey(posting.company) !== f.companyFilter) return false;
+    if (!locationMatches(f.locationFilter, posting.locations, posting.location)) return false;
     if (f.selectedModes.size) {
       const mode = workMode(posting);
-      if (!mode || !f.selectedModes.has(mode)) continue;
+      if (!mode || !f.selectedModes.has(mode)) return false;
     }
-    if (f.viewMode === 'for-you' && profile && posting.eligibility) {
-      try {
-        const eligibility = JSON.parse(posting.eligibility) as { verdict?: string };
-        if (eligibility.verdict === 'ineligible') continue;
-      } catch {
-        // Invalid cached eligibility stays visible for manual review.
-      }
-    }
-    if (!matchesRoleSelection(posting.category_tags, posting.domain_tags ?? [], roles, f.selectedDomains)) continue;
-    if (query && !posting.title.toLowerCase().includes(query) && !posting.company.toLowerCase().includes(query)) continue;
-    result.push(posting);
-  }
-  if (f.viewMode === 'for-you' && profile) {
-    result.sort((left, right) => {
-      const scoreDifference = (right.score ?? -1) - (left.score ?? -1);
-      if (scoreDifference !== 0) return scoreDifference;
-      return (Date.parse(postedAt(right)) || 0) - (Date.parse(postedAt(left)) || 0);
-    });
-  }
-  return result;
+    if (!matchesRoleSelection(posting.category_tags, posting.domain_tags ?? [], f.selectedCategories, f.selectedDomains)) return false;
+    return !query || posting.title.toLowerCase().includes(query) || posting.company.toLowerCase().includes(query);
+  });
 }
 
 const MODES = Object.entries(MODE_LABEL) as [WorkMode, string][];
 const LIST_PAD = 10;
 const OVERSCAN = 8;
+// How long a card takes to rise. Heavy work waits for it, or is done before it.
+const RISE_MS = 440;
+const afterFrames = (n: number, run: () => void): void => { requestAnimationFrame(() => { if (n > 1) afterFrames(n - 1, run); else run(); }); };
 const rowSelector = (id: string): string => `.jrow[data-id="${id.replace(/["\\]/g, '\\$&')}"]`;
 
 export function FeedView(): React.ReactNode {
@@ -103,6 +90,7 @@ export function FeedView(): React.ReactNode {
   const { profile, beginProfileSetup } = useProfile();
   const { clearNewPostingCount, status: syncStatus, lastSyncedAt, dataRevision } = useSync();
   const dataToken = dataRevision ?? lastSyncedAt;
+  const watched = useWatchedKeys();
   const feed = useSyncExternalStore(feedSubscribe, feedSnapshot);
   const {
     rawRows, pendingRows, loaded, viewMode, selectedCategories, selectedDomains, selectedModes,
@@ -133,6 +121,28 @@ export function FeedView(): React.ReactNode {
   const sheetOpen = detailId !== null;
   const layerOpen = sheetOpen || filtersOpen;
   useLayer(layerOpen);
+  // The list behind goes inert once the card has risen: doing it at the same moment restyles every
+  // row mid-flight. Until then the scrim takes the clicks and the dialog keeps the keyboard.
+  const [behindInert, setBehindInert] = useState(layerOpen);
+  useEffect(() => {
+    if (!layerOpen) { setBehindInert(false); return; }
+    const timer = setTimeout(() => setBehindInert(true), RISE_MS);
+    return () => clearTimeout(timer);
+  }, [layerOpen]);
+  // The full posting is built, unseen, shortly after its row opens, so the card only has to move.
+  const [primedId, setPrimedId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!openId || detailId) return;
+    const timer = setTimeout(() => setPrimedId(openId), 320);
+    return () => clearTimeout(timer);
+  }, [openId, detailId]);
+  // Opened before that, the card rises first and its description follows.
+  const [rising, setRising] = useState(false);
+  useEffect(() => {
+    if (!rising) return;
+    const timer = setTimeout(() => setRising(false), RISE_MS);
+    return () => clearTimeout(timer);
+  }, [rising]);
 
   const deferredSearch = useDeferredValue(search);
   const bumpReload = useCallback((): void => {
@@ -156,7 +166,7 @@ export function FeedView(): React.ReactNode {
 
   // Reload only when the data could have changed: a sync finished, ranking
   // preferences changed, or a local mutation happened.
-  const loadSignature = feedSignature(dataToken, profile, feed.reloadKey);
+  const loadSignature = feedSignature(dataToken, feed.reloadKey);
   useEffect(() => {
     setFeedViewing(true);
     return () => setFeedViewing(false);
@@ -173,8 +183,8 @@ export function FeedView(): React.ReactNode {
   }, [db, loadSignature, toast]);
 
   const postings = useMemo(
-    () => filterPostings(rawRows, { viewMode, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, search: deferredSearch }, profile),
-    [rawRows, deferredSearch, selectedCategories, selectedDomains, selectedModes, viewMode, profile, companyFilter, locationFilter],
+    () => filterPostings(rawRows, { viewMode, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, search: deferredSearch }, profile, watched),
+    [rawRows, watched, deferredSearch, selectedCategories, selectedDomains, selectedModes, viewMode, profile, companyFilter, locationFilter],
   );
   const postingIds = useMemo(() => postings.map((posting) => posting.id), [postings]);
   const idsRef = useRef(postingIds);
@@ -217,9 +227,23 @@ export function FeedView(): React.ReactNode {
     const el = e.currentTarget;
     setScrollTopSilent(el.scrollTop);
     cancelAnimationFrame(rafRef.current);
-    rafRef.current = requestAnimationFrame(() => setScrollTop(el.scrollTop));
+    // Rows beyond the window are already drawn, so only a few rows of movement is worth a render.
+    rafRef.current = requestAnimationFrame(() => {
+      tiltRows(el);
+      setScrollTop((at) => Math.abs(el.scrollTop - at) < stride * 3 ? at : el.scrollTop);
+    });
   };
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
+  // Rows that just appeared, or moved, take their place in the tilt before they are painted.
+  useLayoutEffect(() => tiltRows(listRef.current), [start, end, extra, stride, viewH, postings]);
+  // A row opening or closing slides the ones below it, so their tilt follows until it settles.
+  useEffect(() => {
+    const until = performance.now() + 300;
+    let frame = 0;
+    const follow = (): void => { tiltRows(listRef.current); if (performance.now() < until) frame = requestAnimationFrame(follow); };
+    frame = requestAnimationFrame(follow);
+    return () => cancelAnimationFrame(frame);
+  }, [openId]);
   const hasList = loaded && postings.length > 0;
   useEffect(() => {
     const el = listRef.current;
@@ -378,28 +402,38 @@ export function FeedView(): React.ReactNode {
     if (!r.width || !P.width || !sheet.offsetWidth) return false;
     const a = { x: r.left - P.left, y: r.top - P.top, w: r.width, h: r.height };
     const b = { x: (page.clientWidth - sheet.offsetWidth) / 2, y: sheet.offsetTop, w: sheet.offsetWidth, h: sheet.offsetHeight };
-    const put = (q: typeof a, radius: string): void => {
-      shell.style.left = `${String(q.x)}px`; shell.style.top = `${String(q.y)}px`;
-      shell.style.width = `${String(q.w)}px`; shell.style.height = `${String(q.h)}px`; shell.style.borderRadius = radius;
+    const [fill, mid, , foot] = [...shell.children] as HTMLElement[];
+    if (!fill || !mid || !foot) return false;
+    const pieces = [shell, fill, mid, foot];
+    const put = (q: typeof a): void => {
+      shell.style.transform = `translate3d(${String(q.x - b.x)}px, ${String(q.y - b.y)}px, 0) scaleX(${String(q.w / b.w)})`;
+      fill.style.transform = `scaleY(${String(Math.max(0, q.h - 20) / (b.h - 20))})`;
+      mid.style.transform = `scaleY(${String(Math.max(0, q.h - 56) / (b.h - 56))})`;
+      foot.style.transform = `translate3d(0, ${String(q.h - b.h)}px, 0)`;
     };
-    shell.style.transition = 'none';
-    put(a, '16px');
-    shell.style.opacity = '1';
-    void shell.getBoundingClientRect();
-    shell.style.transition = `${['left', 'top', 'width', 'height', 'border-radius'].map((p) => `${p} 380ms var(--out)`).join(', ')}, opacity 140ms ease 280ms`;
-    put(b, '28px');
-    shell.style.opacity = '0';
+    for (const piece of pieces) piece.style.transition = 'none';
+    Object.assign(shell.style, { left: `${String(b.x)}px`, top: `${String(b.y)}px`, width: `${String(b.w)}px`, height: `${String(b.h)}px`, opacity: '1' });
+    put(a);
     // The sheet starts just under its resting place and fades in over the shell.
     sheet.style.transition = 'none';
     sheet.style.transform = 'translate3d(0,14px,0)';
-    void sheet.getBoundingClientRect();
-    requestAnimationFrame(() => requestAnimationFrame(() => { sheet.style.transition = ''; sheet.style.transform = ''; }));
+    // The first frames after the click are the slow ones. The card sets off after them: started
+    // at the click, it would be a third of the way there before anything was drawn.
+    afterFrames(3, () => {
+      for (const piece of pieces) piece.style.transition = `transform 380ms var(--out)${piece === shell ? ', opacity 140ms ease 280ms' : ''}`;
+      put(b);
+      shell.style.opacity = '0';
+      sheet.style.transition = ''; sheet.style.transform = '';
+    });
     return true;
   };
+  const primedRef = useRef(primedId);
+  primedRef.current = primedId;
   const openSheet = useCallback((id: string, row: HTMLElement | null): void => {
     const morphed = morphFrom(row);
     glide.hide();
     setSheetMode(morphed ? 'morph' : 'depth');
+    setRising(morphed && primedRef.current !== id);
     setSheetAnim((a) => (a === 'fwdA' ? 'fwdB' : 'fwdA'));
     setFeed({ detailId: id, openId: id });
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -522,7 +556,8 @@ export function FeedView(): React.ReactNode {
   // Keep the last posting rendered while the sheet falls back into depth.
   const lastSheetPosting = useRef<PostingRowData | null>(null);
   if (sheetPosting) lastSheetPosting.current = sheetPosting;
-  const shownSheet = sheetPosting ?? lastSheetPosting.current;
+  const primed = !detailId && primedId && primedId === openId ? postings.find((p) => p.id === primedId) ?? null : null;
+  const shownSheet = sheetPosting ?? primed ?? lastSheetPosting.current;
   const sheetIdx = sheetPosting ? postingIds.indexOf(sheetPosting.id) : -1;
   const newPostingTotal = pendingRows ? pendingRows.length - rawRows.length : 0;
 
@@ -532,7 +567,7 @@ export function FeedView(): React.ReactNode {
     const base: FilterState = { viewMode, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, search };
     const options: { label: string; patch: Partial<FeedState>; count: number }[] = [];
     const tryPatch = (label: string, patch: Partial<FeedState> & Partial<FilterState>): void => {
-      options.push({ label, patch, count: filterPostings(rawRows, { ...base, ...patch } as FilterState, profile).length });
+      options.push({ label, patch, count: filterPostings(rawRows, { ...base, ...patch } as FilterState, profile, watched).length });
     };
     for (const value of selectedCategories) {
       const next = new Set(selectedCategories); next.delete(value);
@@ -552,14 +587,14 @@ export function FeedView(): React.ReactNode {
     if (viewMode === 'for-you') tryPatch('For you', { viewMode: 'all' });
     const best = options.filter((o) => o.count > 0).sort((a, b) => b.count - a.count)[0] ?? null;
     return { chips: options.map((o) => o.label), best };
-  }, [postings.length, rawRows, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, search, viewMode, profile, companyName]);
+  }, [postings.length, rawRows, watched, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, search, viewMode, profile, companyName]);
 
   const loading = !loaded || (syncStatus === 'syncing' && rawRows.length === 0);
   let fresh = 0;
 
   return (
     <div ref={pageRef} className="page page-enter">
-      <Panel className={`jobs-panel depth ${layerOpen ? 'behind' : ''}`} aria-label="Jobs" {...(layerOpen ? { inert: true } : {})}>
+      <Panel className={`jobs-panel depth ${layerOpen ? 'behind' : ''}`} aria-label="Jobs" {...(layerOpen && behindInert ? { inert: true } : {})}>
         <div className="list-head">
           <div className="title">
             <h1 className="h1">Jobs</h1>
@@ -578,7 +613,6 @@ export function FeedView(): React.ReactNode {
             <button type="button" aria-pressed={viewMode === 'for-you'} onClick={() => refilter({ viewMode: 'for-you' })}>For you</button>
             <button type="button" aria-pressed={viewMode === 'all'} onClick={() => refilter({ viewMode: 'all' })}>All jobs</button>
           </div>
-          <span className="dim">{viewMode === 'for-you' ? 'Matched to your profile' : 'Every open job'}</span>
         </div>}
         <div className="colhead-wrap">
           <div className="colhead cols jobs-cols">
@@ -595,7 +629,7 @@ export function FeedView(): React.ReactNode {
           }}>
             {newPostingTotal} new {newPostingTotal === 1 ? 'role' : 'roles'} available <span>Show <Glyph name="go" size={12} /></span>
           </button>}
-          {loading ? <div className="list-scroll scroll fade-list" role="status" aria-label="Loading jobs">
+          {loading ? <div className="list-scroll scroll" role="status" aria-label="Loading jobs">
             {Array.from({ length: 10 }, (_, i) => <div className="skel-row" key={i} style={i ? undefined : { borderTop: 0 }}>
               <span className="mark" /><span className="sk" style={{ width: `${String(30 + ((i * 37) % 30))}%` }} /><span className="sk" style={{ width: '12%', marginLeft: 'auto', opacity: 0.6 }} />
             </div>)}
@@ -613,7 +647,7 @@ export function FeedView(): React.ReactNode {
               <p>{emptyState.detail ?? 'Try another view, or check back after the next update.'}</p>
             </div>
           ) : (
-            <div ref={listRef} role="list" aria-label="Job postings" className="list-scroll scroll fade-list"
+            <div ref={listRef} role="list" aria-label="Job postings" className="list-scroll scroll"
               onScroll={onListScroll} onMouseMove={glide.onMouseMove} onMouseLeave={glide.onMouseLeave}>
               <div ref={innerRef} className="list-inner">
                 <div ref={glide.glideRef} className="glide" aria-hidden="true" />
@@ -640,28 +674,30 @@ export function FeedView(): React.ReactNode {
 
       <div className={`ghost-card g2 ${sheetOpen ? 'on' : ''}`} aria-hidden="true" />
       <div className={`ghost-card g1 ${sheetOpen ? 'on' : ''}`} aria-hidden="true" />
-      <div ref={shellRef} className="shell" aria-hidden="true" />
+      <div ref={shellRef} className="shell" aria-hidden="true"><i className="fill" /><i className="mid" /><i className="cap-t" /><i className="cap-b" /></div>
 
       <div ref={sheetRef} role="dialog" aria-modal="true" aria-label="Posting" className={`sheet posting-sheet ${sheetOpen ? 'on' : ''} ${sheetMode === 'morph' ? 'morph' : ''}`}
         {...(!sheetOpen ? { inert: true } : {})}>
-        <div className="sheet-bar">
-          <div>
-            <button type="button" className="icb round" onClick={() => step(-1)} disabled={sheetIdx <= 0} aria-label="Previous posting"><Glyph name="prev" size={14} /></button>
-            <button type="button" className="icb round" onClick={() => step(1)} disabled={sheetIdx < 0 || sheetIdx >= postingIds.length - 1} aria-label="Next posting"><Glyph name="next" size={14} /></button>
-            {reading && shownSheet ? <span className="reading-title fadein">{shownSheet.title}</span> : sheetIdx >= 0 && <span className="dim tnum" style={{ fontSize: 14, marginLeft: 6 }}>{(sheetIdx + 1).toLocaleString('en-US')} of {postingIds.length.toLocaleString('en-US')}</span>}
+        <div className="sheet-in">
+          <div className="sheet-bar">
+            <div>
+              <button type="button" className="icb round" onClick={() => step(-1)} disabled={sheetIdx <= 0} aria-label="Previous posting"><Glyph name="prev" size={14} /></button>
+              <button type="button" className="icb round" onClick={() => step(1)} disabled={sheetIdx < 0 || sheetIdx >= postingIds.length - 1} aria-label="Next posting"><Glyph name="next" size={14} /></button>
+              {reading && shownSheet ? <span className="reading-title fadein">{shownSheet.title}</span> : sheetIdx >= 0 && <span className="dim tnum" style={{ fontSize: 14, marginLeft: 6 }}>{(sheetIdx + 1).toLocaleString('en-US')} of {postingIds.length.toLocaleString('en-US')}</span>}
+            </div>
+            <div>
+              {reading && shownSheet && <button type="button" className="solid sm fadein" onClick={() => applyPosting(shownSheet.id)}>Apply <Glyph name="ext" size={12} className="ext" /></button>}
+              <button type="button" className="icb round" onClick={closeSheet} aria-label="Close posting"><Glyph name="close" size={13} /></button>
+            </div>
           </div>
-          <div>
-            {reading && shownSheet && <button type="button" className="solid sm fadein" onClick={() => applyPosting(shownSheet.id)}>Apply <Glyph name="ext" size={12} className="ext" /></button>}
-            <button type="button" className="icb round" onClick={closeSheet} aria-label="Close posting"><Glyph name="close" size={13} /></button>
+          <div className="sheet-scroll-wrap">
+            <div ref={sheetScrollRef} className="sheet-scroll scroll" onScroll={onSheetScroll}>
+              {shownSheet && <div key={shownSheet.id} className="sheet-body" style={{ animation: `${sheetAnim} 220ms var(--out) both` }}>
+                <JobDetail posting={shownSheet} active={sheetOpen} hold={rising} dataToken={dataToken} onAction={handleAction} pop={pop} onSave={() => toggleSave(shownSheet.id)} />
+              </div>}
+            </div>
+            <div className="thumb-track" aria-hidden="true"><div ref={sheetThumb.thumbRef} className="thumb" /></div>
           </div>
-        </div>
-        <div className="sheet-scroll-wrap">
-          <div ref={sheetScrollRef} className="sheet-scroll scroll fade-sheet" onScroll={onSheetScroll}>
-            {shownSheet && <div key={shownSheet.id} className="sheet-body" style={{ animation: `${sheetAnim} 220ms var(--out) both` }}>
-              <JobDetail posting={shownSheet} dataToken={dataToken} onAction={handleAction} pop={pop} onSave={() => toggleSave(shownSheet.id)} />
-            </div>}
-          </div>
-          <div className="thumb-track" aria-hidden="true"><div ref={sheetThumb.thumbRef} className="thumb" /></div>
         </div>
       </div>
 
@@ -673,11 +709,10 @@ export function FeedView(): React.ReactNode {
         <div className="filters-body scroll">
           {profile ? <section>
             <h3>Your profile</h3>
-            <p className="dim filter-help">For you uses your graduation and work authorization to assess fit, and your roles, locations and degree to focus and rank jobs. Switch views above the results.</p>
-            <Link className="link filter-profile-link" to="/settings#profile" onClick={() => setFiltersOpen(false)}>Edit your preferences <Glyph name="go" size={13} /></Link>
+            <Link className="link filter-profile-link" to="/settings#you" onClick={() => setFiltersOpen(false)}>Edit your preferences <Glyph name="go" size={13} /></Link>
           </section> : <section>
             <h3>For you</h3>
-            <p className="dim filter-help">Add your graduation and work authorization to see matching roles. You can still browse every job without a profile.</p>
+            <p className="dim filter-help">Answer a few questions and Nightjar puts the jobs that fit you first. You can still browse every job.</p>
             <button type="button" className="ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => { setFiltersOpen(false); beginProfileSetup(); }}>Personalize your jobs</button>
           </section>}
           <section style={{ gap: 18 }}>
@@ -689,10 +724,7 @@ export function FeedView(): React.ReactNode {
             </div>)}
           </section>
           <section style={{ gap: 12 }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-              <h3>Fields</h3>
-              <span className="dim" style={{ fontSize: 14 }}>Combine with a role to narrow it, like SWE in Aerospace.</span>
-            </div>
+            <h3>Fields</h3>
             <div className="chips">{DOMAIN_OPTIONS.map((option) => <button key={option.value} type="button" className="chip"
               aria-pressed={selectedDomains.has(option.value)} onClick={() => toggleIn('selectedDomains', option.value)}>{option.label}</button>)}</div>
           </section>
@@ -704,9 +736,8 @@ export function FeedView(): React.ReactNode {
           </section>
           <section style={{ gap: 10 }}>
             <h3>Location</h3>
-            <p className="dim filter-help">Show roles whose listed city, state or remote location contains this text.</p>
             <div className="filter-location-row">
-              <input className="filter-location" type="search" aria-label="Filter by location" placeholder="City, state or Remote"
+              <input className="filter-location" type="search" aria-label="Filter by location" placeholder="City, state or Remote" {...AS_TYPED}
                 value={locationFilter} onChange={event => { setFeed({ locationFilter: event.target.value }); resetListPosition(); }} />
               {locationFilter && <button type="button" className="ghost sm" onClick={() => { setFeed({ locationFilter: '' }); resetListPosition(); }}>Clear</button>}
             </div>

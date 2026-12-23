@@ -29,9 +29,7 @@ export function SupportSection({ onDone }: { onDone?: (message: string) => void 
   const published = freshness.updatedAt && Number.isFinite(Date.parse(freshness.updatedAt))
     ? new Date(freshness.updatedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : null;
   const say = (text: string): void => { setMessage(text); onDone?.(text); };
-  return <section data-sec="support" id="support" aria-labelledby="support-heading">
-    <h2 id="support-heading" className="h2">Jobs and support</h2>
-    <p className="dsc" style={{ marginBottom: 18 }}>Where your jobs come from, and how to reach us when something’s off.</p>
+  return <section id="support" aria-label="Jobs and support">
     <div className="srow">
       <div><div className="lbl">Job feed</div>
         <div className="dsc">{checked ? `Last checked ${checked}.` : 'Not checked yet.'}{published ? ` Feed published ${published}.` : ''}</div></div>

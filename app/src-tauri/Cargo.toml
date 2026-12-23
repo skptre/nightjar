@@ -31,7 +31,8 @@ tauri-plugin-process = "2"
 tauri-plugin-single-instance = "2"
 
 [target.'cfg(target_os = "macos")'.dependencies]
-objc2-foundation = { version = "0.3.2", features = ["NSProcessInfo", "NSString"] }
+objc2 = "0.6.4"
+objc2-foundation = { version = "0.3.2", features = ["NSArray", "NSProcessInfo", "NSString"] }
 
 # Dev builds compile SQLite and the other dependencies optimized, so `tauri dev`
 # feels like the shipped app. Only the first build after this takes longer.

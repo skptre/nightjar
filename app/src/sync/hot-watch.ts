@@ -24,15 +24,14 @@ export const HOT_WATCH_INTERVAL_MS = 15 * 60_000;
 export const HOT_PREFIX = 'hot-';
 const MIN_HOST_DELAY_MS = 400;
 const MAX_CONCURRENT_BOARDS = 3;
-const LAST_CHECK_KEY = 'nightjar_hot_watch_checked_at';
 const SEEN_KEYS = 'nightjar_hot_watch_seen';
 const SEEN_CAP = 5000;
 const HEALTH_KEY = 'nightjar_hot_watch_health';
+/** Asks for a pass right now: a board could not be reached and the user wants another try. */
+export const HOT_WATCH_NOW_EVENT = 'nightjar:hot-watch-now';
 /** Fired when a pass starts or ends, or when Home's hot watch line should change. */
 export const HOT_WATCH_EVENT = 'nightjar:hot-watch-ran';
 export const HOT_FINDS_EVENT = 'nightjar:hot-finds';
-/** A board that fails this many passes in a row counts as one we can't read. */
-const MAX_FAILS = 3;
 /** Pages of 100. Bosch-sized boards list over 4,000 jobs; past this, something is wrong. */
 const MAX_SR_PAGES = 120;
 const MAX_DESCRIPTIONS_PER_PASS = 12;
@@ -81,6 +80,8 @@ export type BoardFetcher = (board: Board) => Promise<BoardJob[]>;
 export function jobKey(provider: string, board: string, jobId: string): string {
   return `${provider}:${board.toLowerCase()}:${jobId}`;
 }
+
+const boardKey = (board: { provider: string; board: string }): string => `${board.provider}:${board.board.toLowerCase()}`;
 
 interface IdentityRow {
   id: string;
@@ -156,7 +157,7 @@ export function boardsFor(rows: IdentityRow[], watched: WatchedCompany[]): Board
       if (row.slug !== company.slug && (!key || keys[index] !== key)) continue;
       const identity = identityOf(row);
       if (!identity) continue;
-      const id = `${identity.provider}:${identity.board.toLowerCase()}`;
+      const id = boardKey(identity);
       if (!boards.has(id)) {
         boards.set(id, { provider: identity.provider, board: identity.board, eu: identity.eu,
           companySlug: row.slug ?? company.slug, companyName: row.company ?? company.name });
@@ -300,17 +301,52 @@ export function hotSeenKeys(): Set<string> {
   return readSeen();
 }
 
-interface Health { fails: Record<string, number>; feedOnly: string[] }
+interface Health {
+  /** Per board: passes failed in a row, and when it was last read. */
+  fails: Record<string, number>;
+  ok: Record<string, string>;
+  /** Per watched company: the boards its open jobs sit on, and whether those cover most of them. */
+  companies: Record<string, { boards: string[]; direct: boolean }>;
+}
 function readHealth(): Health {
-  try {
-    const value = JSON.parse(localStorage.getItem(HEALTH_KEY) ?? '{}') as Partial<Health>;
-    return { fails: value.fails && typeof value.fails === 'object' ? value.fails : {}, feedOnly: Array.isArray(value.feedOnly) ? value.feedOnly : [] };
-  } catch { return { fails: {}, feedOnly: [] }; }
+  const table = <T>(value: unknown): Record<string, T> => typeof value === 'object' && value !== null && !Array.isArray(value) ? value as Record<string, T> : {};
+  let value: Partial<Record<keyof Health, unknown>> = {};
+  try { value = table(JSON.parse(localStorage.getItem(HEALTH_KEY) ?? '{}')); } catch { /* start afresh */ }
+  return { fails: table(value.fails), ok: table(value.ok), companies: table(value.companies) };
 }
 
-/** Companies whose job board can't be read directly, or keeps failing: their roles arrive with the feed. */
-export function feedOnlyCompanies(): Set<string> {
-  return new Set(readHealth().feedOnly);
+export interface WatchStatus {
+  /**
+   * direct: its job boards are read from here. feed: they can't be, so its roles
+   * come with the job list. retrying: a board didn't answer last time.
+   * pending: not looked at yet.
+   */
+  kind: 'direct' | 'feed' | 'retrying' | 'pending';
+  /** Some of its boards did answer. */
+  partial: boolean;
+  /** When every one of its boards had last been read. */
+  checkedAt: string | null;
+}
+
+/** How each watched company is being watched right now, by slug. */
+export function watchStatuses(): (slug: string) => WatchStatus {
+  const { fails, ok, companies } = readHealth();
+  return (slug) => {
+    const company = Object.hasOwn(companies, slug) ? companies[slug] : undefined;
+    if (!company || !Array.isArray(company.boards)) return { kind: 'pending', partial: false, checkedAt: null };
+    if (!company.direct) return { kind: 'feed', partial: false, checkedAt: null };
+    const times = company.boards.map((board) => ok[board]);
+    const checkedAt = times.every((time) => typeof time === 'string') ? [...times].sort()[0] ?? null : null;
+    const failing = company.boards.filter((board) => (fails[board] ?? 0) > 0);
+    return { kind: failing.length ? 'retrying' : checkedAt ? 'direct' : 'pending', partial: failing.length > 0 && failing.length < company.boards.length, checkedAt };
+  };
+}
+
+/** Work out how newly watched companies can be followed, without waiting for a pass. */
+export async function refreshWatchStatuses(db: Database): Promise<void> {
+  const watched = readWatchlist();
+  if (watched.length) writeHealth(await identityRows(db, watched), watched, readHealth());
+  window.dispatchEvent(new Event(HOT_WATCH_EVENT));
 }
 
 let preparing = false;
@@ -320,10 +356,6 @@ export function setHotWatchPreparing(value: boolean): void {
   if (preparing === value) return;
   preparing = value;
   window.dispatchEvent(new Event(HOT_WATCH_EVENT));
-}
-
-export function hotWatchCheckedAt(): string | null {
-  try { return localStorage.getItem(LAST_CHECK_KEY); } catch { return null; }
 }
 
 async function sha16(text: string): Promise<string> {
@@ -424,20 +456,23 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
   const known = new Set<string>();
   const hotOpenByBoard = new Map<string, Map<string, string>>();
   const hotClosed = new Map<string, { id: string; closedAt: string }>();
+  // Closed jobs in the tracker, by board key: open again if the board says so.
+  const trackedClosed = new Map<string, string[]>();
   const openPositions = new Set<string>();
   for (const row of rows) {
     if (!row.closed_at && !row.id.startsWith('local-')) openPositions.add(positionKey(row.company, row.title, row.location));
     const identity = identityOf(row);
     if (!identity) continue;
     const key = jobKey(identity.provider, identity.board, identity.jobId);
-    // A closed job isn't known: boards reopen roles. One in the tracker already has its place.
-    if (row.closed_at && !row.status) {
+    // A closed job isn't known: boards reopen roles. One in the tracker already has its place there.
+    if (row.closed_at && row.status) trackedClosed.set(key, [...trackedClosed.get(key) ?? [], row.id]);
+    else if (row.closed_at) {
       if (row.id.startsWith(HOT_PREFIX)) hotClosed.set(key, { id: row.id, closedAt: row.closed_at });
       continue;
     }
     known.add(key);
     if (row.id.startsWith(HOT_PREFIX) && !row.closed_at) {
-      const boardId = `${identity.provider}:${identity.board.toLowerCase()}`;
+      const boardId = boardKey(identity);
       const open = hotOpenByBoard.get(boardId) ?? new Map<string, string>();
       open.set(identity.jobId, row.id);
       hotOpenByBoard.set(boardId, open);
@@ -449,6 +484,7 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
   const toDescribe: { id: string; board: Board; jobId: string }[] = [];
   const health = readHealth();
   const fails: Record<string, number> = {};
+  const ok: Record<string, string> = { ...health.ok };
   let failedBoards = 0;
   let closed = 0;
   let reappeared = 0;
@@ -460,13 +496,14 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
       const wait = (lastHit.get(board.provider) ?? 0) + MIN_HOST_DELAY_MS - Date.now();
       if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
       lastHit.set(board.provider, Date.now());
-      const boardId = `${board.provider}:${board.board.toLowerCase()}`;
+      const boardId = boardKey(board);
       let jobs: BoardJob[];
       try { jobs = await fetcher(board); } catch {
         failedBoards++;
         fails[boardId] = (health.fails[boardId] ?? 0) + 1;
         continue;
       }
+      ok[boardId] = now;
 
       const listed = new Set(jobs.map((job) => job.jobId));
       const statements: { sql: string; params: SqlValue[] }[] = [];
@@ -476,6 +513,12 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
       }
       for (const job of jobs) {
         const key = jobKey(board.provider, board.board, job.jobId);
+        // An application whose posting is back: it opens again quietly, whatever stage it is at.
+        for (const id of trackedClosed.get(key) ?? []) {
+          statements.push({ sql: 'UPDATE postings_cache SET closed_at = NULL WHERE id = ?', params: [id] });
+          reappeared++;
+        }
+        trackedClosed.delete(key);
         if (known.has(key) || !job.title || !job.url) continue;
         if (!isStudentPosting(job.title, job.employmentType) || !isUsLocation(job.location, job.locations)) continue;
         // The feed already shows this role under another listing, and it decides whether they are two.
@@ -511,27 +554,29 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
       if (text) await db.run("UPDATE postings_cache SET description = ?, data = json_set(data, '$.description_status', 'available') WHERE id = ?", [text, id]);
     }
   }
-  writeHealth(rows, watched, fails);
-  if (failedBoards < boards.length) {
-    try { localStorage.setItem(LAST_CHECK_KEY, now); } catch { /* shown as unknown */ }
-  }
+  writeHealth(rows, watched, { fails, ok });
   return { boards: boards.length, failedBoards, finds, closed: closed + reappeared, merged };
 }
 
-/** Remember failing boards, and which companies are better described as updating with the feed. */
-function writeHealth(rows: IdentityRow[], watched: WatchedCompany[], fails: Record<string, number>): void {
-  const feedOnly = watched.filter((company) => {
+/** Remember how each board did, and which companies' boards can be read from here at all. */
+function writeHealth(rows: IdentityRow[], watched: WatchedCompany[], seen: Pick<Health, 'fails' | 'ok'>): void {
+  const health: Health = { fails: {}, ok: {}, companies: {} };
+  for (const company of watched) {
     const key = companyKey(company.name);
-    const open = rows.filter((row) => !row.closed_at && !row.id.startsWith(HOT_PREFIX) && !row.id.startsWith('local-')
-      && (row.slug === company.slug || (key && companyKey(row.company) === key)));
-    const direct = open.filter((row) => {
-      const identity = identityOf(row);
-      return identity && (fails[`${identity.provider}:${identity.board.toLowerCase()}`] ?? 0) < MAX_FAILS;
-    });
-    // With nothing open there is nothing to judge by, unless no board was ever seen.
-    return open.length ? direct.length * 2 < open.length : boardsFor(rows, [company]).length === 0;
-  }).map((company) => company.slug);
-  try { localStorage.setItem(HEALTH_KEY, JSON.stringify({ fails, feedOnly })); } catch { /* the label waits for the next pass */ }
+    const own = rows.filter((row) => !row.id.startsWith('local-') && (row.slug === company.slug || (key && companyKey(row.company) === key)));
+    const open = own.filter((row) => !row.closed_at);
+    const boardOf = (row: IdentityRow): string[] => { const identity = identityOf(row); return identity ? [boardKey(identity)] : []; };
+    // A board with nothing open may be one the company has left, so it only counts when there is no other.
+    const boards = [...new Set((open.length ? open : own).flatMap(boardOf))];
+    const listed = open.filter((row) => !row.id.startsWith(HOT_PREFIX));
+    // Most of what it posts has to be on those boards for "we read their job boards" to be true.
+    health.companies[company.slug] = { boards, direct: boards.length > 0 && listed.filter((row) => boardOf(row).length).length * 2 >= listed.length };
+    for (const board of boards) {
+      if (seen.fails[board]) health.fails[board] = seen.fails[board];
+      if (seen.ok[board]) health.ok[board] = seen.ok[board];
+    }
+  }
+  try { localStorage.setItem(HEALTH_KEY, JSON.stringify(health)); } catch { /* the label waits for the next pass */ }
 }
 
 /** Tell the user: always in the app, and as a desktop notification when it is in the background. */

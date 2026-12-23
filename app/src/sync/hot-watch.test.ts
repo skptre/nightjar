@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NightjarDB } from '@/db/database';
 import { isStudentPosting, isUsLocation } from './hot-watch-filter';
-import { boardsFor, feedOnlyCompanies, readBoard, mergeHotRows, runHotWatch, type Board, type BoardJob } from './hot-watch';
+import { boardsFor, readBoard, refreshWatchStatuses, watchStatuses, mergeHotRows, runHotWatch, type Board, type BoardJob } from './hot-watch';
 import { findWatched, toggleWatch, readWatchlist } from '@/hooks/useWatchlist';
 
 describe('feed scope rules on the device', () => {
@@ -105,7 +105,6 @@ describe('hot watch', () => {
     const fetcher = vi.fn(async () => { throw new Error('offline'); });
     const result = await runHotWatch(db, { watched, fetcher });
     expect(result).toMatchObject({ boards: 1, failedBoards: 1, finds: [] });
-    expect(localStorage.getItem('nightjar_hot_watch_checked_at')).toBeNull();
   });
 
   it('hands a find to the feed copy when it arrives, moving the tracker entry', async () => {
@@ -159,23 +158,39 @@ describe('hot watch', () => {
     expect(await db.queryOne("SELECT description FROM postings_cache WHERE id LIKE 'hot-%'")).toEqual({ description: 'You will build things.' });
   });
 
-  it('labels a company as updating with the feed once its board keeps failing, and clears it after a success', async () => {
+  it('says when a board stops answering, keeps its last good check, and recovers', async () => {
     await db.run("DELETE FROM postings_cache WHERE id='simplify1'");
-    const fail = async () => { throw new Error('404'); };
-    await runHotWatch(db, { watched, fetcher: fail });
-    expect(feedOnlyCompanies().size).toBe(0);
-    await runHotWatch(db, { watched, fetcher: fail });
-    await runHotWatch(db, { watched, fetcher: fail });
-    expect([...feedOnlyCompanies()]).toEqual(['kira-learning']);
-    await runHotWatch(db, { watched, fetcher: async () => [] });
-    expect(feedOnlyCompanies().size).toBe(0);
+    const status = () => watchStatuses()('kira-learning');
+    expect(status().kind).toBe('pending');
+    await runHotWatch(db, { watched, fetcher: async () => [], now: new Date('2026-12-18T12:00:00Z') });
+    expect(status()).toEqual({ kind: 'direct', partial: false, checkedAt: '2026-12-18T12:00:00.000Z' });
+    await runHotWatch(db, { watched, fetcher: async () => { throw new Error('503'); }, now: new Date('2026-12-18T12:15:00Z') });
+    expect(status()).toEqual({ kind: 'retrying', partial: false, checkedAt: '2026-12-18T12:00:00.000Z' });
+    await runHotWatch(db, { watched, fetcher: async () => [], now: new Date('2026-12-18T12:30:00Z') });
+    expect(status()).toEqual({ kind: 'direct', partial: false, checkedAt: '2026-12-18T12:30:00.000Z' });
   });
 
-  it('labels a company with no readable job board', async () => {
+  it('knows at once that a company has no readable job board', async () => {
     const [id, data] = feedRow('wd1', 'boeing', 'Boeing', 'https://boeing.wd1.myworkdayjobs.com/x/job/1');
     await db.run('INSERT INTO postings_cache (id,data,first_seen_at,synced_at) VALUES (?,?,?,?)', [id, data, '2026-12-01', '2026-12-01']);
-    await runHotWatch(db, { watched: [{ slug: 'boeing', name: 'Boeing', since: '2026-12-01T00:00:00Z' }], fetcher: async () => [] });
-    expect([...feedOnlyCompanies()]).toEqual(['boeing']);
+    localStorage.setItem('nightjar_watched_companies', JSON.stringify([{ slug: 'boeing', name: 'Boeing', since: '2026-12-01T00:00:00Z' }, ...watched]));
+    await refreshWatchStatuses(db);
+    expect(watchStatuses()('boeing').kind).toBe('feed');
+    expect(watchStatuses()('kira-learning').kind).not.toBe('feed');
+  });
+
+  it.each(['saved', 'applied', 'rejected'])('opens a %s job again when its posting is back, without news or a stage change', async (stage) => {
+    const listing = [job('new-1', 'Software Intern')];
+    await runHotWatch(db, { watched, fetcher: async () => listing });
+    const id = (await db.queryOne<{ id: string }>("SELECT id FROM postings_cache WHERE id LIKE 'hot-%'"))!.id;
+    await db.run('INSERT INTO applications (posting_id,status,created_at,updated_at) VALUES (?,?,?,?)', [id, stage, 'x', 'x']);
+    const closed = (): Promise<{ closed_at: string | null; status: string } | null | undefined> =>
+      db.queryOne('SELECT p.closed_at, a.status FROM postings_cache p JOIN applications a ON a.posting_id=p.id WHERE p.id=?', [id]);
+    await runHotWatch(db, { watched, fetcher: async () => [] });
+    expect((await closed())?.closed_at).toBeTruthy();
+    const back = await runHotWatch(db, { watched, fetcher: async () => listing });
+    expect(await closed()).toEqual({ closed_at: null, status: stage });
+    expect(back).toMatchObject({ finds: [], closed: 1 });
   });
 
   it('reads every page of a large SmartRecruiters board', async () => {

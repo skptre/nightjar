@@ -21,6 +21,9 @@ export interface Highlights {
   degrees?: string[];
   majors?: string[];
   auth?: AuthRule;
+  /** Whether F-1 students on each may take the job. Separate from sponsorship, and absent unless the posting says. */
+  cpt?: boolean;
+  opt?: boolean;
   mode?: WorkMode;
   pay?: HighlightPay;
 }
@@ -53,6 +56,8 @@ export function parseHighlights(value: unknown): Highlights | null {
   const majors = strings(raw['majors'], 6);
   if (majors) out.majors = majors;
   if (typeof raw['auth'] === 'string' && AUTH_RULES.has(raw['auth'])) out.auth = raw['auth'] as AuthRule;
+  if (typeof raw['cpt'] === 'boolean') out.cpt = raw['cpt'];
+  if (typeof raw['opt'] === 'boolean') out.opt = raw['opt'];
   if (typeof raw['mode'] === 'string' && MODES.has(raw['mode'])) out.mode = raw['mode'] as WorkMode;
   const pay = raw['pay'] as Record<string, unknown> | undefined;
   if (pay && typeof pay === 'object' && typeof pay['min'] === 'number' && typeof pay['max'] === 'number'
@@ -96,6 +101,21 @@ export function authLabel(auth: AuthRule | undefined): { text: string; warn: boo
     case 'sponsorship': return { text: 'Visa sponsorship available', warn: false };
     default: return null;
   }
+}
+
+/** What the posting says about CPT and OPT, on its own terms: silence stays silence. */
+export function studentLabel(h: Pick<Highlights, 'cpt' | 'opt'> | null | undefined): { text: string; warn: boolean } | null {
+  const cpt = h?.cpt, opt = h?.opt;
+  if (cpt === undefined && opt === undefined) return null;
+  if (cpt === opt) return { text: `CPT and OPT ${cpt ? 'accepted' : 'not accepted'}`, warn: !cpt };
+  if (cpt === undefined || opt === undefined) return { text: `${cpt === undefined ? 'OPT' : 'CPT'} ${(cpt ?? opt) ? 'accepted' : 'not accepted'}`, warn: !(cpt ?? opt) };
+  return { text: cpt ? 'CPT accepted, OPT not accepted' : 'OPT accepted, CPT not accepted', warn: true };
+}
+
+/** Both rules on one line: "No visa sponsorship · CPT and OPT accepted". */
+export function permissionNote(h: Highlights | null | undefined): { text: string; warn: boolean } | null {
+  const rules = [authLabel(h?.auth), h?.auth === 'citizen' || h?.auth === 'us_person' ? null : studentLabel(h)].filter((r) => r !== null);
+  return rules.length ? { text: rules.map((r) => r.text).join(' · '), warn: rules.some((r) => r.warn) } : null;
 }
 
 const SMALL_WORDS = /\b(And|Of|In|Or|The|For)\b/g;

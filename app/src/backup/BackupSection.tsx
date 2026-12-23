@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useDatabase } from '@/providers/DatabaseProvider';
-import { saveFile } from '@/export/file-save';
+import { saveFile, savedName } from '@/export/file-save';
 import { Glyph } from '@/components/Icon';
 import { createWorkspaceBackup, MAX_BACKUP_BYTES, parseWorkspaceBackup, restoreWorkspace, type WorkspaceBackup } from './workspace';
 import { loadRecoveryCopy, saveRecoveryCopy, type RecoveryReason } from './recovery';
@@ -21,7 +21,7 @@ export function BackupSection(): React.ReactNode {
   const [preview, setPreview] = useState<{ backup: WorkspaceBackup; from: string } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState('');
-  const [savedName, setSavedName] = useState<string | null>(null);
+  const [saved, setSaved] = useState<{ name: string; at: string } | null>(null);
   // When each copy was made, so Review is only offered for copies that exist.
   const [copies, setCopies] = useState<Partial<Record<RecoveryReason, string>> | null>(null);
   useEffect(() => {
@@ -37,16 +37,15 @@ export function BackupSection(): React.ReactNode {
     try { await operation(); } catch (error) { setMessage(error instanceof Error ? error.message : 'Backup operation failed. Please try again.'); }
     finally { setBusy(null); }
   };
-  return <section data-sec="workspace" id="workspace" aria-labelledby="backup-heading">
-    <h2 id="backup-heading" className="h2">Workspace and backups</h2>
-    <p className="dsc" style={{ marginBottom: 18 }}>Your profile, tracker, notes and watched companies live here. Back them up to move or recover.</p>
+  return <section id="workspace" aria-labelledby="backup-heading">
+    <h3 id="backup-heading" className="set-sub">Backups</h3>
     <div className="srow">
       <div><div className="lbl">Save a backup</div>
-        <div className="dsc">{savedName ? `Saved ${savedName} just now.` : 'Your tracker, notes, profile and watched companies in one small file. Job listings download again on their own.'}</div></div>
+        <div className="dsc">{saved ? `Saved as ${saved.name}, ${stamp(saved.at)}.` : 'Your tracker, notes, answers and watched companies in one private file, for moving to another computer.'}</div></div>
       <button type="button" className="ghost sm" aria-label="Save workspace backup" disabled={busy !== null} onClick={() => void run('save', async () => {
         const name = `nightjar-workspace-${localDay()}.json`;
         const path = await saveFile({ content: await createWorkspaceBackup(db, true), defaultName: name, filters: [{ name: 'Nightjar workspace', extensions: ['json'] }] });
-        if (path) setSavedName(name);
+        if (path) setSaved({ name: savedName(path), at: new Date().toISOString() });
       })}>{busy === 'save' && <Glyph name="spin" size={13} width={1.8} className="spin" />}{busy === 'save' ? 'Saving…' : 'Save backup'}</button>
     </div>
     <div className="srow stack">
@@ -57,10 +56,10 @@ export function BackupSection(): React.ReactNode {
       <div className="boxlist">{COPIES.map(([reason, label, none]) => <div key={reason}>
         <Glyph name="clock" size={15} width={1.5} style={{ opacity: 0.55 }} />
         <div style={{ flexGrow: 1 }}><div style={{ fontSize: 14, fontWeight: 500 }}>{label}</div><div className="dim" style={{ fontSize: 13 }}>{copies === null ? 'Checking…' : copies[reason] ? stamp(copies[reason]) : none}</div></div>
-        <button type="button" className="ghost" style={{ height: 32, fontSize: 13 }} disabled={busy !== null || !copies?.[reason]} aria-label={`Review ${label.toLowerCase()}`} onClick={() => { setPreview(null); void run(reason, async () => {
+        {copies?.[reason] && <button type="button" className="ghost" style={{ height: 32, fontSize: 13 }} disabled={busy !== null} aria-label={`Review ${label.toLowerCase()}`} onClick={() => { setPreview(null); void run(reason, async () => {
           try { setPreview({ backup: parseWorkspaceBackup(await loadRecoveryCopy(reason)), from: label.toLowerCase() }); }
           catch { throw new Error('There’s no copy like that on this device yet.'); }
-        }); }}>{busy === reason ? 'Opening…' : 'Review'}</button>
+        }); }}>{busy === reason ? 'Opening…' : 'Review'}</button>}
       </div>)}</div>
       <input ref={input} type="file" accept=".json,application/json" className="sr-only" aria-label="Workspace backup file" onChange={event => {
         const file = event.target.files?.[0]; event.target.value = ''; setPreview(null);
@@ -87,7 +86,6 @@ export function BackupSection(): React.ReactNode {
         </div>}
       </div></div>
     </div>
-    {message && <p role="status" className="dsc" style={{ color: 'var(--danger)' }}>{message}</p>}
-    <p className="dim" style={{ margin: '14px 0 0', fontSize: 13 }}>Backups contain personal information. Keep them somewhere private.</p>
+    {message && <p role="status" className="dsc" style={{ color: 'var(--danger-text)' }}>{message}</p>}
   </section>;
 }

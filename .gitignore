@@ -1,17 +1,12 @@
-# --- claude code ---
+
 .claude/
 .codex/
 .agents/
 /AGENTS.md
 /CLAUDE.md
 
-# --- session handoff ---
-.session-handoff.md
-
-# --- private design notes (kept local, not published) ---
 /spec.md
 
-# Local credentials and release signing material (public updater key lives in config)
 *.key
 *.pem
 *.p12
@@ -19,7 +14,6 @@
 .env
 .env.local
 
-# --- python ---
 __pycache__/
 *.py[cod]
 .venv/
@@ -30,7 +24,6 @@ venv/
 .tmp/
 *.egg-info/
 
-# --- node / tauri ---
 node_modules/
 dist/
 dist-ssr/
@@ -38,23 +31,19 @@ target/
 *.local
 app/public/sql-wasm.wasm
 
-# --- generated data ---
 data/registry_candidates.json
 data/block6_additions.yaml
 data/commit_msg.txt
 
-# --- os ---
 .DS_Store
 Thumbs.db
 
-# Local screenshots, investigations and session notes
 /app full window.png
 /description new.png
 /probe3_out.json
 /docs/core-app-september10.md
 /docs/ui-mvp-checkpoint.md
 
-# Local runtime data and diagnostic output
 *.log
 *.db
 *.db-shm
@@ -65,7 +54,6 @@ Thumbs.db
 !.env.example
 !app/.env.production
 
-# --- feed data: lives in nightjar.db (collector-state release) and on Pages, never in git ---
 /data/feed.json
 /data/feed/
 /data/meta.json
@@ -77,5 +65,4 @@ Thumbs.db
 /collections/
 /mac/
 
-# --- cloudflare worker local cache ---
 /trigger/.wrangler/

@@ -73,7 +73,10 @@ CONCRETE = re.compile(
 JUNK = re.compile(
     r":$|^[A-Z][\w .&-]{0,40},\s*[A-Z]{2}$|\b(?:pay zone|bonus|salary|wage|benefits?|PTO|401|relocation)\b|"
     r"\b(?:travel|background check|you will be|you(?:'|’)?ll be|given the opportunity|hands[- ]on access|desire to|we(?:'|’)?re)\b|^(?:get|depending)\b|"
-    r"\b(?:roadmaps?|afraid|hustle|rockstar|ninja|vibe)\b",
+    r"\b(?:roadmaps?|afraid|hustle|rockstar|ninja|vibe)\b|"
+    # Conditions of the offer, not what they look for.
+    r"\b(?:offers? of employment|employment offer|(?:background|credit|drug)(?: and \w+)? (?:investigation|screen\w*|test\w*)|"
+    r"reasonable accommodations?|compensation (?:is|will|practices?|package)|equitable compensation|conditional? (?:up)?on)\b",
     re.I,
 )
 

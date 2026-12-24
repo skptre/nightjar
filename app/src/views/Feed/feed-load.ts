@@ -58,6 +58,13 @@ function listedFacts(metadata: unknown): PostingRowData['listed'] {
   return degrees.length || auth ? { ...(degrees.length ? { degrees } : {}), ...(auth ? { auth } : {}) } : undefined;
 }
 
+/** Terms the community list names, like "Spring 2028". */
+function listedTerms(metadata: unknown): string[] | undefined {
+  const terms = (metadata as { terms?: unknown } | null | undefined)?.terms;
+  const named = Array.isArray(terms) ? terms.filter((term): term is string => typeof term === 'string' && /\d{4}/.test(term)) : [];
+  return named.length ? named : undefined;
+}
+
 type Guess = Pick<PostingQueryRow, 'category' | 'category_tags' | 'role_classification' | 'term'>;
 // The list reloads several times during a first launch; each title is read once.
 const guesses = new Map<string, Guess>();
@@ -105,8 +112,10 @@ export function parsePostingRow(row: PostingQueryRow): PostingRowData | null {
       score: row.score,
       score_breakdown: row.score_breakdown,
       compensation: (parsed['compensation'] as string) ?? null,
+      openings: typeof parsed['openings'] === 'number' ? parsed['openings'] : null,
       highlights: parseHighlights(parsed['highlights']),
       listed: listedFacts(parsed['source_metadata']),
+      terms: listedTerms(parsed['source_metadata']),
       // The poller's pay wins; the app's own reading of the description is the fallback.
       pay_label: payTag(parseHighlights(parsed['highlights'])?.pay) ?? payFromColumns(row.pay_status ?? null, row.pay_ranges ?? null),
       description_available: row.has_description === 1,

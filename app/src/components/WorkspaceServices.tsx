@@ -1,7 +1,9 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { useDatabase } from '@/providers/DatabaseProvider';
 import { saveRecoveryCopy } from '@/backup/recovery';
-import { isTauri } from '@/lib/platform';
+import { isTauri, listenForNotice } from '@/lib/platform';
+import { openTarget, parseTarget } from '@/lib/open-target';
+import { NOTICE_OPENED } from '@/sync/notifications';
 import { checkForUpdates, useUpdater } from '@/updates/updater';
 import { maintenanceActive, trackWorkspaceTask, useWorkspacePaused } from '@/lib/maintenance';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -9,10 +11,10 @@ import { useSync } from '@/providers/SyncProvider';
 import { whenCalm } from '@/lib/background';
 import { feedSignature, loadFeed } from '@/views/Feed/feed-load';
 import { useToast } from './Toast';
+import { ApplyCheck } from './ApplyCheck';
 import { HOT_FINDS_EVENT, type HotFind } from '@/sync/hot-watch';
 import { feedSnapshot, feedSubscribe, setFeed } from '@/views/Feed/feed-store';
 import { trackVisits } from '@/lib/last-visit';
-import { companyKey } from '@/lib/company-key';
 
 // Save and backup failures surface as notices in the header area (see Layout).
 interface WorkspaceNotices { saveError: boolean; backupError: boolean }
@@ -41,12 +43,21 @@ export function WorkspaceServices(): React.ReactNode {
       const message = finds.length === 1 ? `New at ${finds[0]!.company}: ${finds[0]!.title}`
         : `${String(finds.length)} new roles at ${companies.length === 1 ? companies[0]! : 'companies you watch'}`;
       toast(message, 'info', { duration: 9000, actions: [{ label: 'View', onClick: () => {
-        setFeed({ companyFilter: companies.length === 1 ? companyKey(companies[0]) : null, search: '' }); navigate('/jobs');
+        openTarget(finds.length === 1 ? { kind: 'job', id: finds[0]!.id, company: companies[0]! } : companies.length === 1 ? { kind: 'company', name: companies[0]! } : { kind: 'jobs' }, navigate);
       } }] });
     };
     window.addEventListener(HOT_FINDS_EVENT, found);
     return () => window.removeEventListener(HOT_FINDS_EVENT, found);
   }, [toast, navigate]);
+  // Clicking a desktop notification lands on what it was about.
+  useEffect(() => {
+    const open = (text: unknown): void => { const target = parseTarget(text); if (target) openTarget(target, navigate); };
+    const onWeb = (event: Event): void => open((event as CustomEvent<string>).detail);
+    window.addEventListener(NOTICE_OPENED, onWeb);
+    let stop: (() => void) | null = null, left = false;
+    void listenForNotice(open).then((unlisten) => { if (left) unlisten?.(); else stop = unlisten; });
+    return () => { left = true; stop?.(); window.removeEventListener(NOTICE_OPENED, onWeb); };
+  }, [navigate]);
   // Have the job list ready before Jobs is opened, once launch has settled.
   const { dataRevision } = useSync();
   const onJobs = useLocation().pathname === '/jobs';
@@ -101,5 +112,5 @@ export function WorkspaceServices(): React.ReactNode {
       <div className="bar"><div className="indet" /></div>
     </div></div>;
   }
-  return null;
+  return <ApplyCheck />;
 }

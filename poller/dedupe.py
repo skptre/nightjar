@@ -282,8 +282,15 @@ def _job_words(text: str | None) -> str:
     return _plain("\n".join(x for x in (text or "").split("\n") if not _BOILERPLATE.search(x)))
 
 
+# A second board for students: "BGE Inc. Campus Recruiting", "ATOMS Careers page".
+_STUDENT_BOARD = re.compile(
+    r"(?: (?:summer|fall|spring) \d{4})?(?: (?:campus|student|university|early))?"
+    r" (?:recruiting|internships?|careers(?: page)?)$"
+)
+
+
 def _company_key(posting: Posting) -> str:
-    name = _plain(posting.company)
+    name = _STUDENT_BOARD.sub("", _plain(posting.company))
     return re.sub(r" (?:inc|llc|ltd|co|corp|corporation)$", "", name) or posting.company_slug
 
 

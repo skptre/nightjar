@@ -1,5 +1,6 @@
 use serde::Deserialize;
 mod recovery;
+mod studio;
 use serde_json::Value as JsonValue;
 use sqlx::{Column, Row, TypeInfo, ValueRef};
 use std::process::Command;
@@ -517,6 +518,42 @@ fn show_main_window(app: &tauri::AppHandle) {
     }
 }
 
+/// A desktop notification that knows what it is about. Clicking it brings the
+/// window back and tells the app what to open.
+#[tauri::command]
+fn send_notice(app: tauri::AppHandle, title: String, body: String, target: String) {
+    // Waiting for the click takes as long as the notification stays on screen.
+    std::thread::spawn(move || {
+        let mut notice = notify_rust::Notification::new();
+        notice.summary(&title).body(&body);
+        #[cfg(target_os = "macos")]
+        {
+            let id = app.config().identifier.clone();
+            let _ = notify_rust::set_application(if tauri::is_dev() {
+                "com.apple.Terminal"
+            } else {
+                &id
+            });
+        }
+        // Windows shows the app's own name only once it is installed.
+        #[cfg(target_os = "windows")]
+        if !tauri::is_dev() {
+            notice.app_id(&app.config().identifier);
+        }
+        #[cfg(all(unix, not(target_os = "macos")))]
+        notice.auto_icon().action("default", "Open");
+        match notice.show() {
+            Ok(handle) => handle.wait_for_action(|action| {
+                if action != "__closed" {
+                    show_main_window(&app);
+                    let _ = app.emit("nightjar-notice-opened", target);
+                }
+            }),
+            Err(error) => log::warn!("could not show a notification: {error}"),
+        }
+    });
+}
+
 /// Closing the window puts it away. Nightjar keeps watching until it is quit.
 fn hide_main_window(window: &tauri::Window) {
     #[cfg(target_os = "macos")]
@@ -616,17 +653,24 @@ pub fn run() {
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
             Some(vec!["--minimized"]),
         ))
+        .manage(studio::Running::default())
         .invoke_handler(tauri::generate_handler![
             update_tray_info,
             show_window,
             open_external_url,
+            send_notice,
             execute_sql_batch,
             execute_sql_query,
             close_nightjar_db,
             recovery::save_recovery_copy,
             recovery::load_recovery_copy,
             recovery::clear_recovery_copies,
-            recovery::backup_before_migration
+            recovery::backup_before_migration,
+            studio::studio_engine_status,
+            studio::studio_ask,
+            studio::studio_stop,
+            studio::studio_font,
+            studio::studio_save_pdf
         ])
         .on_window_event(|window, event| {
             if let WindowEvent::CloseRequested { api, .. } = event {

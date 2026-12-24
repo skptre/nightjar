@@ -62,3 +62,9 @@ export function timeAgo(iso: string | null | undefined, now = Date.now()): strin
   const days = Math.floor(minutes / 1440);
   return days < 14 ? say(days, 'day') : new Date(then).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
+
+/** Easy days to put something off to. */
+export function laterChoices(today = new Date()): [label: string, day: string][] {
+  const after = (days: number): string => localDay(new Date(today.getFullYear(), today.getMonth(), today.getDate() + days, 12));
+  return [['Tomorrow', after(1)], ['In 3 days', after(3)], ['Next week', after(7)]];
+}

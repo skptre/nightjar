@@ -4,6 +4,7 @@ import { readWatchlist, type WatchedCompany } from '@/hooks/useWatchlist';
 import { companyKey } from '@/lib/company-key';
 import { postingLocations } from '@/lib/location';
 import { timeAgo } from '@/lib/dates';
+import { alertsOn } from '@/lib/alerts';
 import { isStudentPosting, isUsLocation } from './hot-watch-filter';
 import { DescriptionFetcher, parseAshbyUrl, parseGreenhouseUrl, parseLeverUrl, parseSmartRecruitersUrl } from './description-fetch';
 import { notificationsGranted, sendNotice } from './notifications';
@@ -401,6 +402,9 @@ export async function mergeHotRows(db: Database, rows?: IdentityRow[]): Promise<
       statements.push(
         { sql: 'UPDATE applications SET posting_id = ? WHERE posting_id = ?', params: [feedId, row.id] },
         { sql: 'UPDATE application_outcome_events SET posting_id = ? WHERE posting_id = ?', params: [feedId, row.id] },
+        { sql: 'UPDATE application_stage_events SET posting_id = ? WHERE posting_id = ?', params: [feedId, row.id] },
+        { sql: 'UPDATE posting_changes SET posting_id = ? WHERE posting_id = ?', params: [feedId, row.id] },
+        { sql: 'UPDATE prep_notes SET posting_id = ? WHERE posting_id = ?', params: [feedId, row.id] },
       );
     }
     statements.push(
@@ -583,13 +587,14 @@ function writeHealth(rows: IdentityRow[], watched: WatchedCompany[], seen: Pick<
 export async function announceHotFinds(finds: HotFind[]): Promise<void> {
   if (!finds.length) return;
   window.dispatchEvent(new CustomEvent<HotFind[]>(HOT_FINDS_EVENT, { detail: finds }));
-  if (localStorage.getItem('nightjar_watch_alerts') !== 'true' || document.visibilityState === 'visible') return;
+  if (!alertsOn() || document.visibilityState === 'visible') return;
   try {
     if (!await notificationsGranted()) return;
     const companies = [...new Set(finds.map((find) => find.company))];
     const body = finds.length === 1
       ? `${finds[0]!.title} at ${finds[0]!.company}${finds[0]!.postedAt ? `, posted ${timeAgo(finds[0]!.postedAt)}` : ''}`
       : `${String(finds.length)} new roles at ${companies.slice(0, 2).join(' and ')}${companies.length > 2 ? ` + ${String(companies.length - 2)} more` : ''}`;
-    await sendNotice('New at a company you watch', body, 'nightjar-hot-watch');
+    await sendNotice('New at a company you watch', body, 'nightjar-hot-watch', finds.length === 1 && finds[0]!.id ? { kind: 'job', id: finds[0]!.id, company: companies[0]! }
+      : companies.length === 1 ? { kind: 'company', name: companies[0]! } : { kind: 'jobs' });
   } catch { /* A failed notification never fails the watch. */ }
 }

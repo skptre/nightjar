@@ -302,7 +302,7 @@ export function CompanyDetail(): ReactNode {
     <div>
       {transitionError && (
         <p role="alert" className="mb-3 text-sm text-nj-ineligible">
-          Could not update this application. {transitionError}
+          Couldn’t update this application. {transitionError}
         </p>
       )}
       <button

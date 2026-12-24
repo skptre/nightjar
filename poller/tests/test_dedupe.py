@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import dataclasses
 
-from poller.dedupe import dedupe_postings
+from poller.dedupe import _company_key, dedupe_postings
 from poller.models import Posting, compute_posting_id
 
 NOW = "2026-08-11T12:00:00Z"
@@ -293,6 +293,25 @@ class TestRelistedJobs:
         assert sorted(p.title for p in result) == sorted(titles)
         assert {p.company_slug for p in result} == {"bgeinc"}
         assert {p.id for p in campus} == {alias for p in result for alias in p.merged_from}
+
+    def test_a_student_board_with_its_own_name_is_the_same_company(self) -> None:
+        titles = ["Transportation, New Grad", "Land Development", "Public Works"]
+        main = [self._bge("bgeinc", i, t, f"Main {t}") for i, t in enumerate(titles)]
+        campus = [self._bge("bgeinccampus", i, t, "Campus") for i, t in enumerate(titles)]
+        campus = [dataclasses.replace(p, company="BGE Inc.  Campus Recruiting") for p in campus]
+        assert len(dedupe_postings([*campus, *main])) == 3
+        key = {
+            _company_key(dataclasses.replace(main[0], company=name))
+            for name in (
+                "Atoms",
+                "ATOMS Careers page",
+                "Atoms Internships",
+                "Atoms, Inc. Summer 2027 Internships",
+            )
+        }
+        assert key == {"atoms"}
+        school = dataclasses.replace(main[0], company="Auburn University")
+        assert _company_key(school) == "auburn university"
 
     def test_two_openings_on_each_mirror_stay_two(self) -> None:
         titles = ["Transportation", "Transportation", "Land Development", "Public Works"]

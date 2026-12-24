@@ -12,6 +12,7 @@
 
 import { loadProfile } from '@/profile/profile-store';
 import type { WorkMode } from '@/details/highlights';
+import type { Why } from '@/match/match';
 import type { PostingRowData } from './PostingRow';
 
 const VIEW_MODE_KEY = 'nightjar_jobs_view_mode';
@@ -39,6 +40,14 @@ export interface FeedState {
   search: string;
   locationFilter: string;
   companyFilter: string | null;
+  // Posted within this many days.
+  postedWithin: 1 | 3 | 7 | null;
+  // Showing only new jobs, since this moment; null when showing everything.
+  newFrom: number | null;
+  // Looking at what For you left out, for one reason.
+  leftOut: Why | null;
+  // The words in the open posting a highlight came from.
+  quote: string | null;
   // The sheet's posting (null when closed) and the row expanded inline in the list.
   detailId: string | null;
   openId: string | null;
@@ -63,6 +72,10 @@ function initialState(): FeedState {
     search: '',
     locationFilter: '',
     companyFilter: null,
+    postedWithin: null,
+    newFrom: null,
+    leftOut: null,
+    quote: null,
     detailId: null,
     openId: null,
     selectedIndex: 0,

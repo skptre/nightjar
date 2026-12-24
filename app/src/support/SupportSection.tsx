@@ -39,7 +39,7 @@ export function SupportSection({ onDone }: { onDone?: (message: string) => void 
     </div>
     <div className="srow">
       <div><div className="lbl">Report a problem</div><div className="dsc">Opens a prefilled issue on GitHub. Leave out personal notes and backups.</div></div>
-      <button type="button" className="ghost sm" onClick={() => void openExternal(issueUrl()).then(ok => { if (!ok) say('Could not open GitHub. Try again.'); })}>
+      <button type="button" className="ghost sm" onClick={() => void openExternal(issueUrl()).then(ok => { if (!ok) say('Couldn’t open GitHub. Try again.'); })}>
         Open GitHub <Glyph name="ext" size={12} />
       </button>
     </div>
@@ -53,7 +53,7 @@ export function SupportSection({ onDone }: { onDone?: (message: string) => void 
           const content = JSON.stringify({ app_version: APP_VERSION, runtime: isTauri() ? 'desktop' : 'browser', schema_version: schema?.version, cached_jobs: jobs?.count,
             feed_source: freshness.source, feed_published_at: freshness.updatedAt, last_checked_at: sync.lastSyncedAt, sync_status: sync.status }, null, 2);
           if (await saveFile({ content, defaultName: 'nightjar-diagnostics.json', filters: [{ name: 'Diagnostics', extensions: ['json'] }] })) say('Diagnostics saved. Review them before attaching.');
-        })().catch(() => say('Could not save diagnostics. Please try again.')).finally(() => setBusy(false));
+        })().catch(() => say('Couldn’t save diagnostics. Please try again.')).finally(() => setBusy(false));
       }}>Save diagnostics</button>
     </div>
     {message && !onDone && <p role="status" className="dsc">{message}</p>}

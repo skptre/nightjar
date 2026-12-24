@@ -11,20 +11,26 @@ import { ImportSheet } from '@/import/ImportSheet';
 import { OutcomeDialog } from '@/outcomes/OutcomeDialog';
 import {
   annotateLatestOutcome, removeApplication, restoreApplicationStatus, restoreRemovedApplication, snapshotApplicationStatus,
-  transitionApplicationStatus, updateManualApplication,
+  stageEvent, stageHistory, transitionApplicationStatus, updateManualApplication, type StageEvent,
 } from '@/outcomes/outcome-service';
 import { statusNeedsOutcomePrompt, type OutcomeDetails, type PipelineStatus } from '@/outcomes/types';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 import { isReadable, pruneHeadings } from '@/details/format';
 import { useJobDetails } from '@/details/useJobDetails';
 import { dayOf } from '@/lib/dates';
+import { calendarEntries, calendarFile } from '@/export/calendar';
+import { saveFile, savedName } from '@/export/file-save';
+import { CompareSheet } from './CompareSheet';
+import { Prepare } from './Prepare';
+import { postingChanges, type ShownChange } from '@/sync/posting-changes';
 import { openExternal } from '@/lib/platform';
+import { noteApplyOpened } from '@/lib/apply-return';
 import { setTrackerQuery, trackerQuerySnapshot, useTrackerQuery } from '@/lib/search';
 import { Panel } from '@/motion/Panel';
 import { afterRender, playFlip, snapshotRows, tilt, useGlide, useLayer } from '@/motion/motion';
 import type { PostingRowData } from '@/views/Feed/PostingRow';
 import { trackerChanged } from '@/views/Feed/feed-store';
-import { relativeDue, shortDate, stageOf, STAGES, TONE_DOT, toastDot } from './stages';
+import { nextDate, relativeDue, shortDate, realSteps, stageOf, stepWords, STAGES, TONE_DOT, toastDot } from './stages';
 
 type Tab = 'All' | 'Saved' | 'Active' | 'Offer' | 'Closed';
 const TABS: { tab: Tab; test: (status: string) => boolean }[] = [
@@ -38,7 +44,9 @@ const MENU_H = STAGES.length * 40 + 12;
 /** Rows drawn at first, and added each time the list nears its end. */
 const PAGE = 120;
 type EditableField = 'notes' | 'applied_at' | 'next_action' | 'next_action_at' | 'deadline';
-const dueOf = (row: Row): string => dayOf(row.next_action_at) || dayOf(row.deadline);
+const dueOf = (row: Row): string => nextDate(row)?.at ?? '';
+/** What the row's date is for, in the user's words when they gave some. */
+const stepOf = (row: Row): string | null => nextDate(row)?.kind === 'deadline' ? 'Apply before it closes' : row.next_action;
 const isManual = (row: Row): boolean => row.id.startsWith('local-');
 const byId = (id: string): string => `[data-id="${id.replace(/["\\]/g, '\\$&')}"]`;
 
@@ -56,6 +64,7 @@ export function PipelineView(): React.ReactNode {
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [revision, setRevision] = useState(0);
+  const [failed, setFailed] = useState(false);
   const [tab, setTab] = useState<Tab>(() => {
     const view = new URLSearchParams(window.location.search).get('view');
     return TABS.find(t => t.tab.toLowerCase() === view)?.tab ?? 'All';
@@ -81,7 +90,11 @@ export function PipelineView(): React.ReactNode {
   const flipSnap = useRef<Map<string, number> | null>(null);
   const glide = useGlide();
   const formOpen = adding || editing !== null;
-  const layerOpen = formOpen || importing || outcome !== null;
+  const [comparing, setComparing] = useState<{ first: string | null } | null>(null);
+  const openCompare = useCallback((id: string): void => setComparing({ first: id }), []);
+  const closeCompare = useCallback((): void => setComparing(null), []);
+  const comparable = useMemo(() => rows.filter(row => row.status === 'saved' && !row.closed_at && !isManual(row)), [rows]);
+  const layerOpen = formOpen || importing || outcome !== null || comparing !== null;
   useLayer(layerOpen);
   if (outcome) lastOutcome.current = outcome;
   /** Reread the tracker, and let Home and Jobs know. */
@@ -95,12 +108,13 @@ export function PipelineView(): React.ReactNode {
       FROM applications a INNER JOIN postings_cache p ON p.id=a.posting_id
       WHERE a.status NOT IN ('new','skipped') ORDER BY a.created_at DESC, p.id`).then(result => {
         if (cancelled) return;
+        setFailed(false);
         setRows(result.flatMap(row => {
           try { const data = JSON.parse(row.data) as Record<string, string>;
             return [{ ...row, company: data.company ?? '', title: data.title ?? '', url: data.url ?? '' }];
           } catch { return []; }
         })); setLoading(false);
-      }).catch(() => { if (!cancelled) { setError('Could not load your applications. Please reopen this page.'); setLoading(false); } });
+      }).catch(() => { if (!cancelled) { setFailed(true); setLoading(false); } });
     return () => { cancelled = true; };
   }, [db, revision]);
   useEffect(() => {
@@ -116,7 +130,7 @@ export function PipelineView(): React.ReactNode {
   const filtered = useMemo(() => searched.filter(row => TABS.find(t => t.tab === tab)!.test(row.status))
     .sort((a, b) => sort === 'company' ? a.company.localeCompare(b.company)
       : sort === 'due' ? (dueOf(a) || '9999').localeCompare(dueOf(b) || '9999') : 0), [searched, tab, sort]);
-  const upcoming = useMemo(() => rows.filter(row => dueOf(row) && !['rejected', 'ghosted'].includes(row.status))
+  const upcoming = useMemo(() => rows.filter(row => dueOf(row))
     .sort((a, b) => dueOf(a).localeCompare(dueOf(b))).slice(0, 3), [rows]);
   // Draw a long list a page at a time; the row being opened is always included.
   const expandedIndex = expanded ? filtered.findIndex(row => row.id === expanded) : -1;
@@ -133,7 +147,7 @@ export function PipelineView(): React.ReactNode {
       await db.run(`UPDATE applications SET ${field}=?, updated_at=? WHERE posting_id=?`, [value || null, new Date().toISOString(), id]);
       setRows(current => current.map(row => row.id === id ? { ...row, [field]: value || null } : row));
       return true;
-    } catch { toast('Could not save your change. It’s still here, so you can try again.', 'error'); return false; }
+    } catch { toast('Couldn’t save your change. It’s still here, so you can try again.', 'error'); return false; }
   }, [db, toast]);
 
   const remove = useCallback(async (row: Row): Promise<void> => {
@@ -144,9 +158,9 @@ export function PipelineView(): React.ReactNode {
       trackerChanged({ [row.id]: null });
       toast(`Removed ${row.company} from your tracker`, 'success', { duration: 8000, actions: [{ label: 'Undo', onClick: () => {
         void restoreRemovedApplication(db, removed).then(() => { refresh({ [row.id]: row.status }); toast(`${row.company} is back in your tracker`); })
-          .catch(() => toast('Could not bring that back. Please try again.', 'error'));
+          .catch(() => toast('Couldn’t bring that back. Please try again.', 'error'));
       } }] });
-    } catch { toast('Could not remove this application. Please try again.', 'error'); }
+    } catch { toast('Couldn’t remove this application. Please try again.', 'error'); }
   }, [db, toast, refresh]);
   const toggle = useCallback((id: string): void => { glide.hide(); setExpanded(current => current === id ? null : id); }, [glide]);
 
@@ -156,6 +170,8 @@ export function PipelineView(): React.ReactNode {
     const cur = tabsRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
     segFrom.current = cur ? { x: cur.offsetLeft, w: cur.offsetWidth } : null;
     flipSnap.current = snapshotRows(listRef.current, '.trow');
+    // A shorter list left scrolled down stays blank on a Mac until the next scroll.
+    if (listRef.current) listRef.current.scrollTop = 0;
     glide.hide();
     setMenu(null);
     setLimit(PAGE);
@@ -163,6 +179,7 @@ export function PipelineView(): React.ReactNode {
     setTab(next);
     afterRender(() => { if (flipSnap.current && playFlip(listRef.current, '.trow', flipSnap.current, 300)) flipSnap.current = null; });
   };
+  useLayoutEffect(() => { if (listRef.current) listRef.current.scrollTop = 0; }, [query]);
   useLayoutEffect(() => {
     const from = segFrom.current, c = tabsRef.current, i = segiRef.current;
     const b = c?.querySelector<HTMLElement>('[aria-pressed="true"]');
@@ -236,11 +253,11 @@ export function PipelineView(): React.ReactNode {
               setBump(b => ({ id: row.id, n: (b?.n ?? 0) + 1 }));
               refresh({ [row.id]: snapshot.status });
               toast(`Moved back to ${stageOf(snapshot.status).label}`, 'success', { dot: toastDot(snapshot.status) });
-            }).catch(() => toast('Could not undo that move.', 'error'));
+            }).catch(() => toast('Couldn’t undo that move.', 'error'));
           } },
         ],
       });
-    } catch { setError('Could not change the stage. Please try again.'); }
+    } catch { setError('Couldn’t change the stage. Please try again.'); }
     finally { setBusy(false); }
   };
 
@@ -251,8 +268,17 @@ export function PipelineView(): React.ReactNode {
       await annotateLatestOutcome(db, outcome.row.id, details);
       toast(`Notes saved for ${outcome.row.company}`, 'success', { dot: toastDot(outcome.status) });
       setOutcome(null); refresh();
-    } catch { toast('Could not save those notes. Please try again.', 'error'); }
+    } catch { toast('Couldn’t save those notes. Please try again.', 'error'); }
     finally { setBusy(false); }
+  };
+
+  const saveCalendar = async (): Promise<void> => {
+    try {
+      const entries = await calendarEntries(db);
+      if (!entries.length) { toast('Nothing is coming up. Every date in your tracker has passed.'); return; }
+      const saved = await saveFile({ content: calendarFile(entries), defaultName: 'nightjar-dates.ics', filters: [{ name: 'Calendar', extensions: ['ics'] }] });
+      if (saved) toast(`${String(entries.length)} ${entries.length === 1 ? 'date' : 'dates'} saved. Open ${savedName(saved)} to add ${entries.length === 1 ? 'it' : 'them'} to your calendar.`, 'success', { duration: 8000 });
+    } catch { toast('Couldn’t save the calendar file. Please try again.', 'error'); }
   };
 
   /** Opens an application from a card, clearing a search or tab that would hide it. */
@@ -283,7 +309,7 @@ export function PipelineView(): React.ReactNode {
       <div className="list-head tracker-head" style={{ paddingBottom: 0 }}>
         <div className="title">
           <h1 className="h1">Applications</h1>
-          <span className="count">{loading ? '' : `${String(filtered.length)} ${filtered.length === 1 ? 'application' : 'applications'}`}</span>
+          <span className="count">{loading || (tab === 'Saved' && comparable.length > 1) ? '' : `${String(filtered.length)} ${filtered.length === 1 ? 'application' : 'applications'}`}</span>
         </div>
         <div className="tools" style={{ gap: 12 }}>
           <div ref={tabsRef} className="tabs" aria-label="Application views">
@@ -292,6 +318,7 @@ export function PipelineView(): React.ReactNode {
               <span>{t}</span><span className="n">{searched.filter(r => test(r.status)).length}</span>
             </button>)}
           </div>
+          {tab === 'Saved' && comparable.length > 1 && <button type="button" className="icb" onClick={() => setComparing({ first: null })} aria-haspopup="dialog" style={{ height: 42, padding: '0 18px' }}>Compare</button>}
           <button type="button" className="icb" onClick={() => setAdding(true)} aria-haspopup="dialog" style={{ height: 42, padding: '0 18px' }}>
             <Glyph name="plus" size={13} />Add
           </button>
@@ -300,15 +327,15 @@ export function PipelineView(): React.ReactNode {
       {error && <p role="alert" className="kicker" style={{ padding: '12px 36px 0', position: 'relative', zIndex: 1 }}>{error}</p>}
 
       {(loading || upcoming.length > 0) && <section className="upnext" aria-label="Up next">
-        <h2 className="kicker">Up next</h2>
+        <div className="home-head"><h2 className="kicker">Up next</h2>{!loading && <button type="button" className="link" onClick={() => void saveCalendar()}><span className="u">Add to calendar</span></button>}</div>
         <div className="cards3">{loading ? [0, 1, 2].map(i => <div key={i} className="card" style={{ height: 132 }}><span className="sk" style={{ width: '40%' }} /><span className="sk" style={{ width: '80%', height: 14 }} /><span className="sk" style={{ width: '50%' }} /></div>)
           : upcoming.map((row, i) => {
             const rel = relativeDue(dueOf(row));
             return <button key={row.id} type="button" className="card tilt" onMouseMove={tilt.onMouseMove} onMouseLeave={tilt.onMouseLeave}
               onClick={() => focusRow(row)} style={{ cursor: 'pointer' }}>
               <span className={`card-when ${rel.hot ? 'hot' : ''}`}>{rel.label}</span>
-              <span className="card-next">{row.next_action || 'Application deadline'}</span>
-              <span className="card-co"><CompanyMark name={row.company} size="sm" /><span>{row.company}</span></span>
+              <span className="card-next">{stepOf(row) || stepWords(row.status).card}</span>
+              <span className="card-co"><CompanyMark name={row.company} size="sm" /><span className="card-who"><span>{row.title}</span><span>{row.company}</span></span></span>
             </button>;
           })}</div>
       </section>}
@@ -324,6 +351,10 @@ export function PipelineView(): React.ReactNode {
       <div className="list-area">
         {loading ? <div className="list-scroll scroll" role="status" aria-label="Loading applications">
           {Array.from({ length: 6 }, (_, i) => <div className="skel-row" key={i}><span className="mark" /><span className="sk" style={{ width: `${String(30 + i * 5)}%` }} /><span className="sk" style={{ width: '12%', marginLeft: 'auto' }} /></div>)}
+        </div> : failed && !rows.length ? <div className="empty" role="alert">
+          <h2>Couldn’t load your applications.</h2>
+          <p>Nothing is lost. If this keeps happening, close Nightjar and open it again.</p>
+          <div className="acts"><button type="button" className="solid" onClick={() => { setLoading(true); setRevision(n => n + 1); }}>Try again</button></div>
         </div> : filtered.length === 0 ? (rows.length === 0 ? <div className="empty">
           <div className="stack-art" aria-hidden="true">
             <span style={{ left: 22, right: 22, top: 0, height: 60, border: '1px solid rgba(var(--fg-rgb),.1)' }} />
@@ -353,7 +384,7 @@ export function PipelineView(): React.ReactNode {
                 else if (!entrance.prev.has(row.id)) anim = `${entrance.name} 220ms var(--out) ${String(Math.min(fresh++, 8) * 20)}ms backwards`;
               }
               return <TrackerRow key={row.id} row={row} open={expanded === row.id} anim={anim} menuOpen={menu?.id === row.id}
-                pop={bump?.id === row.id ? bump.n : 0} onToggle={toggle} onMenu={toggleMenu} onUpdate={update} onRemove={remove} onEdit={setEditing} />;
+                pop={bump?.id === row.id ? bump.n : 0} onToggle={toggle} onMenu={toggleMenu} onUpdate={update} onRemove={remove} onEdit={setEditing} onCompare={comparable.length > 1 ? openCompare : undefined} />;
             })}
           </div>
         </div>}
@@ -369,7 +400,8 @@ export function PipelineView(): React.ReactNode {
       </div>}
     </Panel>
 
-    {layerOpen && <button type="button" className="scrim" aria-label="Close" tabIndex={-1} onClick={() => { if (!busy) { setAdding(false); setEditing(null); setOutcome(null); setImporting(false); } }} />}
+    {layerOpen && <button type="button" className="scrim" aria-label="Close" tabIndex={-1} onClick={() => { if (!busy) { setAdding(false); setEditing(null); setOutcome(null); setImporting(false); setComparing(null); } }} />}
+    <CompareSheet open={comparing !== null} first={comparing?.first ?? null} jobs={comparable} onClose={closeCompare} />
     <ImportSheet open={importing} onClose={closeImport} onChanged={() => refresh()} />
     <ApplicationSheet open={formOpen} onImport={() => { setAdding(false); setImporting(true); }} editing={editing} onClose={closeForm} onEdited={company => { closeForm(); refresh(); toast(`${company} updated`); }} onAdded={(company, status) => {
       setAdding(false);
@@ -387,9 +419,11 @@ interface TrackerRowProps {
   onToggle: (id: string) => void; onMenu: (e: React.MouseEvent<HTMLElement>, id: string) => void;
   onUpdate: (id: string, field: EditableField, value: string) => Promise<boolean>;
   onRemove: (row: Row) => Promise<void>; onEdit: (row: Row) => void;
+  /** Set when there is something to compare with. */
+  onCompare: ((id: string) => void) | undefined;
 }
 
-const TrackerRow = memo(function TrackerRow({ row, open, anim, menuOpen, pop, onToggle, onMenu, onUpdate, onRemove, onEdit }: TrackerRowProps): React.ReactNode {
+const TrackerRow = memo(function TrackerRow({ row, open, anim, menuOpen, pop, onToggle, onMenu, onUpdate, onRemove, onEdit, onCompare }: TrackerRowProps): React.ReactNode {
   const stage = stageOf(row.status);
   const d = dueOf(row);
   const rel = d ? relativeDue(d) : null;
@@ -406,35 +440,52 @@ const TrackerRow = memo(function TrackerRow({ row, open, anim, menuOpen, pop, on
           <span className="stdot" style={{ background: TONE_DOT[stage.tone] }} />{stage.label}<Glyph name="down" size={10} width={1.5} />
         </button>
       </div>
-      <span className={`trow-next c-next ${row.next_action ? '' : 'empty-next'}`}>{row.next_action || 'Add a next step'}</span>
+      <span className={`trow-next c-next ${stepOf(row) ? '' : 'empty-next'}`}>{stepOf(row) || (stage.tone === 'closed' ? '' : 'Add a next step')}</span>
       <span className={`trow-due c-due ${rel?.hot ? 'hot' : ''}`}>{rel ? `${shortDate(d)} · ${rel.rel}` : ''}</span>
     </div>
     <div className="exp" style={{ gridTemplateRows: open ? '1fr' : '0fr' }}><div>
-      {open && <RowDetails row={row} due={d} onUpdate={onUpdate} onRemove={onRemove} onEdit={onEdit} />}
+      {open && <RowDetails row={row} onUpdate={onUpdate} onRemove={onRemove} onEdit={onEdit} onCompare={onCompare} />}
     </div></div>
   </div>;
 });
 
-function RowDetails({ row, due, onUpdate, onRemove, onEdit }: { row: Row; due: string } & Pick<TrackerRowProps, 'onUpdate' | 'onRemove' | 'onEdit'>): React.ReactNode {
+function RowDetails({ row, onUpdate, onRemove, onEdit, onCompare }: { row: Row } & Pick<TrackerRowProps, 'onUpdate' | 'onRemove' | 'onEdit' | 'onCompare'>): React.ReactNode {
   const { toast } = useToast();
   const [reading, setReading] = useState(false);
+  const [preparing, setPreparing] = useState(false);
+  const interviewing = stageOf(row.status).tone === 'interview';
   const manual = isManual(row);
-  const openPosting = (): void => { void openExternal(row.url).then(ok => { if (!ok) toast('Could not open this job link.', 'error'); }); };
+  const closed = stageOf(row.status).tone === 'closed';
+  const words = stepWords(row.status);
+  const openPosting = (): void => {
+    if (row.status === 'saved' && !row.closed_at) noteApplyOpened(row);
+    void openExternal(row.url).then(ok => { if (!ok) toast('Couldn’t open this job link.', 'error'); });
+  };
   return <div className="trow-body fadein">
-    <TextField id={`next-${row.id}`} name="Next step" label={`Next step for ${row.company}`} value={row.next_action} placeholder="What happens next?"
-      onSave={v => onUpdate(row.id, 'next_action', v)} />
-    <DateField id={`due-${row.id}`} name="Due" label={`Due date for ${row.company}`} value={due}
-      onSave={v => onUpdate(row.id, row.next_action_at || !row.deadline ? 'next_action_at' : 'deadline', v)} />
+    {/* Each stage asks for what matters then. A closed application keeps what was written, and stops asking for more. */}
+    {row.status === 'saved' && <DateField id={`deadline-${row.id}`} name="Apply by" label={`Application deadline for ${row.company}`} value={dayOf(row.deadline)} onSave={v => onUpdate(row.id, 'deadline', v)} />}
+    {row.status !== 'saved' && (!closed || row.next_action) && <TextField id={`next-${row.id}`} name="Next step" label={`Next step for ${row.company}`} value={row.next_action} placeholder={words.step}
+      onSave={v => onUpdate(row.id, 'next_action', v)} />}
+    {(!closed || row.next_action_at) && <DateField id={`due-${row.id}`} name={words.date} label={`${words.date} for ${row.company}`} value={dayOf(row.next_action_at)} quick={words.date === 'Remind me on'}
+      onSave={v => onUpdate(row.id, 'next_action_at', v)} />}
+    {row.status === 'saved' && <TextField id={`next-${row.id}`} name="Next step" label={`Next step for ${row.company}`} value={row.next_action} placeholder={words.step} wide
+      onSave={v => onUpdate(row.id, 'next_action', v)} />}
     <NotesField id={`notes-${row.id}`} label={`Notes for ${row.company}`} value={row.notes} onSave={v => onUpdate(row.id, 'notes', v)} />
-    <DateField id={`applied-${row.id}`} name="Applied" label={`Applied date for ${row.company}`} value={dayOf(row.applied_at)} onSave={v => onUpdate(row.id, 'applied_at', v)} />
-    <div className="trow-facts" aria-label="Application milestones">
+    {row.status !== 'saved' && <DateField id={`applied-${row.id}`} name="Applied" label={`Applied date for ${row.company}`} value={dayOf(row.applied_at)} onSave={v => onUpdate(row.id, 'applied_at', v)} />}
+    <History row={row} />
+    {!manual && <PostingChanges row={row} />}
+    {(row.interview_count > 0 || row.offer_count > 0 || row.closed_at) && <div className="trow-facts" aria-label="Application milestones">
       {row.interview_count > 0 && <span>{row.interview_count} {row.interview_count === 1 ? 'interview' : 'interviews'}</span>}
       {row.offer_count > 0 && <span>{row.offer_count} {row.offer_count === 1 ? 'offer' : 'offers'}</span>}
       {row.closed_at && <span>The posting has closed. Everything here stays.</span>}
-    </div>
+    </div>}
+    {interviewing && preparing && <Prepare row={row} />}
     {reading && <SavedDescription row={row} />}
     <div className="trow-meta full">
       <span className="trow-links">
+        {!closed && <Link className="link" to={`/studio?job=${encodeURIComponent(row.id)}`}><span className="u">{row.status === 'saved' ? 'Tailor resume' : 'Resume'}</span></Link>}
+        {interviewing && <button type="button" className="link" aria-expanded={preparing} onClick={() => setPreparing(!preparing)}><span className="u">{preparing ? 'Hide interview notes' : 'Prepare for the interview'}</span></button>}
+        {onCompare && row.status === 'saved' && !row.closed_at && !manual && <button type="button" className="link" onClick={() => onCompare(row.id)}><span className="u">Compare</span></button>}
         {!manual && <button type="button" className="link" aria-expanded={reading} onClick={() => setReading(!reading)}><span className="u">{reading ? 'Hide description' : 'Read description'}</span></button>}
         {row.url && <button type="button" className="link" onClick={openPosting}><span className="u">Open posting</span><Glyph name="ext" size={13} /></button>}
         {manual && <button type="button" className="link" onClick={() => onEdit(row)}><span className="u">Edit details</span></button>}
@@ -442,6 +493,49 @@ function RowDetails({ row, due, onUpdate, onRemove, onEdit }: { row: Row; due: s
       <button type="button" className="txt" onClick={() => void onRemove(row)} aria-label={`Remove ${row.title} at ${row.company} from your tracker`}>Remove</button>
     </div>
   </div>;
+}
+
+/** The stages this application really went through, with their dates. */
+function History({ row }: { row: Row }): React.ReactNode {
+  const { db } = useDatabase();
+  const [events, setEvents] = useState<StageEvent[]>([]);
+  useEffect(() => {
+    let left = false;
+    void stageHistory(db, row.id).then(found => { if (!left) setEvents(found); }).catch(() => undefined);
+    return () => { left = true; };
+  }, [db, row.id, row.status]);
+  // The applied date is the user's to correct, so it wins over when the stage was set.
+  const kept = realSteps(events);
+  const applied = kept.map(event => event.status).lastIndexOf('applied');
+  const steps = kept.map((event, i) => ({ ...event, at: i === applied && dayOf(row.applied_at) ? row.applied_at! : event.at }));
+  if (!steps.length) return null;
+  return <ol className="trow-history full" aria-label={`History of ${row.title} at ${row.company}`}>{steps.map((step, i) => <li key={i}>
+    <span className="stdot" style={{ background: TONE_DOT[stageOf(step.status).tone] }} /><span>{stageOf(step.status).label}</span><span className="dim tnum">{shortDate(step.at)}</span>
+  </li>)}</ol>;
+}
+
+const CHANGED: Record<ShownChange['kind'], string> = { title: 'Title changed', place: 'Location changed', pay: 'Pay changed', text: 'Description edited', reopened: 'Opened again' };
+
+/** What the company has changed on the posting since it was saved. */
+function PostingChanges({ row }: { row: Row }): React.ReactNode {
+  const { db } = useDatabase();
+  const [changes, setChanges] = useState<ShownChange[]>([]);
+  const [reading, setReading] = useState<number | null>(null);
+  useEffect(() => {
+    let left = false;
+    void postingChanges(db, row.id).then(found => { if (!left) setChanges(found); }).catch(() => undefined);
+    return () => { left = true; };
+  }, [db, row.id]);
+  if (!changes.length) return null;
+  return <section className="full"><h3 className="flab">Changes to the posting</h3><ul className="post-changes">{changes.map((change, i) => <li key={i}>
+    <span className="dim tnum">{shortDate(change.at)}</span>
+    <span>{change.kind === 'pay' && !change.before ? 'Pay added' : CHANGED[change.kind]}{change.kind !== 'text' && change.after && <>: {change.before && <><del>{change.before}</del>{' '}<span className="sr-only">is now </span></>}{change.after}</>}
+      {change.diff && <> · <button type="button" className="link" aria-expanded={reading === i} onClick={() => setReading(reading === i ? null : i)}><span className="u">{reading === i ? 'Hide' : 'See what changed'}</span></button></>}</span>
+    {reading === i && change.diff && <ul className="diff">
+      {change.diff.added.map((line, n) => <li key={`in${String(n)}`} className="in"><span className="sr-only">Added: </span>{line}</li>)}
+      {change.diff.removed.map((line, n) => <li key={`out${String(n)}`}><span className="sr-only">Removed: </span><del>{line}</del></li>)}
+    </ul>}
+  </li>)}</ul></section>;
 }
 
 /** The description Nightjar kept, readable offline and after the posting closes. */
@@ -487,15 +581,15 @@ function ApplicationSheet({ open, editing, onClose, onImport, onAdded, onEdited 
     if (target) {
       setBusy(true);
       void updateManualApplication(db, target.id, { company, title, url }).then(() => onEdited(company))
-        .catch(() => toast('Could not save those details. Please try again.', 'error')).finally(() => setBusy(false));
+        .catch(() => toast('Couldn’t save those details. Please try again.', 'error')).finally(() => setBusy(false));
       return;
     }
     const id = `local-${crypto.randomUUID()}`; const now = new Date().toISOString();
     const data = JSON.stringify({ id, company, title, url, source: 'manual', company_slug: '', location: '', locations: [], first_seen_at: now, closed_at: null });
     setBusy(true);
     void db.batch([{ sql: 'INSERT INTO postings_cache (id,data,first_seen_at,synced_at) VALUES (?,?,?,?)', params: [id, data, now, now] },
-      { sql: 'INSERT INTO applications (posting_id,status,applied_at,created_at,updated_at) VALUES (?,?,?,?,?)', params: [id, stage, stage === 'applied' ? now : null, now, now] }])
-      .then(() => onAdded(company, stage)).catch(() => toast('Could not add the application. Please try again.', 'error')).finally(() => setBusy(false));
+      { sql: 'INSERT INTO applications (posting_id,status,applied_at,created_at,updated_at) VALUES (?,?,?,?,?)', params: [id, stage, stage === 'applied' ? now : null, now, now] }, stageEvent(id, stage, now)])
+      .then(() => onAdded(company, stage)).catch(() => toast('Couldn’t add the application. Please try again.', 'error')).finally(() => setBusy(false));
   };
   return <div ref={sheetRef} role="dialog" aria-modal="true" aria-label={target ? 'Edit application' : 'Add an application'} className={`sheet form-sheet ${open ? 'on' : ''}`} {...(!open ? { inert: true } : {})}>
     <form onSubmit={e => { e.preventDefault(); submit(); }}>

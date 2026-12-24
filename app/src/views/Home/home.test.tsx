@@ -131,12 +131,26 @@ describe('what needs attention', () => {
   it('puts missed and near dates first, then stages with no date, then saved jobs left waiting', () => {
     const steps = nextSteps([job('later', { nextAt: '2027-02-01' }), job('oa', { status: 'oa' }), job('soon', { next: 'Send thank you', nextAt: '2026-12-24' }), job('late', { nextAt: '2026-11-20' }),
       job('old1', { status: 'saved', updated: '2026-12-01T00:00:00Z' }), job('old2', { status: 'saved', updated: '2026-12-01T00:00:00Z' }), job('new', { status: 'saved' }), job('over', { status: 'rejected', nextAt: '2026-12-22' })], now);
-    expect(steps.map((s) => [s.key, s.what])).toEqual([['late', 'Applied'], ['soon', 'Send thank you'], ['oa', 'Add when your assessment is due'], ['waiting', '2 roles still waiting for you to apply']]);
+    expect(steps.map((s) => [s.key, s.what])).toEqual([['late', 'Follow up'], ['soon', 'Send thank you'], ['oa', 'Add when your assessment is due'], ['waiting', '2 roles still waiting for you to apply']]);
   });
   it('stops mentioning a closing date once applied, or long after it passed', () => {
     expect(keys([job('a', { status: 'saved', deadline: '2026-12-23' }), job('b', { deadline: '2026-12-23' }), job('c', { status: 'saved', deadline: '2026-11-01' })])).toEqual(['a']);
   });
   it('counts every stage once', () => {
     expect(stageCounts([job('a', {}), job('b', { status: 'phone' }), job('c', { status: 'onsite' }), job('d', { status: 'ghosted' })]).map((s) => s.count)).toEqual([0, 1, 0, 2, 0]);
+  });
+});
+
+describe('what Home adds when little is due', () => {
+  const now = new Date('2026-12-22T12:00:00');
+  const job = (id: string, patch: Partial<TrackedJob>): TrackedJob => ({ id, company: id, title: '', status: 'saved', next: null, nextAt: null, deadline: null, updated: '2026-12-21T00:00:00Z', closed: false, ...patch });
+  it('mentions a saved job that closed, for two weeks, and never tells anyone to apply to it', () => {
+    const steps = nextSteps([job('gone', { closed: true, closedAt: '2026-12-20T00:00:00Z', deadline: '2026-12-23' }), job('long', { closed: true, closedAt: '2026-11-01T00:00:00Z' })], now);
+    expect(steps.map((step) => [step.key, step.when])).toEqual([['gone', 'Posting closed']]);
+  });
+  it('lets a reminder be put off, but not a closing date', () => {
+    const [closing, reminder] = nextSteps([job('a', { deadline: '2026-12-23' }), job('b', { status: 'applied', nextAt: '2026-12-24' })], now);
+    expect(closing!.later).toBeUndefined();
+    expect(reminder!.later).toEqual({ id: 'b', was: '2026-12-24' });
   });
 });

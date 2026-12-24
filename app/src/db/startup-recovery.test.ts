@@ -14,7 +14,7 @@ it.each([true, false])('recovers an interrupted classification migration, missin
     if (missing) await db.exec('ALTER TABLE postings_cache DROP COLUMN classification_version');
     await runMigrations(db);
     await runMigrations(db);
-    expect(await getSchemaVersion(db)).toBe(8);
+    expect(await getSchemaVersion(db)).toBe(11);
     expect(await db.queryOne('SELECT role_classification, classification_version FROM postings_cache')).toEqual({ role_classification: 'preserve', classification_version: null });
     expect(await db.queryOne('SELECT status FROM applications')).toEqual({ status: 'applied' });
   } finally { await db.close(); }

@@ -72,6 +72,8 @@ export interface Profile {
   requires_sponsorship: boolean;
   target_categories: string[];
   locations: string[];
+  /** Leave out jobs elsewhere, instead of ranking them lower. */
+  only_locations?: boolean | undefined;
   excluded_companies: string[];
   tiers: Record<string, 1 | 2 | 3>;
   contacts: Record<string, string>;

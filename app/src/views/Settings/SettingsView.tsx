@@ -1,7 +1,10 @@
-import { setDensity, useDensity, setTheme, useAppearance, type Theme, type Density } from '@/hooks/useAppearance';
+import { setCalm, setDensity, useCalm, useDensity, setTheme, useAppearance, type Theme, type Density } from '@/hooks/useAppearance';
 import { AS_TYPED } from '@/lib/input';
 import { Glyph } from '@/components/Icon';
-import { requestNotificationPermission } from '@/sync/notifications';
+import { ShortcutList } from '@/components/ShortcutGuide';
+import { setTextSize, TEXT_SIZES, useTextSize } from '@/lib/text-size';
+import { setAlerts, turnOnAlerts, useAlertsOn } from '@/lib/alerts';
+import { useSavedSearches } from '@/views/Feed/saved-searches';
 import { useWatchlist } from '@/hooks/useWatchlist';
 import { useState, useEffect, useCallback, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
@@ -31,6 +34,7 @@ import { clearAllGmailData } from '@/integrations/gmail-service';
 import { clearAllLocalData } from '@/db/clear-local-data';
 import { BackupSection } from '@/backup/BackupSection';
 import { UpdateSection } from '@/updates/UpdateSection';
+import { Coverage } from './Coverage';
 import { SupportSection } from '@/support/SupportSection';
 import { APP_VERSION } from '@/updates/updater';
 import { Panel } from '@/motion/Panel';
@@ -42,10 +46,6 @@ const SECTIONS: { id: string; label: string; d: string }[] = [
   { id: 'appearance', label: 'Appearance', d: 'M8 2.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 0 1 0-11zM8 2.5v11' },
   { id: 'data', label: 'Your data', d: 'M3 4c0-1.1 2.2-2 5-2s5 .9 5 2-2.2 2-5 2-5-.9-5-2zM3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2' },
   { id: 'about', label: 'About', d: 'M8 13.5a5.5 5.5 0 1 0 0-11a5.5 5.5 0 0 0 0 11zM8 7.4v3.4M8 5.1v.1' },
-];
-const SHORTCUTS: [string[], string][] = [
-  [['/'], 'Search'], [['↑', '↓'], 'Move through jobs'], [['Enter'], 'Read the full description'], [['←', '→'], 'Previous or next posting while reading'],
-  [['S'], 'Save, or take a save back'], [['O'], 'Open the application page'], [['A'], 'Mark as applied'], [['X'], 'Not interested'], [['Esc'], 'Close'],
 ];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -67,6 +67,15 @@ export function SettingsView(): ReactNode {
     i.style.transform = `translateY(${String(b.offsetTop)}px)`;
   }, []);
   useLayoutEffect(() => placeRail(0, true), [placeRail]);
+  // Larger text or another window size moves the names; the highlight goes with them.
+  const activeRef = useRef(0);
+  activeRef.current = active;
+  useEffect(() => {
+    if (typeof ResizeObserver === 'undefined' || !railRef.current) return;
+    const watch = new ResizeObserver(() => placeRail(activeRef.current, true));
+    watch.observe(railRef.current);
+    return () => watch.disconnect();
+  }, [placeRail]);
   const goTo = useCallback((n: number, target?: HTMLElement): void => {
     const c = scrollRef.current;
     const sec = target ?? c?.querySelector<HTMLElement>(`[data-sec="${sections[n]!.id}"]`);
@@ -133,7 +142,8 @@ function useSavedPulse(): [ReactNode, () => void] {
 /* ── Profile ─────────────────────────────────────────── */
 
 function ProfileSection(): ReactNode {
-  const { profile, updateProfile, beginProfileSetup, deleteProfile } = useProfile();
+  const { profile, updateProfile, beginProfileSetup, deleteProfile, finishSetup } = useProfile();
+  const { toast } = useToast();
   const [pulse, savedPulse] = useSavedPulse();
   const [gradOpen, setGradOpen] = useState(false);
   const [resetting, setResetting] = useState(false);
@@ -244,7 +254,10 @@ function ProfileSection(): ReactNode {
     <div className="srow">
       <div><div className="lbl">Start over</div><div className="dsc">Go through the questions again, or clear your answers. Your tracker stays.</div></div>
       {resetting ? <div style={{ display: 'flex', gap: 8 }}>
-        <button type="button" className="ghost sm danger-line" onClick={() => { deleteProfile(); setResetting(false); }}>Clear preferences</button>
+        <button type="button" className="ghost sm danger-line" onClick={() => {
+          const before = profile; deleteProfile(); setResetting(false);
+          toast('Preferences cleared', 'success', { duration: 8000, actions: [{ label: 'Undo', onClick: () => finishSetup(before) }] });
+        }}>Clear preferences</button>
         <button type="button" className="ghost sm" onClick={() => setResetting(false)}>Cancel</button>
       </div> : <div style={{ display: 'flex', gap: 8 }}>
         <button type="button" className="ghost sm" onClick={beginProfileSetup}>Ask me again</button>
@@ -264,15 +277,15 @@ const SWATCH = {
 function ShortcutsSection(): ReactNode {
   return <div id="shortcuts">
     <h3 className="set-sub">Keyboard shortcuts</h3>
-    <dl className="keys">{SHORTCUTS.map(([keys, what]) => <div key={what}>
-      <dt>{keys.map(key => <kbd key={key}>{key}</kbd>)}</dt><dd>{what}</dd>
-    </div>)}</dl>
+    <ShortcutList />
   </div>;
 }
 
 function AppearanceSection(): ReactNode {
   const theme = useAppearance();
   const density = useDensity();
+  const calm = useCalm();
+  const scale = useTextSize();
   const [pulse, savedPulse] = useSavedPulse();
   return <section data-sec="appearance" id="appearance">
     <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, marginBottom: 18 }}>
@@ -321,6 +334,15 @@ function AppearanceSection(): ReactNode {
           </div>)}
       </div>
     </div>
+    {isTauri() && <div className="srow">
+      <div><div className="lbl">Text size</div><div className="dsc">Scales everything in the window.</div></div>
+      <div className="seg" role="group" aria-label="Text size">{TEXT_SIZES.map(size =>
+        <button key={size} type="button" className="tnum" aria-pressed={size === scale} onClick={() => { setTextSize(size); savedPulse(); }}>{size}%</button>)}</div>
+    </div>}
+    <div className="srow">
+      <div><div className="lbl">Reduce motion</div><div className="dsc">Turns off the tilt, slides and fades.</div></div>
+      <button type="button" className="sw" role="switch" aria-checked={calm} aria-label="Reduce motion" onClick={() => { setCalm(!calm); savedPulse(); }}><span className="k" /></button>
+    </div>
     <ShortcutsSection />
   </section>;
 }
@@ -330,29 +352,28 @@ function AppearanceSection(): ReactNode {
 function AlertsSection(): ReactNode {
   const watched = useWatchlist();
   const { toast } = useToast();
-  const [enabled, setEnabled] = useState(() => localStorage.getItem('nightjar_watch_alerts') === 'true');
+  const enabled = useAlertsOn();
+  const searches = useSavedSearches().filter(item => item.alertSince).length;
   const [busy, setBusy] = useState(false);
   const toggle = (): void => {
-    if (enabled) { localStorage.setItem('nightjar_watch_alerts', 'false'); setEnabled(false); toast('Alerts are off'); return; }
+    if (enabled) { setAlerts(false); toast('Alerts are off'); return; }
     setBusy(true);
-    void requestNotificationPermission().then(permission => {
-      if (permission === 'granted') {
-        localStorage.setItem('nightjar_watch_alerts', 'true'); setEnabled(true);
-        toast(watched.length ? `Alerts are on for ${String(watched.length)} ${watched.length === 1 ? 'company' : 'companies'}` : 'Alerts are on. Watch a company to start getting them.');
-      } else toast('Notifications are blocked. Allow them in your system settings.', 'info');
-    }).catch(() => toast('Notifications are unavailable here. Updates still appear on Home.', 'info')).finally(() => setBusy(false));
+    void turnOnAlerts().then(problem => {
+      if (problem) toast(problem, 'info');
+      else toast(watched.length ? `Alerts are on for ${String(watched.length)} ${watched.length === 1 ? 'company' : 'companies'}` : 'Alerts are on. Watch a company to start getting them.');
+    }).finally(() => setBusy(false));
   };
   return <section data-sec="alerts" id="alerts">
     <h2 className="h2" style={{ marginBottom: 18 }}>Alerts</h2>
     <div className="srow">
       <div>
-        <div className="lbl">New roles at companies you watch</div>
-        <div className="dsc">Nightjar keeps watch and sends a desktop notification when something new appears and you’re doing something else. New roles always show in the app.</div>
+        <div className="lbl">Desktop notifications</div>
+        <div className="dsc">New roles at companies you watch, new matches for saved searches, and dates you set in Tracker. Only while you’re doing something else.</div>
         <Link className="link" to="/" style={{ marginTop: 10, fontSize: 13, color: 'rgba(var(--fg-rgb),.7)' }}>
-          <span className="u">{watched.length ? `Watching ${String(watched.length)} ${watched.length === 1 ? 'company' : 'companies'}` : 'Watch a company on Home'}</span><Glyph name="go" size={12} />
+          <span className="u">{watched.length ? `Watching ${String(watched.length)} ${watched.length === 1 ? 'company' : 'companies'}${searches ? ` and ${String(searches)} ${searches === 1 ? 'search' : 'searches'}` : ''}` : 'Watch a company on Home'}</span><Glyph name="go" size={12} />
         </Link>
       </div>
-      <button type="button" className="sw" role="switch" aria-checked={enabled} aria-label="Alerts for watched companies"
+      <button type="button" className="sw" role="switch" aria-checked={enabled} aria-label="Desktop notifications"
         disabled={busy} onClick={toggle}><span className="k" /></button>
     </div>
     {isTauri() && <BackgroundRows />}
@@ -373,7 +394,7 @@ function BackgroundRows(): ReactNode {
         const value = await isEnabled();
         if (!cancelled) { setAutoLaunch(value); setLoading(false); }
       } catch {
-        if (!cancelled) { setLoading(false); toast('Could not read the startup setting. Try changing it again.', 'error'); }
+        if (!cancelled) { setLoading(false); toast('Couldn’t read the startup setting. Try changing it again.', 'error'); }
       }
     })();
     return () => { cancelled = true; };
@@ -383,7 +404,7 @@ function BackgroundRows(): ReactNode {
     try {
       const plugin = await import('@tauri-apps/plugin-autostart');
       if (autoLaunch) { await plugin.disable(); setAutoLaunch(false); } else { await plugin.enable(); setAutoLaunch(true); }
-    } catch { toast('Could not change launch on startup. Your previous setting is unchanged.', 'error'); }
+    } catch { toast('Couldn’t change launch on startup. Your previous setting is unchanged.', 'error'); }
     finally { setLoading(false); }
   };
   return <>
@@ -467,6 +488,7 @@ function AboutSection(): ReactNode {
     <h2 className="h2" style={{ marginBottom: 18 }}>About</h2>
     <UpdateSection />
     <SupportSection />
+    <Coverage />
     {GMAIL_ENABLED && isTauri() && <GmailSection />}
   </section>;
 }

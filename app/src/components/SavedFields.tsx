@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { isDay } from '@/lib/dates';
+import { isDay, laterChoices } from '@/lib/dates';
 import { useAutosave, type SaveStatus } from '@/hooks/useAutosave';
 
 type Save = (value: string) => Promise<boolean>;
@@ -18,11 +18,11 @@ export function SaveNote({ status, onRetry }: { status: SaveStatus; onRetry?: ()
 }
 
 /** One line of text. Saves when you pause, press Enter or leave; Escape puts back the last saved text. */
-export function TextField({ id, name, label, value, placeholder, onSave }: {
-  id: string; name: string; label: string; value: string | null; placeholder: string; onSave: Save;
+export function TextField({ id, name, label, value, placeholder, onSave, wide }: {
+  id: string; name: string; label: string; value: string | null; placeholder: string; onSave: Save; wide?: boolean;
 }): React.ReactNode {
   const field = useAutosave({ id, value: value ?? '', save: onSave });
-  return <div className="field">
+  return <div className={`field ${wide ? 'full' : ''}`}>
     <div className="field-top"><label className="flab" htmlFor={id}>{name}</label><SaveNote status={field.status} onRetry={field.flush} /></div>
     <input id={id} className="fld sm" aria-label={label} value={field.draft} placeholder={placeholder} autoComplete="off"
       onChange={e => field.setDraft(e.target.value)} onBlur={field.flush}
@@ -44,8 +44,10 @@ export function NotesField({ id, label, value, onSave }: { id: string; label: st
  * passes through the years 0002, 0020 and 0202. The draft stays here until it is
  * a whole, sensible day; anything else goes back to the last saved date on blur.
  */
-export function DateField({ id, name, label, value, onSave, className = '' }: {
+export function DateField({ id, name, label, value, onSave, className = '', quick = false }: {
   id: string; name: string; label: string; value: string; onSave: Save; className?: string;
+  /** Offer tomorrow, in 3 days and next week. */
+  quick?: boolean;
 }): React.ReactNode {
   const [draft, setDraft] = useState(value);
   const [status, setStatus] = useState<SaveStatus>('idle');
@@ -99,10 +101,13 @@ export function DateField({ id, name, label, value, onSave, className = '' }: {
     }
     commit();
   };
+  const jump = (day: string): void => { latest.current = day; setDraft(day); setProblem(false); commit(); };
   return <div className={`field ${className}`}>
     <div className="field-top"><label className="flab" htmlFor={id}>{name}</label>
       {problem ? <span className="save-note error" role="status">Use a full date, like 12/30/2026</span> : <SaveNote status={status} onRetry={commit} />}</div>
     <DateBox empty={!draft}><input ref={input} id={id} className="fld sm" type="date" min="2000-01-01" max="2100-12-31" aria-label={label} value={draft}
       onChange={e => change(e.target.value)} onBlur={leave} onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); }} /></DateBox>
+    {quick && <div className="date-quick" role="group" aria-label={`Quick dates for ${label}`}>{laterChoices().map(([when, day]) =>
+      <button key={when} type="button" className="txt" aria-pressed={draft === day} onClick={() => jump(day)}>{when}</button>)}</div>}
   </div>;
 }

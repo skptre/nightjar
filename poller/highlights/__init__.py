@@ -6,7 +6,7 @@ sees the same thing. Every field is optional: a fact the posting doesn't state
 clearly is left out, and the app shows its fallback instead of a guess.
 
     {
-      "v": 4,                          # extraction version (re-extract when it changes)
+      "v": 5,                          # extraction version (re-extract when it changes)
       "src": "<16 hex>",               # hash of the description it came from
       "responsibilities": [str, ...],  # up to 2 one-line duties, in the company's words
       "looks_for": [str, ...],         # up to 3, most concrete requirements first
@@ -46,7 +46,7 @@ from poller.highlights.rules import (
 if TYPE_CHECKING:
     from poller.models import Posting
 
-HIGHLIGHTS_VERSION = 4
+HIGHLIGHTS_VERSION = 5
 AUTH_NAMES = {
     "citizen": "citizen",
     "restricted": "us_person",

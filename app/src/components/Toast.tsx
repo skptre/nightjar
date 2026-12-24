@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useCallback, useEffect, useRef, type ReactNode } from 'react';
+import { isTyping, withMod } from '@/lib/shortcuts';
 import { Glyph } from './Icon';
 
 export interface ToastAction { label: string; onClick: () => void }
@@ -34,6 +35,19 @@ export function ToastProvider({ children }: { children: ReactNode }): ReactNode 
   const addToast = useCallback((message: string, variant: ToastItem['variant'] = 'success', options: ToastOptions = {}) => {
     setItem({ id: nextId++, message, variant, ...options });
   }, []);
+  // Cmd+Z takes back the last thing, for as long as its toast is up.
+  useEffect(() => {
+    const undo = item?.actions?.find((action) => action.label === 'Undo');
+    if (!item || !undo) return;
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key.toLowerCase() !== 'z' || e.shiftKey || !withMod(e) || isTyping()) return;
+      e.preventDefault();
+      setItem((current) => current?.id === item.id ? null : current);
+      undo.onClick();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [item]);
   const remove = useCallback((id: number) => setItem((current) => current?.id === id ? null : current), []);
   return (
     <ToastContext.Provider value={{ toast: addToast }}>

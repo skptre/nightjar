@@ -2566,6 +2566,7 @@ name = "nightjar"
 version = "0.1.0"
 dependencies = [
  "log",
+ "notify-rust",
  "objc2",
  "objc2-foundation",
  "serde",

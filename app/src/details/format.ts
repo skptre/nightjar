@@ -242,7 +242,14 @@ export function isReadable(blocks: DescBlock[]): boolean {
  * stray "Thought process" label, or a parent heading immediately followed by a
  * sub-heading). Section labelling keeps the full block list; this is cosmetic.
  */
-export function pruneHeadings(blocks: DescBlock[]): DescBlock[] {
+/** What a form leaves behind when nobody filled a field in. */
+const BLANK = /^[\W_]*(?:unavailable|undefined|null|n\/?a|tbd|none|not applicable)?[\W_]*$/i;
+export function pruneHeadings(all: DescBlock[]): DescBlock[] {
+  const blocks = all.flatMap((block): DescBlock[] => {
+    if (block.kind !== 'list') return BLANK.test(block.text ?? '') ? [] : [block];
+    const items = (block.items ?? []).filter((item) => !BLANK.test(item));
+    return items.length ? [{ ...block, items }] : [];
+  });
   return blocks.filter((block, index) => {
     if (block.kind !== 'heading') return true;
     const following = blocks[index + 1];

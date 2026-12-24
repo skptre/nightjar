@@ -62,6 +62,17 @@ export async function listenForTick(callback: () => void): Promise<(() => void) 
   }
 }
 
+/** A desktop notification was clicked; what it was about comes with it. */
+export async function listenForNotice(callback: (target: string) => void): Promise<(() => void) | null> {
+  if (!isTauri()) return null;
+  try {
+    const { listen } = await import('@tauri-apps/api/event');
+    return await listen<string>('nightjar-notice-opened', (event) => callback(event.payload));
+  } catch {
+    return null;
+  }
+}
+
 export async function listenForTraySync(callback: () => void): Promise<(() => void) | null> {
   if (!isTauri()) return null;
   try {

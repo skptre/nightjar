@@ -2,6 +2,7 @@ import type { Database } from '@/db/database';
 import type { SqlStatement, SqlValue } from '@/db/types';
 import { companyKey } from '@/lib/company-key';
 import { isDay } from '@/lib/dates';
+import { stageEvent } from '@/outcomes/outcome-service';
 import { outcomeForStatus, type PipelineStatus } from '@/outcomes/types';
 
 // Bringing a tracker in from somewhere else. Nothing here writes until
@@ -310,6 +311,9 @@ export async function applyImport(db: Database, plan: ImportPlan, source: Source
       params: [id, item.status, appliedAt, item.deadline || null, item.notes || null, item.next || null, item.due || null,
         outcome, outcomeAt, item.rounds, item.outcomeNotes || null, created, at],
     });
+    // Only stages the file gives a date for are history; the rest isn't guessed.
+    if (appliedAt && item.status !== 'saved') statements.push(stageEvent(id, 'applied', appliedAt));
+    if (outcome && item.outcomeAt && item.status !== 'applied') statements.push(stageEvent(id, item.status, item.outcomeAt));
     if (outcome) {
       statements.push({ sql: 'INSERT INTO application_outcome_events (posting_id,outcome,occurred_at,interview_rounds,notes) VALUES (?,?,?,?,?)',
         params: [id, outcome, outcomeAt, item.rounds, item.outcomeNotes || null] });
@@ -325,6 +329,9 @@ export async function undoImport(db: Database, receipt: ImportReceipt): Promise<
   for (let i = 0; i < receipt.postingIds.length; i += 200) {
     const ids = receipt.postingIds.slice(i, i + 200), marks = ids.map(() => '?').join(',');
     statements.push({ sql: `DELETE FROM application_outcome_events WHERE posting_id IN (${marks})`, params: ids });
+    statements.push({ sql: `DELETE FROM application_stage_events WHERE posting_id IN (${marks})`, params: ids });
+    statements.push({ sql: `DELETE FROM posting_changes WHERE posting_id IN (${marks})`, params: ids });
+    statements.push({ sql: `DELETE FROM prep_notes WHERE posting_id IN (${marks})`, params: ids });
     statements.push({ sql: `DELETE FROM applications WHERE posting_id IN (${marks})`, params: ids });
     const made = ids.filter((id) => id.startsWith('local-'));
     if (!made.length) continue;

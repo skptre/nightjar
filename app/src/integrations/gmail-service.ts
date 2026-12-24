@@ -1,4 +1,5 @@
 import type { Database } from '@/db/types';
+import { stageEvent } from '@/outcomes/outcome-service';
 import type { ApplicationCompany, GmailSuggestion } from './types';
 import { getAccessToken, isGmailConnected, setLastScanAt } from './gmail-auth';
 import {
@@ -134,6 +135,8 @@ export async function acceptSuggestion(
       `UPDATE applications SET status = ?, updated_at = ? WHERE posting_id = ?`,
       [newStatus, now, suggestion.posting_id],
     );
+    const stage = stageEvent(suggestion.posting_id, newStatus, now);
+    await transaction.run(stage.sql, stage.params);
     if (outcome) {
       await transaction.run(
         `INSERT INTO application_outcome_events

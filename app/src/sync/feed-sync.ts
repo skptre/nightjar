@@ -1,4 +1,5 @@
 import { refreshLogos } from '@/logos/logos';
+import { changesIn, changeStatement, trackedPostings, type TrackedPostings } from './posting-changes';
 import type { Database, SqlValue } from '@/db/database';
 import { isTauri } from '@/lib/platform';
 
@@ -319,8 +320,18 @@ const UPSERT_LISTING = `INSERT INTO postings_cache (id, data, description, first
 
 const CLOSE_LISTING = 'UPDATE postings_cache SET closed_at = COALESCE(closed_at, ?) WHERE id = ?';
 
-async function writeListings(write: FeedWrite, rows: FeedPosting[], now: string): Promise<void> {
+async function writeListings(write: FeedWrite, rows: FeedPosting[], now: string, tracked: TrackedPostings): Promise<void> {
   for (const row of rows) {
+    const old = tracked.get(row.id);
+    if (old) {
+      const changes = changesIn(old, row, now);
+      for (const change of changes) {
+        const { sql, params } = changeStatement(row.id, change);
+        await write(sql, params);
+      }
+      // Several updates can arrive at once; each is compared with the one before it.
+      tracked.set(row.id, { listing: row, description: changes.some((change) => change.kind === 'text') ? null : old.description, closed: false });
+    }
     const { description_text: _text, last_seen_at: _seen, ...listing } = row;
     await write(UPSERT_LISTING, [row.id, JSON.stringify(listing), row.first_seen_at, now]);
   }
@@ -348,6 +359,7 @@ async function applyDeltas(db: Database, baseUrl: string, chain: DeltaRef[]): Pr
     }
   });
   const known = await localIds(db);
+  const tracked = await trackedPostings(db);
   const now = new Date().toISOString();
   const newPostingIds: string[] = [];
   let updatedCount = 0;
@@ -358,11 +370,13 @@ async function applyDeltas(db: Database, baseUrl: string, chain: DeltaRef[]): Pr
         if (known.has(row.id)) updatedCount++;
         else { newPostingIds.push(row.id); known.add(row.id); }
       }
-      await writeListings(write, [...delta.added, ...delta.updated], now);
+      await writeListings(write, [...delta.added, ...delta.updated], now, tracked);
       for (const id of delta.closed) {
         // Locally entered tracker records are never governed by the public feed.
         if (id.startsWith('local-')) continue;
         await write(CLOSE_LISTING, [now, id]);
+        const kept = tracked.get(id);
+        if (kept) kept.closed = true;
         closedCount++;
       }
     }
@@ -375,6 +389,7 @@ async function applySnapshot(
   db: Database, baseUrl: string, manifest: Manifest, onProgress?: () => void,
 ): Promise<SyncResult> {
   const known = await localIds(db);
+  const tracked = await trackedPostings(db);
   const now = new Date().toISOString();
   const seen = new Set<string>();
   const newPostingIds: string[] = [];
@@ -391,7 +406,7 @@ async function applySnapshot(
       if (known.has(row.id)) updatedCount++;
       else newPostingIds.push(row.id);
     }
-    await applyFeedWrites(db, (write) => writeListings(write, chunk.rows, now));
+    await applyFeedWrites(db, (write) => writeListings(write, chunk.rows, now, tracked));
     onProgress?.();
   }
   if (seen.size !== manifest.count) {

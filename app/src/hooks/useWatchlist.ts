@@ -1,7 +1,7 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import { saveLocalValue } from '@/lib/storage';
 import { companyKey, sameCompany } from '@/lib/company-key';
-export interface WatchedCompany { slug: string; name: string; since: string }
+export interface WatchedCompany { slug: string; name: string; since: string; /** Only roles that fit the user, not every role. */ only?: 'fit' }
 const key = 'nightjar_watched_companies';
 const event = 'nightjar:watchlist';
 function subscribe(callback: () => void): () => void {
@@ -25,6 +25,15 @@ export function toggleWatch(slug: string, name: string): void {
   const next = existing ? current.filter(c => c !== existing && companyKey(c.name) !== companyKey(name))
     : [...current, { slug, name, since: new Date().toISOString() }];
   saveLocalValue(key, JSON.stringify(next)); window.dispatchEvent(new Event(event));
+}
+/** Puts the list back the way it was, with each company's own start date. */
+export function restoreWatchlist(list: WatchedCompany[]): void { saveLocalValue(key, JSON.stringify(list)); window.dispatchEvent(new Event(event)); }
+/** Hear about every role here, or only the ones that fit. */
+export function setWatchKind(slug: string, name: string, only: 'fit' | undefined): void {
+  const current = readWatchlist(), watched = findWatched(current, slug, name);
+  if (!watched) return;
+  const { only: _, ...rest } = watched;
+  saveLocalValue(key, JSON.stringify(current.map(c => c === watched ? { ...rest, ...(only ? { only } : {}) } : c))); window.dispatchEvent(new Event(event));
 }
 export function useWatchlist(): WatchedCompany[] {
   useSyncExternalStore(subscribe, () => localStorage.getItem(key));

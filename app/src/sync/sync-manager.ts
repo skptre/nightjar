@@ -2,7 +2,7 @@ import type { Database } from '@/db/database';
 import { DEFAULT_SYNC_INTERVAL_MS } from '@/profile/types';
 import { syncFeed, getLastSyncedAt, type SyncResult } from './feed-sync';
 import { fillDescriptions } from './description-fill';
-import { notifyWatchedJobs } from './watch-alerts';
+import { notifyNewJobs, remindDue, wantedFinds } from './watch-alerts';
 import { recomputeGuestCategories } from '@/classify/guest-classification';
 import { announceHotFinds, HOT_WATCH_EVENT, HOT_WATCH_INTERVAL_MS, HOT_WATCH_NOW_EVENT, refreshWatchStatuses, runHotWatch, setHotWatchPreparing } from './hot-watch';
 import { readWatchlist } from '@/hooks/useWatchlist';
@@ -140,11 +140,19 @@ export class SyncManager {
    * Once a minute, from a timer here and from the desktop app itself (which keeps
    * time while the window is closed). Works out what is due from the clock.
    */
+  /** Due dates only need a look now and then. */
+  private remindedAt = 0;
+  private remind(): void {
+    if (Date.now() - this.remindedAt < 10 * 60_000 || maintenanceActive()) return;
+    this.remindedAt = Date.now();
+    void remindDue(this.db).catch(() => { /* the dates are still on Home */ });
+  }
   tick(): void {
     if (!this.started) return;
     const now = Date.now();
     const slept = now - this.lastTickAt > WAKE_GAP_MS;
     this.lastTickAt = now;
+    this.remind();
     if (slept) { this.checkEverything(); return; }
     void this.hotWatch();
     if (this.lastSyncStartedAt && now - this.lastSyncStartedAt >= this.syncIntervalMs) void this.doSync();
@@ -208,7 +216,7 @@ export class SyncManager {
       if (ids.length || result.closed || result.merged) {
         this.updateState({ dataRevision: this.state.dataRevision + 1 });
       }
-      await announceHotFinds(result.finds);
+      await announceHotFinds(await wantedFinds(this.db, result.finds));
     } catch (error: unknown) {
       console.warn('[nightjar] hot watch failed', error);
     } finally {
@@ -258,7 +266,7 @@ export class SyncManager {
       if (ghosted) this.updateState({dataRevision: this.state.dataRevision + 1});
 
       if (!result.skipped && result.newPostingIds.length > 0) {
-        await notifyWatchedJobs(this.db, result.newPostingIds);
+        await notifyNewJobs(this.db, result.newPostingIds);
       }
 
       const updatedCount = result.skipped

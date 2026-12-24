@@ -16,8 +16,8 @@ export class BrowserDatabase implements Database {
       this.pending.delete(data.id);
       if (data.error) waiting.reject(new Error(data.error)); else waiting.resolve(data.result);
     };
-    worker.onerror = () => this.fail(new Error('Could not run the local database worker. Reopen Nightjar to retry.'));
-    worker.onmessageerror = () => this.fail(new Error('Could not read a local database response. Reopen Nightjar to retry.'));
+    worker.onerror = () => this.fail(new Error('Couldn’t run the local database worker. Reopen Nightjar to retry.'));
+    worker.onmessageerror = () => this.fail(new Error('Couldn’t read a local database response. Reopen Nightjar to retry.'));
   }
 
   static async create(): Promise<BrowserDatabase> {

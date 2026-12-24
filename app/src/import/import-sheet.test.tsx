@@ -93,3 +93,15 @@ it('brings back Nightjar’s own JSON export as it was, and points a full backup
   pick('{"format":"nightjar-workspace"}', 'backup.json');
   expect((await screen.findByRole('alert')).textContent).toMatch(/full backup/);
 });
+
+it('lets the whole file be searched, and leaves out what the user leaves out', async () => {
+  const { onClose } = show();
+  pick(`Company,Role,Status\n${Array.from({ length: 30 }, (_, i) => `Company ${String(i)},Intern,Applied`).join('\n')}`);
+  fireEvent.click(await screen.findByRole('button', { name: 'Look through all 30' }));
+  fireEvent.change(screen.getByLabelText('Find an application in the file'), { target: { value: 'company 27' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Leave out Intern at Company 27' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Add 29' }));
+  await waitFor(() => expect(onClose).toHaveBeenCalled());
+  expect(await count()).toBe(29);
+  expect(await db.queryOne("SELECT 1 AS found FROM postings_cache WHERE data LIKE '%Company 27%'")).toBeFalsy();
+});

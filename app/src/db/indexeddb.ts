@@ -22,7 +22,7 @@ export async function clearRecoveryStorage(): Promise<void> {
         cursor.continue();
       };
       tx.oncomplete = () => resolve();
-      tx.onabort = () => reject(tx.error ?? new Error('Could not remove recovery copies'));
+      tx.onabort = () => reject(tx.error ?? new Error('Couldn’t remove recovery copies'));
       tx.onerror = () => reject(tx.error);
     });
   } finally { idb.close(); }

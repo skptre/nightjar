@@ -4,9 +4,16 @@ import { isTauri } from '@/lib/platform';
 import { withWorkspacePaused } from '@/lib/maintenance';
 
 const TABLES_IN_DELETE_ORDER = [
+  'studio_versions',
+  'studio_facts',
+  'studio_resumes',
+  'studio_files',
   'job_details_cache',
   'gmail_suggestions',
   'application_outcome_events',
+  'application_stage_events',
+  'posting_changes',
+  'prep_notes',
   'recalibration_suggestion_actions',
   'applications',
   'postings_cache',

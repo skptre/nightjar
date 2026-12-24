@@ -43,6 +43,7 @@ from poller.canonical import CanonicalStore
 from poller.description_packs import read_description_pack, write_description_packs
 from poller.highlights import published as published_highlights
 from poller.store import load_feed
+from poller.store_roles import fold_store_roles
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
@@ -175,6 +176,7 @@ def publish_site(
         for pid, p in postings.items()
         if p.closed_at is None
     }
+    active = fold_store_roles(active)
     rows = {pid: listing_row(p) for pid, p in active.items()}
     hashes = {pid: row_hash(row) for pid, row in rows.items()}
 

@@ -1193,7 +1193,7 @@ NOT_A_DUTY = re.compile(
     r"\b(?:other duties|as assigned|mentor(?:ship|ed)?|network(?:ing)?|social events|1:1|attend|training courses|take advantage|perks?|benefits?|"
     r"career (?:growth|development)|résumé|resume|cover letter|transcript|apply (?:now|online|by|for this)|eligib\w+|GPA|enrolled|pursuing|"
     r"company culture|immerse yourself|exclusive access|paid time|401|equal opportunity|discriminat\w+|accommodat\w+|wage|salary|per hour|"
-    r"background check|learn more|professional development|your (?:growth|career|resume)|travel may|thank you|please|click|apply for|hours (?:per|a) week|"
+    r"background (?:check|investigation|screen\w*)|offers? of employment|compensation (?:is|will|practices?)|learn more|professional development|your (?:growth|career|resume)|travel may|thank you|please|click|apply for|hours (?:per|a) week|"
     r"health (?:insurance|care plan)|privacy|personal (?:data|information)|lift(?:ing)? (?:up )?to|\d+ ?(?:lbs|pounds))\b",
     re.I,
 )

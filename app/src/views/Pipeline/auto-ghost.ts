@@ -1,4 +1,5 @@
 import type { Database } from '@/db/database';
+import { stageEvent } from '@/outcomes/outcome-service';
 
 const GHOST_THRESHOLD_DAYS = 45;
 
@@ -25,6 +26,8 @@ export async function runAutoGhost(db: Database): Promise<number> {
          WHERE posting_id = ?`,
         [now, now, row.posting_id],
       );
+      const stage = stageEvent(row.posting_id, 'ghosted', now);
+      await transaction.run(stage.sql, stage.params);
       await transaction.run(
         `INSERT INTO application_outcome_events
          (posting_id, outcome, occurred_at, interview_rounds, notes)

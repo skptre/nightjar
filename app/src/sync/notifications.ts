@@ -1,5 +1,6 @@
 import type { Database } from '@/db/database';
 import { isTauri } from '@/lib/platform';
+import type { Target } from '@/lib/open-target';
 
 const NOTIFICATION_CAP = 15;
 
@@ -71,10 +72,12 @@ export async function notificationsGranted(): Promise<boolean> {
   return 'Notification' in globalThis && Notification.permission === 'granted';
 }
 
-export async function sendNotice(title: string, body: string, tag: string): Promise<void> {
-  if (isTauri()) { (await import('@tauri-apps/plugin-notification')).sendNotification({ title, body }); return; }
+export const NOTICE_OPENED = 'nightjar:notice-opened';
+/** Shows a notification. Clicking it opens what it's about. */
+export async function sendNotice(title: string, body: string, tag: string, target?: Target): Promise<void> {
+  if (isTauri()) { await (await import('@tauri-apps/api/core')).invoke('send_notice', { title, body, target: target ? JSON.stringify(target) : '' }); return; }
   const notice = new Notification(title, {body, tag});
-  notice.onclick = () => { window.focus(); notice.close(); };
+  notice.onclick = () => { window.focus(); if (target) window.dispatchEvent(new CustomEvent(NOTICE_OPENED, { detail: JSON.stringify(target) })); notice.close(); };
 }
 
 export async function fireNewPostingNotifications(

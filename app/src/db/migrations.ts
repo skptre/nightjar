@@ -106,6 +106,88 @@ export const MIGRATIONS: Migration[] = [
       assessment_json TEXT NOT NULL
     );`,
   },
+  {
+    // Each stage an application really reached, and when. Older applications
+    // start with the one date they already had: when they were sent.
+    version: 9,
+    sql: `
+      CREATE TABLE IF NOT EXISTS application_stage_events (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        posting_id TEXT NOT NULL,
+        status     TEXT NOT NULL,
+        at         TEXT NOT NULL,
+        FOREIGN KEY (posting_id) REFERENCES applications(posting_id)
+      );
+      CREATE INDEX IF NOT EXISTS idx_stage_events_posting ON application_stage_events(posting_id, id);
+      INSERT INTO application_stage_events (posting_id, status, at)
+        SELECT posting_id, 'applied', applied_at FROM applications WHERE applied_at IS NOT NULL AND applied_at != '' AND status NOT IN ('new', 'saved', 'skipped');
+    `,
+  },
+  {
+    version: 10,
+    sql: `
+      CREATE TABLE IF NOT EXISTS posting_changes (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        posting_id TEXT NOT NULL,
+        kind       TEXT NOT NULL,
+        before     TEXT,
+        after      TEXT,
+        at         TEXT NOT NULL,
+        FOREIGN KEY (posting_id) REFERENCES applications(posting_id)
+      );
+      CREATE TABLE IF NOT EXISTS prep_notes (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        posting_id TEXT NOT NULL,
+        line       TEXT NOT NULL,
+        note       TEXT NOT NULL,
+        UNIQUE (posting_id, line),
+        FOREIGN KEY (posting_id) REFERENCES applications(posting_id)
+      );
+      CREATE INDEX IF NOT EXISTS idx_posting_changes_posting ON posting_changes(posting_id, id);
+    `,
+  },
+  {
+    // Apply Studio: the resume as it was added, what its owner said about it, and
+    // every version made from it. Files are kept as text in pieces small enough to back up.
+    version: 11,
+    sql: `
+      CREATE TABLE IF NOT EXISTS studio_files (
+        id      TEXT PRIMARY KEY,
+        file_id TEXT NOT NULL,
+        part    INTEGER NOT NULL,
+        data    TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS studio_resumes (
+        id         TEXT PRIMARY KEY,
+        file_name  TEXT NOT NULL,
+        file_id    TEXT NOT NULL,
+        setup      TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS studio_facts (
+        id         TEXT PRIMARY KEY,
+        about      TEXT NOT NULL,
+        topic      TEXT NOT NULL,
+        question   TEXT NOT NULL,
+        answer     TEXT NOT NULL,
+        stance     TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS studio_versions (
+        id         TEXT PRIMARY KEY,
+        resume_id  TEXT NOT NULL,
+        posting_id TEXT NOT NULL,
+        label      TEXT NOT NULL,
+        edits      TEXT NOT NULL,
+        file_id    TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_studio_files ON studio_files(file_id, part);
+      CREATE INDEX IF NOT EXISTS idx_studio_versions ON studio_versions(resume_id, posting_id);
+    `,
+  },
 ];
 
 export async function runMigrations(

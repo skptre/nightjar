@@ -28,7 +28,7 @@ _HAVE = re.compile(
 )
 _ASIDE = re.compile(r"\s*[(\[][^()\[\]]*[)\]]")
 _SENTENCE_END = re.compile(
-    r"(?<!\b[A-Z])(?<!e\.g)(?<!i\.e)(?<!etc)(?<!vs)[.!?](?=\s+[A-Z(])|"
+    r"(?<!\b[A-Z])(?<!e\.g)(?<!E\.g)(?<!i\.e)(?<!etc)(?<!vs)(?<!\beg)(?<!\bex)(?<!\bEx)[.!?](?=\s+[A-Z(])|"
     # Two requirements run together: "...data structures Ability to write..."
     r"(?<=[a-z0-9)])\s+(?=(?:Ability to|Experience (?:with|in|using|running)|Knowledge of|Coursework|Proficien\w+ (?:in|with)|Familiarity with|"
     r"Understanding of|Strong |Excellent |Demonstrated |Comfortable ))"
@@ -90,6 +90,31 @@ _TIERS = [
 ]
 
 
+# A whole line that still trails off: "Support new suppliers, including".
+_TRAILS = re.compile(
+    r"[\s,;:(]+(?:including|such as|like|e\.?g|i\.?e|ex|via|with|to|of|the|an?|and(?:/or)?|or|for|in|by|as|that|which)\.?$",
+    re.I,
+)
+
+
+def _whole(text: str) -> str | None:
+    """A line short enough to keep as it is, minus an ending that leads nowhere."""
+    line = _finish(text)
+    while True:
+        # "ECAD tools (eg" lost the rest of its aside, so the aside goes too.
+        opened = line.rfind("(")
+        cut = line[:opened] if opened > line.rfind(")") else _TRAILS.sub("", line)
+        cut = cut.rstrip(" ,;:(-–—")
+        if cut == line:
+            break
+        line = cut
+    if line.count(")") > line.count("("):
+        return None
+    if line != _finish(text) and (len(line) < MIN_KEPT or _DANGLING.search(line)):
+        return None
+    return line or None
+
+
 def _finish(text: str) -> str:
     text = re.sub(
         r",?\s+(?:and|or|with|to|for|of|in|the|an?)$", "", text.strip().rstrip(" ,;:.-–—")
@@ -118,14 +143,14 @@ def one_line(text: str, limit: int = LIMIT) -> str | None:
     if end and end.start() >= MIN_KEPT:
         text = text[: end.start()]
     if len(_finish(text)) <= limit:
-        return _finish(text) or None
+        return _whole(text)
     # "...languages (Python, MATLAB, C++) for analytical modeling": the examples say more than the tail.
     closing = text.rfind(")", 0, limit)
     if closing > 0 and _complete(text[: closing + 1]) and not _MEANING.search(text[closing:]):
         return _finish(text[: closing + 1])
     text = re.sub(r"\s+([,;.])", r"\1", _ASIDE.sub("", text))
     if len(_finish(text)) <= limit:
-        return _finish(text)
+        return _whole(text)
     # "...tools such as Excel, Tableau, Looker and...": keep the examples that fit.
     examples = _EXAMPLES.search(text)
     if examples and examples.end() < limit:

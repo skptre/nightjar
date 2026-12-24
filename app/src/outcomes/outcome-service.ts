@@ -69,6 +69,15 @@ async function writeOutcome(
   );
 }
 
+/** Remember that an application reached a stage. */
+export const stageEvent = (postingId: string, status: string, at: string): { sql: string; params: SqlValue[] } =>
+  ({ sql: 'INSERT INTO application_stage_events (posting_id, status, at) VALUES (?, ?, ?)', params: [postingId, status, at] });
+
+export interface StageEvent { status: string; at: string }
+export async function stageHistory(db: Database, postingId: string): Promise<StageEvent[]> {
+  return db.query<StageEvent>('SELECT status, at FROM application_stage_events WHERE posting_id = ? ORDER BY id', [postingId]);
+}
+
 export async function recordApplicationOutcome(
   db: Database,
   postingId: string,
@@ -114,6 +123,8 @@ export async function transitionApplicationStatus(
        WHERE posting_id = ?`,
       [newStatus, appliedAt, occurredAt, postingId],
     );
+    const event = stageEvent(postingId, newStatus, occurredAt);
+    await transaction.run(event.sql, event.params);
 
     if (outcome) {
       await writeOutcome(
@@ -169,16 +180,19 @@ export interface StatusSnapshot {
   interview_rounds: number;
   updated_at: string;
   lastEventId: number;
+  lastStageId: number;
 }
 
 export async function snapshotApplicationStatus(db: Database, postingId: string): Promise<StatusSnapshot> {
-  const row = await db.queryOne<Omit<StatusSnapshot, 'postingId' | 'lastEventId'>>(
+  const row = await db.queryOne<Omit<StatusSnapshot, 'postingId' | 'lastEventId' | 'lastStageId'>>(
     `SELECT status, applied_at, outcome, outcome_at, outcome_notes, interview_rounds, updated_at
      FROM applications WHERE posting_id = ?`, [postingId]);
   if (!row) throw new Error(`Application not found: ${postingId}`);
   const event = await db.queryOne<{ id: number | null }>(
     'SELECT MAX(id) AS id FROM application_outcome_events WHERE posting_id = ?', [postingId]);
-  return { ...row, postingId, lastEventId: event?.id ?? 0 };
+  const stage = await db.queryOne<{ id: number | null }>(
+    'SELECT MAX(id) AS id FROM application_stage_events WHERE posting_id = ?', [postingId]);
+  return { ...row, postingId, lastEventId: event?.id ?? 0, lastStageId: stage?.id ?? 0 };
 }
 
 /** Undo a stage move: restore the row and drop history written since the snapshot. */
@@ -192,6 +206,8 @@ export async function restoreApplicationStatus(db: Database, snapshot: StatusSna
     );
     await transaction.run('DELETE FROM application_outcome_events WHERE posting_id = ? AND id > ?',
       [snapshot.postingId, snapshot.lastEventId]);
+    await transaction.run('DELETE FROM application_stage_events WHERE posting_id = ? AND id > ?',
+      [snapshot.postingId, snapshot.lastStageId]);
   });
 }
 
@@ -220,6 +236,9 @@ export interface RemovedApplication {
   postingId: string;
   application: StoredRow;
   events: StoredRow[];
+  stages: StoredRow[];
+  changes: StoredRow[];
+  prep: StoredRow[];
   suggestions: StoredRow[];
   /** Only for applications the user added by hand: their job record goes too. */
   posting: StoredRow | null;
@@ -230,19 +249,25 @@ export async function removeApplication(db: Database, postingId: string): Promis
   const application = await db.queryOne<StoredRow>('SELECT * FROM applications WHERE posting_id = ?', [postingId]);
   if (!application) throw new Error(`Application not found: ${postingId}`);
   const events = await db.query<StoredRow>('SELECT * FROM application_outcome_events WHERE posting_id = ? ORDER BY id', [postingId]);
+  const stages = await db.query<StoredRow>('SELECT * FROM application_stage_events WHERE posting_id = ? ORDER BY id', [postingId]);
+  const changes = await db.query<StoredRow>('SELECT * FROM posting_changes WHERE posting_id = ? ORDER BY id', [postingId]);
+  const prep = await db.query<StoredRow>('SELECT * FROM prep_notes WHERE posting_id = ? ORDER BY id', [postingId]);
   const suggestions = await db.query<StoredRow>('SELECT * FROM gmail_suggestions WHERE posting_id = ?', [postingId]);
   const manual = postingId.startsWith('local-');
   const posting = manual ? await db.queryOne<StoredRow>('SELECT * FROM postings_cache WHERE id = ?', [postingId]) ?? null : null;
   await db.transaction(async (transaction) => {
     await transaction.run('DELETE FROM gmail_suggestions WHERE posting_id = ?', [postingId]);
     await transaction.run('DELETE FROM application_outcome_events WHERE posting_id = ?', [postingId]);
+    await transaction.run('DELETE FROM application_stage_events WHERE posting_id = ?', [postingId]);
+    await transaction.run('DELETE FROM posting_changes WHERE posting_id = ?', [postingId]);
+    await transaction.run('DELETE FROM prep_notes WHERE posting_id = ?', [postingId]);
     await transaction.run('DELETE FROM applications WHERE posting_id = ?', [postingId]);
     if (manual) {
       await transaction.run('DELETE FROM job_details_cache WHERE posting_id = ?', [postingId]);
       await transaction.run('DELETE FROM postings_cache WHERE id = ?', [postingId]);
     }
   });
-  return { postingId, application, events, suggestions, posting };
+  return { postingId, application, events, stages, changes, prep, suggestions, posting };
 }
 
 export async function restoreRemovedApplication(db: Database, removed: RemovedApplication): Promise<void> {
@@ -255,6 +280,9 @@ export async function restoreRemovedApplication(db: Database, removed: RemovedAp
     if (removed.posting) await insert(transaction, 'postings_cache', removed.posting, 'INSERT OR IGNORE');
     await insert(transaction, 'applications', removed.application, 'INSERT OR REPLACE');
     for (const event of removed.events) await insert(transaction, 'application_outcome_events', event, 'INSERT OR IGNORE');
+    for (const stage of removed.stages) await insert(transaction, 'application_stage_events', stage, 'INSERT OR IGNORE');
+    for (const change of removed.changes) await insert(transaction, 'posting_changes', change, 'INSERT OR IGNORE');
+    for (const note of removed.prep) await insert(transaction, 'prep_notes', note, 'INSERT OR IGNORE');
     for (const suggestion of removed.suggestions) await insert(transaction, 'gmail_suggestions', suggestion, 'INSERT OR IGNORE');
   });
 }

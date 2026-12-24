@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { NightjarDB } from '@/db/database';
 import { recomputePendingCategoryTaxonomy } from '@/classify/recompute';
 import type { Profile } from '@/profile/types';
@@ -43,7 +44,7 @@ describe('role filters with migrated cached postings', () => {
   it('reclassifies populated legacy rows once and applies both axes in the rendered feed', async () => {
     expect(await recomputePendingCategoryTaxonomy(db, profile)).toBe(6);
     expect(await recomputePendingCategoryTaxonomy(db, profile)).toBe(0);
-    render(<FeedView />);
+    render(<MemoryRouter><FeedView /></MemoryRouter>);
     await screen.findByRole('button', { name: /^Avionics Software Engineer Intern, / });
     fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
     fireEvent.click(screen.getByRole('button', { name: 'Aero' }));
@@ -63,7 +64,7 @@ describe('role filters with migrated cached postings', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Hardware' }));
     expect(screen.getAllByRole('listitem')).toHaveLength(1);
     expect(screen.getByRole('button', { name: /^FPGA Engineer - High Frequency Trading Intern, / })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Reset all' }));
+    fireEvent.click(within(screen.getByRole('dialog', { name: 'Filters' })).getByRole('button', { name: 'Clear filters' }));
     await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6));
   }, 15_000);
 
@@ -72,13 +73,13 @@ describe('role filters with migrated cached postings', () => {
       title: 'Avionics Software Engineer Intern', company: 'Example', company_slug: 'example',
       locations: ['Boston, MA'], url: 'https://example.com/jobs', source: 'test',
     }), '0']);
-    render(<FeedView />);
+    render(<MemoryRouter><FeedView /></MemoryRouter>);
     await screen.findByRole('button', { name: /^Avionics Software Engineer Intern, / });
     fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
     fireEvent.change(screen.getByRole('searchbox', { name: 'Filter by location' }), { target: { value: 'MA' } });
     await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(1));
     expect(screen.getByRole('button', { name: /^Avionics Software Engineer Intern, / })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Reset all' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(6));
   });
 });

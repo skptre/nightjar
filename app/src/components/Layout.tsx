@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { timeAgo } from '@/lib/dates';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useSync } from '@/providers/SyncProvider';
 import { AS_TYPED } from '@/lib/input';
@@ -7,12 +8,14 @@ import { applyAppearance, useAppearance } from '@/hooks/useAppearance';
 import { getFeedFreshness } from '@/sync/feed-sync';
 import { useUpdater } from '@/updates/updater';
 import { feedSnapshot, feedSubscribe, setFeed } from '@/views/Feed/feed-store';
-import { SEARCH_INPUT_ID, focusHeaderSearch, setTrackerQuery, useTrackerQuery } from '@/lib/search';
+import { SEARCH_INPUT_ID, focusHeaderSearch, forgetSearches, rememberSearch, setTrackerQuery, useRecentSearches, useTrackerQuery } from '@/lib/search';
 import { Brand, Glyph } from './Icon';
+import { ShortcutGuide } from './ShortcutGuide';
+import { applyTextSize } from '@/lib/text-size';
 import { useWorkspaceNotices } from './WorkspaceServices';
 import { Startup, STARTUP_VARS, shouldPlayStartup } from './Startup';
 
-const TABS = [{ to: '/', name: 'Home' }, { to: '/jobs', name: 'Jobs' }, { to: '/applications', name: 'Tracker' }] as const;
+const TABS = [{ to: '/', name: 'Home' }, { to: '/jobs', name: 'Jobs' }, { to: '/studio', name: 'Studio' }, { to: '/applications', name: 'Tracker' }] as const;
 
 interface Notice { id: string; dot: string; text: string; role: 'alert' | 'status'; pulse?: boolean; action?: { label: string; to?: string; run?: () => void } }
 
@@ -27,16 +30,7 @@ export function Layout({ children }: { children: ReactNode }): ReactNode {
     media?.addEventListener('change', applyAppearance);
     return () => media?.removeEventListener('change', applyAppearance);
   }, [theme]);
-  // "/" focuses search from anywhere that isn't already a text field.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      const el = document.activeElement as HTMLElement | null;
-      const typing = el && (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable);
-      if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && !e.isComposing) { e.preventDefault(); focusHeaderSearch(); }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, []);
+  useEffect(() => { void applyTextSize(); }, []);
   const notices = useNotices(location.pathname);
   return <div className={`nj-app ${booting ? 'booting' : ''}`} style={booting ? STARTUP_VARS : undefined}>
     <a className="skip-link" href="#main-content">Skip to content</a>
@@ -58,6 +52,7 @@ export function Layout({ children }: { children: ReactNode }): ReactNode {
     <main id="main-content" tabIndex={-1} className="nj-stage" style={{ top: 86 + notices.length * 56, outline: 'none' }}>
       {children}
     </main>
+    <ShortcutGuide />
     {booting && <Startup onDone={endBoot} />}
   </div>;
 }
@@ -76,7 +71,7 @@ function useNotices(pathname: string): Notice[] {
   const update = useUpdater();
   const { saveError, backupError } = useWorkspaceNotices();
   const list: Notice[] = [];
-  if (!online) list.push({ id: 'offline', dot: 'rgba(var(--fg-rgb),.4)', role: 'alert', text: 'You’re offline. Everything you saved is still here.' });
+  if (!online) list.push({ id: 'offline', dot: 'rgba(var(--fg-rgb),.4)', role: 'alert', text: `You’re offline. Everything you saved is still here${lastSyncedAt && Number.isFinite(Date.parse(lastSyncedAt)) ? `, with jobs from ${timeAgo(lastSyncedAt)}` : ''}.` });
   else if (status === 'error') list.push({ id: 'sync', dot: 'var(--st-assess)', role: 'status', text: 'Couldn’t check for new jobs. Listings may be out of date.',
     action: { label: 'Try again', run: () => void refreshJobs?.() } });
   if (online && status !== 'error' && (pathname === '/' || pathname === '/jobs')) {
@@ -95,7 +90,7 @@ function useNotices(pathname: string): Notice[] {
     action: { label: 'Review', to: '/settings#updates' } });
   if (saveError) list.push({ id: 'save', dot: 'var(--danger)', role: 'alert', pulse: true, text: 'A change couldn’t be saved. Save a backup before you restart.',
     action: { label: 'Open backups', to: '/settings#workspace' } });
-  if (backupError) list.push({ id: 'backup', dot: 'var(--danger)', role: 'alert', text: 'The automatic recovery copy couldn’t be saved. Check backups before relying on this device.',
+  if (backupError) list.push({ id: 'backup', dot: 'var(--danger)', role: 'alert', text: 'The latest automatic backup couldn’t be saved.',
     action: { label: 'Check backups', to: '/settings#workspace' } });
   return list;
 }
@@ -162,12 +157,35 @@ function HeaderSearch({ pathname, onEnter }: { pathname: string; onEnter: () => 
     setFeed({ search: next });
     if (pathname !== '/jobs' && next) navigate('/jobs');
   };
-  return <label className="cap-search" onMouseEnter={onEnter}>
-    <Glyph name="search" size={15} />
-    <input id={SEARCH_INPUT_ID} className="srch" type="search" value={value} {...AS_TYPED}
-      placeholder={tracker ? 'Search applications' : 'Search'} aria-label={tracker ? 'Search applications' : 'Search roles or companies'}
-      onChange={e => set(e.target.value)}
-      onKeyDown={e => { if (e.key === 'Escape') { set(''); e.currentTarget.blur(); } }} />
-    {value && <button type="button" className="srch-clear" aria-label="Clear search" onClick={() => { set(''); focusHeaderSearch(); }}><Glyph name="close" size={9} width={2} /></button>}
-  </label>;
+  const recent = useRecentSearches();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const offered = tracker || value ? [] : recent;
+  // A search counts once it has been used: left in place, or finished with Enter.
+  const remember = (): void => { if (!tracker) rememberSearch(feedSnapshot().search); };
+  const pick = (query: string): void => { set(query); setOpen(false); if (pathname !== '/jobs') void navigate('/jobs'); };
+  const onKey = (e: React.KeyboardEvent<HTMLElement>): void => {
+    if (e.key === 'Escape') { if (!open || !offered.length) set(''); setOpen(false); document.getElementById(SEARCH_INPUT_ID)?.blur(); (document.activeElement as HTMLElement | null)?.blur(); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const items = [...box.current?.querySelectorAll<HTMLElement>('.recent .mi') ?? []];
+    if (!items.length) return;
+    e.preventDefault(); e.stopPropagation();
+    const at = items.indexOf(document.activeElement as HTMLElement) + (e.key === 'ArrowDown' ? 1 : -1);
+    if (at < 0) focusHeaderSearch(); else items[Math.min(at, items.length - 1)]?.focus();
+  };
+  return <div ref={box} className="cap-search-wrap" onKeyDown={onKey} onFocus={() => setOpen(true)}
+    onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) { setOpen(false); remember(); } }}>
+    <label className="cap-search" onMouseEnter={onEnter}>
+      <Glyph name="search" size={15} />
+      <input id={SEARCH_INPUT_ID} className="srch" type="search" value={value} {...AS_TYPED}
+        placeholder={tracker ? 'Search applications' : 'Search'} aria-label={tracker ? 'Search applications' : 'Search roles or companies'} aria-keyshortcuts="/ Meta+K"
+        onChange={e => set(e.target.value)}
+        onKeyDown={e => { if (e.key === 'Enter') { remember(); e.currentTarget.blur(); } }} />
+      {value && <button type="button" className="srch-clear" aria-label="Clear search" onClick={() => { set(''); focusHeaderSearch(); }}><Glyph name="close" size={9} width={2} /></button>}
+    </label>
+    {open && offered.length > 0 && <div className="menu recent" role="group" aria-label="Recent searches">
+      {offered.map(query => <button key={query} type="button" className="mi" onMouseDown={e => e.preventDefault()} onClick={() => pick(query)}><span className="mi-name">{query}</span></button>)}
+      <button type="button" className="mi dim" onMouseDown={e => e.preventDefault()} onClick={forgetSearches}><span>Clear recent searches</span></button>
+    </div>}
+  </div>;
 }

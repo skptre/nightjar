@@ -1,10 +1,17 @@
 import { JobDetail } from '@/components/JobDetail';
 import { AS_TYPED } from '@/lib/input';
-import { forYou } from '@/match/match';
+import { explainFit, leftOut as jobsLeftOut, type Fit, type Why } from '@/match/match';
+import { activeFilters, filterPostings, inNewList, MODES, NO_FILTERS, POSTED_OPTIONS, WHY_LABEL, type FilterState } from './filters';
+import { filtersOf, findSaved, readSavedSearches, saveSearch, updateSavedSearch, useSavedSearches, writeSavedSearches, type SavedSearch } from './saved-searches';
+import { isNew, markAllSeen, markOpened, noteLook, useSeen } from './seen';
+import { lookalikeNotes } from './lookalikes';
+import { noteApplyOpened } from '@/lib/apply-return';
 import { useWatchedKeys } from '@/hooks/useWatchlist';
 import { Glyph } from '@/components/Icon';
-import { hiddenJobs, saveJob, markJobApplied, showAgain, type HiddenJob } from './job-actions';
-import { DOMAIN_OPTIONS, matchesRoleSelection } from '@/classify/role-taxonomy';
+import { CompanyBar } from './CompanyBar';
+import { alertsOn, turnOnAlerts, useAlertsOn } from '@/lib/alerts';
+import { hiddenJobs, hideJobs, saveJob, markJobApplied, showAgain, type HiddenJob } from './job-actions';
+import { DOMAIN_OPTIONS } from '@/classify/role-taxonomy';
 import {
   useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore,
 } from 'react';
@@ -13,21 +20,19 @@ import { useProfile } from '@/providers/ProfileProvider';
 import { useSync } from '@/providers/SyncProvider';
 import { useKeyboard } from '@/hooks/useKeyboard';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
-import { MODE_LABEL, type WorkMode } from '@/details/highlights';
 import { removeApplication, restoreRemovedApplication } from '@/outcomes/outcome-service';
 import { useDensity } from '@/hooks/useAppearance';
 import { openExternal } from '@/lib/platform';
-import { locationMatches } from '@/lib/location';
 import { companyKey } from '@/lib/company-key';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { focusHeaderSearch } from '@/lib/search';
 import { useToast } from '@/components/Toast';
 import { Panel } from '@/motion/Panel';
 import {
   afterRender, animateScroll, playFlip, snapshotRows, tiltRows, useGlide, useLayer, useScrollThumb,
 } from '@/motion/motion';
-import type { Profile } from '@/profile/types';
-import { isTracked, PostingRow, workMode, type BookmarkPop, type PostingAction, type PostingRowData } from './PostingRow';
+import { CATEGORY_GROUPS, WORK_AUTH_OPTIONS, type Profile } from '@/profile/types';
+import { Bookmark, isTracked, PostingRow, type BookmarkPop, type PostingAction, type PostingRowData } from './PostingRow';
 import {
   feedSnapshot, feedSubscribe, setFeed, setScrollTopSilent, type FeedState,
 } from './feed-store';
@@ -55,27 +60,8 @@ export function getFeedEmptyState(
   return { title: 'No jobs match these filters.', detail: null };
 }
 
-type FilterState = Pick<FeedState, 'viewMode' | 'selectedCategories' | 'selectedDomains' | 'selectedModes' | 'companyFilter' | 'locationFilter'> & { search: string };
-
-function filterPostings(rows: PostingRowData[], f: FilterState, profile: Profile | null, watched: ReadonlySet<string>): PostingRowData[] {
-  const query = f.search.trim().toLowerCase();
-  // For you starts from the jobs that suit the profile, best first. Roles picked in Filters replace the profile's.
-  const from = f.viewMode === 'for-you' && profile
-    ? forYou(rows, profile, { watched, anyRole: f.selectedCategories.size > 0 }).map((item) => item.posting) : rows;
-  return from.filter((posting) => {
-    // A company filter is a slug, or a company key that covers all of a company's slugs.
-    if (f.companyFilter && posting.company_slug !== f.companyFilter && companyKey(posting.company) !== f.companyFilter) return false;
-    if (!locationMatches(f.locationFilter, posting.locations, posting.location)) return false;
-    if (f.selectedModes.size) {
-      const mode = workMode(posting);
-      if (!mode || !f.selectedModes.has(mode)) return false;
-    }
-    if (!matchesRoleSelection(posting.category_tags, posting.domain_tags ?? [], f.selectedCategories, f.selectedDomains)) return false;
-    return !query || posting.title.toLowerCase().includes(query) || posting.company.toLowerCase().includes(query);
-  });
-}
-
-const MODES = Object.entries(MODE_LABEL) as [WorkMode, string][];
+const NOTHING_SEEN = { opened: new Map<string, number>(), since: null };
+const HIDDEN_PAGE = 60;
 const LIST_PAD = 10;
 const OVERSCAN = 8;
 // How long a card takes to rise. Heavy work waits for it, or is done before it.
@@ -87,15 +73,18 @@ export function FeedView(): React.ReactNode {
   const density = useDensity();
   const { db } = useDatabase();
   const { toast } = useToast();
-  const { profile, beginProfileSetup } = useProfile();
+  const navigate = useNavigate();
+  const { profile, beginProfileSetup, updateProfile } = useProfile();
   const { clearNewPostingCount, status: syncStatus, lastSyncedAt, dataRevision } = useSync();
   const dataToken = dataRevision ?? lastSyncedAt;
   const watched = useWatchedKeys();
   const feed = useSyncExternalStore(feedSubscribe, feedSnapshot);
   const {
     rawRows, pendingRows, loaded, viewMode, selectedCategories, selectedDomains, selectedModes,
-    search, locationFilter, companyFilter, detailId, openId, selectedIndex,
+    search, locationFilter, companyFilter, postedWithin, newFrom, leftOut, detailId, openId, selectedIndex, quote,
   } = feed;
+  const seen = useSeen();
+  const saved = useSavedSearches();
 
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [sheetMode, setSheetMode] = useState<'depth' | 'morph'>('depth');
@@ -171,21 +160,44 @@ export function FeedView(): React.ReactNode {
     setFeedViewing(true);
     return () => setFeedViewing(false);
   }, []);
+  const [loadFailed, setLoadFailed] = useState(false);
   useEffect(() => {
     let left = false;
     // Render imported rows immediately. SyncManager refreshes classification in
     // the background and publishes another signature when it finishes.
+    setLoadFailed(false);
     loadFeed(db, loadSignature).catch((error: unknown) => {
       console.error('[nightjar] job list failed to load:', error);
-      if (!left) toast('Could not load your jobs. Please reopen this page.', 'error');
+      if (!left) setLoadFailed(true);
     });
     return () => { left = true; };
-  }, [db, loadSignature, toast]);
+  }, [db, loadSignature]);
 
-  const postings = useMemo(
-    () => filterPostings(rawRows, { viewMode, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, search: deferredSearch }, profile, watched),
-    [rawRows, watched, deferredSearch, selectedCategories, selectedDomains, selectedModes, viewMode, profile, companyFilter, locationFilter],
-  );
+  const filters = useMemo<FilterState>(() => ({ viewMode, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, postedWithin, leftOut, newFrom: null, search: deferredSearch }),
+    [viewMode, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, postedWithin, leftOut, deferredSearch]);
+  // What the filters allow, new or not; opening a job doesn't change it.
+  const matching = useMemo(() => filterPostings(rawRows, filters, { profile, watched, seen: NOTHING_SEEN }), [rawRows, filters, profile, watched]);
+  const newCount = useMemo(() => matching.reduce((n, posting) => n + (isNew(posting, seen) ? 1 : 0), 0), [matching, seen]);
+  const postings = useMemo(() => newFrom === null ? matching : matching.filter((posting) => inNewList(posting, seen, newFrom)), [matching, newFrom, seen]);
+  const notes = useMemo(() => lookalikeNotes(rawRows), [rawRows]);
+  const fitOf = useMemo(() => profile ? (posting: PostingRowData): Fit => explainFit(posting, profile, { watched }) : undefined, [profile, watched]);
+
+  // Being here is what makes jobs stop being new. The first download doesn't count: nothing on it is news.
+  const settled = loaded && syncStatus !== 'syncing';
+  useEffect(() => {
+    if (!settled || !rawRows.length) return;
+    const newest = rawRows.reduce((latest, row) => (Date.parse(row.first_seen_at) > Date.parse(latest) ? row.first_seen_at : latest), rawRows[0]!.first_seen_at);
+    const look = (): void => { if (document.visibilityState === 'visible') noteLook(newest); };
+    look();
+    const timer = setInterval(look, 60_000);
+    document.addEventListener('visibilitychange', look);
+    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', look); };
+  }, [settled, rawRows]);
+  // Opening a row, or stepping through postings, is looking at the job.
+  useEffect(() => { if (openId) markOpened(openId); }, [openId]);
+  // Leaving Jobs ends a pass through the new ones.
+  useEffect(() => () => { if (feedSnapshot().newFrom !== null) setFeed({ newFrom: null }); }, []);
+
   const postingIds = useMemo(() => postings.map((posting) => posting.id), [postings]);
   const idsRef = useRef(postingIds);
   idsRef.current = postingIds;
@@ -315,7 +327,12 @@ export function FeedView(): React.ReactNode {
     if (next.has(value)) next.delete(value); else next.add(value);
     refilter({ [key]: next });
   };
-  const clearFilters = (): void => refilter({ viewMode: 'all', selectedCategories: new Set(), selectedDomains: new Set(), selectedModes: new Set(), locationFilter: '', search: '', companyFilter: null });
+  // The view and the search are their own choices, so clearing filters leaves both alone.
+  const clearFilters = (): void => refilter(NO_FILTERS());
+  const pickView = (mode: 'for-you' | 'all'): void => refilter({ viewMode: mode, leftOut: null });
+  const [savedOpen, setSavedOpen] = useState(false);
+  const alertOn = useSearchAlert();
+  const applySaved = (item: SavedSearch): void => { setSavedOpen(false); refilter({ ...filtersOf(item), newFrom: null }); };
 
   // ── Actions ────────────────────────────────────────────────────────────────
   // Jobs the user hid, listed in Filters so none is gone for good.
@@ -323,8 +340,13 @@ export function FeedView(): React.ReactNode {
   const loadHidden = useCallback((): void => { void hiddenJobs(db).then(setHidden).catch(() => setHidden(null)); }, [db]);
   useEffect(() => { if (filtersOpen) loadHidden(); }, [filtersOpen, loadHidden]);
   const bringBack = useCallback((ids: string[]): void => {
-    void showAgain(db, ids).then(() => { revealNextLoad(); bumpReload(); loadHidden(); })
-      .catch(() => toast('Could not bring that back. Please try again.', 'error'));
+    void showAgain(db, ids).then(() => {
+      revealNextLoad(); bumpReload(); loadHidden();
+      if (ids.length > 1) toast(`${ids.length.toLocaleString('en-US')} jobs are back in the list`, 'success', { duration: 8000, actions: [{ label: 'Undo', onClick: () => {
+        void hideJobs(db, ids).then(() => { bumpReload(); loadHidden(); }).catch(() => toast('Couldn’t hide those again. Please try again.', 'error'));
+      } }] });
+    })
+      .catch(() => toast('Couldn’t bring that back. Please try again.', 'error'));
   }, [db, bumpReload, loadHidden, toast]);
 
   const handleAction = useCallback((id: string, action: PostingAction): void => {
@@ -332,7 +354,8 @@ export function FeedView(): React.ReactNode {
     if (!posting) return;
     const now = new Date().toISOString();
     if (action === 'open') {
-      void openExternal(posting.url).then((opened) => { if (!opened) toast('Could not open this job link.', 'error'); });
+      noteApplyOpened(posting);
+      void openExternal(posting.url).then((opened) => { if (!opened) toast('Couldn’t open this job link.', 'error'); });
       return;
     }
     if (action === 'save' || action === 'apply') {
@@ -340,7 +363,7 @@ export function FeedView(): React.ReactNode {
         bumpReload();
         toast(action === 'save' ? 'Saved to your tracker' : 'Application recorded', 'success',
           action === 'apply' ? { dot: 'var(--st-applied)' } : {});
-      }).catch(() => toast('Could not save this change. Please try again.', 'error'));
+      }).catch(() => toast('Couldn’t save this change. Please try again.', 'error'));
       return;
     }
     if (isTracked(posting.application_status)) {
@@ -362,7 +385,7 @@ export function FeedView(): React.ReactNode {
     ).then(() => {
       bumpReload();
       toast(`Hidden: ${posting.title}`, 'info', { actions: [{ label: 'Undo', onClick: () => bringBack([id]) }] });
-    }).catch(() => { revealNextLoad(); bumpReload(); toast('Could not hide this job. Please try again.', 'error'); });
+    }).catch(() => { revealNextLoad(); bumpReload(); toast('Couldn’t hide this job. Please try again.', 'error'); });
   }, [db, rawRows, toast, bumpReload, bringBack]);
   const hidePosting = useCallback((id: string): void => handleAction(id, 'skip'), [handleAction]);
 
@@ -378,6 +401,7 @@ export function FeedView(): React.ReactNode {
     }
     const on = posting.application_status !== 'saved';
     setPop((p) => ({ id, on, n: (p?.n ?? 0) + 1 }));
+    markOpened(id);
     // Show the new state right away; the reload confirms it.
     setFeed({ rawRows: feedSnapshot().rawRows.map((row) => row.id === id ? { ...row, application_status: on ? 'saved' : null } : row) });
     // Un-saving takes the job's notes and dates with it, so Undo has to bring those back too.
@@ -387,10 +411,10 @@ export function FeedView(): React.ReactNode {
       toast(on ? 'Saved to your tracker' : 'Removed from your tracker', 'success', removed ? {
         actions: [{ label: 'Undo', onClick: () => {
           void restoreRemovedApplication(db, removed).then(bumpReload)
-            .catch(() => toast('Could not bring that back. Please try again.', 'error'));
+            .catch(() => toast('Couldn’t bring that back. Please try again.', 'error'));
         } }],
       } : {});
-    }).catch(() => { bumpReload(); toast('Could not save this change. Please try again.', 'error'); });
+    }).catch(() => { bumpReload(); toast('Couldn’t save this change. Please try again.', 'error'); });
   }, [db, rawRows, toast, bumpReload]);
 
   // ── Sheet ──────────────────────────────────────────────────────────────────
@@ -429,13 +453,13 @@ export function FeedView(): React.ReactNode {
   };
   const primedRef = useRef(primedId);
   primedRef.current = primedId;
-  const openSheet = useCallback((id: string, row: HTMLElement | null): void => {
+  const openSheet = useCallback((id: string, row: HTMLElement | null, from?: string): void => {
     const morphed = morphFrom(row);
     glide.hide();
     setSheetMode(morphed ? 'morph' : 'depth');
     setRising(morphed && primedRef.current !== id);
     setSheetAnim((a) => (a === 'fwdA' ? 'fwdB' : 'fwdA'));
-    setFeed({ detailId: id, openId: id });
+    setFeed({ detailId: id, openId: id, quote: from ?? null });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [glide]);
   const closeSheet = useCallback((): void => {
@@ -466,7 +490,7 @@ export function FeedView(): React.ReactNode {
     if (idx < 0 || n < 0 || n >= postingIds.length) return;
     setSheetAnim((a) => dir > 0 ? (a === 'fwdA' ? 'fwdB' : 'fwdA') : (a === 'backA' ? 'backB' : 'backA'));
     pendingCenter.current = postingIds[n]!;
-    setFeed({ detailId: postingIds[n]!, openId: postingIds[n]!, selectedIndex: n });
+    setFeed({ detailId: postingIds[n]!, openId: postingIds[n]!, selectedIndex: n, quote: null });
     afterRender(runCenter);
   }, [postingIds, runCenter]);
   useEffect(() => { sheetScrollRef.current?.scrollTo?.(0, 0); setReading(false); }, [detailId]);
@@ -496,10 +520,11 @@ export function FeedView(): React.ReactNode {
   }, [glide, postingIds]);
 
   const handleEscape = useCallback((): void => {
+    if (savedOpen) { setSavedOpen(false); return; }
     if (feedSnapshot().detailId) { closeSheet(); return; }
     if (filtersOpen) { setFiltersOpen(false); return; }
     if (feedSnapshot().openId) setFeed({ openId: null });
-  }, [filtersOpen, closeSheet]);
+  }, [filtersOpen, savedOpen, closeSheet]);
 
   useKeyboard({
     postingIds,
@@ -542,16 +567,20 @@ export function FeedView(): React.ReactNode {
   }, [filtersOpen]);
 
   // ── Labels ─────────────────────────────────────────────────────────────────
-  const summary = [
-    ...CATEGORY_OPTIONS.filter((o) => selectedCategories.has(o.value)).map((o) => o.shortLabel),
-    ...DOMAIN_OPTIONS.filter((o) => selectedDomains.has(o.value)).map((o) => o.label),
-    ...MODES.filter(([mode]) => selectedModes.has(mode)).map(([, label]) => label),
-  ];
   const companyName = companyFilter ? rawRows.find((r) => r.company_slug === companyFilter || companyKey(r.company) === companyFilter)?.company ?? companyFilter : null;
-  const nFilters = selectedCategories.size + selectedDomains.size + selectedModes.size + (companyFilter ? 1 : 0) + (locationFilter.trim() ? 1 : 0) + (viewMode === 'for-you' ? 1 : 0);
-  const hasAnything = nFilters > 0 || Boolean(search);
-  const countLabel = `${shownCount.toLocaleString('en-US')} ${shownCount === 1 ? 'role' : 'roles'}`
-    + (companyName ? ` at ${companyName}` : '') + (summary.length ? ` · ${summary.join(', ')}` : '');
+  const chips = activeFilters(filters, companyName);
+  const hasAnything = chips.length > 0 || Boolean(search);
+  const countLabel = `${shownCount.toLocaleString('en-US')}${newFrom === null ? '' : ' new'} ${shownCount === 1 ? 'role' : 'roles'}`;
+  const alreadySaved = hasAnything ? findSaved({ ...filters, search }, saved) : undefined;
+  // Counted only for people who look: it reads the whole list again.
+  const excluded = useMemo(() => {
+    if (!filtersOpen || !profile) return null;
+    const counts = new Map<Why, number>();
+    for (const { why } of jobsLeftOut(rawRows, profile, { watched })) counts.set(why, (counts.get(why) ?? 0) + 1);
+    return [...counts].sort((a, b) => b[1] - a[1]);
+  }, [filtersOpen, profile, rawRows, watched]);
+  const savedNew = useMemo(() => savedOpen ? new Map(saved.map((item) => [item.id, filterPostings(rawRows, { ...filtersOf(item), newFrom: Date.now() }, { profile, watched, seen }).length])) : null,
+    [savedOpen, saved, rawRows, profile, watched, seen]);
   const sheetPosting = detailId ? postings.find((p) => p.id === detailId) ?? rawRows.find((p) => p.id === detailId) ?? null : null;
   // Keep the last posting rendered while the sheet falls back into depth.
   const lastSheetPosting = useRef<PostingRowData | null>(null);
@@ -559,35 +588,27 @@ export function FeedView(): React.ReactNode {
   const primed = !detailId && primedId && primedId === openId ? postings.find((p) => p.id === primedId) ?? null : null;
   const shownSheet = sheetPosting ?? primed ?? lastSheetPosting.current;
   const sheetIdx = sheetPosting ? postingIds.indexOf(sheetPosting.id) : -1;
-  const newPostingTotal = pendingRows ? pendingRows.length - rawRows.length : 0;
+  // Only the arrivals these filters would show: "12 new roles" that can't be seen would be a broken promise.
+  const newPostingTotal = useMemo(() => {
+    if (!pendingRows) return 0;
+    const known = new Set(rawRows.map((row) => row.id));
+    return filterPostings(pendingRows.filter((row) => !known.has(row.id)), filters, { profile, watched, seen: NOTHING_SEEN }).length;
+  }, [pendingRows, rawRows, filters, profile, watched]);
 
   // "A little too narrow": find the one filter whose removal brings roles back.
   const narrow = useMemo(() => {
-    if (postings.length || !rawRows.length) return null;
-    const base: FilterState = { viewMode, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, search };
-    const options: { label: string; patch: Partial<FeedState>; count: number }[] = [];
-    const tryPatch = (label: string, patch: Partial<FeedState> & Partial<FilterState>): void => {
-      options.push({ label, patch, count: filterPostings(rawRows, { ...base, ...patch } as FilterState, profile, watched).length });
-    };
-    for (const value of selectedCategories) {
-      const next = new Set(selectedCategories); next.delete(value);
-      tryPatch(CATEGORY_OPTIONS.find((o) => o.value === value)?.shortLabel ?? value, { selectedCategories: next });
-    }
-    for (const value of selectedDomains) {
-      const next = new Set(selectedDomains); next.delete(value);
-      tryPatch(DOMAIN_OPTIONS.find((o) => o.value === value)?.label ?? value, { selectedDomains: next });
-    }
-    for (const mode of selectedModes) {
-      const next = new Set(selectedModes); next.delete(mode);
-      tryPatch(MODE_LABEL[mode], { selectedModes: next });
-    }
-    if (companyFilter) tryPatch(companyName ?? 'the company', { companyFilter: null });
-    if (locationFilter.trim()) tryPatch(`Location: ${locationFilter.trim()}`, { locationFilter: '' });
-    if (search) tryPatch(`“${search}”`, { search: '' });
-    if (viewMode === 'for-you') tryPatch('For you', { viewMode: 'all' });
-    const best = options.filter((o) => o.count > 0).sort((a, b) => b.count - a.count)[0] ?? null;
-    return { chips: options.map((o) => o.label), best };
-  }, [postings.length, rawRows, watched, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, search, viewMode, profile, companyName]);
+    if (matching.length || !rawRows.length) return null;
+    const count = (patch: Partial<FilterState>): number => filterPostings(rawRows, { ...filters, ...patch }, { profile, watched, seen: NOTHING_SEEN }).length;
+    const options = [...activeFilters(filters, companyName).map((item) => ({ label: item.label, off: item.off })),
+      ...(filters.search ? [{ label: `“${filters.search}”`, off: { search: '' } }] : []),
+      ...(viewMode === 'for-you' && !leftOut ? [{ label: 'For you', off: { viewMode: 'all' as const } }] : [])]
+      .map((item) => ({ ...item, count: count(item.off as Partial<FilterState>) }));
+    return { chips: options.map((o) => o.label), best: options.filter((o) => o.count > 0).sort((a, b) => b.count - a.count)[0] ?? null };
+  }, [matching.length, rawRows, filters, profile, watched, companyName, viewMode, leftOut]);
+  const picked = (profile?.locations ?? []).filter((place) => !/^(?:us|usa|united states|any|anywhere)$/i.test(place.trim()));
+  const [hiddenQuery, setHiddenQuery] = useState('');
+  const [hiddenLimit, setHiddenLimit] = useState(HIDDEN_PAGE);
+  const hiddenShown = (hidden ?? []).filter((job) => `${job.title} ${job.company}`.toLowerCase().includes(hiddenQuery.trim().toLowerCase()));
 
   const loading = !loaded || (syncStatus === 'syncing' && rawRows.length === 0);
   let fresh = 0;
@@ -601,19 +622,34 @@ export function FeedView(): React.ReactNode {
             <span className="count" aria-live="polite">{loading ? '' : countLabel}</span>
           </div>
           <div className="tools">
-            {hasAnything && <button type="button" className="txt" onClick={clearFilters}>Show all jobs</button>}
+            {saved.length > 0 && <div className="saved-wrap">
+              <button type="button" className="icb pillbtn" aria-haspopup="menu" aria-expanded={savedOpen} onClick={() => setSavedOpen(!savedOpen)}><Glyph name="search" size={13} />Saved</button>
+              {savedOpen && <SavedMenu saved={saved} counts={savedNew} current={alreadySaved?.id} onPick={applySaved} onClose={() => setSavedOpen(false)}
+                onManage={() => { setSavedOpen(false); setFiltersOpen(true); }} />}
+            </div>}
             <button type="button" className="icb pillbtn" onClick={() => { glide.hide(); setFiltersOpen(true); }} aria-haspopup="dialog" aria-label="Filters"
-              style={{ paddingRight: nFilters ? 8 : 18, gap: 10 }}>
-              <span>Filters</span>{nFilters > 0 && <span className="badge" key={nFilters}>{nFilters}</span>}
+              style={{ paddingRight: chips.length ? 8 : 18, gap: 10 }}>
+              <span>Filters</span>{chips.length > 0 && <span className="badge" key={chips.length}>{chips.length}</span>}
             </button>
           </div>
         </div>
-        {profile && <div className="jobs-mode-bar" aria-label="Job view">
-          <div className="seg">
-            <button type="button" aria-pressed={viewMode === 'for-you'} onClick={() => refilter({ viewMode: 'for-you' })}>For you</button>
-            <button type="button" aria-pressed={viewMode === 'all'} onClick={() => refilter({ viewMode: 'all' })}>All jobs</button>
-          </div>
-        </div>}
+        <div className="jobs-mode-bar" aria-label="Job view">
+          {profile && <div className="seg">
+            <button type="button" aria-pressed={viewMode === 'for-you' && !leftOut} onClick={() => pickView('for-you')}>For you</button>
+            <button type="button" aria-pressed={viewMode === 'all' && !leftOut} onClick={() => pickView('all')}>All jobs</button>
+          </div>}
+          <button type="button" className="chip bar-chip" aria-pressed={newFrom !== null} onClick={() => refilter({ newFrom: newFrom === null ? Date.now() : null })}
+            title="Arrived since you last looked, and not opened yet">New{newCount > 0 && <span className="n tnum">{newCount.toLocaleString('en-US')}</span>}</button>
+          {newFrom !== null && newCount > 0 && <button type="button" className="txt" onClick={() => { const back = markAllSeen(); toast('Everything is marked as seen', 'success', { actions: [{ label: 'Undo', onClick: back }] }); }}>Mark all as seen</button>}
+          {chips.map((item) => <button key={item.key} type="button" className="chip bar-chip on" onClick={() => refilter(item.off)} aria-label={`Remove filter: ${item.label}`}>
+            <span>{item.label}</span><Glyph name="close" size={9} width={2} /></button>)}
+          {chips.length > 1 && <button type="button" className="txt" onClick={clearFilters}>Clear filters</button>}
+          {hasAnything && !leftOut && !alreadySaved && <button type="button" className="txt" onClick={() => {
+            const item = saveSearch({ ...filters, search }, companyName);
+            toast(`Search saved: ${item.name}`, 'success', { duration: 8000, actions: [{ label: 'Alert me', onClick: () => alertOn(item) }, { label: 'Undo', onClick: () => writeSavedSearches(readSavedSearches().filter((other) => other.id !== item.id)) }] });
+          }}>Save search</button>}
+        </div>
+        {companyFilter && companyName && <CompanyBar rows={rawRows} name={companyName} canFit={profile !== null} />}
         <div className="colhead-wrap">
           <div className="colhead cols jobs-cols">
             <span>Role</span><span className="c-loc">Location</span><span className="c-pay">Pay</span><span style={{ textAlign: 'right' }}>Posted</span>
@@ -629,18 +665,29 @@ export function FeedView(): React.ReactNode {
           }}>
             {newPostingTotal} new {newPostingTotal === 1 ? 'role' : 'roles'} available <span>Show <Glyph name="go" size={12} /></span>
           </button>}
-          {loading ? <div className="list-scroll scroll" role="status" aria-label="Loading jobs">
+          {loadFailed && !rawRows.length ? <div className="empty" role="alert">
+            <h2>Couldn’t load your jobs.</h2>
+            <p>Nothing is lost. If this keeps happening, close Nightjar and open it again.</p>
+            <div className="acts"><button type="button" className="solid" onClick={bumpReload}>Try again</button></div>
+          </div> : loading ? <div className="list-scroll scroll" role="status" aria-label="Loading jobs">
             {Array.from({ length: 10 }, (_, i) => <div className="skel-row" key={i} style={i ? undefined : { borderTop: 0 }}>
               <span className="mark" /><span className="sk" style={{ width: `${String(30 + ((i * 37) % 30))}%` }} /><span className="sk" style={{ width: '12%', marginLeft: 'auto', opacity: 0.6 }} />
             </div>)}
           </div> : postings.length === 0 ? (
-            narrow && hasAnything ? <div className="empty">
+            newFrom !== null && matching.length > 0 ? <div className="empty">
+              <h2>You’re caught up.</h2>
+              <p>You’ve seen everything new{hasAnything ? ' that matches these filters' : profile && viewMode === 'for-you' ? ' that fits you' : ''}. Jobs come in every hour.</p>
+              <div className="acts">
+                <button type="button" className="ghost" onClick={() => refilter({ newFrom: null })}>{viewMode === 'for-you' && !leftOut ? 'Back to For you' : 'Back to all jobs'}</button>
+                <button type="button" className="ghost" onClick={() => refilter({ newFrom: null, postedWithin: 1 })}>Posted in the last 24 hours</button>
+              </div>
+            </div> : narrow && (hasAnything || viewMode === 'for-you') ? <div className="empty">
               <div className="chips">{narrow.chips.map((label) => <span key={label} className="chip" aria-pressed="true" style={{ display: 'inline-flex', alignItems: 'center' }}>{label}</span>)}</div>
               <h2>A little too narrow.</h2>
               <p>{narrow.best ? `No roles match all of these. Dropping ${narrow.best.label} brings back ${narrow.best.count.toLocaleString('en-US')}.` : 'No roles match these filters right now.'}</p>
               <div className="acts">
-                {narrow.best && <button type="button" className="solid" onClick={() => refilter(narrow.best!.patch)}>Drop {narrow.best.label}</button>}
-                <button type="button" className="ghost" onClick={clearFilters}>Show all jobs</button>
+                {narrow.best && <button type="button" className="solid" onClick={() => refilter(narrow.best!.off)}>Drop {narrow.best.label}</button>}
+                <button type="button" className="ghost" onClick={() => refilter({ ...NO_FILTERS(), viewMode: 'all', search: '', newFrom: null })}>Show all jobs</button>
               </div>
             </div> : <div className="empty">
               <h2>{emptyState.title}</h2>
@@ -660,9 +707,12 @@ export function FeedView(): React.ReactNode {
                     else if (!entrance.prev.has(posting.id)) anim = `${entrance.name} 220ms var(--out) ${String(Math.min(fresh++, 8) * 20)}ms backwards`;
                   }
                   return <PostingRow key={posting.id} posting={posting} open={posting.id === openId} anim={anim} pop={pop}
-                    dataToken={dataToken} onToggle={toggleRow} onSave={toggleSave} onApply={applyPosting} onHide={hidePosting} onReadFull={openSheet} />;
+                    dataToken={dataToken} fresh={isNew(posting, seen)} viewed={seen.opened.has(posting.id)} note={notes.get(posting.id)} query={deferredSearch} fitOf={fitOf}
+                    onToggle={toggleRow} onSave={toggleSave} onApply={applyPosting} onHide={hidePosting} onReadFull={openSheet} />;
                 })}
                 <div style={{ height: Math.max(0, total - offsetOf(end)) }} aria-hidden="true" />
+                {newFrom !== null && end === postings.length && <div className="list-end"><span>{newCount ? 'That’s everything new.' : 'You’re caught up.'}</span>
+                  <button type="button" className="link" onClick={() => refilter({ newFrom: null })}><span className="u">{viewMode === 'for-you' && !leftOut ? 'Back to For you' : 'Back to all jobs'}</span></button></div>}
               </div>
             </div>
           )}
@@ -686,14 +736,17 @@ export function FeedView(): React.ReactNode {
               {reading && shownSheet ? <span className="reading-title fadein">{shownSheet.title}</span> : sheetIdx >= 0 && <span className="dim tnum" style={{ fontSize: 14, marginLeft: 6 }}>{(sheetIdx + 1).toLocaleString('en-US')} of {postingIds.length.toLocaleString('en-US')}</span>}
             </div>
             <div>
-              {reading && shownSheet && <button type="button" className="solid sm fadein" onClick={() => applyPosting(shownSheet.id)}>Apply <Glyph name="ext" size={12} className="ext" /></button>}
+              {reading && shownSheet && <Bookmark posting={shownSheet} pop={pop} keyed onToggle={() => toggleSave(shownSheet.id)} />}
+              {reading && shownSheet && !shownSheet.closed_at && <button type="button" className="solid sm fadein" onClick={() => applyPosting(shownSheet.id)}>{shownSheet.openings ? 'See openings' : 'Apply'} <Glyph name="ext" size={12} className="ext" /></button>}
               <button type="button" className="icb round" onClick={closeSheet} aria-label="Close posting"><Glyph name="close" size={13} /></button>
             </div>
           </div>
           <div className="sheet-scroll-wrap">
             <div ref={sheetScrollRef} className="sheet-scroll scroll" onScroll={onSheetScroll}>
               {shownSheet && <div key={shownSheet.id} className="sheet-body" style={{ animation: `${sheetAnim} 220ms var(--out) both` }}>
-                <JobDetail posting={shownSheet} active={sheetOpen} hold={rising} dataToken={dataToken} onAction={handleAction} pop={pop} onSave={() => toggleSave(shownSheet.id)} />
+                <JobDetail posting={shownSheet} fitOf={fitOf} quote={sheetOpen ? quote : null} active={sheetOpen} hold={rising} dataToken={dataToken} onAction={handleAction} pop={pop} onSave={() => toggleSave(shownSheet.id)}
+                  onCompany={(job) => { closeSheet(); refilter({ ...NO_FILTERS(), viewMode: 'all', search: '', newFrom: null, companyFilter: companyKey(job.company) }); }}
+                  onTailor={(job) => { void navigate(`/studio?job=${encodeURIComponent(job.id)}`); }} />
               </div>}
             </div>
             <div className="thumb-track" aria-hidden="true"><div ref={sheetThumb.thumbRef} className="thumb" /></div>
@@ -707,14 +760,28 @@ export function FeedView(): React.ReactNode {
           <button type="button" className="icb round" onClick={() => setFiltersOpen(false)} aria-label="Close filters"><Glyph name="close" size={13} /></button>
         </div>
         <div className="filters-body scroll">
-          {profile ? <section>
-            <h3>Your profile</h3>
-            <Link className="link filter-profile-link" to="/settings#you" onClick={() => setFiltersOpen(false)}>Edit your preferences <Glyph name="go" size={13} /></Link>
-          </section> : <section>
-            <h3>For you</h3>
-            <p className="dim filter-help">Answer a few questions and Nightjar puts the jobs that fit you first. You can still browse every job.</p>
-            <button type="button" className="ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => { setFiltersOpen(false); beginProfileSetup(); }}>Personalize your jobs</button>
+          {saved.length > 0 && <section style={{ gap: 6 }} aria-label="Saved searches">
+            <h3>Saved searches</h3>
+            <ul className="hidden-list">{saved.map((item) => <SavedRow key={item.id} item={item} onPick={() => { setFiltersOpen(false); applySaved(item); }} />)}</ul>
           </section>}
+          <section>
+            <h3>For you</h3>
+            {profile ? <>
+              <p className="basis">{basisOf(profile)}</p>
+              {picked.length > 0 && <div className="switch-row"><span>Leave out jobs outside {picked.join(', ')}</span>
+                <button type="button" className="sw" role="switch" aria-checked={profile.only_locations === true} aria-label={`Leave out jobs outside ${picked.join(', ')}`}
+                  onClick={() => updateProfile({ only_locations: profile.only_locations ? undefined : true })}><span className="k" /></button></div>}
+              {excluded && excluded.length > 0 && <div className="left-out">
+                <span className="chip-group-label">Left out. Pick one to see those jobs.</span>
+                <div className="chips">{excluded.map(([why, count]) => <button key={why} type="button" className="chip" aria-pressed={leftOut === why}
+                  onClick={() => refilter({ leftOut: leftOut === why ? null : why })}>{WHY_LABEL[why]} <span className="n tnum">{count.toLocaleString('en-US')}</span></button>)}</div>
+              </div>}
+              <Link className="link filter-profile-link" to="/settings#you" onClick={() => setFiltersOpen(false)}>Edit your preferences <Glyph name="go" size={13} /></Link>
+            </> : <>
+              <p className="dim filter-help">Answer a few questions and Nightjar puts the jobs that fit you first. You can still browse every job.</p>
+              <button type="button" className="ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => { setFiltersOpen(false); beginProfileSetup(); }}>Personalize your jobs</button>
+            </>}
+          </section>
           <section style={{ gap: 18 }}>
             <h3>Roles</h3>
             {CATEGORY_FILTER_GROUPS.map((group) => <div key={group.label} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -734,6 +801,11 @@ export function FeedView(): React.ReactNode {
               aria-pressed={selectedModes.has(mode)} onClick={() => toggleIn('selectedModes', mode)}>{label}</button>)}</div>
             {selectedModes.size > 0 && <p className="dim filter-help">Jobs that don’t say are left out while this is on.</p>}
           </section>
+          <section style={{ gap: 12 }}>
+            <h3>Posted</h3>
+            <div className="chips">{POSTED_OPTIONS.map((option) => <button key={option.value} type="button" className="chip" aria-pressed={postedWithin === option.value}
+              onClick={() => refilter({ postedWithin: postedWithin === option.value ? null : option.value })}>{option.label}</button>)}</div>
+          </section>
           <section style={{ gap: 10 }}>
             <h3>Location</h3>
             <div className="filter-location-row">
@@ -744,19 +816,98 @@ export function FeedView(): React.ReactNode {
           </section>
           {hidden && hidden.length > 0 && <section style={{ gap: 10 }} aria-label="Hidden jobs">
             <h3>Hidden jobs <span className="tnum">{hidden.length}</span></h3>
-            <ul className="hidden-list">{hidden.slice(0, 100).map((job) => <li key={job.id}>
+            {hidden.length > 8 && <input className="filter-location" type="search" aria-label="Search hidden jobs" placeholder="Search hidden jobs" {...AS_TYPED} value={hiddenQuery}
+              onChange={(e) => { setHiddenQuery(e.target.value); setHiddenLimit(HIDDEN_PAGE); }} />}
+            <ul className="hidden-list">{hiddenShown.slice(0, hiddenLimit).map((job) => <li key={job.id}>
               <span><span className="hidden-title">{job.title}</span> <span className="dim">{job.company}</span></span>
               <button type="button" className="txt" onClick={() => bringBack([job.id])} aria-label={`Show ${job.title} at ${job.company} again`}>Show again</button>
             </li>)}</ul>
-            {hidden.length > 1 && <button type="button" className="ghost sm" style={{ alignSelf: 'flex-start' }} onClick={() => bringBack(hidden.map((job) => job.id))}>Show all again</button>}
+            {hiddenShown.length === 0 && <p className="dim filter-help">No hidden job by that name.</p>}
+            <div className="chips">
+              {hiddenShown.length > hiddenLimit && <button type="button" className="ghost sm" onClick={() => setHiddenLimit(hiddenLimit + HIDDEN_PAGE)}>Show more</button>}
+              {hiddenShown.length > 1 && <button type="button" className="ghost sm" onClick={() => bringBack(hiddenShown.map((job) => job.id))}>Show {hiddenQuery.trim() ? `these ${String(hiddenShown.length)}` : 'all'} again</button>}
+            </div>
           </section>}
         </div>
         <div className="filters-foot">
-          <button type="button" className="txt" style={{ fontSize: 15, color: 'rgba(var(--fg-rgb),.6)' }} disabled={!hasAnything}
-            onClick={clearFilters}>Reset all</button>
+          <button type="button" className="txt" style={{ fontSize: 15, color: 'rgba(var(--fg-rgb),.6)' }} disabled={!chips.length}
+            onClick={clearFilters}>Clear filters</button>
           <button type="button" className="solid lg" onClick={() => setFiltersOpen(false)}>Show {postings.length.toLocaleString('en-US')} {postings.length === 1 ? 'role' : 'roles'}</button>
         </div>
       </div>
     </div>
   );
+}
+
+/** What For you goes by, in the user's own answers. */
+function basisOf(profile: Profile): string {
+  const roles = CATEGORY_GROUPS.flatMap((group) => group.options).filter((option) => profile.target_categories.includes(option.value)).map((option) => option.label);
+  const graduation = /^(\d{4})-(\d\d)/.exec(profile.graduation);
+  return [
+    roles.length > 4 ? `${roles.slice(0, 3).join(', ')} and ${String(roles.length - 3)} more` : roles.join(', '),
+    graduation ? `graduating ${new Date(Number(graduation[1]), Number(graduation[2]) - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}` : '',
+    WORK_AUTH_OPTIONS.find((option) => option.value === profile.work_auth && option.value !== 'other')?.label ?? '',
+    profile.locations.join(', '),
+  ].filter(Boolean).join(' · ') || 'Add your roles and graduation date in Settings for a better match.';
+}
+
+/** Saved searches, one click away. */
+function SavedMenu({ saved, counts, current, onPick, onManage, onClose }: { saved: SavedSearch[]; counts: ReadonlyMap<string, number> | null; current: string | undefined;
+  onPick: (item: SavedSearch) => void; onManage: () => void; onClose: () => void }): React.ReactNode {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus({ preventScroll: true });
+    const away = (e: MouseEvent): void => { if (!(e.target as Element).closest('.saved-wrap')) onClose(); };
+    document.addEventListener('mousedown', away);
+    return () => document.removeEventListener('mousedown', away);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const onKey = (e: React.KeyboardEvent<HTMLDivElement>): void => {
+    if (e.key === 'Tab') { onClose(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose(); ref.current?.parentElement?.querySelector('button')?.focus(); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault(); e.stopPropagation();
+    const items = [...e.currentTarget.querySelectorAll<HTMLElement>('[role="menuitem"]')];
+    items[(items.indexOf(document.activeElement as HTMLElement) + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus({ preventScroll: true });
+  };
+  return <div ref={ref} role="menu" aria-label="Saved searches" className="menu saved-menu" onKeyDown={onKey}>
+    {saved.map((item) => <button key={item.id} type="button" role="menuitem" tabIndex={-1} className="mi" onClick={() => onPick(item)}>
+      <span className="mi-name">{item.name}</span>{(counts?.get(item.id) ?? 0) > 0 ? <span className="n tnum">{counts!.get(item.id)} new</span> : item.id === current ? <Glyph name="check" size={12} width={1.8} /> : null}
+    </button>)}
+    <button type="button" role="menuitem" tabIndex={-1} className="mi dim" onClick={onManage}><span>Rename or remove</span></button>
+  </div>;
+}
+
+/** Turns a saved search's alert on, and off again. */
+function useSearchAlert(): (item: SavedSearch) => void {
+  const { toast } = useToast();
+  return useCallback((item) => {
+    if (item.alertSince && alertsOn()) { updateSavedSearch(item.id, { alertSince: undefined }); toast(`No more alerts for ${item.name}`); return; }
+    void turnOnAlerts().then((problem) => {
+      if (problem) { toast(problem, 'info'); return; }
+      updateSavedSearch(item.id, { alertSince: new Date().toISOString() });
+      toast(`You’ll hear about new jobs for ${item.name}`);
+    });
+  }, [toast]);
+}
+function SavedRow({ item, onPick }: { item: SavedSearch; onPick: () => void }): React.ReactNode {
+  const [name, setName] = useState(item.name);
+  useEffect(() => setName(item.name), [item.name]);
+  const toggleAlert = useSearchAlert();
+  const alerting = useAlertsOn() && item.alertSince !== undefined;
+  const { toast } = useToast();
+  return <li className="saved-row">
+    <input className="filter-location" aria-label={`Name of saved search ${item.name}`} {...AS_TYPED} value={name} maxLength={60} onChange={(e) => setName(e.target.value)}
+      onBlur={() => { if (name.trim() && name.trim() !== item.name) updateSavedSearch(item.id, { name }); else setName(item.name); }}
+      onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
+    <span className="saved-acts">
+      <button type="button" className="txt" onClick={onPick}>Show</button>
+      <button type="button" className="txt" aria-pressed={alerting} aria-label={`Alerts for ${item.name}`} onClick={() => toggleAlert(item)}>{alerting ? 'Alerts on' : 'Alert me'}</button>
+      <button type="button" className="txt" aria-label={`Remove saved search ${item.name}`} onClick={() => {
+        const before = readSavedSearches();
+        writeSavedSearches(before.filter((other) => other.id !== item.id));
+        toast(`Removed ${item.name}`, 'success', { actions: [{ label: 'Undo', onClick: () => writeSavedSearches(before) }] });
+      }}>Remove</button>
+    </span>
+  </li>;
 }

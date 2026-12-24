@@ -122,6 +122,7 @@ export function validateAndRepairProfile(raw: unknown): Profile | null {
     contacts,
   };
 
+  if (raw['only_locations'] === true) result.only_locations = true;
   if (raw['degree_type'] === 'bachelors' || raw['degree_type'] === 'masters' || raw['degree_type'] === 'phd') {
     result.degree_type = raw['degree_type'];
   }

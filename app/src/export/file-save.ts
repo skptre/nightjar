@@ -36,6 +36,7 @@ async function saveBrowser(options: SaveFileOptions): Promise<string | null> {
     csv: 'text/csv',
     json: 'application/json',
     txt: 'text/plain',
+    ics: 'text/calendar',
   };
   const mime = mimeMap[ext] ?? 'text/plain';
 

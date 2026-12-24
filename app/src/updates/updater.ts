@@ -26,14 +26,14 @@ export async function checkForUpdates(): Promise<void> {
     set({ phase: available ? 'available' : 'current', version: available?.version ?? null,
       notes: available?.body ?? '', message: available ? 'A new version is ready.' : 'You have the latest version.' });
   } catch {
-    set({ phase: 'error', version: null, notes: '', message: 'Could not check for updates. The update feed may be unavailable; try again later.' });
+    set({ phase: 'error', version: null, notes: '', message: 'Couldn’t check for updates. The update feed may be unavailable; try again later.' });
   }
 }
 export async function installUpdate(backup: () => Promise<unknown>): Promise<void> {
   if (!available || busy()) return;
   set({ phase: 'backing-up', message: 'Saving a recovery copy…' });
   try { await backup(); }
-  catch { set({ phase: 'error', message: 'Your recovery copy could not be saved. The update was cancelled. Free disk space and try again.' }); return; }
+  catch { set({ phase: 'error', message: 'Your recovery copy couldn’t be saved. The update was cancelled. Free disk space and try again.' }); return; }
   let received = 0; let total = 0;
   try {
     set({ phase: 'downloading', message: 'Downloading and verifying the update…', progress: null });
@@ -47,6 +47,6 @@ export async function installUpdate(backup: () => Promise<unknown>): Promise<voi
     const { relaunch } = await import('@tauri-apps/plugin-process');
     await relaunch();
   } catch {
-    set({ phase: 'error', message: 'The update could not be downloaded, verified, or installed. Your recovery copy is saved. Check for updates to retry.' });
+    set({ phase: 'error', message: 'The update couldn’t be downloaded or installed. Your recovery copy is saved. Check for updates to retry.' });
   }
 }

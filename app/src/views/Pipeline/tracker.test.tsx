@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { localDay } from '@/lib/dates';
 import { NightjarDB } from '@/db/database';
 import { clearUnsavedDrafts } from '@/hooks/useAutosave';
 import { setTrackerQuery, trackerQuerySnapshot } from '@/lib/search';
@@ -10,6 +11,7 @@ import { feedSignature, loadFeed } from '@/views/Feed/feed-load';
 
 const state = vi.hoisted(() => ({ db: null as unknown, toast: vi.fn() }));
 vi.mock('@/providers/DatabaseProvider', () => ({ useDatabase: () => ({ db: state.db }) }));
+vi.mock('@/providers/ProfileProvider', () => ({ useProfile: () => ({ profile: null }) }));
 vi.mock('@/components/Toast', () => ({ useToast: () => ({ toast: state.toast }) }));
 vi.mock('@/lib/platform', () => ({ openExternal: vi.fn(async () => true), isTauri: () => false }));
 
@@ -37,7 +39,7 @@ it('never stores the half-typed years a date input reports while typing 2027', a
   await add('a', 'Acme', { next_action_at: '2026-12-20' });
   const run = vi.spyOn(db, 'run');
   view(); await open('Acme');
-  const due = await screen.findByLabelText('Due date for Acme') as HTMLInputElement;
+  const due = await screen.findByLabelText('Remind me on for Acme') as HTMLInputElement;
   for (const value of ['0002-12-20', '0020-12-20', '0202-12-20', '2027-12-20']) fireEvent.change(due, { target: { value } });
   expect(due.value).toBe('2027-12-20');
   fireEvent.blur(due);
@@ -191,4 +193,58 @@ it('keeps Jobs in step when an application is removed, brought back or moved', a
   fireEvent.click(await screen.findByRole('button', { name: 'Stage for Acme: Saved' }));
   fireEvent.click(await screen.findByRole('menuitemradio', { name: 'Applied' }));
   await waitFor(() => expect(inJobs()).toBe('applied'));
+});
+
+it('keeps the closing date and the reminder apart, and shows the stages with their dates', async () => {
+  await add('a', 'Acme', { next_action_at: '2027-01-10' }, 'saved');
+  await db.run("UPDATE applications SET deadline='2027-01-20'");
+  view(); await open('Acme');
+  const deadline = await screen.findByLabelText('Application deadline for Acme') as HTMLInputElement;
+  expect(deadline.value).toBe('2027-01-20');
+  fireEvent.change(deadline, { target: { value: '2027-02-01' } }); fireEvent.blur(deadline);
+  await waitFor(async () => expect(await app('SELECT deadline d, next_action_at n FROM applications')).toEqual({ d: '2027-02-01', n: '2027-01-10' }));
+  cleanup();
+  await db.run("UPDATE applications SET status='oa', applied_at='2026-12-03'");
+  await db.run("INSERT INTO application_stage_events (posting_id,status,at) VALUES ('a','applied','2026-12-05'),('a','oa','2026-12-09')");
+  view(); await open('Acme');
+  const history = await screen.findByRole('list', { name: /^History of/ });
+  // The applied date is the one the user can correct.
+  expect(within(history).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['AppliedDec 3', 'AssessmentDec 9']);
+  expect(screen.getByLabelText('Assessment due for Acme')).toBeTruthy();
+  expect(screen.queryByLabelText('Application deadline for Acme')).toBeNull();
+});
+
+it('puts a reminder off with one click', async () => {
+  await add('a', 'Acme');
+  view(); await open('Acme');
+  fireEvent.click(await screen.findByRole('button', { name: 'In 3 days' }));
+  const day = localDay(new Date(Date.now() + 3 * 86400000));
+  await waitFor(async () => expect((await app<{ d: string }>('SELECT next_action_at d FROM applications'))?.d).toBe(day));
+});
+
+it('keeps interview examples per line, through removal and Undo', async () => {
+  await add('a', 'Acme', {}, 'phone');
+  await db.run("UPDATE postings_cache SET data = json_set(data, '$.highlights', json('{\"looks_for\":[\"Python experience\"]}'))");
+  view(); await open('Acme');
+  fireEvent.click(await screen.findByRole('button', { name: 'Prepare for the interview' }));
+  const line = await screen.findByLabelText('Python experience');
+  fireEvent.change(line, { target: { value: 'Built the parser' } }); fireEvent.blur(line);
+  await waitFor(async () => expect((await app<{ note: string }>("SELECT note FROM prep_notes WHERE line='Python experience'"))?.note).toBe('Built the parser'));
+  expect(screen.getByLabelText('Questions to ask them')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: /Remove Acme Intern/ }));
+  await waitFor(async () => expect(await app('SELECT 1 x FROM prep_notes')).toBeUndefined());
+  act(() => (state.toast.mock.calls.at(-1)![2] as { actions: { onClick: () => void }[] }).actions[0]!.onClick());
+  await waitFor(async () => expect((await app<{ note: string }>('SELECT note FROM prep_notes'))?.note).toBe('Built the parser'));
+});
+
+it('compares saved jobs side by side, and says when a posting leaves something out', async () => {
+  for (const id of ['Acme', 'Beta', 'Gone']) await add(id, id, {}, 'saved');
+  await db.run("UPDATE postings_cache SET closed_at='2026-12-01' WHERE id='Gone'");
+  await db.run("UPDATE postings_cache SET data = json_set(data, '$.highlights', json('{\"pay\":{\"min\":40,\"max\":45,\"unit\":\"hour\"}}')) WHERE id='Acme'");
+  view(); await open('Acme');
+  fireEvent.click(await screen.findByRole('button', { name: 'Compare' }));
+  const dialog = await screen.findByRole('dialog', { name: 'Compare' });
+  const pay = await within(dialog).findByRole('row', { name: /^Pay/ });
+  expect(within(pay).getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['$40–45 an hour', 'Not stated']);
+  expect(within(dialog).queryByText(/Gone Intern/)).toBeNull();
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDescription, buildHighlights, isReadable } from './format';
+import { formatDescription, buildHighlights, isReadable, pruneHeadings } from './format';
 
 const cats = (blocks: ReturnType<typeof formatDescription>): string[] => blocks.map(b => b.category);
 const text = (blocks: ReturnType<typeof formatDescription>): string =>
@@ -167,4 +167,10 @@ describe('what counts as a heading', () => {
     expect(cleaned).toContain('You are welcome here.');
     expect(cleaned).toContain('Your ideas matter here.');
   });
+});
+
+it('drops fields nobody filled in, along with their headings', () => {
+  const block = (kind: 'heading' | 'paragraph' | 'list', value: string | string[]) => ({ kind, category: 'other', ...(Array.isArray(value) ? { items: value } : { text: value }) }) as Parameters<typeof pruneHeadings>[0][number];
+  expect(pruneHeadings([block('heading', 'Travel'), block('paragraph', 'UNAVAILABLE'), block('heading', 'Skills'), block('list', ['undefined', 'Python', 'N/A']),
+    block('heading', 'Shift'), block('list', ['n/a'])])).toEqual([block('heading', 'Skills'), block('list', ['Python'])]);
 });

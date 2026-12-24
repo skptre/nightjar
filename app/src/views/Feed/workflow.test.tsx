@@ -28,7 +28,7 @@ beforeEach(async () => {
 });
 afterEach(async () => { cleanup(); vi.unstubAllGlobals(); await db.close(); });
 it('opens a readable description, applies externally without claiming submission, and explicitly records an application', async () => {
-  render(<FeedView />);
+  render(<MemoryRouter><FeedView /></MemoryRouter>);
   fireEvent.click(await screen.findByRole('button', { name: /^Avionics Software Intern, / }));
   expect(await screen.findByText('Build flight simulation tools.')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Read full description' }));
@@ -79,7 +79,7 @@ it('refreshes an open description while keeping newly arrived rows behind Show',
 
 it('filters graduate jobs by graduation in For you while All jobs remains browsable', async () => {
   const nextYear = new Date().getFullYear() + 1;
-  state.profile = { graduation: `${nextYear + 2}-05`, target_categories: [] } as unknown as Profile;
+  state.profile = { graduation: `${nextYear + 2}-05`, target_categories: [], locations: [] } as unknown as Profile;
   await db.run('INSERT INTO postings_cache (id,data,term,first_seen_at,synced_at) VALUES (?,?,?,?,?)', ['graduate',
     JSON.stringify({ title: 'Software Engineer New Grad', company: 'Test Aerospace', locations: [] }), 'new_grad', '2026-09-01', '2026-09-01']);
   const view = render(<MemoryRouter><FeedView /></MemoryRouter>);

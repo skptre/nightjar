@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { changesIn, postingChanges } from './posting-changes';
 import { NightjarDB } from '@/db/database';
 import {
   syncFeed,
@@ -253,6 +254,41 @@ describe('syncFeed: manifest, snapshot, deltas', () => {
     const rows = await db.query<{ id: string; closed_at: string | null }>(
       'SELECT id, closed_at FROM postings_cache ORDER BY id');
     expect(rows.map((r) => [r.id, r.closed_at !== null])).toEqual([['a', true], ['local-1', false]]);
+  });
+
+  it('records what a company changed on a tracked posting, once, and nothing for the rest', async () => {
+    const pay = (min: number, max: number) => ({ pay: { min, max, unit: 'hour' } });
+    const first = { location: 'New York, NY', locations: ['New York, NY'], description_sha256: 'a'.repeat(64), description_version: 1, highlights: pay(30, 35) };
+    const second = { ...first, description_sha256: 'b'.repeat(64), title: 'Software Engineer Intern', locations: ['Boston, MA'], location: 'Boston, MA', highlights: pay(40, 45) };
+    await site.publish([listing({ id: 'a', ...first }), listing({ id: 'b', ...first })]);
+    await sync();
+    await db.run("INSERT INTO applications (posting_id, status, created_at, updated_at) VALUES ('a', 'saved', 'x', 'x')");
+    await db.run("UPDATE postings_cache SET description = 'Requirements' || char(10) || '- Python experience' || char(10) || '- Two days in the office' WHERE id = 'a'");
+    await site.addDelta({ updated: [listing({ id: 'a', ...second }), listing({ id: 'b', ...second })] });
+    await site.publish([listing({ id: 'a', ...second }), listing({ id: 'b', ...second })]);
+    await sync();
+    await db.run("UPDATE postings_cache SET description = 'Requirements' || char(10) || '- Python experience' || char(10) || '- Three days in the office' WHERE id = 'a'");
+    const changes = await postingChanges(db, 'a');
+    expect(changes.map(({ kind, before, after }) => kind === 'text' ? [kind] : [kind, before, after])).toEqual([
+      ['title', 'SWE Intern', 'Software Engineer Intern'], ['place', 'New York, NY', 'Boston, MA'], ['pay', '$30–35/hr', '$40–45/hr'], ['text']]);
+    expect(changes.at(-1)!.diff).toEqual({ removed: ['Two days in the office'], added: ['Three days in the office'] });
+    expect(await postingChanges(db, 'b')).toEqual([]);
+
+    // Closed, then listed again.
+    await site.addDelta({ closed: ['a'] });
+    await site.addDelta({ added: [listing({ id: 'a', ...second })] });
+    await site.publish([listing({ id: 'a', ...second }), listing({ id: 'b', ...second })]);
+    await sync();
+    expect((await postingChanges(db, 'a')).map((change) => change.kind)).toEqual(['title', 'place', 'pay', 'text', 'reopened']);
+  });
+
+  it('does not blame the company when only our reading of the same posting changed', async () => {
+    const before = listing({ id: 'a', description_sha256: 'a'.repeat(64), description_version: 1, location: 'New York, NY', locations: ['New York, NY'] });
+    const old = { listing: before, description: 'x', closed: false };
+    expect(changesIn(old, { ...before, highlights: { pay: { min: 30, max: 35, unit: 'hour' } } }, 'now')).toEqual([]);
+    expect(changesIn(old, { ...before, description_sha256: 'b'.repeat(64), description_version: 2, highlights: { pay: { min: 30, max: 35, unit: 'hour' } } }, 'now')).toEqual([]);
+    expect(changesIn(old, { ...before, source: 'simplify', title: 'SWE Internship' }, 'now')).toEqual([]);
+    expect(changesIn(old, { ...before, title: 'SWE  Intern ', location: 'New York, New York', locations: ['New York, New York'] }, 'now')).toEqual([]);
   });
 
   it('re-snapshots when local rows disappeared even though the version matches', async () => {

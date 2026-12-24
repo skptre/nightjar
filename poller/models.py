@@ -38,6 +38,8 @@ class Posting:
     source_metadata: dict[str, Any] | None = None
     # Short fixed-format summary extracted from the description (poller/highlights).
     highlights: dict[str, Any] | None = None
+    # How many store openings this one row stands for (poller/store_roles.py).
+    openings: int | None = None
 
     def to_dict(self) -> dict[str, Any]:
         d: dict[str, Any] = {
@@ -76,6 +78,8 @@ class Posting:
             d["description_status"] = self.description_status
         if self.description_version is not None:
             d["description_version"] = self.description_version
+        if self.openings:
+            d["openings"] = self.openings
         if self.merged_from:
             d["merged_from"] = list(self.merged_from)
         if self.source_metadata is not None:

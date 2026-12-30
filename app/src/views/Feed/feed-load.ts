@@ -28,21 +28,24 @@ export interface PostingQueryRow {
 }
 
 // The list needs only whether a description exists (a boolean); the full text is
-// fetched on demand by the row preview and the sheet. The details cache holds an
-// 11 KB document per job, so it is opened only for jobs whose pay the poller
-// didn't find. Building JSON or sorting in SQL costs more than doing it here.
+// fetched on demand by the row preview and the sheet. Building JSON or sorting in
+// SQL costs more than doing it here.
+// Every postings column and expression here is also in idx_postings_open_list, so the
+// whole list is read from that one index, never walking past each long description:
+// keep the two in step. Pay is read from idx_job_details_pay, never from the 11 KB
+// details document; the planner doesn't pick that index on its own, hence INDEXED BY.
 // Keep comments out of the SQL itself: the native app rejects any query with a semicolon.
 export const CURRENT_JOBS_QUERY = `SELECT p.id, p.data,
               p.first_seen_at, p.closed_at, p.category, p.category_tags,
-              CASE WHEN json_valid(p.role_classification) THEN json_object('domain_tags',json_extract(p.role_classification,'$.domain_tags')) END AS role_classification,
+              CASE WHEN json_valid(p.role_classification) THEN json_object('domain_tags', json_extract(p.role_classification, '$.domain_tags')) END AS role_classification,
               p.term, p.eligibility, p.score, p.score_breakdown,
               (CASE WHEN p.description IS NOT NULL THEN 1 ELSE 0 END) AS has_description,
               a.status AS application_status,
-              CASE WHEN instr(p.data, '"pay"') = 0 AND json_valid(d.details_json) THEN json_extract(d.details_json, '$.compensation.status') END AS pay_status,
-              CASE WHEN instr(p.data, '"pay"') = 0 AND json_valid(d.details_json) THEN json_extract(d.details_json, '$.compensation.ranges') END AS pay_ranges
+              CASE WHEN instr(p.data, '"pay"') = 0 THEN (CASE WHEN json_valid(d.details_json) THEN json_extract(d.details_json, '$.compensation.status') END) END AS pay_status,
+              CASE WHEN instr(p.data, '"pay"') = 0 THEN (CASE WHEN json_valid(d.details_json) THEN json_extract(d.details_json, '$.compensation.ranges') END) END AS pay_ranges
        FROM postings_cache p
        LEFT JOIN applications a ON p.id = a.posting_id
-       LEFT JOIN job_details_cache d ON d.posting_id = p.id
+       LEFT JOIN job_details_cache d INDEXED BY idx_job_details_pay ON d.posting_id = p.id
        WHERE p.closed_at IS NULL
          AND p.id NOT LIKE 'local-%'
          AND (a.posting_id IS NULL OR a.status != 'skipped')`;

@@ -4,6 +4,7 @@
  * the old letters are taken out of the drawing instructions, and the new ones
  * are drawn on the same baselines with the font already inside the file.
  */
+import { partsOf } from '../split';
 import {
   PDFArray, PDFDict, PDFDocument, PDFName, PDFNumber, PDFRawStream, PDFRef, PDFStream, decodePDFRawStream,
   type PDFObject, type PDFPage,
@@ -416,6 +417,7 @@ function toLines(glyphs: Glyph[]): Line[] {
     const row = rows.find((r) => Math.abs(r[0]!.y - gl.y) < Math.max(1, gl.size * 0.18));
     if (row) row.push(gl); else rows.push([gl]);
   }
+  raise(rows);
   return rows.map((row) => {
     row.sort((a, b) => a.x - b.x);
     const words: Word[] = [];
@@ -425,8 +427,36 @@ function toLines(glyphs: Glyph[]): Line[] {
       if (cur && gl.x - cur.end < gl.size * 0.16) { cur.text += gl.s; cur.end = gl.x + gl.w; cur.glyphs.push(gl); }
       else { cur = { text: gl.s, x: gl.x, end: gl.x + gl.w, y: gl.y, font: gl.font, size: gl.size, glyphs: [gl] }; words.push(cur); }
     }
-    return { y: row[0]!.y, x: words[0]?.x ?? 0, end: words.at(-1)?.end ?? 0, words };
+    // The row stands where most of its letters do. A bullet mark may sit a little higher than the words after it.
+    const y = baseline(row);
+    for (const w of words) w.y = y;
+    return { y, x: words[0]?.x ?? 0, end: words.at(-1)?.end ?? 0, words };
   }).filter((l) => l.words.length).sort((a, b) => b.y - a.y);
+}
+
+function baseline(row: readonly Glyph[]): number {
+  const seen = row.filter((g) => g.s.trim()), near = (g: Glyph): number => seen.filter((o) => Math.abs(o.y - g.y) < 0.05).reduce((n, o) => n + o.size, 0);
+  let best = seen[0] ?? row[0]!, most = 0;
+  for (const g of seen) { if (Math.abs(g.y - best.y) < 0.05 && most) continue; const n = near(g); if (n > most) { most = n; best = g; } }
+  return best.y;
+}
+
+/** The little raised circle of "7°", which TeX draws with a sign that isn't a degree. */
+const CIRCLES = /^[◦○∘]$/;
+/** Small raised or lowered letters ("7°", "x²") belong to the row they hang on, not to one of their own. */
+function raise(rows: Glyph[][]): void {
+  for (const row of [...rows]) {
+    const seen = row.filter((g) => g.s.trim());
+    if (!seen.length || seen.length > 12) continue;
+    const host = rows.find((r) => r !== row && seen.every((g) => r.some((h) => {
+      const up = g.y - h.y, gap = g.x - h.x - h.w;
+      return h.s.trim() && g.size < h.size * 0.88 && up > -h.size * 0.35 && up < h.size * 0.62 && gap > -h.size * 0.15 && gap < h.size * 0.35;
+    }) || seen.some((o) => o !== g && Math.abs(o.x + o.w - g.x) < g.size * 0.35)) && seen.some((g) => r.some((h) => h.s.trim() && g.size < h.size * 0.88 && Math.abs(g.y - h.y) < h.size * 0.62 && Math.abs(g.x - h.x - h.w) < h.size * 0.35)));
+    if (!host) continue;
+    for (const g of seen) if (CIRCLES.test(g.s) && g.y > baseline(host)) g.s = '°';
+    host.push(...row);
+    rows.splice(rows.indexOf(row), 1);
+  }
 }
 
 function findBullets(page: number, lines: Line[], dots: { x: number; y: number }[], already: number): Bullet[] {
@@ -458,22 +488,27 @@ function findBullets(page: number, lines: Line[], dots: { x: number; y: number }
 
 export type EditProblem = { kind: 'letters'; letters: string[] } | { kind: 'length'; count: number; allowed: number };
 /** One stretch of letters in one font. `kern` is taken off before the letter, in thousandths. */
-interface Run { font: PdfFont; codes: { code: number; kern: number }[] }
+interface Run { font: PdfFont; codes: { code: number; kern: number }[]; /** Only for letters smaller than their word, or off its baseline. */ size?: number; rise?: number }
 export interface Placed { text: string; runs: Run[]; size: number; color: string; width: number; space: number; was?: number }
 /** Finds a complete copy of a font when the resume only carries some of its letters. */
 export type FullFont = (font: PdfFont) => PdfFont | undefined;
 
+/** Signs that look the same count as the same, whichever one was typed. */
+export const alikeSigns = (w: string): string => w.replace(/[∼˜]/g, '~').replace(/[◦∘]/g, '°').replace(/[‐‑]/g, '-').replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
 const bare = (w: string): string => w.toLowerCase().replace(/^[^\p{L}\d+#]+|[^\p{L}\d+#]+$/gu, '');
 
 /** Draws text in a font, borrowing letters it lacks from its twins and then from a complete copy. */
-function encode(text: string, font: PdfFont, family: PdfFont[]): { runs: Run[]; width: number } | string[] {
+function encode(said: string, font: PdfFont, family: PdfFont[], page: PageText): { runs: Run[]; width: number } | string[] {
+  // Signs like "∼" and "×" often live in a font of their own.
+  const signs = [...page.fonts.values()], text = signs.some((o) => o.codes.has('∼')) ? said.replaceAll('~', '∼') : said;
   const runs: Run[] = [];
   const missing: string[] = [];
   let width = 0, prev = '';
   for (let i = 0; i < text.length;) {
     let hit = '', use = font;
-    search: for (const candidate of [font, ...family]) for (const len of [3, 2, 1]) {
+    search: for (const candidate of [font, ...family, ...signs]) for (const len of [3, 2, 1]) {
       const s = text.slice(i, i + len);
+      if (signs.includes(candidate) && candidate !== font && !family.includes(candidate) && !/^[^\p{L}\d\s]$/u.test(s)) continue;
       if (s.length === len && candidate.codes.has(s)) { hit = s; use = candidate; break search; }
     }
     if (!hit) { missing.push(text[i]!); i++; prev = ''; continue; }
@@ -492,10 +527,11 @@ function copyWord(w: Word): { runs: Run[]; width: number } {
   const runs: Run[] = [];
   let at = w.x;
   for (const gl of w.glyphs) {
-    const kern = ((at - gl.x) / w.size) * 1000;
+    const size = Math.abs(gl.size - w.size) < 0.05 ? undefined : gl.size, rise = Math.abs(gl.y - w.y) < 0.05 ? undefined : gl.y - w.y;
+    const kern = ((at - gl.x) / gl.size) * 1000;
     const letter = { code: gl.code, kern: Math.abs(kern) < 0.6 ? 0 : kern };
     const last = runs.at(-1);
-    if (last?.font === gl.font) last.codes.push(letter); else runs.push({ font: gl.font, codes: [letter] });
+    if (last?.font === gl.font && last.size === size && last.rise === rise) last.codes.push(letter); else runs.push({ font: gl.font, codes: [letter], ...(size === undefined ? {} : { size }), ...(rise === undefined ? {} : { rise }) });
     at = gl.x + gl.w;
   }
   return { runs, width: (at - w.x) / w.size };
@@ -503,13 +539,52 @@ function copyWord(w: Word): { runs: Run[]; width: number } {
 
 /** TeX lets a word gap give up a third. A fifth can't be seen. */
 const SQUEEZE = 0.2;
+/** What draws a bullet's mark, for a height above the baseline of its first row. */
+export type Mark = (y: number) => string;
+function markOf(page: PageText, b: Bullet): Mark | undefined {
+  const row = b.lines[0]!, g = page.glyphs.filter((o) => MARKS.test(o.s) && Math.abs(o.y - row.y) < Math.max(2, b.size * 0.3) && o.x < row.x).sort((o, p) => p.x - o.x)[0];
+  if (g) return (y) => `BT ${g.color} 1 0 0 1 ${f(g.x)} ${f(y + g.y - row.y)} Tm /${g.font.key} ${f(g.size)} Tf <${g.code.toString(16).padStart(g.font.bytes * 2, '0')}> Tj ET\n`;
+  // Browsers draw the dot as a shape.
+  const s = page.shapes.find((o) => !o.clip && o.x1 < row.x && o.x1 > row.x - b.size * 2.5 && o.x1 - o.x0 > 1 && o.x1 - o.x0 < b.size * 0.7 && Math.abs((o.x1 - o.x0) - (o.y1 - o.y0)) < 0.4 && o.y0 > row.y - 1 && o.y1 < row.y + b.size);
+  const ops = s ? page.ops.slice(s.from, s.to + 1).map((o) => o.op) : [];
+  if (!s || !ops.some((o) => /^f\*?$/i.test(o))) return undefined;
+  const w = s.x1 - s.x0, r = w / 2, k = r * 0.5523, x = s.x0 + r, up = s.y0 - row.y, color = row.words[0]!.glyphs[0]!.color;
+  if (!ops.includes('c')) return (y) => `${color} ${f(s.x0)} ${f(y + up)} ${f(w)} ${f(w)} re f\n`;
+  return (y) => { const m = y + up + r, p = (...v: number[]): string => v.map(f).join(' '); return `${color} ${p(x + r, m)} m ${p(x + r, m + k, x + k, m + r, x, m + r)} c ${p(x - k, m + r, x - r, m + k, x - r, m)} c ${p(x - r, m - k, x - k, m - r, x, m - r)} c ${p(x + k, m - r, x + r, m - k, x + r, m)} c f\n`; };
+}
+
+/** How the name of a job or project is drawn here, and how it stands among its neighbours. */
+export interface Title { glyph: Glyph; x: number; /** Down to it from the row above. */ above: number; /** From its last row down to the first bullet. */ below: number }
+export function titleOf(page: PageText, b: Bullet): Title | undefined {
+  const rows = page.lines, inside = (l: Line): boolean => page.bullets.some((o) => o.lines.some((x) => Math.abs(x.y - l.y) < 0.6));
+  let i = rows.findIndex((l) => Math.abs(l.y - b.lines[0]!.y) < 0.6);
+  while (i > 0 && inside(rows[i]!)) i--;
+  const last = rows[i], first = rows[i + 1];
+  if (!last || !first || inside(last)) return undefined;
+  let top = i;
+  while (top > 0 && !inside(rows[top - 1]!) && Math.abs(rows[top - 1]!.words[0]!.size - b.size) < 0.6 && rows[top - 1]!.y - rows[top]!.y < b.size * 1.5) top--;
+  const glyph = rows[top]!.words[0]!.glyphs[0]!, x = rows[top]!.x;
+  // Anything larger is the heading of the section.
+  if (Math.abs(glyph.size - b.size) > 1.2) return undefined;
+  const gaps = rows.flatMap((l, k) => { const g = l.words[0]!.glyphs[0]!; return k > 0 && !inside(l) && inside(rows[k - 1]!) && g.font === glyph.font && Math.abs(g.size - glyph.size) < 0.2 && Math.abs(l.x - x) < 1 ? [rows[k - 1]!.y - l.y] : []; });
+  const below = last.y - first.y;
+  return { glyph, x, below, above: gaps.length ? Math.min(...gaps) : below * 1.3 };
+}
+
 /**
  * Works out where the new words go. Words that stay keep their own style, such as a bold tool name.
  * `loose` says the line took a new row for only a word or two.
  */
-export function layOut(page: PageText, b: Bullet, text: string, full?: FullFont): { lines: Placed[][]; loose: boolean } | EditProblem {
+export function layOut(page: PageText, b: Bullet, text: string, full?: FullFont): { lines: Placed[][]; loose: boolean; mark?: Mark; starts?: number[]; titles?: number[]; title?: Title } | EditProblem {
   // One more row than before at most. Whether the page has the height for it is decided once every edit is known.
-  const maxRows = b.lines.length + 1;
+  const split = partsOf(text), parts = split.map((p) => p.text), maxRows = b.lines.length + (parts.length > 1 ? parts.length + 1 : 1);
+  // A second bullet needs the mark the first one has.
+  const mark = parts.length > 1 ? markOf(page, b) : undefined;
+  if (parts.length > 1 && !mark) return { kind: 'length', count: maxRows, allowed: b.lines.length };
+  const title = split.some((p) => p.title) ? titleOf(page, b) : undefined;
+  if (!title && split.some((p) => p.title)) return { kind: 'length', count: maxRows, allowed: b.lines.length };
+  const heads = new Set<number>(), named = new Set<number>();
+  split.reduce((n, p, i) => { if (i) heads.add(n); const to = n + p.text.split(/\s+/).length; if (p.title) for (let k = n; k < to; k++) named.add(k); return to; }, 0);
   const old = b.lines.flatMap((l) => l.words);
   const letters = old.flatMap((w) => w.glyphs);
   const tally = new Map<PdfFont, number>();
@@ -523,7 +598,7 @@ export function layOut(page: PageText, b: Bullet, text: string, full?: FullFont)
   };
   const exact = new Map<string, Word[]>(), close = new Map<string, Word[]>();
   const put = (m: Map<string, Word[]>, k: string, w: Word): void => { m.set(k, [...(m.get(k) ?? []), w]); };
-  old.forEach((w) => { put(exact, w.text, w); put(close, bare(w.text), w); });
+  old.forEach((w) => { put(exact, alikeSigns(w.text), w); put(close, bare(w.text), w); });
   // Set flush on the right, as LaTeX and many templates do: learned from every bullet on the page.
   const filled = page.bullets.filter((o) => Math.abs(o.right - b.right) < 2).flatMap((o) => o.lines.slice(0, -1));
   const flush = filled.length > 0 && filled.filter((l) => b.right - l.end < 1.2).length >= filled.length * 0.8;
@@ -533,8 +608,13 @@ export function layOut(page: PageText, b: Bullet, text: string, full?: FullFont)
   const gaps = flush && loose.length ? loose : between(b.lines);
   const gap = Math.min(b.size * 0.4, Math.max(b.size * 0.2, gaps[Math.floor(gaps.length / 2)] ?? b.size * 0.28));
   const missing = new Set<string>();
-  const words: Placed[] = text.trim().split(/\s+/).map((w) => {
-    const twin = exact.get(w)?.shift();
+  const words: Placed[] = parts.join(' ').split(/\s+/).map((w, at) => {
+    if (title && named.has(at)) {
+      const enc = encode(w, title.glyph.font, family(title.glyph.font), page);
+      if (Array.isArray(enc)) { enc.forEach((c) => missing.add(c)); return { text: w, runs: [], size: title.glyph.size, color: title.glyph.color, width: 0, space: gap }; }
+      return { text: w, runs: enc.runs, size: title.glyph.size, color: title.glyph.color, width: enc.width * title.glyph.size, space: gap };
+    }
+    const twin = exact.get(alikeSigns(w))?.shift();
     if (twin) {
       const c = copyWord(twin);
       return { text: w, runs: c.runs, size: twin.size, color: twin.glyphs[0]!.color, width: c.width * twin.size, space: gap, was: old.indexOf(twin) };
@@ -548,7 +628,7 @@ export function layOut(page: PageText, b: Bullet, text: string, full?: FullFont)
     let width = 0;
     for (const [part, font] of parts) {
       if (!part) continue;
-      const enc = encode(part, font, family(font));
+      const enc = encode(part, font, family(font), page);
       if (Array.isArray(enc)) { enc.forEach((c) => missing.add(c)); continue; }
       runs.push(...enc.runs); width += enc.width;
     }
@@ -567,7 +647,8 @@ export function layOut(page: PageText, b: Bullet, text: string, full?: FullFont)
   const breakUp = (tight: number): Placed[][] => {
     const rows: Placed[][] = [[]];
     let used = 0;
-    for (const w of words) {
+    for (const [i, w] of words.entries()) {
+      if (heads.has(i)) { rows.push([w]); used = w.width; continue; }
       const row = rows.at(-1)!, space = (row.at(-1)?.space ?? 0) * (1 - tight);
       if (row.length && used + space + w.width > max) { rows.push([w]); used = w.width; } else { used += space + w.width; row.push(w); }
     }
@@ -588,41 +669,44 @@ export function layOut(page: PageText, b: Bullet, text: string, full?: FullFont)
   }
   if (lines.length > maxRows) return { kind: 'length', count: lines.length, allowed: b.lines.length };
   // Match text that was set flush on the right.
-  if (flush) for (const row of lines.slice(0, -1)) {
+  const begins = new Set([...heads].map((i) => words[i])), names = new Set([...named].map((i) => words[i])), opens = lines.flatMap((row, k) => (begins.has(row[0]) ? [k] : [])), titles = opens.filter((k) => names.has(lines[k]![0])), starts = opens.filter((k) => !titles.includes(k));
+  if (flush) for (const [k, row] of lines.slice(0, -1).entries()) {
+    if (opens.includes(k + 1)) continue;
     const natural = row.reduce((s, w) => s + w.width, 0);
     const space = (b.right - left - natural) / Math.max(1, row.length - 1);
     if (space < gap * 1.7) row.forEach((w) => { w.space = space; });
   }
   const end = lines.at(-1)!.reduce((t, w, i, row) => t + w.width + (i < row.length - 1 ? w.space : 0), 0);
-  return { lines, loose: lines.length > b.lines.length && end < max * 0.25 };
+  return { lines, loose: !mark && lines.length > b.lines.length && end < max * 0.25, ...(mark ? { mark, starts } : {}), ...(title ? { titles, title } : {}) };
 }
 
 const f = (v: number): string => String(Math.round(v * 10000) / 10000);
 /** New words for one line, and the baseline each of their rows goes on. */
-export interface Placement { bullet: Bullet; lines: Placed[][]; ys: number[] }
+export interface Placement { bullet: Bullet; lines: Placed[][]; ys: number[]; /** Rows that begin a bullet of their own, and the mark they get. */ starts?: number[]; mark?: Mark; /** Rows that name a new project. */ titles?: number[]; title?: Title }
 /** How far whatever stood at this height moves, up being positive. */
 export type Shift = (y: number) => number;
 /** Writes the edits for one page into the document. Every edit must already have been laid out and given its place. */
 export function writeEdits(doc: PDFDocument, page: PageText, edits: Placement[], shift: Shift): void {
   const gone = new Map<number, Set<number>>();
   let added = '';
-  for (const { bullet, lines, ys } of edits) {
+  for (const { bullet, lines, ys, starts, mark, titles, title } of edits) {
     for (const l of bullet.lines) {
-      const a = l.x - 0.5, z = l.end + 0.5;
+      const a = l.x - 0.5, z = l.end + 0.5, own = new Set(l.words.flatMap((w) => w.glyphs));
       // Spaces between the old words go too, and the ones Word leaves after the last, or they would end up inside the new words in copied text.
       const beyond = Math.min(...page.glyphs.filter((gl) => Math.abs(gl.y - l.y) < 0.6 && gl.x >= z && gl.s.trim()).map((gl) => gl.x));
-      for (const gl of page.glyphs) if (Math.abs(gl.y - l.y) < 0.6 && gl.x >= a && gl.x < (gl.s.trim() ? z : beyond)) {
+      for (const gl of page.glyphs) if (own.has(gl) || (Math.abs(gl.y - l.y) < 0.6 && gl.x >= a && gl.x < (gl.s.trim() ? z : beyond))) {
         if (!gone.has(gl.op)) gone.set(gl.op, new Set());
         gone.get(gl.op)!.add(gl.n);
       }
     }
+    if (mark) for (const k of starts ?? []) added += mark(ys[k]!);
     lines.forEach((row, k) => {
-      let x = (bullet.lines[k] ?? bullet.lines.at(-1)!).x;
+      let x = title && titles?.includes(k) ? title.x : (bullet.lines[k] ?? bullet.lines.at(-1)!).x;
       row.forEach((w, i) => {
         const hex = (c: number, font: PdfFont): string => c.toString(16).padStart(font.bytes * 2, '0');
         const drawn = w.runs.map((r, n) => {
           const space = n === w.runs.length - 1 && i < row.length - 1 ? r.font.codes.get(' ') : undefined;
-          return `/${r.font.key} ${f(w.size)} Tf [${r.codes.map((c) => `${c.kern ? f(c.kern) : ''}<${hex(c.code, r.font)}>`).join('')}${space === undefined ? '' : `<${hex(space, r.font)}>`}] TJ`;
+          return `${r.rise ? `${f(r.rise)} Ts ` : ''}/${r.font.key} ${f(r.size ?? w.size)} Tf [${r.codes.map((c) => `${c.kern ? f(c.kern) : ''}<${hex(c.code, r.font)}>`).join('')}${space === undefined ? '' : `<${hex(space, r.font)}>`}] TJ${r.rise ? ' 0 Ts' : ''}`;
         }).join(' ');
         added += `BT ${w.color} 1 0 0 1 ${f(x)} ${f(ys[k]!)} Tm ${drawn} ET\n`;
         x += w.width + w.space;
@@ -637,7 +721,7 @@ export function writeEdits(doc: PDFDocument, page: PageText, edits: Placement[],
   for (const s of page.shapes) {
     // A frame around the whole page, or a line down its side, stays where it is.
     const top = shift(s.y1), low = shift(s.y0), dy = shift((s.y0 + s.y1) / 2);
-    if (!dy || (top !== low && s.y1 - s.y0 > 40)) continue;
+    if (!dy || ((top !== low || top !== dy) && s.y1 - s.y0 > 40)) continue;
     before.set(s.from, `${m6(local(s.ctm, dy))} cm\n`); after.set(s.to, `\n${m6(local(s.ctm, -dy))} cm\n`);
   }
   let astray = false;

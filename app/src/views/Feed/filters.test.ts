@@ -103,3 +103,17 @@ describe('a job open at hundreds of stores', () => {
     expect(locationMatches('Tampa', row.locations, row.location)).toBe(true);
   });
 });
+
+describe('the resume match', () => {
+  const a = job('Robotics Intern'), b = job('Barista'), c = job('Data Intern'), fits = new Map([[a.id, 86], [b.id, 20], [c.id, 55]]);
+  const fit = (id: string): number | null => fits.get(id) ?? null;
+  it('puts the best match first when asked', () => {
+    expect(titles([b, c, a], { matchSort: true }, { fit })).toEqual(['Robotics Intern', 'Data Intern', 'Barista']);
+  });
+  it('shows only strong matches when asked', () => {
+    expect(titles([b, c, a], { strongOnly: true }, { fit })).toEqual(['Robotics Intern']);
+  });
+  it('changes nothing without a resume', () => {
+    expect(titles([b, c, a], { matchSort: true, strongOnly: true })).toEqual(['Barista', 'Data Intern', 'Robotics Intern']);
+  });
+});

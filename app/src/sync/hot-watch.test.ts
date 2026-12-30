@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NightjarDB } from '@/db/database';
 import { isStudentPosting, isUsLocation } from './hot-watch-filter';
-import { boardsFor, readBoard, refreshWatchStatuses, watchStatuses, mergeHotRows, runHotWatch, type Board, type BoardJob } from './hot-watch';
+import { boardsFor, readBoard, refreshWatchStatuses, watchStatuses, mergeHotRows, runHotWatch, runWorkdaySweep, staleWorkdaySlugs, type Board, type BoardJob } from './hot-watch';
 import { findWatched, toggleWatch, readWatchlist } from '@/hooks/useWatchlist';
 
 describe('feed scope rules on the device', () => {
@@ -171,12 +171,81 @@ describe('hot watch', () => {
   });
 
   it('knows at once that a company has no readable job board', async () => {
+    const [id, data] = feedRow('ic1', 'zephyrine', 'Zephyrine', 'https://careers-zephyrine.icims.com/jobs/1234/intern/job');
+    await db.run('INSERT INTO postings_cache (id,data,first_seen_at,synced_at) VALUES (?,?,?,?)', [id, data, '2026-12-01', '2026-12-01']);
+    localStorage.setItem('nightjar_watched_companies', JSON.stringify([{ slug: 'zephyrine', name: 'Zephyrine', since: '2026-12-01T00:00:00Z' }, ...watched]));
+    await refreshWatchStatuses(db);
+    expect(watchStatuses()('zephyrine').kind).toBe('feed');
+    expect(watchStatuses()('kira-learning').kind).not.toBe('feed');
+  });
+
+  it('closes a Workday find only when a lookup says it is gone, and reads Workday once an hour', async () => {
+    const wd = 'https://boeing.wd1.myworkdayjobs.com/External/job/Seattle-WA/Feed-Intern_R1';
+    const [id, data] = feedRow('wdfeed', 'boeing', 'Boeing', wd);
+    await db.run('INSERT INTO postings_cache (id,data,first_seen_at,synced_at) VALUES (?,?,?,?)', [id, data, '2026-12-01', '2026-12-01']);
+    const boeing = [{ slug: 'boeing', name: 'Boeing', since: '2026-12-01T00:00:00Z' }];
+    const find: BoardJob = { jobId: 'Hot-Intern_R2', title: 'Software Engineering Intern', location: 'Seattle, WA', locations: ['Seattle, WA'],
+      url: 'https://boeing.wd1.myworkdayjobs.com/External/job/Seattle-WA/Hot-Intern_R2', postedAt: null, employmentType: null, department: null };
+    const reads: string[] = [];
+    const fetcher = async (board: Board): Promise<BoardJob[]> => { reads.push(`${board.provider}:${board.board}`); return reads.length === 1 ? [find] : []; };
+    const at = (minutes: number): Date => new Date(Date.parse('2026-12-29T08:00:00Z') + minutes * 60_000);
+    const hotOpen = async (): Promise<boolean> =>
+      (await db.queryOne<{ closed_at: string | null }>("SELECT closed_at FROM postings_cache WHERE id LIKE 'hot-%'"))?.closed_at === null;
+
+    const first = await runHotWatch(db, { watched: boeing, fetcher, now: at(0) });
+    expect(reads).toEqual(['workday:boeing.wd1.myworkdayjobs.com/External']);
+    expect(first.finds.map((f) => f.title)).toEqual(['Software Engineering Intern']);
+    // 15 minutes later the board isn't read again.
+    await runHotWatch(db, { watched: boeing, fetcher, now: at(15) });
+    expect(reads).toHaveLength(1);
+    // An hour on, the search no longer shows the find: a lookup that can't tell, or says open, keeps it.
+    for (const [minutes, state] of [[61, 'unknown'], [122, 'open']] as const) {
+      const jobState = vi.fn(async () => state);
+      await runHotWatch(db, { watched: boeing, fetcher, now: at(minutes), jobState });
+      expect(jobState).toHaveBeenCalledWith(find.url);
+      expect(await hotOpen()).toBe(true);
+    }
+    // Only a lookup that says it is gone closes it.
+    await runHotWatch(db, { watched: boeing, fetcher, now: at(183), jobState: async () => 'gone' });
+    expect(await hotOpen()).toBe(false);
+  });
+
+  it('sweeps Workday boards the hourly collector hasn’t read in a day', async () => {
+    expect(staleWorkdaySlugs({ sources: {
+      'workday:boeing': { healthy: false, age_minutes: 30 },
+      'workday:target': { healthy: true, age_minutes: 26 * 60 },
+      'workday:nvidia': { healthy: true, age_minutes: 40 },
+      'greenhouse:boeing': { healthy: false, age_minutes: 9999 },
+    } })).toEqual(['boeing', 'target']);
+    expect(staleWorkdaySlugs({})).toEqual([]);
+
+    for (const [id, slug, name] of [['wdb', 'boeing', 'Boeing'], ['wdt', 'target', 'Target']] as const) {
+      const url = `https://${slug}.wd1.myworkdayjobs.com/External/job/X/Feed_${id}`;
+      await db.run('INSERT INTO postings_cache (id,data,first_seen_at,synced_at) VALUES (?,?,?,?)',
+        [id, JSON.stringify({ id, company: name, company_slug: slug, title: 'Intern', url, source: 'workday' }), '2026-12-01', '2026-12-01']);
+    }
+    // Target is watched, so hot watch has it: the sweep reads only Boeing.
+    localStorage.setItem('nightjar_watched_companies', JSON.stringify([{ slug: 'target', name: 'Target', since: '2026-12-01T00:00:00Z' }]));
+    const hotHealth = localStorage.getItem('nightjar_hot_watch_health');
+    const read: string[] = [];
+    const result = await runWorkdaySweep(db, ['boeing', 'target'], {
+      pick: (all) => all,
+      fetcher: async (board) => { read.push(board.board); return [{ jobId: 'New_R9', title: 'Aerospace Engineering Intern', location: 'Seattle, WA',
+        locations: ['Seattle, WA'], url: 'https://boeing.wd1.myworkdayjobs.com/External/job/X/New_R9', postedAt: null, employmentType: null, department: null }]; },
+    });
+    expect(read).toEqual(['boeing.wd1.myworkdayjobs.com/External']);
+    expect(result.finds.map((f) => f.company)).toEqual(['Boeing']);
+    // It keeps its own record, never hot watch's.
+    expect(localStorage.getItem('nightjar_hot_watch_health')).toBe(hotHealth);
+    expect(localStorage.getItem('nightjar_workday_sweep_health')).toContain('boeing');
+  });
+
+  it('reads a watched company’s Workday board from this computer', async () => {
     const [id, data] = feedRow('wd1', 'boeing', 'Boeing', 'https://boeing.wd1.myworkdayjobs.com/x/job/1');
     await db.run('INSERT INTO postings_cache (id,data,first_seen_at,synced_at) VALUES (?,?,?,?)', [id, data, '2026-12-01', '2026-12-01']);
     localStorage.setItem('nightjar_watched_companies', JSON.stringify([{ slug: 'boeing', name: 'Boeing', since: '2026-12-01T00:00:00Z' }, ...watched]));
     await refreshWatchStatuses(db);
-    expect(watchStatuses()('boeing').kind).toBe('feed');
-    expect(watchStatuses()('kira-learning').kind).not.toBe('feed');
+    expect(watchStatuses()('boeing').kind).not.toBe('feed');
   });
 
   it.each(['saved', 'applied', 'rejected'])('opens a %s job again when its posting is back, without news or a stage change', async (stage) => {

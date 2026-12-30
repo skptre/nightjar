@@ -55,8 +55,9 @@ export async function wantedFinds(db: Database, finds: HotFind[]): Promise<HotFi
 
 async function readNew(db: Database, ids: string[]): Promise<PostingRowData[]> {
   const jobs: PostingRowData[] = [];
-  for (let i = 0; i < ids.length; i += 400) {
-    const some = ids.slice(i, i + 400);
+  // The desktop database takes at most 256 values a query.
+  for (let i = 0; i < ids.length; i += 200) {
+    const some = ids.slice(i, i + 200);
     const rows = await db.query<PostingQueryRow>(`${CURRENT_JOBS_QUERY} AND p.id IN (${some.map(() => '?').join(',')})`, some);
     jobs.push(...rows.flatMap((row) => parsePostingRow(row) ?? []));
   }
@@ -107,8 +108,8 @@ export async function notifyNewJobs(db: Database, ids: string[]): Promise<void> 
 
 async function identityRows(db: Database, jobs: PostingRowData[]): Promise<{ id: string; key: string }[]> {
   const out: { id: string; key: string }[] = [];
-  for (let i = 0; i < jobs.length; i += 400) {
-    const some = jobs.slice(i, i + 400).map((job) => job.id);
+  for (let i = 0; i < jobs.length; i += 200) {
+    const some = jobs.slice(i, i + 200).map((job) => job.id);
     const rows = await db.query<{ id: string; provider: string | null; board: string | null; job: string | null }>(`SELECT id, json_extract(data,'$.source_metadata.ats_identity.provider') AS provider,
       json_extract(data,'$.source_metadata.ats_identity.board') AS board, json_extract(data,'$.source_metadata.ats_identity.job_id') AS job FROM postings_cache WHERE id IN (${some.map(() => '?').join(',')})`, some);
     for (const row of rows) if (row.provider && row.board && row.job) out.push({ id: row.id, key: jobKey(row.provider, row.board, String(row.job)) });

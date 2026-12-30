@@ -2,6 +2,7 @@ import type { Database, DatabaseTransaction, SqlStatement, SqlValue } from './ty
 import { isTauri } from '@/lib/platform';
 import { runMigrations } from './migrations';
 import schemaSQL from './schema.sql?raw';
+import { noteWrites, trackWrites } from './write-generation';
 
 const NIGHTJAR_DB = 'sqlite:nightjar.db';
 
@@ -32,7 +33,9 @@ function serializeValue(value: SqlValue): string | number | null | { blob: numbe
 export class TauriDatabase implements Database {
   private operationTail: Promise<void> = Promise.resolve();
 
-  private constructor() {}
+  private constructor() {
+    trackWrites(this);
+  }
 
   static async create(): Promise<TauriDatabase> {
     if (!isTauri()) {
@@ -94,6 +97,7 @@ export class TauriDatabase implements Database {
       }));
     });
     if (nativeStatements.length === 0) return;
+    noteWrites(this, nativeStatements.map((statement) => statement.query));
 
     const { invoke } = await import('@tauri-apps/api/core');
     await invoke('execute_sql_batch', {

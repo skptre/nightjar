@@ -1,8 +1,10 @@
+import { touchUp } from '@/studio/rewrite';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ENGINE_ERRORS, EngineError, type Engine } from '@/studio/engine';
-import { fixLine, type Suggestion } from '@/studio/flow';
+import { fieldOf, fixLine, writeMain, type Suggestion } from '@/studio/flow';
 import { judgeResume } from '@/studio/judge';
 import type { ResumeDocument } from '@/studio/document';
+import { saysNothing } from '@/studio/questions';
 import { findSkills } from '@/studio/skills';
 import type { Edit } from '@/studio/store';
 import { tidy, uses, type Fact } from '@/studio/verify';
@@ -15,7 +17,9 @@ export function headline(s: Suggestion, facts: readonly Fact[]): string {
   if (s.reason === 'added') return `Adds ${s.for ?? 'the skill'}`;
   if (s.reason === 'order') return `Puts ${s.for ?? 'their skills'} first`;
   if (s.reason === 'wish') return 'Changed the way you asked';
+  if (s.reason === 'tense') return 'Matches the tense of the rest';
   if (s.reason === 'trim') return 'Shorter, with the same facts';
+  if (touchUp(s.before) === s.after && s.after !== s.before) return 'Fixes a small slip';
   if (s.reason === 'surface') return added.length ? `Names ${added.slice(0, 2).join(' and ')}, which they ask for` : 'Shows what they ask for sooner';
   const used = facts.filter((f) => f.source === 'answer' && s.facts.includes(f.id) && uses(s.after, f));
   if (used.some((f) => /\d/.test(f.text)) && /\d/.test(s.after) && !/\d/.test(s.before)) return 'Adds the number you gave';
@@ -24,20 +28,23 @@ export function headline(s: Suggestion, facts: readonly Fact[]): string {
   return s.after.length < s.before.length * 0.9 ? 'Shorter and more direct' : 'Clearer and more direct';
 }
 
-export type Phase = 'idle' | 'playing' | 'choose' | 'edit' | 'busy' | 'done';
+/** Each change goes onto the page ("playing") and waits for a yes or no ("decide"). After that any line can be looked at, put back or changed. */
+export type Phase = 'idle' | 'playing' | 'decide' | 'look' | 'edit' | 'busy' | 'done';
 interface Options {
   doc: ResumeDocument; engine: Engine; facts: readonly Fact[];
   /** Wordings already in place before this review, such as the main resume's. */
   base: ReadonlyMap<string, string>;
   onChange: (edits: Edit[]) => void;
   say: (text: string) => void;
+  /** Saves one more detail about a line and gives back everything known. */
+  onDetail?: (line: string, question: string, answer: string) => Promise<Fact[]>;
 }
 
-/** Plays suggestions one at a time on the page and records what is decided about each. */
-export function useReview({ doc, engine, facts, base, onChange, say }: Options): {
-  edits: Edit[]; at: number; phase: Phase; error: string; canUndo: boolean;
-  start: (stage: Stage, edits: Edit[]) => void; keep: () => void; revert: () => void; undo: () => void;
-  edit: (line?: string) => void; cancel: () => void; write: (words: string) => void; wish: (text: string) => void;
+/** Puts changes on the page one at a time for a yes or no, then lets any of them be put back or changed. */
+export function useReview({ doc, engine, facts, base, onChange, say, onDetail }: Options): {
+  edits: Edit[]; at: number; phase: Phase; error: string; canPick: boolean; canUndo: boolean;
+  start: (stage: Stage, edits: Edit[]) => void; decide: (keep: boolean) => void; keepAll: () => void; swap: () => void; close: () => void; undo: () => void;
+  pick: (line: string) => void; edit: () => void; cancel: () => void; write: (words: string) => void; wish: (text: string) => void; add: (answer: string) => void;
 } {
   const [edits, setEdits] = useState<Edit[]>([]);
   const [at, setAt] = useState(-1);
@@ -46,7 +53,7 @@ export function useReview({ doc, engine, facts, base, onChange, say }: Options):
   const [past, setPast] = useState<{ edits: Edit[]; at: number }[]>([]);
   const live = useRef({ edits, at, phase, past }); live.current = { edits, at, phase, past };
   const stage = useRef<Stage | null>(null);
-  const options = useRef({ doc, engine, facts, base, onChange, say }); options.current = { doc, engine, facts, base, onChange, say };
+  const options = useRef({ doc, engine, facts, base, onChange, say, onDetail }); options.current = { doc, engine, facts, base, onChange, say, onDetail };
   const asking = useRef<AbortController | null>(null);
   useEffect(() => () => asking.current?.abort(), []);
 
@@ -64,101 +71,114 @@ export function useReview({ doc, engine, facts, base, onChange, say }: Options):
     live.current.at = list.length; setAt(list.length); setPhase('done');
   }, [words]);
 
-  const play = useCallback(async (i: number, list: Edit[], quick = false): Promise<void> => {
-    const s = stage.current!, e = list[i], o = options.current;
-    if (!e) { await finish(list); return; }
-    live.current.at = i; setAt(i); setPhase('playing'); setError('');
-    const from = words(list, i), to = new Map(from).set(e.line, e.after);
-    const before = o.doc.bake(from), after = o.doc.bake(to);
-    // The next page is made ready while this one is being read.
-    const next = list.findIndex((x, k) => k > i && x.state === 'open');
-    void after.then(() => { if (next > 0) void o.doc.bake(new Map(to).set(list[next]!.line, list[next]!.after)).catch(() => undefined); }).catch(() => undefined);
-    const on = await s.scene(async (gone) => {
-      const [a, b] = await Promise.all([before, after]);
-      if (gone()) return;
-      if (quick) s.fast = true;
-      s.clearMarks(); s.show(a); s.look(e.line); s.perch(e.line); o.say(headline(e, o.facts));
-      await s.beat(1250);
-      if (gone()) return;
-      await s.rewrite(e.line, a, b, gone);
-    });
-    if (on) setPhase('choose');
+  /** The next change nobody has decided on goes onto the page, and waits there. With none left, the review is done. */
+  const next = useCallback(async (list: Edit[]): Promise<void> => {
+    const s = stage.current!, o = options.current, order = new Map(o.doc.resume.lines.map((l, k) => [l.id, k]));
+    // Down the page, so the eye never has to jump back up.
+    const i = list.reduce((best, e, k) => (e.state === 'open' && e.after !== e.before && (best < 0 || (order.get(e.line) ?? 0) < (order.get(list[best]!.line) ?? 0)) ? k : best), -1);
+    if (i < 0) { await finish(list); return; }
+    const e = list[i]!, now = words(list), mine = (): boolean => live.current.edits === list && live.current.at === i && live.current.phase === 'playing';
+    live.current.at = i; live.current.phase = 'playing'; setAt(i); setPhase('playing'); setError(''); o.say(headline(e, o.facts));
+    try {
+      const [a, b] = await Promise.all([o.doc.bake(now), o.doc.bake(new Map(now).set(e.line, e.after))]);
+      if (!mine()) return;
+      const on = await s.scene(async (gone) => {
+        s.clearMarks(); s.show(a); s.look(e.line); s.perch(e.line);
+        await s.beat(900);
+        if (!gone()) await s.rewrite(e.line, a, b, gone);
+      });
+      // Whatever cut the motion short, the page ends up showing the change.
+      if (!on && mine() && !s.playing) { s.show(b); s.look(e.line); }
+    } catch { /* the words are on the card either way */ }
+    if (mine()) { live.current.phase = 'decide'; setPhase('decide'); }
   }, [finish, words]);
 
-  const go = useCallback((list: Edit[]): void => {
-    const next = list.findIndex((e) => e.state === 'open');
-    void (next < 0 ? finish(list) : play(next, list));
-  }, [finish, play]);
-
-  const start = useCallback((s: Stage, list: Edit[]): void => { stage.current = s; live.current.past = []; setPast([]); live.current.edits = list; setEdits(list); go(list); }, [go]);
-  const remember = (): void => { const p = [...live.current.past, { edits: live.current.edits, at: live.current.at }]; live.current.past = p; setPast(p); };
-  const settle = (state: 'kept' | 'reverted'): void => {
-    const { edits: list, at: i, phase: p } = live.current, e = list[i];
-    if (p !== 'choose' || !e) return;
+  const start = useCallback((s: Stage, list: Edit[]): void => { stage.current = s; live.current.past = []; setPast([]); live.current.edits = list; setEdits(list); void next(list).catch(() => { live.current.phase = 'done'; setPhase('done'); }); }, [next]);
+  const deciding = (): boolean => live.current.phase === 'decide' || (live.current.phase === 'playing' && live.current.edits[live.current.at]?.state === 'open');
+  /** Yes or no to the change in hand, then on to the next. */
+  const decide = (keep: boolean): void => {
+    const { edits: list, at: i } = live.current, e = list[i], s = stage.current, o = options.current;
+    if (!deciding() || !e || !s) return;
     remember();
-    const next = list.map((x, k) => (k === i ? { ...x, state } : x));
-    save(next); setPhase('playing'); live.current.phase = 'playing';
-    const s = stage.current!;
-    s.clearMarks();
-    const book = options.current.doc;
-    void Promise.all([book.bake(words(next)), book.bake(words(list, i).set(e.line, e.after))]).then(async ([b, was]) => {
-      if (state === 'kept') { s.show(b); s.dry(e.line); await new Promise((r) => setTimeout(r, 620)); }
-      else if (!await s.scene((gone) => s.rewrite(e.line, was, b, gone, true))) return;
-      if (live.current.edits === next && stage.current === s) go(next);
-    }).catch(() => undefined);
+    const after = list.map((x, k): Edit => (k === i ? { ...x, state: keep ? 'kept' : 'reverted' } : x));
+    save(after); s.stop(); live.current.phase = 'playing'; setPhase('playing');
+    if (keep) { void next(after); return; }
+    o.say('Back to your words');
+    void (async () => {
+      const was = words(list);
+      try { const [a, b] = await Promise.all([o.doc.bake(new Map(was).set(e.line, e.after)), o.doc.bake(was)]); if (live.current.edits === after) await s.scene(async (gone) => { s.clearMarks(); await s.rewrite(e.line, a, b, gone, true); }); } catch { /* on to the next */ }
+      if (live.current.edits === after) await next(after);
+    })();
+  };
+  const keepAll = (): void => {
+    const { edits: list } = live.current;
+    if (!deciding()) return;
+    remember();
+    const after = list.map((x): Edit => (x.state === 'open' ? { ...x, state: 'kept' } : x));
+    save(after); void finish(after);
+  };
+  const remember = (): void => { const p = [...live.current.past, { edits: live.current.edits, at: live.current.at }]; live.current.past = p; setPast(p); };
+  /** Puts the line in hand back to what it said, or the change back in. */
+  const swap = (): void => {
+    const { edits: list, at: i, phase: p } = live.current, e = list[i];
+    if (p !== 'look' || !e) return;
+    remember();
+    const back = e.state !== 'reverted', then = list.map((x, k): Edit => (k === i ? { ...x, state: back ? 'reverted' : 'kept' } : x)), s = stage.current!, book = options.current.doc;
+    save(then); live.current.phase = 'playing'; setPhase('playing'); s.clearMarks(); options.current.say(back ? 'Back to your words' : headline(e, options.current.facts));
+    void Promise.all([book.bake(words(list)), book.bake(words(then))]).then(async ([was, is]) => {
+      if (await s.scene((gone) => s.rewrite(e.line, was, is, gone, back)) && live.current.edits === then) await next(then);
+    }).catch(() => next(then));
   };
   const undo = (): void => {
     const last = live.current.past.at(-1);
     if (!last || live.current.phase === 'busy') return;
     const p = live.current.past.slice(0, -1); live.current.past = p; setPast(p);
-    save(last.edits);
-    if (last.edits[last.at]) void play(last.at, last.edits, true); else void finish(last.edits);
+    save(last.edits); stage.current?.stop(); void next(last.edits);
   };
-  const edit = (line?: string): void => {
-    const { edits: list, at: i, phase: p } = live.current;
-    if (p !== 'choose' && p !== 'done') return;
+  const close = (): void => { if (live.current.phase === 'look') void next(live.current.edits); };
+  /** A line picked on the page: a changed one shows what it said before, any other can be written over. */
+  const pick = (line: string): void => {
+    const { edits: list, phase: p } = live.current, s = stage.current;
+    if ((p !== 'done' && p !== 'look') || !s) return;
     setError('');
-    if (line && list[i]?.line !== line) {
-      // A line picked on the page becomes a change of its own.
-      const now = words(list).get(line) ?? options.current.doc.resume.blocks.get(line)?.text;
-      if (now === undefined) return;
-      remember();
-      const own: Edit = { line, before: now, after: now, facts: [line], reason: 'wish', by: 'you', state: 'open' };
-      const at2 = p === 'done' ? list.length : i, next = [...list.slice(0, at2), own, ...list.slice(at2)];
-      live.current.edits = next; live.current.at = at2; setEdits(next); setAt(at2);
-      const s = stage.current!;
-      s.clearMarks();
-      void options.current.doc.bake(words(next)).then((b) => { s.show(b); s.look(line); s.perch(line); });
-    }
-    options.current.say('Change this line');
-    setPhase('edit');
+    const i = list.findIndex((e) => e.line === line && e.after !== e.before);
+    s.clearMarks(); s.look(line); s.perch(line);
+    if (i >= 0) { live.current.at = i; setAt(i); options.current.say(list[i]!.state === 'reverted' ? 'Your words' : headline(list[i]!, options.current.facts)); live.current.phase = 'look'; setPhase('look'); return; }
+    const now = words(list).get(line) ?? options.current.doc.resume.blocks.get(line)?.text;
+    if (now === undefined) return;
+    remember();
+    // It becomes a change of its own once there is something new to say.
+    const own: Edit = { line, before: now, after: now, facts: [line], reason: 'wish', by: 'you', state: 'open' }, all = [...list, own];
+    live.current.edits = all; live.current.at = list.length; setEdits(all); setAt(list.length);
+    options.current.say('Change this line'); setPhase('edit');
   };
+  const edit = (): void => { if (live.current.phase !== 'look' && !deciding()) return; stage.current?.stop(); live.current.phase = 'edit'; setError(''); options.current.say('Change this line'); setPhase('edit'); };
   const cancel = (): void => {
     asking.current?.abort();
     const { edits: list, at: i } = live.current, e = list[i];
-    if (e && e.by === 'you' && e.after === e.before) { const last = live.current.past.at(-1); undoTo(last); return; }
-    setError(''); setPhase('choose');
+    if (e && e.by === 'you' && e.after === e.before) {
+      const last = live.current.past.at(-1), p = live.current.past.slice(0, -1); live.current.past = p; setPast(p);
+      if (last) { live.current.edits = last.edits; setEdits(last.edits); void finish(last.edits); }
+      return;
+    }
+    if (e?.state === 'open') { void next(list); return; }
+    setError(''); live.current.phase = 'look'; setPhase('look');
     if (e) options.current.say(headline(e, options.current.facts));
-  };
-  const undoTo = (last: { edits: Edit[]; at: number } | undefined): void => {
-    if (!last) return;
-    const p = live.current.past.slice(0, -1); live.current.past = p; setPast(p);
-    live.current.edits = last.edits; setEdits(last.edits);
-    if (last.edits[last.at]) void play(last.at, last.edits, true); else void finish(last.edits);
   };
   const replace = async (change: Partial<Edit>): Promise<void> => {
     const { edits: list, at: i } = live.current, old = list[i]!;
-    const next = list.map((x, k) => (k === i ? { ...x, ...change } : x));
-    save(next);
+    if (!(old.by === 'you' && old.after === old.before)) remember();
+    const then = list.map((x, k): Edit => (k === i ? { ...x, ...change, state: 'kept' } : x));
+    save(then);
     const s = stage.current!, o = options.current, others = words(list, i);
     setPhase('playing');
     const on = await s.scene(async (gone) => {
-      const [a, b] = await Promise.all([o.doc.bake(new Map(others).set(old.line, old.after)), o.doc.bake(new Map(others).set(old.line, next[i]!.after))]);
+      const [a, b] = await Promise.all([o.doc.bake(new Map(others).set(old.line, old.state === 'reverted' ? old.before : old.after)), o.doc.bake(new Map(others).set(old.line, then[i]!.after))]);
       if (gone()) return;
-      s.clearMarks(); s.show(a); o.say(headline(next[i]!, o.facts));
+      s.clearMarks(); s.show(a); o.say(headline(then[i]!, o.facts));
       await s.rewrite(old.line, a, b, gone);
     });
-    if (on) setPhase('choose');
+    if (on || live.current.edits === then) { live.current.phase = 'look'; setPhase('look'); }
   };
   /** Wordings that are on the page, or may be once decided. Together they have to fit whatever is picked. */
   const besides = (list: readonly Edit[], i: number): Map<string, string> => {
@@ -170,10 +190,11 @@ export function useReview({ doc, engine, facts, base, onChange, say }: Options):
   const write = (typed: string): void => {
     const { edits: list, at: i } = live.current, e = list[i];
     if (!e) return;
-    const original = options.current.doc.resume.blocks.get(e.line)!.text, after = tidy(typed, original);
+    const original = options.current.doc.resume.blocks.get(e.line)!.text, after = typed.split('\n').filter((t) => t.trim()).map((t) => tidy(t, original)).join('\n');
     if (after === e.after) { cancel(); return; }
     void options.current.doc.fits(e.line, after, besides(list, i)).then((fit) => {
       // A last row of only a word or two is theirs to choose.
+      if (live.current.edits !== list) return;
       if (fit !== true && fit !== 'loose') {
         const { min, max, most } = options.current.doc.resume.lines.find((l) => l.id === e.line)!.room, long = after.length > max;
         const aim = fit === 'page' ? max : most ?? max;
@@ -199,5 +220,26 @@ export function useReview({ doc, engine, facts, base, onChange, say }: Options):
       if (!control.signal.aborted) void replace({ after: found.after, by: 'claude', reason: 'wish', facts: found.facts });
     }).catch((err: unknown) => other(err instanceof EngineError ? ENGINE_ERRORS[err.kind] : ENGINE_ERRORS.unknown));
   };
-  return { edits, at, phase, error, canUndo: past.length > 0 && phase !== 'busy' && phase !== 'edit', start, keep: () => settle('kept'), revert: () => settle('reverted'), undo, edit, cancel, write, wish };
+  /** Works the answer to the card's question into the line. */
+  const add = (answer: string): void => {
+    const { edits: list, at: i, phase: p } = live.current, e = list[i], o = options.current;
+    if (p !== 'look' || !e?.gap || !o.onDetail) return;
+    const gap = e.gap, { gap: _, ...rest } = e, next = list.map((x, k) => (k === i ? rest : x));
+    const keepAsIs = (text: string): void => { stage.current!.think(e.line, false); if (control.signal.aborted) return; o.say(text); live.current.phase = 'look'; setPhase('look'); };
+    const control = new AbortController(); asking.current = control;
+    if (saysNothing(answer)) { save(next); return; }
+    setPhase('busy'); setError(''); o.say('Adding that'); stage.current!.think(e.line, true);
+    void (async () => {
+      const facts = await o.onDetail!(e.line, gap, answer);
+      if (control.signal.aborted) return;
+      save(next);
+      const now = besides(list, i).set(e.line, e.after);
+      const out = await writeMain({ engine: o.engine, signal: control.signal }, judgeResume(o.doc.resume.lines), facts, new Set([e.line]), (id, said, others) => o.doc.fits(id, said, others), fieldOf(o.doc.resume.text), now);
+      const found = out.suggestions.find((s) => s.line === e.line);
+      if (!found) { keepAsIs('That didn’t improve the line, so it stays'); return; }
+      stage.current!.think(e.line, false);
+      if (!control.signal.aborted) await replace({ after: found.after, by: 'claude', facts: found.facts });
+    })().catch((err: unknown) => keepAsIs(err instanceof EngineError ? ENGINE_ERRORS[err.kind] : ENGINE_ERRORS.unknown));
+  };
+  return { edits, at, phase, error, canPick: phase === 'done' || (phase === 'look' && !edits.some((e) => e.state === 'open')), canUndo: past.length > 0 && phase !== 'busy' && phase !== 'edit' && phase !== 'playing', start, decide, keepAll, swap, close, undo, pick, edit, cancel, write, wish, add };
 }

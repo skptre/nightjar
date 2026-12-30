@@ -7,6 +7,8 @@ import { readWatchlist, watchAll } from '@/hooks/useWatchlist';
 import { companyKey } from '@/lib/company-key';
 import { postingLocations } from '@/lib/location';
 import { forYou } from '@/match/match';
+import { fromResume } from '@/match/from-resume';
+import { useMatch } from '@/match/match-store';
 import { useProfile } from '@/providers/ProfileProvider';
 import { feedSnapshot, feedSubscribe } from '@/views/Feed/feed-store';
 import { type PostingRowData } from '@/views/Feed/PostingRow';
@@ -48,6 +50,22 @@ function Setup(): React.ReactNode {
   const feed = useSyncExternalStore(feedSubscribe, feedSnapshot);
   const rows = feed.rawRows;
   const patch = (next: Partial<Profile>): void => setDraft((current) => ({ ...current, ...next }));
+  // A resume in Studio fills in what it says plainly, once, for someone starting fresh.
+  // Read already where setup opens from (Home, Jobs, Studio); nothing is loaded here for it.
+  const match = useMatch();
+  const [filled, setFilled] = useState(false);
+  const tried = useRef(false);
+  useEffect(() => {
+    if (tried.current || profile || !match.resume) return;
+    tried.current = true;
+    const byId = new Map(rows.map((r) => [r.id, r.category as never]));
+    const got = fromResume(match.resume.lines, match.resume.text, new Date(), match.fits, (id) => byId.get(id) ?? null);
+    const next: Partial<Profile> = {};
+    if (got.degree) next.degree_type = got.degree;
+    if (got.graduation) { next.graduation = got.graduation; next.grad_window = computeGradWindow(got.graduation); }
+    if (got.roles?.length) next.target_categories = got.roles;
+    if (Object.keys(next).length) { patch(next); setFilled(true); }
+  }, [profile, match.resume, match.fits, rows]);
   const skip = (): void => finishSetup(null);
   // The header stays live over setup: following one of its links, or searching from it, leaves setup.
   const leave = useRef(skip);
@@ -104,6 +122,7 @@ function Setup(): React.ReactNode {
       <form className="setup-form scroll" onSubmit={(e) => { e.preventDefault(); if (step < 2) setStep(step + 1); else finish(); }}>
         <div key={step} className="setup-step">
           <h1 id="setup-title" ref={titleRef} tabIndex={-1} className="setup-title">{STEPS[step]}</h1>
+          {filled && step < 2 && <p className="setup-from">Filled in from your resume. Change anything that’s off.</p>}
 
           {step === 0 && <>
             <div className="seg lg" role="group" aria-label="Kind of role">{LOOKING_FOR_OPTIONS.map((o) =>

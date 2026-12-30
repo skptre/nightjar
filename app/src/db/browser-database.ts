@@ -1,4 +1,5 @@
 import type { Database, DatabaseTransaction, SqlStatement, SqlValue } from './types';
+import { noteWrites, trackWrites } from './write-generation';
 
 // SQLite parsing, queries and IndexedDB snapshots run off the UI thread. The
 // transaction queue preserves atomicity while callbacks remain in the caller.
@@ -9,6 +10,7 @@ export class BrowserDatabase implements Database {
   private pending = new Map<number, { resolve: (value: unknown) => void; reject: (error: Error) => void }>();
 
   private constructor(private readonly worker: Worker) {
+    trackWrites(this);
     worker.onmessage = ({ data }: MessageEvent<{ id: number; result?: unknown; error?: string; event?: string }>) => {
       if (data.event === 'save-error') { window.dispatchEvent(new Event('nightjar:save-error')); return; }
       const waiting = this.pending.get(data.id);
@@ -35,6 +37,8 @@ export class BrowserDatabase implements Database {
   private request<T = void>(action: string, data: Record<string, unknown> = {}): Promise<T> {
     if (this.failure) return Promise.reject(this.failure);
     const id = ++this.sequence;
+    if (typeof data['sql'] === 'string') noteWrites(this, [data['sql']]);
+    if (Array.isArray(data['statements'])) noteWrites(this, data['statements'] as SqlStatement[]);
     return new Promise<T>((resolve, reject) => {
       this.pending.set(id, { resolve: value => resolve(value as T), reject });
       try { this.worker.postMessage({ id, action, ...data }); }

@@ -11,6 +11,17 @@ export function leading(page: PageText, b: Bullet): number {
   return middle(own(b)) ?? middle(like.flatMap(own)) ?? Math.min(b.size * 1.35, Math.max(b.size * 1.15, between ?? b.size * 1.2));
 }
 
+/** The distance from the last row of one bullet to the first of the next. */
+function pitch(page: PageText, b: Bullet): number {
+  const like = page.bullets.filter((x) => Math.abs(x.size - b.size) < 0.3 && Math.abs(x.lines[0]!.x - b.lines[0]!.x) < 1.5);
+  return middle(like.slice(1).map((x, i) => like[i]!.lines.at(-1)!.y - x.lines[0]!.y).filter((g) => g > 0 && g < b.size * 2)) ?? leading(page, b);
+}
+/** The way down from each row of an edited line to the next, first row left out. */
+function steps(page: PageText, e: Omit<Placement, 'ys'>): number[] {
+  const step = leading(page, e.bullet), next = pitch(page, e.bullet);
+  return e.lines.slice(1).map((_, i) => { const k = i + 1; return e.title && e.titles?.includes(k) ? e.title.above : e.title && e.titles?.includes(k - 1) ? e.title.below : e.starts?.includes(k) ? next : step; });
+}
+
 /** On a full page, the space between parts may give up this much of itself, as it does when TeX fills a page. */
 const GIVE = 0.14, MOST = 2.4;
 /** `short` is how much height is missing. */
@@ -18,7 +29,7 @@ export type Plan = { edits: Placement[]; shift: Shift } | { short: number };
 
 /** `height` is the page's own. Nothing is ever pushed off the page, and nothing is squeezed inside a bullet. */
 export function plan(page: PageText, height: number, edits: readonly Omit<Placement, 'ys'>[]): Plan {
-  const resized = edits.filter((e) => e.lines.length !== e.bullet.lines.length);
+  const resized = edits.filter((e) => e.lines.length !== e.bullet.lines.length || e.starts?.length);
   const still = (): Plan => ({ shift: () => 0, edits: edits.map((e) => ({ ...e, ys: e.bullet.lines.map((l) => l.y) })) });
   if (!resized.length) return still();
   const rows = [...page.lines].sort((a, b) => b.y - a.y);
@@ -27,7 +38,7 @@ export function plan(page: PageText, height: number, edits: readonly Omit<Placem
   const pinned = lead > foot.words[0]!.size * 3 && foot.y < 60 ? foot : null;
   const body = pinned ? rows.slice(0, -1) : rows;
   // Everything below a line that grew moves down by what it grew.
-  const bands = resized.map(({ bullet: b, lines }) => ({ hi: b.lines.at(-1)!.y - b.size * 0.32, by: (b.lines.length - lines.length) * leading(page, b) }));
+  const bands = resized.map((e) => { const b = e.bullet; return { hi: b.lines.at(-1)!.y - b.size * 0.32, by: e.starts?.length ? b.lines[0]!.y - b.lines.at(-1)!.y - steps(page, e).reduce((t, d) => t + d, 0) : (b.lines.length - e.lines.length) * leading(page, b) }; });
   const grow = -bands.reduce((t, b) => t + b.by, 0);
   const bottom = body.at(-1)!.y, side = Math.min(...body.map((l) => l.x));
   const floor = Math.max(pinned ? pinned.y + 18 : 0, Math.min(bottom, Math.max(28, Math.min(36, height - body[0]!.y - 8, side))));
@@ -51,6 +62,7 @@ export function plan(page: PageText, height: number, edits: readonly Omit<Placem
   if (page.shapes.some((s) => s.x1 - s.x0 > 40 && s.y1 - s.y0 > 40 && s.y1 - s.y0 < height * 0.8 && Math.abs(shift(s.y1) - shift(s.y0)) > 0.05)) return no;
   const placed: Placement[] = edits.map((e) => {
     const l = e.bullet.lines, step = leading(page, e.bullet), by = shift(l[0]!.y);
+    if (e.starts?.length) { const down = steps(page, e); let y = l[0]!.y + by; return { ...e, ys: e.lines.map((_, k) => (y -= k ? down[k - 1]! : 0)) }; }
     return { ...e, ys: e.lines.map((_, k) => by + (l[k]?.y ?? l.at(-1)!.y - step * (k - l.length + 1))) };
   });
   // Whatever else the page holds, no two rows may end up closer than its closest two were.

@@ -37,6 +37,22 @@ async function startWorker(pdf: typeof import('pdfjs-dist'), source: string): Pr
   return null;
 }
 
+/** The words of a PDF, page by page, for files someone adds about their work. Empty pages come back empty. */
+export async function pdfText(bytes: Uint8Array, most = 40): Promise<string[]> {
+  const { pdf, worker } = await load();
+  const task = pdf.getDocument({ data: bytes.slice(), ...(worker ? { worker } : {}) }), doc = await task.promise;
+  const pages: string[] = [];
+  try {
+    for (let i = 1; i <= Math.min(doc.numPages, most); i++) {
+      const page = await doc.getPage(i), content = await page.getTextContent();
+      let text = '';
+      for (const item of content.items) if ('str' in item) text += item.str + (item.hasEOL ? '\n' : ' ');
+      pages.push(text);
+    }
+  } finally { void task.destroy(); }
+  return pages;
+}
+
 /** A smaller copy, resized properly. Letting the screen shrink the big one makes small print look broken. */
 export function shrink(from: HTMLCanvasElement, width: number): HTMLCanvasElement {
   const out = document.createElement('canvas');

@@ -89,7 +89,8 @@ export class Stage {
     this.watch = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => this.look(this.focus));
     this.watch?.observe(host);
   }
-  private readonly hurry = (): void => { if (this.playing) this.fast = true; };
+  /** Plays what is playing at speed, as a click on the page does. */
+  readonly hurry = (): void => { if (this.playing) this.fast = true; };
   destroy(): void { this.stop(); this.watch?.disconnect(); this.host.removeEventListener('click', this.hurry); if (this.birdTimer) clearTimeout(this.birdTimer); this.cam.remove(); }
   /** Ends whatever is playing. Each scene checks whether it is still the current one. */
   stop(): void { this.run++; this.playing = false; this.fast = false; this.fx.replaceChildren(); this.moving.replaceChildren(); this.ink.hidden = false; this.hits.classList.remove('away'); this.paper.classList.remove('scanning', 'ending'); this.paper.style.transform = ''; }
@@ -290,6 +291,37 @@ export class Stage {
     if (Math.abs(own) >= 0.05) go.push({ box: { x: 0, y: was.y - 1, w: was.x - 2, h: was.h + 2 }, by: own });
     go.forEach((p) => blank(p.box));
     return go.map((p) => { const el = this.letters(before, page, p.box, go.length === 1); this.moving.append(el); return { el, by: p.by }; });
+  }
+
+  /** Whole parts of a page glide past each other to their new places. `went` tells where each row of the page before stands in the one after. */
+  async move(before: Baked, after: Baked, went: readonly (readonly number[])[], gone: () => boolean): Promise<void> {
+    this.clearMarks(); this.look(null);
+    if (prefersReducedMotion() || this.fast) { this.show(after); return; }
+    this.show(before);
+    const anims: Animation[] = [];
+    before.pages.forEach(({ width, height }, page) => {
+      const top = this.top(page), from = before.rows[page] ?? [], to = after.rows[page] ?? [];
+      const rows = from.map((r, i) => ({ ...r, by: r.y - (to[went[page]?.[i] ?? -1]?.y ?? r.y) })).sort((a, b) => b.y - a.y);
+      const parts: { y: number; end: number; by: number }[] = [];
+      for (const r of rows) {
+        const last = parts.at(-1);
+        if (last && Math.abs(last.by - r.by) < 0.05) continue;
+        const y = last ? top + height - (r.y + r.size * 0.95) : top;
+        if (last) last.end = y;
+        parts.push({ y, end: top + height, by: r.by });
+      }
+      const go = parts.filter((p) => Math.abs(p.by) >= 0.05).map((p) => ({ box: { x: 0, y: p.y, w: width, h: p.end - p.y }, by: p.by }));
+      go.forEach((p) => set(make('st-cover', this.moving), p.box));
+      // What rises passes over what sinks, on its own piece of paper, so their letters never mix.
+      for (const { box, by } of go.sort((a, b) => b.by - a.by)) {
+        const el = this.letters(before, page, box, true);
+        this.moving.append(el);
+        anims.push(el.animate([{ transform: 'none' }, { transform: `translateY(${by}px)` }], { duration: 900, easing: EASE, fill: 'both' }));
+      }
+    });
+    await Promise.all(anims.map((a) => a.finished.catch(() => undefined)));
+    if (gone()) return;
+    this.show(after); this.moving.replaceChildren();
   }
 
   /** One motion: weak words are struck together, then fade while the kept ones glide, the new ones come in and the page makes room. `back` is the way back, with nothing struck or marked. */

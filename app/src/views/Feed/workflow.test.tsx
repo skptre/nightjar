@@ -1,7 +1,7 @@
 import type { Profile } from '@/profile/types';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { NightjarDB } from '@/db/database';
 import { FeedView } from './FeedView';
 import { PipelineView } from '@/views/Pipeline/PipelineView';
@@ -38,6 +38,20 @@ it('opens a readable description, applies externally without claiming submission
   expect(await db.queryOne('SELECT * FROM applications')).toBeUndefined();
   fireEvent.click(screen.getByRole('button', { name: 'Mark applied' }));
   await waitFor(async () => expect((await db.queryOne<{ status: string }>('SELECT status FROM applications'))?.status).toBe('applied'));
+});
+it('starts tailoring from an open row, by button or by key, and says where to come back to', async () => {
+  const There = (): React.ReactNode => { const at = useLocation(); return <p>{`${at.pathname}${at.search} from ${(at.state as { from: string }).from}`}</p>; };
+  const visit = (): ReturnType<typeof render> => render(<MemoryRouter initialEntries={['/jobs']}><Routes><Route path="/jobs" element={<FeedView />} /><Route path="/studio" element={<There />} /></Routes></MemoryRouter>);
+  const first = visit();
+  fireEvent.click(await screen.findByRole('button', { name: /^Avionics Software Intern, / }));
+  await screen.findByText('Build flight simulation tools.');
+  fireEvent.click(screen.getAllByRole('button', { name: 'Tailor' })[0]!);
+  await screen.findByText('/studio?job=job from /jobs');
+  first.unmount(); visit();
+  // The row is still open, just as it was left.
+  await screen.findByText('Build flight simulation tools.');
+  fireEvent.keyDown(document.body, { key: 't' });
+  await screen.findByText('/studio?job=job from /jobs');
 });
 it('edits tracker next steps and retains interview milestones after an application is archived', async () => {
   await db.run("INSERT INTO applications (posting_id,status,created_at,updated_at) VALUES ('job','saved','2026-09-01','2026-09-01')");

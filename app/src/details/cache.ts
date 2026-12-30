@@ -6,6 +6,7 @@ import type { AcquisitionStatus, JobDetails, RequirementAssessment } from './typ
 import { DETAILS_VERSION, extractJobDetails } from './extract';
 import { assessRequirements } from './requirements';
 import { createUIYield, yieldToUser } from '@/lib/background';
+import { writeGeneration } from '@/db/write-generation';
 
 export interface CachedJobDetails { details: JobDetails; assessment: RequirementAssessment | null }
 
@@ -14,7 +15,19 @@ export function acquisitionStatus(value: unknown): AcquisitionStatus {
     ? value as AcquisitionStatus : 'unknown';
 }
 
+// What the details depend on: a job's id, listing and description, and the cache itself.
+const DETAIL_INPUTS = ['postings_cache.id', 'postings_cache.data', 'postings_cache.description', 'job_details_cache'];
+// Per database: the write count and profile of the last pass that found nothing to do.
+const settled = new WeakMap<Database, string>();
+
 export async function refreshJobDetails(db: Database, profile: Profile | null): Promise<number> {
+  // The full comparison reads every description twice over, so it runs again only once
+  // something it depends on has been written (or the profile changed) since it last found
+  // everything current. A pass that wrote anything is checked once more before settling.
+  const generation = writeGeneration(db, DETAIL_INPUTS);
+  const stamp = generation === undefined ? null : JSON.stringify([generation, DETAILS_VERSION,
+    profile?.graduation ?? null, profile?.work_auth ?? null, profile?.authorization_path ?? null]);
+  if (stamp !== null && settled.get(db) === stamp) return 0;
   // Compare inputs in SQLite. A warm launch transfers only pending IDs, never
   // thousands of unchanged documents through the native WebView bridge.
   const pending = await db.query<{ id: string }>(`SELECT p.id
@@ -65,6 +78,7 @@ export async function refreshJobDetails(db: Database, profile: Profile | null): 
   // Browser SQLite persists a snapshot per write: commit once, after CPU work
   // has yielded between chunks, rather than serializing the DB hundreds of times.
   await db.batch(statements);
+  if (stamp !== null && changed === 0) settled.set(db, stamp);
   return changed;
 }
 

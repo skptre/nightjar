@@ -314,21 +314,56 @@ pub async fn studio_font(names: Vec<String>) -> Result<tauri::ipc::Response, Str
     .map_err(|_| "none".to_string())?
 }
 
-/// Asks where to save and writes the PDF there. The place always comes from the person, never from the page.
+/// Whether a link may be opened for someone's portfolio: a public web address, never this computer or its network.
+fn public_link(url: &str) -> bool {
+    let Some(rest) = url.strip_prefix("https://").or_else(|| url.strip_prefix("http://")) else { return false };
+    let host = rest.split(['/', '?', '#']).next().unwrap_or("").rsplit('@').next().unwrap_or("").split(':').next().unwrap_or("").to_ascii_lowercase();
+    if host.is_empty() || host == "localhost" || host.ends_with(".local") || host.ends_with(".localhost") || !host.contains('.') { return false; }
+    if let Ok(ip) = host.parse::<std::net::Ipv4Addr>() { return !(ip.is_private() || ip.is_loopback() || ip.is_link_local() || ip.is_unspecified()); }
+    !host.starts_with('[') && url.len() <= 2000 && !url.chars().any(|c| c.is_whitespace() || c.is_control())
+}
+
+/// The page at a link someone gave about their work (a portfolio), read once with the system's own curl:
+/// that page and nothing else, at most 3 MB, within 10 seconds.
 #[tauri::command]
-pub async fn studio_save_pdf(app: tauri::AppHandle, name: String, bytes: Vec<u8>) -> Result<Option<String>, String> {
-    use tauri_plugin_dialog::DialogExt;
-    if bytes.len() > MAX_PDF || !bytes.starts_with(b"%PDF-") {
-        return Err("input".to_string());
+pub async fn studio_fetch_page(url: String) -> Result<String, String> {
+    if !public_link(&url) { return Err("link".to_string()); }
+    tauri::async_runtime::spawn_blocking(move || {
+        let out = std::process::Command::new("curl")
+            .args(["-sL", "--proto", "=http,https", "--max-redirs", "4", "--max-time", "10", "--max-filesize", "3000000", "-A", "Mozilla/5.0 (Macintosh) Nightjar", "--", &url])
+            .output().map_err(|_| "offline".to_string())?;
+        if !out.status.success() || out.stdout.is_empty() { return Err("offline".to_string()); }
+        Ok(String::from_utf8_lossy(&out.stdout[..out.stdout.len().min(3_000_000)]).into_owned())
+    })
+    .await
+    .map_err(|_| "offline".to_string())?
+}
+
+/// What a file is, from its own bytes: only a resume in one of these forms can be saved.
+fn save_kind(kind: &str, bytes: &[u8]) -> Option<(&'static str, &'static str)> {
+    match kind {
+        "pdf" if bytes.starts_with(b"%PDF-") => Some(("PDF", "pdf")),
+        "docx" if bytes.starts_with(b"PK\x03\x04") => Some(("Word", "docx")),
+        "tex" if !bytes.contains(&0) && std::str::from_utf8(bytes).is_ok_and(|t| t.contains('\\')) => Some(("LaTeX", "tex")),
+        _ => None,
     }
+}
+
+/// Asks where to save and writes the file there. The place always comes from the person, never from the page.
+#[tauri::command]
+pub async fn studio_save_file(app: tauri::AppHandle, name: String, kind: String, bytes: Vec<u8>) -> Result<Option<String>, String> {
+    use tauri_plugin_dialog::DialogExt;
+    let Some((label, ending)) = save_kind(&kind, &bytes).filter(|_| bytes.len() <= MAX_PDF) else {
+        return Err("input".to_string());
+    };
     let name: String = name.chars().filter(|c| !matches!(c, '/' | '\\' | ':' | '\0'..='\u{1f}')).take(120).collect();
     tauri::async_runtime::spawn_blocking(move || {
-        let Some(picked) = app.dialog().file().set_file_name(&name).add_filter("PDF", &["pdf"]).blocking_save_file() else {
+        let Some(picked) = app.dialog().file().set_file_name(&name).add_filter(label, &[ending]).blocking_save_file() else {
             return Ok(None);
         };
         let mut path = picked.into_path().map_err(|_| "save".to_string())?;
-        if path.extension().and_then(|e| e.to_str()).is_none_or(|e| !e.eq_ignore_ascii_case("pdf")) {
-            path.as_mut_os_string().push(".pdf");
+        if path.extension().and_then(|e| e.to_str()).is_none_or(|e| !e.eq_ignore_ascii_case(ending)) {
+            path.as_mut_os_string().push(format!(".{ending}"));
         }
         std::fs::write(&path, bytes).map_err(|_| "save".to_string())?;
         Ok(path.file_name().map(|n| n.to_string_lossy().into_owned()))
@@ -340,6 +375,16 @@ pub async fn studio_save_pdf(app: tauri::AppHandle, name: String, bytes: Vec<u8>
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn saves_only_what_a_file_says_it_is() {
+        assert_eq!(save_kind("pdf", b"%PDF-1.7"), Some(("PDF", "pdf")));
+        assert_eq!(save_kind("docx", b"PK\x03\x04rest"), Some(("Word", "docx")));
+        assert_eq!(save_kind("tex", b"\\documentclass{article}"), Some(("LaTeX", "tex")));
+        for (kind, bytes) in [("pdf", &b"PK\x03\x04"[..]), ("docx", b"%PDF-"), ("tex", b"plain words"), ("tex", b"\\a\0b"), ("sh", b"#!/bin/sh"), ("app", b"PK\x03\x04")] {
+            assert_eq!(save_kind(kind, bytes), None);
+        }
+    }
 
     #[test]
     fn looks_in_the_usual_places_before_the_path() {
@@ -395,3 +440,17 @@ mod tests {
         std::fs::remove_dir_all(&folder).expect("cleanup");
     }
 }
+
+#[cfg(test)]
+mod link_tests {
+    use super::public_link;
+    #[test]
+    fn opens_public_pages_only() {
+        assert!(public_link("https://maya.dev/projects"));
+        assert!(public_link("http://www.example.com/a?b=c"));
+        for bad in ["file:///etc/passwd", "https://localhost:3000", "http://127.0.0.1/x", "http://192.168.1.4", "http://10.0.0.1", "https://printer.local", "https://intranet/x", "ftp://x.com", "https://a.com/ b", "https://user@169.254.1.1/"] {
+            assert!(!public_link(bad), "{bad}");
+        }
+    }
+}
+

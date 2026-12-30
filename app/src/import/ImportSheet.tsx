@@ -32,7 +32,7 @@ const plural = (n: number, one: string, many = `${one}s`): string => `${n.toLoca
 interface Loaded { name: string; headers: string[]; rows: string[][]; source: Source }
 
 /** Bring a tracker in from Simplify, Huntr, Teal or any spreadsheet: choose a file, check it, add it. */
-export function ImportSheet({ open, onClose, onChanged }: { open: boolean; onClose: () => void; onChanged: () => void }): React.ReactNode {
+export function ImportSheet({ open, dropped = null, onClose, onChanged }: { open: boolean; dropped?: File | null; onClose: () => void; onChanged: () => void }): React.ReactNode {
   const { db } = useDatabase();
   const { toast } = useToast();
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -90,6 +90,9 @@ export function ImportSheet({ open, onClose, onChanged }: { open: boolean; onClo
       requestAnimationFrame(() => sheetRef.current?.querySelector<HTMLElement>('[data-first]')?.focus({ preventScroll: true }));
     } catch (failure) { setFile(null); setError(failure instanceof Error ? failure.message : 'Couldn’t read that file.'); }
   };
+
+  // A file dropped on the window: read it as if chosen. After the reset above, which runs first on opening.
+  useEffect(() => { if (open && dropped) void choose(dropped); }, [open, dropped]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const adding = plan?.add.filter((_, i) => !left.has(i)) ?? [];
   const run = async (): Promise<void> => {

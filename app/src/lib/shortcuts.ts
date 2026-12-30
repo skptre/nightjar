@@ -10,7 +10,11 @@ export const SHORTCUTS: ShortcutGroup[] = [
   ] },
   { label: 'In Jobs', keys: [
     [['↑', '↓'], 'Move through jobs'], [['Enter'], 'Read the full description'], [['←', '→'], 'Previous or next posting while reading'],
-    [['S'], 'Save, or take a save back'], [['O'], 'Open the application page'], [['A'], 'Mark as applied'], [['X'], 'Not interested'],
+    [['S'], 'Save, or take a save back'], [['O'], 'Open the application page'], [['T'], 'Tailor your resume to it'], [['A'], 'Mark as applied'], [['X'], 'Not interested'],
+  ] },
+  { label: 'While tailoring', keys: [
+    [['Enter'], 'Hurry the reading along, or answer a question'], [['1', '–', '9'], 'Pick an answer'], [['A'], 'Keep every change'],
+    [['S'], 'Save the PDF'], [['O'], 'Open the application page'], [['N'], 'Next job'],
   ] },
 ];
 

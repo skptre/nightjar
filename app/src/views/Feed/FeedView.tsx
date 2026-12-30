@@ -1,6 +1,7 @@
 import { JobDetail } from '@/components/JobDetail';
 import { AS_TYPED } from '@/lib/input';
 import { explainFit, leftOut as jobsLeftOut, type Fit, type Why } from '@/match/match';
+import { findResume, matchAll, settleNow, useMatch } from '@/match/match-store';
 import { activeFilters, filterPostings, inNewList, MODES, NO_FILTERS, POSTED_OPTIONS, WHY_LABEL, type FilterState } from './filters';
 import { filtersOf, findSaved, readSavedSearches, saveSearch, updateSavedSearch, useSavedSearches, writeSavedSearches, type SavedSearch } from './saved-searches';
 import { isNew, markAllSeen, markOpened, noteLook, useSeen } from './seen';
@@ -24,7 +25,8 @@ import { removeApplication, restoreRemovedApplication } from '@/outcomes/outcome
 import { useDensity } from '@/hooks/useAppearance';
 import { openExternal } from '@/lib/platform';
 import { companyKey } from '@/lib/company-key';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { upNext, type BackFrom, type StudioFrom } from '@/views/Studio/next';
 import { focusHeaderSearch } from '@/lib/search';
 import { useToast } from '@/components/Toast';
 import { Panel } from '@/motion/Panel';
@@ -81,8 +83,9 @@ export function FeedView(): React.ReactNode {
   const feed = useSyncExternalStore(feedSubscribe, feedSnapshot);
   const {
     rawRows, pendingRows, loaded, viewMode, selectedCategories, selectedDomains, selectedModes,
-    search, locationFilter, companyFilter, postedWithin, newFrom, leftOut, detailId, openId, selectedIndex, quote,
+    search, locationFilter, companyFilter, postedWithin, newFrom, leftOut, detailId, openId, selectedIndex, quote, matchSort, strongOnly,
   } = feed;
+  const match = useMatch();
   const seen = useSeen();
   const saved = useSavedSearches();
 
@@ -173,14 +176,30 @@ export function FeedView(): React.ReactNode {
     return () => { left = true; };
   }, [db, loadSignature]);
 
-  const filters = useMemo<FilterState>(() => ({ viewMode, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, postedWithin, leftOut, newFrom: null, search: deferredSearch }),
-    [viewMode, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, postedWithin, leftOut, deferredSearch]);
+  const filters = useMemo<FilterState>(() => ({ viewMode, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, postedWithin, leftOut, newFrom: null, search: deferredSearch, matchSort, strongOnly }),
+    [viewMode, selectedCategories, selectedDomains, selectedModes, companyFilter, locationFilter, postedWithin, leftOut, deferredSearch, matchSort, strongOnly]);
+  // The resume's fit orders the list only once a whole run is done, so rows never move while being read.
+  const settledFits = match.settled;
+  const fitScore = useMemo(() => (match.resume && settledFits.size ? (id: string): number | null => settledFits.get(id)?.score ?? null : undefined), [match.resume, settledFits]);
   // What the filters allow, new or not; opening a job doesn't change it.
-  const matching = useMemo(() => filterPostings(rawRows, filters, { profile, watched, seen: NOTHING_SEEN }), [rawRows, filters, profile, watched]);
+  const matching = useMemo(() => filterPostings(rawRows, filters, { profile, watched, seen: NOTHING_SEEN, fit: fitScore }), [rawRows, filters, profile, watched, fitScore]);
   const newCount = useMemo(() => matching.reduce((n, posting) => n + (isNew(posting, seen) ? 1 : 0), 0), [matching, seen]);
+  // How many of these the resume fits strongly, for the chip that shows only them.
+  const strongCount = useMemo(() => (fitScore ? (strongOnly ? matching : filterPostings(rawRows, { ...filters, strongOnly: true }, { profile, watched, seen: NOTHING_SEEN, fit: fitScore })).length : 0), [fitScore, strongOnly, matching, rawRows, filters, profile, watched]);
   const postings = useMemo(() => newFrom === null ? matching : matching.filter((posting) => inNewList(posting, seen, newFrom)), [matching, newFrom, seen]);
   const notes = useMemo(() => lookalikeNotes(rawRows), [rawRows]);
   const fitOf = useMemo(() => profile ? (posting: PostingRowData): Fit => explainFit(posting, profile, { watched }) : undefined, [profile, watched]);
+
+  useEffect(() => { void findResume(db); }, [db, match.resume]);
+  // Score what is being looked at: this list, in this order. Another filter scores its own list when chosen;
+  // everything already scored is kept, so going back costs nothing.
+  const visibleRef = useRef<PostingRowData[]>([]);
+  const [listKey, setListKey] = useState('');
+  useEffect(() => {
+    if (!loaded || !rawRows.length || !match.resume) return;
+    const list = visibleRef.current.filter((row) => !row.closed_at);
+    void matchAll(db, list, Math.min(list.length, 300));
+  }, [db, loaded, rawRows, match.resume, listKey]);
 
   // Being here is what makes jobs stop being new. The first download doesn't count: nothing on it is news.
   const settled = loaded && syncStatus !== 'syncing';
@@ -199,6 +218,9 @@ export function FeedView(): React.ReactNode {
   useEffect(() => () => { if (feedSnapshot().newFrom !== null) setFeed({ newFrom: null }); }, []);
 
   const postingIds = useMemo(() => postings.map((posting) => posting.id), [postings]);
+  visibleRef.current = postings;
+  const nowKey = `${String(postings.length)}:${postings[0]?.id ?? ''}:${postings.at(-1)?.id ?? ''}`;
+  useEffect(() => { setListKey(nowKey); }, [nowKey]);
   const idsRef = useRef(postingIds);
   idsRef.current = postingIds;
   const emptyState = getFeedEmptyState(rawRows.length, syncStatus);
@@ -389,6 +411,11 @@ export function FeedView(): React.ReactNode {
   }, [db, rawRows, toast, bumpReload, bringBack]);
   const hidePosting = useCallback((id: string): void => handleAction(id, 'skip'), [handleAction]);
 
+  /** The Studio does the work, then brings them back to this list. The jobs after this one go along, so the next is a key away there. */
+  // The Studio can take a moment to open. Keys pressed meanwhile (Enter to hurry it along) belong to it, not to this list.
+  const [leaving, setLeaving] = useState(false), leavingRef = useRef(false);
+  const tailor = useCallback((id: string): void => { leavingRef.current = true; setLeaving(true); void navigate(`/studio?job=${encodeURIComponent(id)}`, { state: { from: '/jobs', next: upNext(visibleRef.current, id) } satisfies StudioFrom }); }, [navigate]);
+
   const applyPosting = useCallback((id: string): void => handleAction(id, 'open'), [handleAction]);
 
   /** The bookmark saves a role, or un-saves one that is only saved. */
@@ -494,6 +521,18 @@ export function FeedView(): React.ReactNode {
     afterRender(runCenter);
   }, [postingIds, runCenter]);
   useEffect(() => { sheetScrollRef.current?.scrollTo?.(0, 0); setReading(false); }, [detailId]);
+  // Back from tailoring several in a row: the last one tailored is the open row, in view.
+  const back = (useLocation().state as BackFrom | null)?.tailored, backDone = useRef<string | null>(null);
+  useEffect(() => {
+    if (!back || backDone.current === back) return;
+    const idx = postingIds.indexOf(back);
+    if (idx < 0) return;
+    backDone.current = back;
+    if (feedSnapshot().openId === back) return;
+    pendingCenter.current = back;
+    setFeed({ openId: back, selectedIndex: idx });
+    afterRender(runCenter);
+  }, [back, postingIds, runCenter]);
   // Past the title and Apply button, the bar takes over both.
   const onSheetScroll = (e: React.UIEvent<HTMLDivElement>): void => {
     sheetThumb.onScroll(e);
@@ -541,19 +580,22 @@ export function FeedView(): React.ReactNode {
     },
     onSearchFocus: focusHeaderSearch,
     onEscape: handleEscape,
-    disabled: filtersOpen,
+    disabled: filtersOpen || leaving,
   });
   useDialogFocus(sheetRef, sheetOpen);
   useDialogFocus(filtersRef, filtersOpen);
   // Arrows step through postings while the sheet is open; Enter opens the open row.
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
+      if (leavingRef.current) return;
       const el = document.activeElement as HTMLElement | null;
       if (el && ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)) return;
       if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
       const s = feedSnapshot();
       if (s.detailId && e.key === 'ArrowRight') { e.preventDefault(); step(1); }
       if (s.detailId && e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      const on = s.detailId ?? s.openId;
+      if (on && !filtersOpen && e.key.toLowerCase() === 't' && !s.rawRows.find((row) => row.id === on)?.closed_at) { e.preventDefault(); tailor(on); return; }
       if (!s.detailId && !filtersOpen && e.key === 'Enter' && s.openId && (!el || el === document.body)) {
         e.preventDefault();
         openSheet(s.openId, innerRef.current?.querySelector<HTMLElement>(rowSelector(s.openId)) ?? null);
@@ -620,6 +662,8 @@ export function FeedView(): React.ReactNode {
           <div className="title">
             <h1 className="h1">Jobs</h1>
             <span className="count" aria-live="polite">{loading ? '' : countLabel}</span>
+            {match.resume === null && !loading && <Link to="/studio" className="count match-progress match-add">Add your resume to see how well you match</Link>}
+            {match.progress && match.progress.total > 300 && <span className="count match-progress" title="Reading each posting against your resume, on this computer">Matching to your resume · {Math.round((100 * match.progress.done) / match.progress.total)}%</span>}
           </div>
           <div className="tools">
             {saved.length > 0 && <div className="saved-wrap">
@@ -640,6 +684,7 @@ export function FeedView(): React.ReactNode {
           </div>}
           <button type="button" className="chip bar-chip" aria-pressed={newFrom !== null} onClick={() => refilter({ newFrom: newFrom === null ? Date.now() : null })}
             title="Arrived since you last looked, and not opened yet">New{newCount > 0 && <span className="n tnum">{newCount.toLocaleString('en-US')}</span>}</button>
+          {(strongCount > 0 || strongOnly) && <button type="button" className="chip bar-chip" aria-pressed={strongOnly} title="Jobs your resume fits strongly: 70 and up" onClick={() => refilter({ strongOnly: !strongOnly })}>Strong match<span className="n tnum">{strongCount.toLocaleString('en-US')}</span></button>}
           {newFrom !== null && newCount > 0 && <button type="button" className="txt" onClick={() => { const back = markAllSeen(); toast('Everything is marked as seen', 'success', { actions: [{ label: 'Undo', onClick: back }] }); }}>Mark all as seen</button>}
           {chips.map((item) => <button key={item.key} type="button" className="chip bar-chip on" onClick={() => refilter(item.off)} aria-label={`Remove filter: ${item.label}`}>
             <span>{item.label}</span><Glyph name="close" size={9} width={2} /></button>)}
@@ -651,8 +696,8 @@ export function FeedView(): React.ReactNode {
         </div>
         {companyFilter && companyName && <CompanyBar rows={rawRows} name={companyName} canFit={profile !== null} />}
         <div className="colhead-wrap">
-          <div className="colhead cols jobs-cols">
-            <span>Role</span><span className="c-loc">Location</span><span className="c-pay">Pay</span><span style={{ textAlign: 'right' }}>Posted</span>
+          <div className={`colhead cols jobs-cols${match.resume ? ' with-match' : ''}`}>
+            <span>Role</span>{match.resume && <span className="c-match"><button type="button" aria-pressed={matchSort} title={matchSort ? 'Back to the usual order' : 'Best match to your resume first'} onClick={() => { settleNow(); setFeed({ matchSort: !matchSort }); resetListPosition(); }}>Match{matchSort && <Glyph name="down" size={10} />}</button></span>}<span className="c-loc">Location</span><span className="c-pay">Pay</span><span style={{ textAlign: 'right' }}>Posted</span>
           </div>
           <span />
         </div>
@@ -707,8 +752,8 @@ export function FeedView(): React.ReactNode {
                     else if (!entrance.prev.has(posting.id)) anim = `${entrance.name} 220ms var(--out) ${String(Math.min(fresh++, 8) * 20)}ms backwards`;
                   }
                   return <PostingRow key={posting.id} posting={posting} open={posting.id === openId} anim={anim} pop={pop}
-                    dataToken={dataToken} fresh={isNew(posting, seen)} viewed={seen.opened.has(posting.id)} note={notes.get(posting.id)} query={deferredSearch} fitOf={fitOf}
-                    onToggle={toggleRow} onSave={toggleSave} onApply={applyPosting} onHide={hidePosting} onReadFull={openSheet} />;
+                    dataToken={dataToken} fresh={isNew(posting, seen)} viewed={seen.opened.has(posting.id)} note={notes.get(posting.id)} query={deferredSearch} fitOf={fitOf} match={match.resume ? match.fits.get(posting.id) ?? null : undefined}
+                    onToggle={toggleRow} onSave={toggleSave} onApply={applyPosting} onTailor={tailor} onHide={hidePosting} onReadFull={openSheet} />;
                 })}
                 <div style={{ height: Math.max(0, total - offsetOf(end)) }} aria-hidden="true" />
                 {newFrom !== null && end === postings.length && <div className="list-end"><span>{newCount ? 'That’s everything new.' : 'You’re caught up.'}</span>
@@ -746,7 +791,7 @@ export function FeedView(): React.ReactNode {
               {shownSheet && <div key={shownSheet.id} className="sheet-body" style={{ animation: `${sheetAnim} 220ms var(--out) both` }}>
                 <JobDetail posting={shownSheet} fitOf={fitOf} quote={sheetOpen ? quote : null} active={sheetOpen} hold={rising} dataToken={dataToken} onAction={handleAction} pop={pop} onSave={() => toggleSave(shownSheet.id)}
                   onCompany={(job) => { closeSheet(); refilter({ ...NO_FILTERS(), viewMode: 'all', search: '', newFrom: null, companyFilter: companyKey(job.company) }); }}
-                  onTailor={(job) => { void navigate(`/studio?job=${encodeURIComponent(job.id)}`); }} />
+                  onTailor={(job) => tailor(job.id)} />
               </div>}
             </div>
             <div className="thumb-track" aria-hidden="true"><div ref={sheetThumb.thumbRef} className="thumb" /></div>

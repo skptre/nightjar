@@ -8,6 +8,10 @@ import { permissionNote, MODE_LABEL, whoCanApply, type Highlights, type WorkMode
 import { locationSummary, postingLocations } from '@/lib/location';
 import { findWatched, toggleWatch, useWatchlist } from '@/hooks/useWatchlist';
 import { FITS_GRADUATION, type Fit } from '@/match/match';
+import type { JobFit } from '@/match/engine';
+import { ScoreRing } from '@/components/ScoreRing';
+import { BAND_LABEL, band, summarize, showsOf } from '@/match/labels';
+import { useMatch } from '@/match/match-store';
 import { matchedParts } from './filters';
 
 export interface PostingRowData {
@@ -200,9 +204,12 @@ interface PostingRowProps {
   query?: string;
   /** How it suits this person; worked out only when opened. */
   fitOf?: ((posting: PostingRowData) => Fit | null) | undefined;
+  /** How well their resume fits it: undefined with no resume, null while it's being worked out. */
+  match?: JobFit | null | undefined;
   onToggle: (id: string) => void;
   onSave: (id: string) => void;
   onApply: (id: string) => void;
+  onTailor?: ((id: string) => void) | undefined;
   onHide: (id: string) => void;
   onReadFull: (id: string, row: HTMLElement | null, quote?: string) => void;
 }
@@ -223,8 +230,31 @@ function WatchLink({ posting, open }: { posting: PostingRowData; open: boolean }
   </button>;
 }
 
+/** The resume's fit as one number, quiet unless it's strong. */
+function MatchCell({ fit }: { fit: JobFit | null }): React.ReactNode {
+  if (!fit) return <span className="jrow-cell c-match wait" aria-hidden="true"><i /></span>;
+  if (fit.score === null) return <span className="jrow-cell c-match none" title={fit.described ? 'The posting lists nothing to match against' : 'Its description hasn’t arrived yet; the match follows when it does'}>–</span>;
+  const s = summarize(fit.asks), b = band(fit.score);
+  return <span className={`jrow-cell c-match m-${b}${s.total ? '' : ' bg-only'}`}>
+    <ScoreRing score={fit.score} muted={!s.total} title={`${BAND_LABEL[b]}. ${s.total ? `Your resume ${showsOf(s.shown, s.total)}${s.partly ? `, and part of ${String(s.partly)} more` : ''}.` : 'It lists nothing to check, so this follows your background.'}`} />
+  </span>;
+}
+
+/** What the resume has and lacks for this job, in two lines. */
+function MatchGroup({ fit }: { fit: JobFit }): React.ReactNode {
+  const s = summarize(fit.asks, useMatch().resume?.lines);
+  return <div className="hl-group match-group">
+    <p className="hl-label">{s.total ? `Your resume ${showsOf(s.shown, s.total)}` : 'Your match'}</p>
+    <ul className="hl-list">
+      {s.have.length > 0 && <li><span><b className="mg-k">Has</b>{s.have.join(', ')}</span></li>}
+      {s.missing.length > 0 && <li><span><b className="mg-k">Missing</b>{s.missing.join(', ')}</span></li>}
+      {!s.total && <li><span>It lists nothing to check against, so the score follows how close your background is.</span></li>}
+    </ul>
+  </div>;
+}
+
 /** A job row that opens in place to show highlights, with the full posting a click away. */
-export const PostingRow = memo(function PostingRow({ posting, open, anim, pop, dataToken, fresh = false, viewed = false, note, query = '', fitOf, onToggle, onSave, onApply, onHide, onReadFull }: PostingRowProps): React.ReactNode {
+export const PostingRow = memo(function PostingRow({ posting, open, anim, pop, dataToken, fresh = false, viewed = false, note, query = '', fitOf, match, onToggle, onSave, onApply, onTailor, onHide, onReadFull }: PostingRowProps): React.ReactNode {
   // Load the preview the first time the row opens, and keep it while it folds away.
   const [armed, setArmed] = useState(open);
   if (open && !armed) setArmed(true);
@@ -243,12 +273,13 @@ export const PostingRow = memo(function PostingRow({ posting, open, anim, pop, d
     style={anim ? { animation: anim } : undefined}>
     <div className="rz">
       <div className="jrow-line">
-        <button type="button" className="jrow-main cols jobs-cols" aria-expanded={open}
-          aria-label={`${title}, ${posting.company}${note ? `, ${note}` : ''}, ${place}, ${posting.pay_label ?? 'pay not listed'}, ${dated ? 'posted' : 'found'} ${ageLong(postedAt(posting)).toLowerCase()}${fresh ? ', new' : viewed ? ', opened before' : ''}`} onClick={() => onToggle(posting.id)}>
+        <button type="button" className={`jrow-main cols jobs-cols${match !== undefined ? ' with-match' : ''}`} aria-expanded={open}
+          aria-label={`${title}, ${posting.company}${note ? `, ${note}` : ''}${match?.score != null ? `, ${BAND_LABEL[band(match.score)].toLowerCase()} ${String(match.score)}` : ''}, ${place}, ${posting.pay_label ?? 'pay not listed'}, ${dated ? 'posted' : 'found'} ${ageLong(postedAt(posting)).toLowerCase()}${fresh ? ', new' : viewed ? ', opened before' : ''}`} onClick={() => onToggle(posting.id)}>
           <span className="jrow-role">
             <CompanyMark name={posting.company} />
             <span><span className="jrow-title" title={title}>{fresh && <span className="new-dot" aria-hidden="true" />}<Marked text={title} query={query} /></span><span className="jrow-co"><Marked text={posting.company} query={query} />{note && <span className="jrow-note"> · {note}</span>}</span></span>
           </span>
+          {match !== undefined && <MatchCell fit={match} />}
           <span className="jrow-cell c-loc" title={posting.openings ? placesByState(allLocations) : allLocations.join('; ') || 'Location not listed'}>{place}</span>
           <span className={`jrow-cell c-pay ${posting.pay_label ? 'pay' : 'none'}`} title={posting.pay_label ? undefined : 'The posting doesn’t give a pay figure'}>
             {posting.pay_label ?? '–'}
@@ -264,7 +295,7 @@ export const PostingRow = memo(function PostingRow({ posting, open, anim, pop, d
           {armed && <div className="jrow-body" data-body aria-hidden={!open} style={{ opacity: open ? 1 : 0 }}>
             {!settled ? <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 560 }} aria-label="Loading highlights" role="status">
               <span className="sk" style={{ width: '92%' }} /><span className="sk" style={{ width: '78%' }} /><span className="sk" style={{ width: '64%' }} />
-            </div> : groups.length ? <div className="hl-groups">{groups.map(group => <div key={group.label} className="hl-group">
+            </div> : groups.length || match ? <div className="hl-groups">{match && <MatchGroup fit={match} />}{groups.map(group => <div key={group.label} className="hl-group">
               <p className="hl-label">{group.label}</p>
               <ul className="hl-list">{[...(group.note?.warn ? [group.note] : []), ...group.lines.map(text => ({ text, warn: false })), ...(group.note && !group.note.warn ? [group.note] : [])]
                 .map((line, k) => <li key={k} className={line.warn ? 'hl-warn' : undefined}>{group.quoted
@@ -276,6 +307,7 @@ export const PostingRow = memo(function PostingRow({ posting, open, anim, pop, d
                 : 'The full story is on the company site. You can still save it and apply there.'}</p>}
             <div className="hl-cta">
               <button type="button" className="solid" tabIndex={open ? 0 : -1} title={posting.openings ? `Open ${posting.company}’s own list (O)` : 'Open the application page (O)'} onClick={() => onApply(posting.id)}>{posting.openings ? `See all ${String(posting.openings)} openings` : 'Apply'} <Glyph name="ext" size={13} className="ext" /></button>
+              {onTailor && <button type="button" className="ghost" tabIndex={open ? 0 : -1} title="Tailor your resume to this job (T)" onClick={() => onTailor(posting.id)}>Tailor</button>}
               <button type="button" className="link" tabIndex={open ? 0 : -1} title="Read the full description (Enter)" onClick={e => onReadFull(posting.id, e.currentTarget.closest('.jrow'))}>
                 <span className="u">Read full description</span><Glyph name="go" size={14} />
               </button>

@@ -2,7 +2,7 @@ CREATE TABLE schema_version (
   version INTEGER NOT NULL
 );
 
-INSERT INTO schema_version (version) VALUES (11);
+INSERT INTO schema_version (version) VALUES (15);
 
 CREATE TABLE postings_cache (
   id              TEXT PRIMARY KEY,
@@ -158,7 +158,26 @@ CREATE TABLE studio_versions (
   edits      TEXT NOT NULL,
   file_id    TEXT,
   created_at TEXT NOT NULL,
-  updated_at TEXT NOT NULL
+  updated_at TEXT NOT NULL,
+  letter     TEXT,
+  parts      TEXT
 );
 CREATE INDEX idx_studio_files ON studio_files(file_id, part);
 CREATE INDEX idx_studio_versions ON studio_versions(resume_id, posting_id);
+CREATE TABLE match_asks (
+  posting_id TEXT PRIMARY KEY,
+  source     TEXT NOT NULL,
+  asks       TEXT NOT NULL
+);
+CREATE TABLE match_vectors (
+  key    TEXT PRIMARY KEY,
+  vector TEXT NOT NULL
+);
+CREATE INDEX idx_postings_open_list ON postings_cache(id, first_seen_at, closed_at, category, category_tags,
+  (CASE WHEN json_valid(role_classification) THEN json_object('domain_tags', json_extract(role_classification, '$.domain_tags')) END),
+  term, eligibility, score, score_breakdown, (CASE WHEN description IS NOT NULL THEN 1 ELSE 0 END), data)
+  WHERE closed_at IS NULL;
+CREATE INDEX idx_job_details_pay ON job_details_cache(posting_id,
+  (CASE WHEN json_valid(details_json) THEN json_extract(details_json, '$.compensation.status') END),
+  (CASE WHEN json_valid(details_json) THEN json_extract(details_json, '$.compensation.ranges') END));
+CREATE INDEX idx_postings_classification_version ON postings_cache(classification_version);

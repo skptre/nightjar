@@ -15,6 +15,8 @@ vi.mock('@/providers/SyncProvider', () => ({
   }),
 }));
 
+vi.mock('@/components/Toast', () => ({ useToast: () => ({ toast: vi.fn() }) }));
+
 vi.mock('@/hooks/useNetworkStatus', () => ({
   useNetworkStatus: () => ({ online: testState.online }),
 }));

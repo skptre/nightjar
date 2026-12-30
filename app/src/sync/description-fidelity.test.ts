@@ -43,7 +43,7 @@ describe('complete source descriptions in client fallback', () => {
     ['smartrecruiters', 'https://jobs.smartrecruiters.com/Acme/123',
       { jobAd: { sections: { qualifications: { title: 'Required', text: '<p>Graduating 2028.</p>' } } } }],
   ])('preserves %s detail structure', async (source, url, data) => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => data }));
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => Response.json(data)));
     const result = await new DescriptionFetcher().fetchOne({
       id: 'test', source, url, source_job_id: '123', company_slug: 'acme',
     });

@@ -1,8 +1,10 @@
 /** Opens a resume PDF, tells what can be edited, and writes a new copy with some lines changed. */
 import fontkit from '@pdf-lib/fontkit';
 import { PDFDocument } from 'pdf-lib';
-import { addWholeFont, layOut, readPage, writeEdits, type Bullet, type EditProblem, type PageText, type PdfFont, type Placement } from './pdf-text';
+import { addWholeFont, alikeSigns, layOut, readPage, titleOf, writeEdits, type Bullet, type EditProblem, type PageText, type PdfFont, type Placement } from './pdf-text';
 import { plan } from './plan';
+import { bulletsOf, partsOf } from '../split';
+import { arrange, type Order } from './arrange';
 import { wholeFont } from './fonts';
 import { readStructure, room, type Resume } from '../reader';
 
@@ -55,8 +57,8 @@ export interface Written { bytes: Uint8Array; problems: Map<string, Problem>; ro
 type Laid = Omit<Placement, 'ys'> & { loose: boolean };
 
 /** Breaks the new words of one page into rows. */
-async function layOutPage(doc: PDFDocument, page: PageText, blocks: ReadonlyMap<string, Bullet>, words: ReadonlyMap<string, string>, problems: Map<string, Problem>): Promise<Laid[]> {
-  const edits: Laid[] = [], whole = new Map<PdfFont, PdfFont>();
+async function layOutPage(doc: PDFDocument, page: PageText, blocks: ReadonlyMap<string, Bullet>, words: ReadonlyMap<string, string>, problems: Map<string, Problem>, whole = new Map<PdfFont, PdfFont>()): Promise<Laid[]> {
+  const edits: Laid[] = [];
   for (const bullet of blocks.values()) {
     if (bullet.page !== page.index) continue;
     const text = words.get(bullet.id);
@@ -64,11 +66,12 @@ async function layOutPage(doc: PDFDocument, page: PageText, blocks: ReadonlyMap<
     let laid = layOut(page, bullet, text, (f) => whole.get(f));
     if (!('lines' in laid) && laid.kind === 'letters') {
       // Only now is the complete font worth adding to the file.
-      for (const font of new Set(bullet.lines.flatMap((l) => l.words.flatMap((w) => w.glyphs.map((g) => g.font))))) {
+      const title = partsOf(text).some((p) => p.title) ? titleOf(page, bullet)?.glyph.font : undefined;
+      for (const font of new Set([...bullet.lines.flatMap((l) => l.words.flatMap((w) => w.glyphs.map((g) => g.font))), ...(title ? [title] : [])])) {
         if (whole.has(font)) continue;
         const bytes = await wholeFont(font.name);
         const added = bytes && await addWholeFont(doc, page, font, bytes);
-        if (added) whole.set(font, added);
+        if (added && !whole.has(font)) whole.set(font, added);
       }
       laid = layOut(page, bullet, text, (f) => whole.get(f));
     }
@@ -101,25 +104,63 @@ export async function writeResume(original: Uint8Array, words: ReadonlyMap<strin
   }
   return { bytes: await doc.save({ updateFieldAppearances: false }), problems, rows };
 }
-const resized = (e: Laid): boolean => e.lines.length !== e.bullet.lines.length;
+const resized = (e: Laid): boolean => e.lines.length !== e.bullet.lines.length || Boolean(e.starts?.length);
 
 export type Fit = true | 'length' | 'letters' | 'page' | 'loose';
+interface Reading { doc: PDFDocument; pages: PageText[]; structure: Resume; whole: Map<PdfFont, PdfFont> }
+/** Trying one wording after another reads the file once. Nothing is ever written into this copy. */
+const readings = new WeakMap<Uint8Array, Promise<Reading>>();
+function reading(original: Uint8Array): Promise<Reading> {
+  let r = readings.get(original);
+  if (!r) {
+    r = load(original).then(({ doc, pages }) => { doc.registerFontkit(fontkit); return { doc, pages, structure: readStructure(pages), whole: new Map<PdfFont, PdfFont>() }; });
+    r.catch(() => readings.delete(original));
+    readings.set(original, r);
+  }
+  return r;
+}
 /**
  * Whether one line can say this. `others` are wordings already on the page. Only the ones that grew
  * count against the space, so taking any of them back later can never push this one out.
  */
 export async function fitsResume(original: Uint8Array, line: string, text: string, others: ReadonlyMap<string, string> = new Map()): Promise<Fit> {
-  const { doc, pages } = await load(original);
-  doc.registerFontkit(fontkit);
-  const blocks = readStructure(pages).blocks, b = blocks.get(line);
+  const { doc, pages, structure, whole } = await reading(original), blocks = structure.blocks, b = blocks.get(line);
   if (!b) return 'length';
   const page = pages[b.page]!, problems = new Map<string, Problem>();
-  const edits = await layOutPage(doc, page, blocks, new Map([...others, [line, text]]), problems);
+  const edits = await layOutPage(doc, page, blocks, new Map([...others, [line, text]]), problems, whole);
   const bad = problems.get(line);
   if (bad) return bad.kind === 'letters' ? 'letters' : 'length';
   const mine = edits.find((e) => e.bullet.id === line);
   if (!mine || !resized(mine)) return true;
-  const grows = mine.lines.length > b.lines.length;
-  if ('short' in plan(page, doc.getPage(b.page).getHeight(), grows ? edits.filter((e) => e.lines.length > e.bullet.lines.length) : [mine])) return 'page';
+  const more = (e: Laid): boolean => e.lines.length > e.bullet.lines.length || Boolean(e.starts?.length), grows = more(mine);
+  if ('short' in plan(page, doc.getPage(b.page).getHeight(), grows ? edits.filter(more) : [mine])) return 'page';
+  if (mine.starts?.length) {
+    // Two bullets have to read back as two, just as anyone's software will see them.
+    const was = structure.lines.map((l) => l.text), at = [...blocks.keys()].indexOf(line), parts = bulletsOf(text), names = partsOf(text).filter((p) => p.title);
+    const again = await openResume((await writeResume(original, new Map([[line, text]]))).bytes), now = again.lines.map((l) => l.text);
+    if (names.some((n) => !again.parts.some((p) => p.kind === 'entry' && p.name === n.text)) || again.pages !== doc.getPageCount()) return 'length';
+    if (alikeSigns(now.join('\n')) !== alikeSigns([...was.slice(0, at), ...parts, ...was.slice(at + 1)].join('\n'))) return 'length';
+  }
   return mine.loose ? 'loose' : true;
+}
+
+export interface Arranged { bytes: Uint8Array; /** The id a line had in the original, by the id it has here. */ ids: ReadonlyMap<string, string>; /** For each page, where each row of the original went. */ rows: number[][] }
+/** The same resume with some parts in another order, or null when this file can't be rearranged without a trace. */
+export async function arrangeResume(original: Uint8Array, order: Order): Promise<Arranged | null> {
+  const { doc, pages } = await load(original), was = readStructure(pages);
+  const shifts = arrange(was, pages, pages.map((p) => doc.getPage(p.index).getHeight()), order);
+  if (!shifts) return null;
+  for (const p of pages) if (p.lines.some((l) => shifts[p.index]!(l.y))) writeEdits(doc, p, [], shifts[p.index]!);
+  const bytes = await doc.save({ updateFieldAppearances: false }), { pages: after } = await load(bytes), now = readStructure(after);
+  // Read back like any other file: every line has to be there, whole, under the same job.
+  const ids = new Map<string, string>();
+  for (const l of was.lines) {
+    const b = was.blocks.get(l.id)!, y = b.lines[0]!.y + shifts[b.page]!(b.lines[0]!.y);
+    const twin = now.lines.find((x) => { const c = now.blocks.get(x.id)!; return !ids.has(x.id) && c.page === b.page && Math.abs(c.lines[0]!.y - y) < 0.7 && Math.abs(c.lines[0]!.x - b.lines[0]!.x) < 0.7; });
+    if (!twin || twin.text !== l.text || twin.entry !== l.entry || twin.section !== l.section || twin.rows !== l.rows) return null;
+    ids.set(twin.id, l.id);
+  }
+  if (now.lines.length !== was.lines.length) return null;
+  const rows = pages.map((p) => p.lines.map((l) => after[p.index]!.lines.findIndex((x) => Math.abs(x.y - l.y - shifts[p.index]!(l.y)) < 0.7 && Math.abs(x.x - l.x) < 0.7)));
+  return rows.some((p) => p.includes(-1)) ? null : { bytes, ids, rows };
 }

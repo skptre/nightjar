@@ -188,6 +188,49 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX IF NOT EXISTS idx_studio_versions ON studio_versions(resume_id, posting_id);
     `,
   },
+  {
+    // The cover letter written for a job, kept with the resume made for it.
+    version: 12,
+    sql: `ALTER TABLE studio_versions ADD COLUMN letter TEXT;`,
+  },
+  {
+    // The order of sections and projects for this job, when it isn't the original's.
+    version: 13,
+    sql: `ALTER TABLE studio_versions ADD COLUMN parts TEXT;`,
+  },
+  {
+    // The job match: what each posting asks, read once, and the text model's vector for
+    // each short text, worked out once. Both can be rebuilt at any time, so backups skip them.
+    version: 14,
+    sql: `
+      CREATE TABLE IF NOT EXISTS match_asks (
+        posting_id TEXT PRIMARY KEY,
+        source     TEXT NOT NULL,
+        asks       TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS match_vectors (
+        key    TEXT PRIMARY KEY,
+        vector TEXT NOT NULL
+      );
+    `,
+  },
+  {
+    // Indexes only, for speed: nothing stored changes. The job list reads every open job from
+    // one compact index instead of walking past each long description; pay comes from a
+    // small index instead of each job's whole details document; jobs still to be sorted
+    // are found without reading the table.
+    version: 15,
+    sql: `
+      CREATE INDEX IF NOT EXISTS idx_postings_open_list ON postings_cache(id, first_seen_at, closed_at, category, category_tags,
+        (CASE WHEN json_valid(role_classification) THEN json_object('domain_tags', json_extract(role_classification, '$.domain_tags')) END),
+        term, eligibility, score, score_breakdown, (CASE WHEN description IS NOT NULL THEN 1 ELSE 0 END), data)
+        WHERE closed_at IS NULL;
+      CREATE INDEX IF NOT EXISTS idx_job_details_pay ON job_details_cache(posting_id,
+        (CASE WHEN json_valid(details_json) THEN json_extract(details_json, '$.compensation.status') END),
+        (CASE WHEN json_valid(details_json) THEN json_extract(details_json, '$.compensation.ranges') END));
+      CREATE INDEX IF NOT EXISTS idx_postings_classification_version ON postings_cache(classification_version);
+    `,
+  },
 ];
 
 export async function runMigrations(

@@ -3,6 +3,7 @@ import { loadDatabase, saveDatabase } from './indexeddb';
 import { runMigrations, MIGRATIONS, getSchemaVersion } from './migrations';
 import schemaSQL from './schema.sql?raw';
 import type { Database, DatabaseTransaction, SqlStatement, SqlValue } from './types';
+import { noteWrites, trackWrites } from './write-generation';
 
 export type { Database, SqlValue } from './types';
 
@@ -14,6 +15,7 @@ export class NightjarDB implements Database {
   private constructor(db: SqlJsDatabase, shouldPersist: boolean) {
     this.db = db;
     this.shouldPersist = shouldPersist;
+    trackWrites(this);
   }
 
   static async create(): Promise<NightjarDB> {
@@ -65,6 +67,7 @@ export class NightjarDB implements Database {
 
   async exec(sql: string): Promise<void> {
     await this.enqueue(async () => {
+      noteWrites(this, [sql]);
       this.db.exec(sql);
       await this.persist();
     });
@@ -83,6 +86,7 @@ export class NightjarDB implements Database {
   }
 
   private queryDirect<T>(sql: string, params?: SqlValue[]): T[] {
+    noteWrites(this, [sql]);
     const stmt = this.db.prepare(sql);
     try {
       if (params) {
@@ -107,8 +111,9 @@ export class NightjarDB implements Database {
     await this.enqueue(async () => {
       const transaction: DatabaseTransaction = {
         run: async (sql, params) => this.runDirect(sql, params),
-        exec: async (sql) => { this.db.exec(sql); },
+        exec: async (sql) => { noteWrites(this, [sql]); this.db.exec(sql); },
         batch: async (statements) => {
+          noteWrites(this, statements);
           for (const statement of statements) {
             if (statement.params) this.runDirect(statement.sql, statement.params);
             else this.db.exec(statement.sql);
@@ -151,6 +156,7 @@ export class NightjarDB implements Database {
   }
 
   private runDirect(sql: string, params?: SqlValue[]): void {
+    noteWrites(this, [sql]);
     this.db.run(sql, params as Parameters<SqlJsDatabase['run']>[1]);
   }
 

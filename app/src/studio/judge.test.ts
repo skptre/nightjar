@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { isBetter, judge } from './judge';
+import { fixTense, isBetter, judge } from './judge';
+
+describe('a slipped tense', () => {
+  it.each([
+    ['Lead 5 members and designed a pedal box.', false, 'Led 5 members and designed a pedal box.'], ['Design the power stage and tested it to 5 A.', false, 'Designed the power stage and tested it to 5 A.'],
+    ['Run weekly labs for 60 students.', true, null], ['Led 5 members.', false, null], ['Lead 5 members and design the pedal box.', false, null], ['Lead-acid battery tests for the van.', false, null],
+    ['Prototype motor drive for an e-bike using an STM32.', false, null],
+    ['Design the power stage and tested it.', false, 'Designed the power stage and tested it.'],
+    ['Test 40 boards and logged the faults.', false, 'Tested 40 boards and logged the faults.'],
+  ])('%s (current: %s)', (text, current, want) => expect(fixTense(text, current)).toBe(want));
+});
 
 describe('judging a line', () => {
   it.each([

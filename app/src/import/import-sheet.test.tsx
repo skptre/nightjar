@@ -105,3 +105,10 @@ it('lets the whole file be searched, and leaves out what the user leaves out', a
   expect(await count()).toBe(29);
   expect(await db.queryOne("SELECT 1 AS found FROM postings_cache WHERE data LIKE '%Company 27%'")).toBeFalsy();
 });
+
+it('reads a file dropped on the window as if it were chosen', async () => {
+  const bytes = new TextEncoder().encode('Company,Role,Status\nAcme,Intern,Applied');
+  const file = Object.assign(new File([bytes], 'jobs.csv'), { arrayBuffer: () => Promise.resolve(bytes.buffer) });
+  render(<ImportSheet open dropped={file} onClose={vi.fn()} onChanged={vi.fn()} />);
+  await screen.findByRole('button', { name: 'Add 1' });
+});

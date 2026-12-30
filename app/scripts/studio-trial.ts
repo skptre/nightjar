@@ -7,13 +7,11 @@
  *
  * It uses the Claude plan of whoever runs it: about 3 requests for each student and 2 for each job.
  */
-import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, it } from 'vitest';
 import { extractJobDetails } from '@/details/extract';
-import { MODEL, readReply, type AskOptions, type Engine } from '@/studio/engine';
+import { MODEL } from '@/studio/engine';
 import { fieldOf, sortLines, tailor, writeMain, type Fits, type Outcome } from '@/studio/flow';
 import { jobAsks, jobText } from '@/studio/job';
 import { judgeResume } from '@/studio/judge';
@@ -21,31 +19,11 @@ import { fitsResume, openResume } from '@/studio/pdf/resume-pdf';
 import { findSkills } from '@/studio/skills';
 import { makePdf } from '@/studio/testing/make-pdf';
 import { STUDENTS } from '@/studio/testing/students';
+import { claudeFor, used } from './studio-claude';
 
 const model = process.env.MODEL ?? MODEL;
 const pick = process.env.STUDENTS ?? 'sw-decent,me-weak,fi-decent,ee-strong';
-const folder = mkdtempSync(path.join(tmpdir(), 'studio-trial-'));
-const HIDDEN = /^(ANTHROPIC_|CLAUDE_CODE_USE_|CLAUDECODE$)/;
-let calls = 0, seconds = 0;
-
-const claude: Engine = {
-  id: 'trial',
-  state: () => Promise.resolve('ready'),
-  ask<T>({ system, input, schema, effort = 'medium' }: AskOptions): Promise<T> {
-    const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !HIDDEN.test(k)));
-    env.PATH = `${homedir()}/.local/bin:/opt/homebrew/bin:/usr/local/bin:${env.PATH ?? ''}`;
-    const began = Date.now(); calls++;
-    return new Promise((done, stop) => {
-      const run = spawn('claude', ['-p', '--output-format', 'json', '--tools', '', '--disallowedTools', 'mcp__*', '--strict-mcp-config', '--no-session-persistence', '--safe-mode',
-        '--model', model, '--effort', effort, '--system-prompt', system, '--json-schema', JSON.stringify(schema)], { cwd: folder, env });
-      let out = '', err = '';
-      run.stdout.on('data', (d) => { out += String(d); }); run.stderr.on('data', (d) => { err += String(d); });
-      run.on('error', stop);
-      run.on('close', (code) => { seconds += (Date.now() - began) / 1000; try { done(readReply<T>({ ok: code === 0, out, err })); } catch (e) { stop(e); } });
-      run.stdin.end(input);
-    });
-  },
-};
+const claude = claudeFor(model);
 
 const report: string[] = [];
 const write = (o: Outcome, text: (id: string) => string): void => {
@@ -84,7 +62,7 @@ it('runs the students', async () => {
   await Promise.all([0, 1, 2].map(async () => { for (let s = queue.shift(); s; s = queue.shift()) await one(s); }));
   const to = path.resolve('../.claude/research/apply-studio/trials'); mkdirSync(to, { recursive: true });
   const file = path.join(to, `${new Date().toISOString().slice(0, 16).replace(':', '')}-${model}.md`);
-  writeFileSync(file, `# Studio trial with ${model}\n\n${String(chosen.length)} students, ${String(calls)} requests, ${String(Math.round(seconds / Math.max(1, calls)))} s each on average.\nMade-up skills that got through: ${made.length ? made.join('; ') : 'none'}\n${report.join('\n')}\n`);
+  writeFileSync(file, `# Studio trial with ${model}\n\n${String(chosen.length)} students, ${String(used.calls)} requests, ${String(Math.round(used.seconds / Math.max(1, used.calls)))} s each on average.\nMade-up skills that got through: ${made.length ? made.join('; ') : 'none'}\n${report.join('\n')}\n`);
   console.log(`Written to ${file}`);
   expect(made).toEqual([]);
 });

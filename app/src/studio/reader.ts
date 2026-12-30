@@ -3,6 +3,7 @@
  * that may be edited. Names, employers, titles, dates and schools are never in
  * an editable line, so nothing later can change them.
  */
+import { isDeed } from './judge';
 import type { Bullet, Line, PageText } from './pdf/pdf-text';
 
 export type SectionKind = 'education' | 'experience' | 'projects' | 'skills' | 'summary' | 'other';
@@ -29,7 +30,10 @@ export interface Resume {
   text: string;
   pages: number;
   blocks: Map<string, Bullet>;
+  /** Where each section and each job or project starts, top to bottom. Everything until the next one is part of it. */
+  parts: Part[];
 }
+export interface Part { id: string; kind: 'section' | 'entry'; section: SectionKind; name: string; page: number; /** Its first row on that page. */ row: number }
 
 const HEADINGS: [SectionKind, RegExp][] = [
   ['education', /^(education|academics?|academic background|relevant coursework|coursework)( and [a-z ]+| & [a-z ]+)?$/],
@@ -39,7 +43,7 @@ const HEADINGS: [SectionKind, RegExp][] = [
   ['experience', /^([a-z]+ |[a-z]+ (and|&) )*(experiences?|employment|work history|internships?|leadership|involvement|activities|extracurriculars?|volunteering|organizations?|clubs?|research|teaching)( (and|&) [a-z ]+)?$/],
   ['other', /^(awards?|honou?rs?|achievements?|certifications?|certificates?|publications?|interests|hobbies|references|scholarships?|patents?|training|languages spoken)( (and|&) [a-z ]+)?$/],
 ];
-function headingKind(text: string): SectionKind | null {
+export function headingKind(text: string): SectionKind | null {
   const plain = text.toLowerCase().replace(/[^a-z&, ]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!plain || plain.split(' ').length > 5) return null;
   return HEADINGS.find(([, re]) => re.test(plain))?.[0] ?? null;
@@ -71,9 +75,11 @@ export function readStructure(pages: PageText[]): Resume {
     lines.push({ id: b.id, kind, section, sectionName, entry: header, entryIndex: Math.max(0, entryIndex), current: /\b(present|current|now)\b/i.test(header), text: b.text, rows: b.lines.length, room: room(b) });
     open = false;
   };
-  const header = (text: string): void => { if (!open) { entry = []; entryIndex++; open = true; } entry.push(text.replace(/^[•◦▪●○∙·–*-]\s+/, '')); };
+  const parts: Part[] = [];
+  let page = pages[0]!;
+  const header = (text: string, row: number): void => { if (!open) { entry = []; entryIndex++; open = true; parts.push({ id: `e${String(entryIndex)}`, kind: 'entry', section, name: text, page: page.index, row }); } entry.push(text.replace(/^[•◦▪●○∙·–*-]\s+/, '')); };
 
-  for (const page of pages) {
+  for (page of pages) {
     const owner = new Map<number, Bullet>();
     for (const b of page.bullets) for (const l of b.lines) for (const w of l.words) owner.set(page.lines.findIndex((x) => x.words.includes(w)), b);
     const used = new Set<string>();
@@ -87,7 +93,9 @@ export function readStructure(pages: PageText[]): Resume {
         if (used.has(b.id)) continue;
         used.add(b.id);
         // A marked line with nothing but a name is a job or project, not something done there.
-        if (b.text.split(' ').length < 4 && !/[.;]$/.test(b.text) && section !== 'skills') header(b.text);
+        // Right under a job's own title, with nothing indented below it, it is a line that says too little.
+        const below = owner.get(page.lines.findIndex((l, k) => k > i && owner.get(k) !== b)), title = !open || (below !== undefined && below.lines[0]!.x > b.lines[0]!.x + 3);
+        if (b.text.split(' ').length < 4 && title && !/[.;]$/.test(b.text) && section !== 'skills' && !didIt(b.text)) header(b.text, i);
         else if (section === 'skills' || isList(b.text)) add(b, 'list');
         else if (section === 'experience' || section === 'projects' || section === 'other') add(b, 'bullet');
         continue;
@@ -97,12 +105,13 @@ export function readStructure(pages: PageText[]): Resume {
       if (kind && !wide(line) && (letters[0]!.size > body + 0.4 || line.words.every((w) => w.font.bold) || text === text.toUpperCase() || /caps|csc/i.test(line.words[0]!.font.name))) {
         section = kind; sectionName = text; entry = []; open = false;
         entryIndex++;
+        parts.push({ id: `s${String(entryIndex)}`, kind: 'section', section: kind, name: text, page: page.index, row: i });
         continue;
       }
       if (!name && page.index === 0 && !sectionName && /^\p{Lu}/u.test(text) && !/[@\d]/.test(rowText(line).split('  ')[0]!)) name = rowText(line).split('  ')[0]!;
       // Lines without a bullet mark: skills lists, and sentences under a job.
       const starts = section === 'skills' ? !wide(line) && line.words.length > 1 : (section === 'experience' || section === 'projects') && entry.length > 0 && !wide(line) && isSentence(text, line);
-      if (!starts) { if (section === 'experience' || section === 'projects') header(text); continue; }
+      if (!starts) { if (section === 'experience' || section === 'projects') header(text, i); continue; }
       const mine = [line];
       const right = Math.max(...page.lines.map((l) => l.end));
       while (i + 1 < page.lines.length && !owner.has(i + 1)) {
@@ -117,11 +126,14 @@ export function readStructure(pages: PageText[]): Resume {
       add(made, section === 'skills' || isList(made.text) ? 'list' : 'bullet');
     }
   }
-  return { name, lines, pages: pages.length, blocks, text: pages.map((p) => p.lines.map(rowText).join('\n')).join('\n') };
+  return { name, lines, parts, pages: pages.length, blocks, text: pages.map((p) => p.lines.map(rowText).join('\n')).join('\n') };
 }
 
-/** "Languages: Python, C++, SQL" and the like. */
+/** "Communicated with customers": something done, where a name would be "Automated Test Bench". */
+const didIt = (text: string): boolean => isDeed(text) || /^\p{Lu}\p{Ll}+ed\s+(\p{Ll}+\s+)*\p{Ll}{4,}/u.test(text);
+/** "Languages: Python, C++, SQL" and the like. "Changed filters, cleaned coils, and carried equipment" is work. */
 function isList(text: string): boolean {
+  if (didIt(text)) return false;
   const items = text.replace(/^[^:]{2,40}:/, '').split(/[,;|•·]/);
   return items.length > 2 && items.every((x) => x.trim().split(/\s+/).length <= 4) && !/\.$/.test(text.trim());
 }

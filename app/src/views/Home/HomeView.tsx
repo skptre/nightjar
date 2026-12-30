@@ -9,6 +9,8 @@ import { readWatchlist, restoreWatchlist, useWatchedKeys, useWatchlist, toggleWa
 import { Glyph } from '@/components/Icon';
 import { useToast } from '@/components/Toast';
 import { forYou } from '@/match/match';
+import { findResume, matchAll, useMatch } from '@/match/match-store';
+import { withFit } from '@/views/Feed/filters';
 import { Panel } from '@/motion/Panel';
 import { tilt, useGlide } from '@/motion/motion';
 import { removeApplication } from '@/outcomes/outcome-service';
@@ -120,7 +122,17 @@ export function HomeView(): React.ReactNode {
   const news = whileAway.length ? whileAway : newRoles;
 
   // The best open jobs for this person that they haven't dealt with yet.
-  const matches = useMemo(() => profile ? forYou(rows, profile, { watched: watchedKeys }) : [], [rows, profile, watchedKeys]);
+  const match = useMatch();
+  const settled = match.settled;
+  const fitScore = useMemo(() => (match.resume && settled.size ? (id: string): number | null => settled.get(id)?.score ?? null : undefined), [match.resume, settled]);
+  const matches = useMemo(() => profile ? withFit(forYou(rows, profile, { watched: watchedKeys }), fitScore) : [], [rows, profile, watchedKeys, fitScore]);
+  // Score against the resume from here too, best picks first, so Jobs is ready when they get there.
+  useEffect(() => { if (match.resume === undefined) void findResume(db); }, [db, match.resume]);
+  useEffect(() => {
+    if (!match.resume || !rows.length) return;
+    const first = matches.map((item) => item.posting);
+    void matchAll(db, first.filter((r) => !r.closed_at), Math.min(first.length, 300));
+  }, [db, match.resume, rows]); // once per list, not on every reorder
   const fresh = useMemo(() => matches.filter(({ posting }) => isNew(posting, seen)).length, [matches, seen]);
   const picks = useMemo(() => {
     const inNews = new Set(news.slice(0, NEWS_SHOWN).map(role => role.id));
@@ -237,7 +249,7 @@ export function HomeView(): React.ReactNode {
               : picks.length ? picks.map((posting) => <div key={posting.id} className="hrow pick" data-glide>
                 <button type="button" className="pick-main" onClick={() => openRole(posting, posting.id === reading?.id && !matches.some((item) => item.posting.id === posting.id) ? 'all' : 'for-you')}>
                   <CompanyMark name={posting.company} size="lg" />
-                  <span className="hrow-text two"><span>{posting.title}</span><span>{[posting.company, cityLabel(posting), posting.pay_label].filter(Boolean).join(' · ')}</span></span>
+                  <span className="hrow-text two"><span>{posting.title}</span><span>{[match.fits.get(posting.id)?.score != null ? `${String(match.fits.get(posting.id)!.score)} match` : null, posting.company, cityLabel(posting), posting.pay_label].filter(Boolean).join(' · ')}</span></span>
                   <span className="pick-when">{posting.id === reading?.id ? 'You were reading' : timeAgo(postedAt(posting))}</span>
                 </button>
                 <Bookmark posting={posting} pop={pop} onToggle={() => toggleSave(posting)} />

@@ -46,6 +46,10 @@ export interface FeedState {
   newFrom: number | null;
   // Looking at what For you left out, for one reason.
   leftOut: Why | null;
+  // Best resume match first, instead of the view's own order.
+  matchSort: boolean;
+  // Only jobs the resume fits strongly.
+  strongOnly: boolean;
   // The words in the open posting a highlight came from.
   quote: string | null;
   // The sheet's posting (null when closed) and the row expanded inline in the list.
@@ -75,6 +79,8 @@ function initialState(): FeedState {
     postedWithin: null,
     newFrom: null,
     leftOut: null,
+    matchSort: false,
+    strongOnly: false,
     quote: null,
     detailId: null,
     openId: null,

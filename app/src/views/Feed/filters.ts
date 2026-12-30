@@ -11,7 +11,7 @@ import { isNew, type Seen } from './seen';
 
 /** Everything that decides which jobs the list shows. */
 export type FilterState = Pick<FeedState, 'viewMode' | 'selectedCategories' | 'selectedDomains' | 'selectedModes' | 'companyFilter'
-  | 'locationFilter' | 'postedWithin' | 'newFrom' | 'leftOut' | 'search'>;
+  | 'locationFilter' | 'postedWithin' | 'newFrom' | 'leftOut' | 'search'> & Partial<Pick<FeedState, 'matchSort' | 'strongOnly'>>;
 export const NO_FILTERS = (): Omit<FilterState, 'viewMode' | 'search' | 'newFrom'> => ({
   selectedCategories: new Set(), selectedDomains: new Set(), selectedModes: new Set(), companyFilter: null, locationFilter: '', postedWithin: null, leftOut: null,
 });
@@ -70,16 +70,37 @@ export function inNewList(posting: PostingRowData, seen: Seen, from: number): bo
 }
 
 // ── Filtering ─────────────────────────────────────────────────────────────
-export interface FilterContext { profile: Profile | null; watched: ReadonlySet<string>; seen: Seen; now?: number }
+export interface FilterContext {
+  profile: Profile | null; watched: ReadonlySet<string>; seen: Seen; now?: number;
+  /** How well the person's resume fits a job, 0-100, when worked out. */
+  fit?: ((id: string) => number | null) | undefined;
+}
 
-export function filterPostings(rows: PostingRowData[], f: FilterState, { profile, watched, seen, now = Date.now() }: FilterContext): PostingRowData[] {
+/**
+ * For you with a resume: how well it fits counts alongside everything else. A strong fit
+ * (80) moves a job up about as much as being posted today; a weak one (20) moves it down as much.
+ */
+const MATCH_WEIGHT = 0.8, MATCH_MIDDLE = 50;
+/** A strong match, as the Match column marks it. */
+export const STRONG = 70;
+export function withFit<T extends { posting: PostingRowData; match: { score: number } }>(items: T[], fit: FilterContext['fit']): T[] {
+  if (!fit) return items;
+  const by = (item: T): number => { const s = fit(item.posting.id); return item.match.score + (s === null ? 0 : MATCH_WEIGHT * (s - MATCH_MIDDLE)); };
+  return items.map((item) => [item, by(item)] as const).sort((a, b) => b[1] - a[1]).map(([item]) => item);
+}
+/** Best fit first; jobs not yet worked out keep their place after them. */
+export function byFit(rows: PostingRowData[], fit: NonNullable<FilterContext['fit']>): PostingRowData[] {
+  return rows.map((row, i) => [row, fit(row.id), i] as const).sort((a, b) => (b[1] ?? -1) - (a[1] ?? -1) || a[2] - b[2]).map(([row]) => row);
+}
+
+export function filterPostings(rows: PostingRowData[], f: FilterState, { profile, watched, seen, now = Date.now(), fit }: FilterContext): PostingRowData[] {
   const options = { watched, anyRole: f.selectedCategories.size > 0 };
   // For you starts from the jobs that suit the profile, best first. Roles picked in Filters replace the profile's.
   const from = profile && f.leftOut ? leftOut(rows, profile, { watched }).flatMap((item) => item.why === f.leftOut ? [item.posting] : [])
-    : f.viewMode === 'for-you' && profile ? forYou(rows, profile, options).map((item) => item.posting) : rows;
+    : f.viewMode === 'for-you' && profile ? withFit(forYou(rows, profile, options), fit).map((item) => item.posting) : rows;
   const searched = f.search.trim() ? searcher(f.search) : null;
   const oldest = f.postedWithin ? now - f.postedWithin * 86400000 : null;
-  return from.filter((posting) => {
+  const kept = from.filter((posting) => {
     // A company filter is a slug, or a company key that covers all of a company's slugs.
     if (f.companyFilter && posting.company_slug !== f.companyFilter && companyKey(posting.company) !== f.companyFilter) return false;
     if (f.newFrom !== null && !inNewList(posting, seen, f.newFrom)) return false;
@@ -90,8 +111,10 @@ export function filterPostings(rows: PostingRowData[], f: FilterState, { profile
       if (!mode || !f.selectedModes.has(mode)) return false;
     }
     if (!matchesRoleSelection(posting.category_tags, posting.domain_tags ?? [], f.selectedCategories, f.selectedDomains)) return false;
+    if (f.strongOnly && fit && (fit(posting.id) ?? 0) < STRONG) return false;
     return !searched || searched(posting);
   });
+  return f.matchSort && fit ? byFit(kept, fit) : kept;
 }
 
 // ── Chips ─────────────────────────────────────────────────────────────────

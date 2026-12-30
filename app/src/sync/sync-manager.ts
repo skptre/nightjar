@@ -1,10 +1,10 @@
 import type { Database } from '@/db/database';
 import { DEFAULT_SYNC_INTERVAL_MS } from '@/profile/types';
-import { syncFeed, getLastSyncedAt, type SyncResult } from './feed-sync';
+import { syncFeed, getFeedBaseUrl, getLastSyncedAt, type SyncResult } from './feed-sync';
 import { fillDescriptions } from './description-fill';
 import { notifyNewJobs, remindDue, wantedFinds } from './watch-alerts';
 import { recomputeGuestCategories } from '@/classify/guest-classification';
-import { announceHotFinds, HOT_WATCH_EVENT, HOT_WATCH_INTERVAL_MS, HOT_WATCH_NOW_EVENT, refreshWatchStatuses, runHotWatch, setHotWatchPreparing } from './hot-watch';
+import { announceHotFinds, HOT_WATCH_EVENT, HOT_WATCH_INTERVAL_MS, HOT_WATCH_NOW_EVENT, refreshWatchStatuses, runHotWatch, runWorkdaySweep, setHotWatchPreparing, staleWorkdaySlugs, WORKDAY_SWEEP_EVERY_MS } from './hot-watch';
 import { readWatchlist } from '@/hooks/useWatchlist';
 import { refreshJobDetails } from '@/details/cache';
 import { runAutoGhost } from '@/views/Pipeline/auto-ghost';
@@ -64,6 +64,7 @@ export class SyncManager {
   private lastRefreshAt = 0;
   private refreshOwed = false;
   private hotWatching = false;
+  private sweeping = false;
   private hotAgain = false;
   private lastHotWatchAt = 0;
   private failedPasses = 0;
@@ -231,8 +232,33 @@ export class SyncManager {
     if (maintenanceActive()) return null;
     const result = await trackWorkspaceTask(this.syncNow());
     // After the feed lands, so hot watch knows every board the feed has seen.
-    if (this.started) void this.hotWatch();
+    if (this.started) void this.hotWatch().then(() => this.workdaySweep());
     return result;
+  }
+
+  /**
+   * Twice a day, read a few Workday boards the hourly collector can't (they refuse it with a
+   * bot check), from this computer, as hot watch reads a watched company's board.
+   */
+  async workdaySweep(): Promise<void> {
+    const LAST = 'nightjar_workday_sweep_at';
+    if (!isTauri() || this.sweeping || maintenanceActive()) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    const last = Number(localStorage.getItem(LAST) ?? 0);
+    if (Date.now() - last < WORKDAY_SWEEP_EVERY_MS) return;
+    this.sweeping = true;
+    try {
+      const response = await fetch(`${getFeedBaseUrl()}/health.json`, { cache: 'no-store' });
+      if (!response.ok) return;
+      localStorage.setItem(LAST, String(Date.now()));
+      const result = await trackWorkspaceTask(runWorkdaySweep(this.db, staleWorkdaySlugs(await response.json() as Parameters<typeof staleWorkdaySlugs>[0])));
+      if (result.finds.length) await recomputeGuestCategories(this.db);
+      if (result.finds.length || result.closed || result.merged) this.updateState({ dataRevision: this.state.dataRevision + 1 });
+    } catch (error: unknown) {
+      console.warn('[nightjar] Workday sweep failed', error);
+    } finally {
+      this.sweeping = false;
+    }
   }
 
   private async syncNow(): Promise<SyncResult | null> {

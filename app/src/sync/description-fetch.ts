@@ -2,6 +2,7 @@ import type { Database } from '@/db/database';
 import type { Profile } from '@/profile/types';
 import { recomputePosting } from '@/classify/recompute';
 import { htmlToPlaintext, descriptionField, leverDescription, smartRecruitersDescription } from './description-content';
+import { workdayRequest } from './workday';
 export { htmlToPlaintext, unescapeHtml } from './description-content';
 
 const MAX_CONCURRENT = 3;
@@ -99,10 +100,11 @@ async function fetchWorkdayDescription(posting: PostingInfo): Promise<string | n
   if (!parsed) return null;
 
   const apiUrl = `https://${parsed.host}/wday/cxs/${parsed.tenant}/${parsed.site}${parsed.path}`;
-  const response = await fetch(apiUrl);
-  if (!response.ok) return null;
+  // Workday sends no CORS headers, so in the app this goes through the native request.
+  const reply = await workdayRequest(apiUrl);
+  if (reply.status !== 200 || reply.challenged) return null;
 
-  const data: unknown = await response.json();
+  const data: unknown = JSON.parse(reply.body);
   if (typeof data !== 'object' || data === null) return null;
 
   const record = data as Record<string, unknown>;

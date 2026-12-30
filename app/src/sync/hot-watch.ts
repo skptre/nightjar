@@ -1,4 +1,5 @@
 import type { Database, SqlValue } from '@/db/database';
+import { writeGeneration } from '@/db/write-generation';
 import type { FeedPosting } from './feed-sync';
 import { readWatchlist, type WatchedCompany } from '@/hooks/useWatchlist';
 import { companyKey } from '@/lib/company-key';
@@ -6,7 +7,8 @@ import { postingLocations } from '@/lib/location';
 import { timeAgo } from '@/lib/dates';
 import { alertsOn } from '@/lib/alerts';
 import { isStudentPosting, isUsLocation } from './hot-watch-filter';
-import { DescriptionFetcher, parseAshbyUrl, parseGreenhouseUrl, parseLeverUrl, parseSmartRecruitersUrl } from './description-fetch';
+import { DescriptionFetcher, parseAshbyUrl, parseGreenhouseUrl, parseLeverUrl, parseSmartRecruitersUrl, parseWorkdayUrl } from './description-fetch';
+import { readWorkdayBoard, workdayJobState } from './workday';
 import { notificationsGranted, sendNotice } from './notifications';
 
 /*
@@ -36,10 +38,12 @@ export const HOT_FINDS_EVENT = 'nightjar:hot-finds';
 /** Pages of 100. Bosch-sized boards list over 4,000 jobs; past this, something is wrong. */
 const MAX_SR_PAGES = 120;
 const MAX_DESCRIPTIONS_PER_PASS = 12;
+/** Workday boards take several requests each, so one is read at most this often. */
+export const WORKDAY_EVERY_MS = 60 * 60_000;
 const DAY_MS = 86_400_000;
 
-export type Provider = 'greenhouse' | 'lever' | 'ashby' | 'smartrecruiters';
-const PROVIDERS = new Set<string>(['greenhouse', 'lever', 'ashby', 'smartrecruiters']);
+export type Provider = 'greenhouse' | 'lever' | 'ashby' | 'smartrecruiters' | 'workday';
+const PROVIDERS = new Set<string>(['greenhouse', 'lever', 'ashby', 'smartrecruiters', 'workday']);
 
 export interface Board {
   provider: Provider;
@@ -117,8 +121,15 @@ function identityOf(row: IdentityRow): Identity | null {
   if (ashby?.jobId) return { provider: 'ashby', board: ashby.slug, jobId: ashby.jobId, eu: false };
   const sr = parseSmartRecruitersUrl(url);
   if (sr) return { provider: 'smartrecruiters', board: sr.company, jobId: sr.postingId, eu: false };
+  const wd = parseWorkdayUrl(url);
+  const wdJob = wd?.path.replace(/\/+$/, '').split('/').pop();
+  if (wd && wdJob) return { provider: 'workday', board: `${wd.host}/${wd.site}`, jobId: wdJob, eu: false };
   return null;
 }
+
+// What identityRows reads: each job's id, listing and closed date, and the tracker.
+const IDENTITY_INPUTS = ['postings_cache.id', 'postings_cache.data', 'postings_cache.closed_at', 'applications'];
+const lastIdentityRows = new WeakMap<Database, { key: string; rows: IdentityRow[] }>();
 
 /**
  * The stored jobs that could belong to these companies. A plain text search
@@ -135,17 +146,28 @@ async function identityRows(db: Database, watched: WatchedCompany[]): Promise<Id
   }
   if (!terms.size) return [];
   const list = [...terms].slice(0, 200);
-  return db.query<IdentityRow>(`SELECT id, closed_at, a.status,
-      json_extract(data,'$.title') AS title, json_extract(data,'$.location') AS location,
-      json_extract(data,'$.company') AS company, json_extract(data,'$.company_slug') AS slug,
-      json_extract(data,'$.url') AS url, json_extract(data,'$.source') AS source,
-      json_extract(data,'$.source_job_id') AS source_job_id,
-      json_extract(data,'$.source_metadata.ats_identity.provider') AS provider,
-      json_extract(data,'$.source_metadata.ats_identity.board') AS board,
-      json_extract(data,'$.source_metadata.ats_identity.job_id') AS job_id,
-      json_extract(data,'$.source_metadata.ats_identity.eu') AS eu
-    FROM postings_cache LEFT JOIN applications a ON a.posting_id = id
-    WHERE json_valid(data) AND (${list.map(() => 'instr(lower(data), ?) > 0').join(' OR ')})`, list);
+  // Nothing these rows are read from has been written since the last pass asked the same: reuse them.
+  const generation = writeGeneration(db, IDENTITY_INPUTS);
+  const key = generation === undefined ? null : JSON.stringify([generation, list]);
+  const last = lastIdentityRows.get(db);
+  if (key !== null && last?.key === key) return [...last.rows];
+  // Each job's text is lowercased once (the inner query), not once per term; the JSON is
+  // read only for jobs that match, and the rest of the row only for those.
+  const rows = await db.query<IdentityRow>(`SELECT p.id AS id, p.closed_at AS closed_at, a.status AS status,
+      json_extract(p.data,'$.title') AS title, json_extract(p.data,'$.location') AS location,
+      json_extract(p.data,'$.company') AS company, json_extract(p.data,'$.company_slug') AS slug,
+      json_extract(p.data,'$.url') AS url, json_extract(p.data,'$.source') AS source,
+      json_extract(p.data,'$.source_job_id') AS source_job_id,
+      json_extract(p.data,'$.source_metadata.ats_identity.provider') AS provider,
+      json_extract(p.data,'$.source_metadata.ats_identity.board') AS board,
+      json_extract(p.data,'$.source_metadata.ats_identity.job_id') AS job_id,
+      json_extract(p.data,'$.source_metadata.ats_identity.eu') AS eu
+    FROM (SELECT rowid AS r, lower(data) AS text FROM postings_cache LIMIT -1) m
+    JOIN postings_cache p ON p.rowid = m.r
+    LEFT JOIN applications a ON a.posting_id = p.id
+    WHERE (${list.map(() => 'instr(m.text, ?) > 0').join(' OR ')}) AND json_valid(p.data)`, list);
+  if (key !== null) lastIdentityRows.set(db, { key, rows: [...rows] });
+  return rows;
 }
 
 /** Every public board the feed has ever shown for the watched companies. */
@@ -281,6 +303,9 @@ export const readBoard: BoardFetcher = (board) => {
     case 'lever': return readLever(board);
     case 'ashby': return readAshby(board);
     case 'smartrecruiters': return readSmartRecruiters(board);
+    case 'workday': return readWorkdayBoard(board.board).then((jobs) => jobs.map((job) => ({ jobId: job.jobId, title: cleanTitle(job.title),
+      location: normalizeLocation(job.location), locations: job.locations.map(normalizeLocation).filter(Boolean), url: job.url,
+      postedAt: null, employmentType: job.employmentType, department: null })));
   }
 };
 
@@ -309,10 +334,10 @@ interface Health {
   /** Per watched company: the boards its open jobs sit on, and whether those cover most of them. */
   companies: Record<string, { boards: string[]; direct: boolean }>;
 }
-function readHealth(): Health {
+function readHealth(key = HEALTH_KEY): Health {
   const table = <T>(value: unknown): Record<string, T> => typeof value === 'object' && value !== null && !Array.isArray(value) ? value as Record<string, T> : {};
   let value: Partial<Record<keyof Health, unknown>> = {};
-  try { value = table(JSON.parse(localStorage.getItem(HEALTH_KEY) ?? '{}')); } catch { /* start afresh */ }
+  try { value = table(JSON.parse(localStorage.getItem(key) ?? '{}')); } catch { /* start afresh */ }
   return { fails: table(value.fails), ok: table(value.ok), companies: table(value.companies) };
 }
 
@@ -421,7 +446,13 @@ export interface HotWatchOptions {
   watched?: WatchedCompany[];
   fetcher?: BoardFetcher;
   /** Reads a find's description, so it opens with something to read. Skipped when a test supplies its own boards. */
-  describe?: (id: string, board: Board, jobId: string) => Promise<string | null>;
+  describe?: (id: string, board: Board, jobId: string, url?: string) => Promise<string | null>;
+  /** Whether a Workday job no search found is still posted. Only "gone" closes it. */
+  jobState?: (url: string) => Promise<'open' | 'gone' | 'unknown'>;
+  /** Read only boards of these kinds. */
+  providers?: Provider[];
+  /** Where this pass keeps how each board did: the Workday sweep keeps its own. */
+  healthKey?: string;
   now?: Date;
 }
 
@@ -430,11 +461,13 @@ const boardUrl = (board: Board, jobId: string): string => ({
   lever: `https://jobs.${board.eu ? 'eu.' : ''}lever.co/${board.board}/${jobId}`,
   ashby: `https://jobs.ashbyhq.com/${board.board}/${jobId}`,
   smartrecruiters: `https://jobs.smartrecruiters.com/${board.board}/${jobId}`,
+  // A Workday address carries the job's place too, so it comes from the job itself.
+  workday: '',
 })[board.provider];
 
 function boardDescriptions(): NonNullable<HotWatchOptions['describe']> {
   const fetcher = new DescriptionFetcher();
-  return async (id, board, jobId) => (await fetcher.fetchOne({ id, url: boardUrl(board, jobId), source: board.provider,
+  return async (id, board, jobId, url) => (await fetcher.fetchOne({ id, url: url ?? boardUrl(board, jobId), source: board.provider,
     source_job_id: jobId, company_slug: board.companySlug, ats: board.provider })).description;
 }
 
@@ -456,9 +489,10 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
   const merged = await mergeHotRows(db, rows);
   if (merged) rows = await identityRows(db, watched);
 
-  const boards = boardsFor(rows, watched);
+  const boards = boardsFor(rows, watched).filter((board) => !options.providers || options.providers.includes(board.provider));
   const known = new Set<string>();
   const hotOpenByBoard = new Map<string, Map<string, string>>();
+  const hotUrl = new Map<string, string>();
   const hotClosed = new Map<string, { id: string; closedAt: string }>();
   // Closed jobs in the tracker, by board key: open again if the board says so.
   const trackedClosed = new Map<string, string[]>();
@@ -480,13 +514,15 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
       const open = hotOpenByBoard.get(boardId) ?? new Map<string, string>();
       open.set(identity.jobId, row.id);
       hotOpenByBoard.set(boardId, open);
+      if (row.url) hotUrl.set(row.id, row.url);
     }
   }
 
   const seen = readSeen();
   const finds: HotFind[] = [];
-  const toDescribe: { id: string; board: Board; jobId: string }[] = [];
-  const health = readHealth();
+  const toDescribe: { id: string; board: Board; jobId: string; url: string }[] = [];
+  const jobState = options.jobState ?? workdayJobState;
+  const health = readHealth(options.healthKey);
   const fails: Record<string, number> = {};
   const ok: Record<string, string> = { ...health.ok };
   let failedBoards = 0;
@@ -501,6 +537,8 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
       if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
       lastHit.set(board.provider, Date.now());
       const boardId = boardKey(board);
+      // Workday takes several requests a board: once an hour is fresh enough.
+      if (board.provider === 'workday' && Date.parse(now) - Date.parse(health.ok[boardId] ?? '') < WORKDAY_EVERY_MS) continue;
       let jobs: BoardJob[];
       try { jobs = await fetcher(board); } catch {
         failedBoards++;
@@ -513,7 +551,10 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
       const statements: { sql: string; params: SqlValue[] }[] = [];
       // A hot find the board no longer lists has closed.
       for (const [jobId, id] of hotOpenByBoard.get(boardId) ?? []) {
-        if (!listed.has(jobId)) { statements.push({ sql: 'UPDATE postings_cache SET closed_at = ? WHERE id = ?', params: [now, id] }); closed++; }
+        if (listed.has(jobId)) continue;
+        // Workday is read by search, which can miss a job: only one that is really gone closes.
+        if (board.provider === 'workday' && await jobState(hotUrl.get(id) ?? '').catch(() => 'unknown' as const) !== 'gone') continue;
+        statements.push({ sql: 'UPDATE postings_cache SET closed_at = ? WHERE id = ?', params: [now, id] }); closed++;
       }
       for (const job of jobs) {
         const key = jobKey(board.provider, board.board, job.jobId);
@@ -543,7 +584,7 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
         statements.push({ sql: `INSERT OR IGNORE INTO postings_cache (id, data, description, first_seen_at, closed_at, synced_at)
           VALUES (?, ?, NULL, ?, NULL, ?)`, params: [id, JSON.stringify(posting), now, now] });
         if (!seen.has(key)) { seen.add(key); finds.push({ id, title: job.title, company: board.companyName, url: job.url, postedAt: job.postedAt }); }
-        toDescribe.push({ id, board, jobId: job.jobId });
+        toDescribe.push({ id, board, jobId: job.jobId, url: job.url });
       }
       if (statements.length) await db.batch(statements);
     }
@@ -553,17 +594,17 @@ export async function runHotWatch(db: Database, options: HotWatchOptions = {}): 
   writeSeen(seen);
   const describe = options.describe ?? (options.fetcher ? null : boardDescriptions());
   if (describe) {
-    for (const { id, board, jobId } of toDescribe.slice(0, MAX_DESCRIPTIONS_PER_PASS)) {
-      const text = await describe(id, board, jobId).catch(() => null);
+    for (const { id, board, jobId, url } of toDescribe.slice(0, MAX_DESCRIPTIONS_PER_PASS)) {
+      const text = await describe(id, board, jobId, url).catch(() => null);
       if (text) await db.run("UPDATE postings_cache SET description = ?, data = json_set(data, '$.description_status', 'available') WHERE id = ?", [text, id]);
     }
   }
-  writeHealth(rows, watched, { fails, ok });
+  writeHealth(rows, watched, { fails, ok }, options.healthKey);
   return { boards: boards.length, failedBoards, finds, closed: closed + reappeared, merged };
 }
 
 /** Remember how each board did, and which companies' boards can be read from here at all. */
-function writeHealth(rows: IdentityRow[], watched: WatchedCompany[], seen: Pick<Health, 'fails' | 'ok'>): void {
+function writeHealth(rows: IdentityRow[], watched: WatchedCompany[], seen: Pick<Health, 'fails' | 'ok'>, key = HEALTH_KEY): void {
   const health: Health = { fails: {}, ok: {}, companies: {} };
   for (const company of watched) {
     const key = companyKey(company.name);
@@ -580,7 +621,7 @@ function writeHealth(rows: IdentityRow[], watched: WatchedCompany[], seen: Pick<
       if (seen.ok[board]) health.ok[board] = seen.ok[board];
     }
   }
-  try { localStorage.setItem(HEALTH_KEY, JSON.stringify(health)); } catch { /* the label waits for the next pass */ }
+  try { localStorage.setItem(key, JSON.stringify(health)); } catch { /* the label waits for the next pass */ }
 }
 
 /** Tell the user: always in the app, and as a desktop notification when it is in the background. */
@@ -597,4 +638,50 @@ export async function announceHotFinds(finds: HotFind[]): Promise<void> {
     await sendNotice('New at a company you watch', body, 'nightjar-hot-watch', finds.length === 1 && finds[0]!.id ? { kind: 'job', id: finds[0]!.id, company: companies[0]! }
       : companies.length === 1 ? { kind: 'company', name: companies[0]! } : { kind: 'jobs' });
   } catch { /* A failed notification never fails the watch. */ }
+}
+
+// ── The Workday sweep ────────────────────────────────────────────────
+
+/** How often the sweep runs, and how many boards it reads each time. */
+export const WORKDAY_SWEEP_EVERY_MS = 12 * 60 * 60_000;
+export const WORKDAY_SWEEP_BOARDS = 6;
+/** A Workday board the hourly collector hasn't read for this long is one the sweep may read. */
+const SWEEP_STALE_MINUTES = 24 * 60;
+const SWEEP_HEALTH_KEY = 'nightjar_workday_sweep_health';
+
+interface FeedHealth { sources?: Record<string, { healthy?: boolean; age_minutes?: number | null }> }
+
+/** The Workday boards the hourly collector hasn't read in a day, by company slug, from its public health file. */
+export function staleWorkdaySlugs(health: FeedHealth): string[] {
+  return Object.entries(health.sources ?? {})
+    .filter(([key, s]) => key.startsWith('workday:') && (!s.healthy || (s.age_minutes ?? Infinity) > SWEEP_STALE_MINUTES))
+    .map(([key]) => key.slice('workday:'.length));
+}
+
+/**
+ * Some Workday boards refuse the hourly collector (a bot check, every time), so their
+ * jobs go stale for everyone. Twice a day this computer reads a few of them, picked at
+ * random so many computers share the work, exactly as hot watch reads a watched
+ * company's board: new internships are added, and one of its finds closes only when
+ * Workday says it is gone. Nothing is announced: nobody asked to watch these.
+ */
+export async function runWorkdaySweep(db: Database, slugs: string[], options: Pick<HotWatchOptions, 'fetcher' | 'jobState' | 'now'> & { pick?: (slugs: string[]) => string[] } = {}): Promise<HotWatchResult> {
+  // Watched companies are read by hot watch already.
+  const watched = new Set(readWatchlist().map((c) => c.slug));
+  const chosen = (options.pick ?? pickAtRandom)(slugs.filter((slug) => !watched.has(slug)));
+  if (!chosen.length) return { boards: 0, failedBoards: 0, finds: [], closed: 0, merged: 0 };
+  const names = await db.query<{ slug: string; company: string | null }>(
+    `SELECT DISTINCT json_extract(data,'$.company_slug') AS slug, json_extract(data,'$.company') AS company FROM postings_cache
+     WHERE json_valid(data) AND json_extract(data,'$.source') = 'workday' AND json_extract(data,'$.company_slug') IN (${chosen.map(() => '?').join(',')})`, chosen);
+  const companies = names.filter((n) => n.company).map((n) => ({ slug: n.slug, name: n.company!, since: '' }));
+  return runHotWatch(db, { ...options, watched: companies, providers: ['workday'], healthKey: SWEEP_HEALTH_KEY });
+}
+
+function pickAtRandom(slugs: string[]): string[] {
+  const all = [...slugs];
+  for (let i = all.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [all[i], all[j]] = [all[j]!, all[i]!];
+  }
+  return all.slice(0, WORKDAY_SWEEP_BOARDS);
 }

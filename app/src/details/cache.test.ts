@@ -52,3 +52,20 @@ it('repairs corrupt details and reuses structured compensation without rewriting
   expect(await refreshJobDetails(db, null)).toBe(1);
   expect(await refreshJobDetails(db, null)).toBe(0);
 });
+
+it('skips the full comparison until something it reads is written or the profile changes', async () => {
+  await db.run("INSERT INTO postings_cache(id,data,description,synced_at) VALUES('1','{}','First text.','now')");
+  expect(await refreshJobDetails(db, null)).toBe(1);
+  expect(await refreshJobDetails(db, null)).toBe(0);
+  // Settled: an outside write to the cache is not looked for again until an input changes.
+  await db.run("UPDATE job_details_cache SET details_json = '{}' WHERE posting_id = '1'");
+  expect(await refreshJobDetails(db, null)).toBe(1);
+  expect(await refreshJobDetails(db, null)).toBe(0);
+  await db.run("UPDATE postings_cache SET score = 1, closed_at = 'now' WHERE id = '1'");
+  expect(await refreshJobDetails(db, null)).toBe(0);
+  await db.run("UPDATE postings_cache SET description = 'Second text.' WHERE id = '1'");
+  expect(await refreshJobDetails(db, null)).toBe(1);
+  expect((await getJobDetails(db, '1'))?.details.document).toBe('Second text.');
+  expect(await refreshJobDetails(db, profile)).toBe(1);
+  expect(await refreshJobDetails(db, profile)).toBe(0);
+});

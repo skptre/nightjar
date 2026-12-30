@@ -97,6 +97,22 @@ describe('untidy files', () => {
     expect(await fitsResume(before, l.id, 'Built part 3 of the arm and the grip.')).toBe(true);
     expect(await fitsResume(before, l.id, 'Built part 3 of the arm and tested it with the whole club watching.')).toBe('page');
   });
+  /** LaTeX sets the bullet's dot a little higher than the words, and a degree sign as a small raised letter. */
+  const latex = (y: number, body: string): string => `BT/F1 8 Tf 1 0 0 1 60 ${String(y + 1.4)} Tm 0 Tc<95>Tj ET ${body}\n`;
+  const words = (x: number, y: number, t: string, size = 10): string => `BT/F1 ${String(size)} Tf 1 0 0 1 ${String(x)} ${String(y)} Tm 0 Tc(${t})Tj ET `;
+  const raised = 'BT/F1 12 Tf 1 0 0 1 60 740 Tm(Maya Torres)Tj ET BT/F1 12 Tf 1 0 0 1 60 720 Tm(EXPERIENCE)Tj ET BT/F1 10 Tf 1 0 0 1 60 700 Tm(Research Assistant, Lab)Tj ET\n'
+    + latex(680, words(72, 680, 'Held the arm within ~7') + words(171.6, 683.6, '\\260', 7) + words(177.5, 680, 'of level while it moved across the') + words(72, 666, 'whole table and back.')) + latex(652, words(72, 652, 'Fixed the online menu.'));
+  it('reads a raised dot and a small raised sign as part of their line', async () => {
+    const r = await openResume(await page(raised));
+    expect(r.lines.map((l) => [l.text, l.rows])).toEqual([['Held the arm within ~7° of level while it moved across the whole table and back.', 2], ['Fixed the online menu.', 1]]);
+  });
+  it('leaves none of the old letters behind under a raised dot', async () => {
+    const before = await page(raised), r = await openResume(before), said = 'Kept the arm within ~7° of level while it crossed the table.';
+    const { bytes, problems } = await writeResume(before, new Map([[r.lines[0]!.id, said]])), now = await openResume(bytes);
+    expect(problems.size).toBe(0);
+    expect(now.lines.map((l) => l.text)).toEqual([said, 'Fixed the online menu.']);
+    expect(now.text).not.toContain('Held'); expect(now.text).not.toContain('whole');
+  });
   it('moves rows whose instructions have no space between them', async () => {
     const said = 'Made an app that the whole robotics lab and two other labs on the floor use to book the arm.';
     const before = await page(text), r = await openResume(before), { bytes, problems } = await writeResume(before, new Map([[r.lines[0]!.id, said]])), now = await openResume(bytes);

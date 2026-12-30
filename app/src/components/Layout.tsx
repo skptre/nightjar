@@ -14,6 +14,8 @@ import { ShortcutGuide } from './ShortcutGuide';
 import { applyTextSize } from '@/lib/text-size';
 import { useWorkspaceNotices } from './WorkspaceServices';
 import { Startup, STARTUP_VARS, shouldPlayStartup } from './Startup';
+import { useToast } from './Toast';
+import { catchFileDrops, sendTrackerFile, TRACKER_FILE } from '@/lib/file-drop';
 
 const TABS = [{ to: '/', name: 'Home' }, { to: '/jobs', name: 'Jobs' }, { to: '/studio', name: 'Studio' }, { to: '/applications', name: 'Tracker' }] as const;
 
@@ -32,6 +34,7 @@ export function Layout({ children }: { children: ReactNode }): ReactNode {
   }, [theme]);
   useEffect(() => { void applyTextSize(); }, []);
   const notices = useNotices(location.pathname);
+  useFileDrops(location.pathname);
   return <div className={`nj-app ${booting ? 'booting' : ''}`} style={booting ? STARTUP_VARS : undefined}>
     <a className="skip-link" href="#main-content">Skip to content</a>
     <header className="nj-header">
@@ -188,4 +191,20 @@ function HeaderSearch({ pathname, onEnter }: { pathname: string; onEnter: () => 
       <button type="button" className="mi dim" onMouseDown={e => e.preventDefault()} onClick={forgetSearches}><span>Clear recent searches</span></button>
     </div>}
   </div>;
+}
+
+/** A file dropped anywhere: a tracker file goes to the Tracker's import; anything else is never opened as text. */
+function useFileDrops(pathname: string): void {
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const where = useRef(pathname);
+  where.current = pathname;
+  useEffect(() => catchFileDrops((file) => {
+    if (TRACKER_FILE.test(file.name)) {
+      sendTrackerFile(file);
+      if (where.current !== '/applications') void navigate('/applications');
+      return;
+    }
+    toast(/\.(pdf|docx|tex)$/i.test(file.name) ? 'To add a resume, open Studio and choose it there' : 'Nightjar can only take a tracker file here, such as a CSV');
+  }), [navigate, toast]);
 }

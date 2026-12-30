@@ -15,6 +15,7 @@ import { useJobDetails } from '@/details/useJobDetails';
 import { ageLong, calendarDay, hasPostedDate, placesByState, postedAt, workMode, Bookmark, isTracked, type BookmarkPop, type PostingAction, type PostingRowData } from '@/views/Feed/PostingRow';
 import { stageOf } from '@/views/Pipeline/stages';
 import { postingLocations } from '@/lib/location';
+import { MatchDetail } from './MatchDetail';
 
 /** Text with the employer's own sentence marked. */
 function Quoted({ text, mark }: { text: string; mark: Evidence | null }): React.ReactNode {
@@ -109,13 +110,14 @@ export function JobDetail({ posting, onAction, dataToken, pop = null, onSave, ac
       {posting.closed_at
         ? <button type="button" className="ghost" onClick={() => void openExternal(posting.url)}>Open the closed posting <Glyph name="ext" size={13} className="ext" /></button>
         : <button type="button" className="solid" title="Open the application page (O)" onClick={apply}>{posting.openings ? `See all ${String(posting.openings)} openings` : `Apply on ${posting.company}`} <Glyph name="ext" size={13} className="ext" /></button>}
-      {onTailor && !posting.closed_at && <button type="button" className="ghost" title="Tailor your resume to this job" onClick={() => onTailor(posting)}>Tailor</button>}
+      {onTailor && !posting.closed_at && <button type="button" className="ghost" title="Tailor your resume to this job (T)" onClick={() => onTailor(posting)}>Tailor</button>}
       <Bookmark posting={posting} pop={pop} size={20} keyed onToggle={onSave ?? (() => onAction(posting.id, 'save'))} />
       {tracked && posting.application_status !== 'saved'
         ? <span className="post-tracked">In your tracker · {stageOf(posting.application_status!).label}</span>
         : <button type="button" className="link post-mark" title="Mark as applied (A)" onClick={() => onAction(posting.id, 'apply')}><span className="u">Mark applied</span></button>}
       {!tracked && <button type="button" className="txt hide-job" title="Hide this job (X)" onClick={() => onAction(posting.id, 'skip')}>Not interested</button>}
     </div>
+    {!posting.closed_at && <MatchDetail posting={posting} />}
     <div ref={descRef} className="post-desc">
       {!details || hold ? loaded.failed
         ? <p role="status" className="desc-note">{navigator.onLine ? `Description isn’t available here yet. Read it on ${posting.company}’s page.` : 'You’re offline, and this description hasn’t been downloaded yet.'}</p>

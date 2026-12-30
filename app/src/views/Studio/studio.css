@@ -45,6 +45,8 @@
 /* The bottom edge holds what you can do */
 .st-card .st-row { margin: 15px -18px -16px; padding: 8px 14px 8px 9px; gap: 2px; border-top: 1px solid rgba(var(--fg-rgb), .09); }
 .st-card .solid, .st-card .ghost { height: 34px; padding: 0 15px; }
+.st-card .many { gap: 3px; }
+.st-card .many > button { padding: 0 11px; }
 .st-card .ghost { border-color: transparent; }
 .st-card .ghost:hover:not(:disabled) { background: rgba(var(--fg-rgb), .06); border-color: transparent; }
 .st-choice { display: flex; gap: 2px; transition: opacity 260ms; }
@@ -64,11 +66,6 @@
 .st-about small { font-size: 13px; line-height: 1.35; color: var(--soft); }
 .st-corner { position: absolute; right: 16px; top: 16px; z-index: 2; }
 .st-corner .ghost { background: var(--tile); }
-/* What the colours on the page mean */
-.st-key { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.9; }
-.st-key li::before { content: ''; display: inline-block; width: 22px; height: 13px; margin-right: 11px; border-radius: 4px; vertical-align: -1px; background: var(--dot); }
-.st-key b { font-weight: 600; }
-.st-key .words { --dot: rgba(var(--warm), .6); } .st-key .detail { --dot: rgba(var(--read), .4); }
 .st-state i, .st-job em i { width: 8px; height: 8px; border-radius: 50%; background: rgba(var(--fg-rgb), .25); }
 .st .kept { --dot: rgb(var(--kept)); } .st .wait { --dot: rgb(var(--wait)); }
 .st-state i.wait, .st-state i.kept, .st-job em i { background: var(--dot); }
@@ -86,15 +83,44 @@
 .st-src:empty { display: none; }
 .st-src p { margin: 0; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
 .st-src b { font-weight: 400; color: var(--soft); }
+.st-src del { color: var(--soft); text-decoration-color: #e0604f; text-decoration-thickness: 1.5px; }
 .st-field { width: 100%; box-sizing: border-box; border: 1px solid transparent; background: rgba(var(--fg-rgb), .05); border-radius: 10px; padding: 9px 12px; outline: 0; font-size: 14px; line-height: 1.45; resize: none; display: block; transition: border-color 150ms; }
 .st-field:focus { border-color: rgba(var(--fg-rgb), .3); }
 .st-field::placeholder, .st-ask input::placeholder { color: var(--soft); }
 .st-ask { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 0 12px; }
+.st-ask.box { align-items: flex-end; margin-top: 14px; padding: 8px 12px; border-radius: 10px; background: rgba(var(--fg-rgb), .05); }
+.st-ask textarea { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; font-size: 14px; line-height: 1.45; resize: none; }
+.st-ask textarea::placeholder { color: var(--soft); }
 .st-ask input { flex: 1; min-width: 0; height: 28px; padding: 0; border: 0; outline: 0; background: none; font-size: 14px; }
 .st-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .st-chip { min-height: 32px; padding: 5px 11px; border-radius: 99px; border: 1px solid rgba(var(--fg-rgb), .18); background: none; font-size: 14px; text-align: left; transition: border-color 150ms, transform 140ms var(--out); }
 .st-chip:hover { border-color: rgba(var(--fg-rgb), .55); }
 .st-chip:active { transform: scale(.96); }
+.st-chip[aria-pressed='true'] { border-color: var(--fg); background: var(--fg); color: var(--bg); }
+.st-tap { display: contents; }
+.st-tap:has(input) { display: flex; flex: 1 0 100%; align-items: center; gap: 10px; }
+.st-tap .st-chip { flex-shrink: 0; max-width: 62%; }
+.st-tap input { flex: 1; min-width: 0; height: 32px; padding: 0 2px; border: 0; border-bottom: 1px solid rgba(var(--fg-rgb), .18); outline: 0; background: none; font-size: 14px; }
+.st-tap input:focus { border-color: rgba(var(--fg-rgb), .55); }
+.st-tap input::placeholder { color: var(--soft); }
+.st-things { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; padding: 0 0 2px; list-style: none; max-height: min(56vh, 520px); overflow-y: auto; }
+.st-things li:has(.st-where) { flex: 1 0 100%; }
+.st-things .st-own, .st-things .st-else { flex: 1 0 100%; }
+.st-line { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 8px 10px; border: 0; border-radius: 9px; background: none; font-size: 14px; line-height: 1.4; text-align: left; transition: background 150ms, transform 140ms var(--out); }
+.st-line:hover { background: rgba(var(--fg-rgb), .06); }
+.st-line:active { transform: scale(.99); }
+.st-line::after { content: '+' / ''; flex-shrink: 0; font-size: 18px; line-height: 20px; color: var(--soft); transition: transform 200ms var(--out); }
+.st-line[aria-pressed='true']::after { transform: rotate(45deg); }
+.st-line[aria-pressed='true'] { background: rgba(var(--fg-rgb), .09); }
+.st-else { padding: 10px 10px 4px; font-size: 13px; color: var(--soft); }
+.st-where { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 0 10px 12px; animation: stCard 320ms var(--out) backwards; }
+.st-place { max-width: 100%; min-height: 28px; padding: 3px 9px; border: 0; border-radius: 8px; background: rgba(var(--fg-rgb), .07); font-size: 13px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: background 150ms, transform 140ms var(--out); }
+.st-place:hover { background: rgba(var(--fg-rgb), .14); }
+.st-place:active { transform: scale(.96); }
+.st-place[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+.st-where textarea { flex: 1 0 100%; min-width: 0; min-height: 32px; padding: 6px 2px; line-height: 1.4; resize: none; field-sizing: content; border: 0; border-bottom: 1px solid rgba(var(--fg-rgb), .18); outline: 0; background: none; font-size: 14px; }
+.st-where textarea:focus { border-color: rgba(var(--fg-rgb), .55); }
+.st-where textarea::placeholder { color: var(--soft); }
 .st-asks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 13px 0 2px; list-style: none; }
 .st-asks li { display: flex; gap: 9px; align-items: center; font-size: 14px; color: var(--soft); animation: stCard 640ms var(--out) backwards; transition: color 350ms; }
 .st-asks i { width: 16px; height: 16px; flex-shrink: 0; border-radius: 50%; border: 1.5px solid rgba(var(--fg-rgb), .35); display: grid; place-items: center; color: var(--bg); transition: background 350ms, border-color 350ms, transform 350ms var(--spring); }
@@ -181,9 +207,62 @@
 .st-said li:first-child { border-top: 0; }
 .st-said span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .st-said small { display: block; font-size: 13px; color: var(--soft); }
+
+/* The cover letter: the page itself is the text box, measured in points so lines break where the PDF breaks them */
+.st-letter-room { overflow: auto; padding: 36px 44px 48px; container-type: inline-size; }
+.st-letter { box-sizing: border-box; width: 100%; max-width: 760px; margin: 0 auto; padding: calc(var(--margin) * var(--pt)); background: #fff; color: #161616; border-radius: 3px; box-shadow: var(--lift); font-size: calc(var(--size) * var(--pt)); line-height: calc(var(--lead) * var(--pt)); font-family: Helvetica, Arial, sans-serif; }
+.st-letter.serif { font-family: 'Times New Roman', Times, serif; }
+.st-letter.latex { font-family: 'Studio Roman', 'Times New Roman', serif; }
+.st-letter b { display: block; font-size: calc(18 * var(--pt)); line-height: 1.2; font-weight: 700; }
+.st-letter small { display: block; margin-top: calc(4 * var(--pt)); font-size: calc(10 * var(--pt)); line-height: 1.35; }
+.st-letter p { margin: calc(var(--gap) * var(--pt)) 0 0; }
+.st-letter small + p, .st-letter b + p { margin-top: calc(20 * var(--pt)); }
+.st-letter-body { display: grid; margin: calc(var(--gap) * var(--pt)) 0 0; }
+.st-letter-body > * { grid-area: 1 / 1; box-sizing: border-box; min-width: 0; margin: 0 -8px; padding: 4px 8px; border: 0; border-radius: 6px; font: inherit; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: break-word; }
+.st-letter-body span { visibility: hidden; }
+.st-letter-body textarea { width: calc(100% + 16px); height: 100%; resize: none; overflow: hidden; outline: 0; background: none; color: inherit; transition: background 200ms; }
+.st-letter-body textarea:hover { background: rgba(0, 0, 0, .025); }
+.st-letter-body textarea:focus { background: rgba(var(--read), .06); }
+.st-letter-wait { margin-top: calc(var(--gap) * var(--pt)); }
+.st-letter-wait i { display: block; height: calc(6 * var(--pt)); margin: 0 0 calc(9.5 * var(--pt)); border-radius: 9px; background: #e6e6e6; }
+.st-letter.busy i { animation: stLetter 1.6s ease-in-out infinite; }
+@keyframes stLetter { 50% { background: rgba(var(--read), .3); } }
+.st-letter-job { display: flex; align-items: center; gap: 11px; margin-bottom: 24px; }
+.st-letter-job strong, .st-letter-job small { display: block; }
+.st-letter-job strong { font-size: 15px; font-weight: 500; }
+.st-letter-job small { font-size: 14px; color: var(--soft); }
+.st-scroll-side .st-voice { font-size: 22px; letter-spacing: -.02em; }
+.st-scroll-side .st-acts { margin-top: 14px; }
+.st-scroll-side .st-acts .st-row { margin-top: 16px; }
+.st-letter-line { margin-bottom: 14px; padding-left: 12px; border-left: 2px solid rgba(var(--fg-rgb), .16); }
 @media (max-width: 1180px) {
   .st-card { width: 350px; }
   .st-h { font-size: 36px; }
   .st-front { padding: 30px 32px 0; }
   .st-scroll-side { padding: 28px 26px; }
 }
+
+/* The match number beside a job, in the same quiet scale as the Jobs list. */
+.st-fit { font-style: normal; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--soft); }
+.st-fit.m-strong, .st-fit.m-good { color: var(--fg); }
+.st-fit.m-strong { font-weight: 600; }
+
+/* Files about their work, and the sentences from them offered under a question. */
+.st-mats { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.st-mat-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.st-mat-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.st-mat-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-mat-list select { font: inherit; font-size: 13px; color: var(--fg); background: rgba(var(--fg-rgb), .06); border: 1px solid rgba(var(--fg-rgb), .12); border-radius: 8px; padding: 4px 8px; max-width: 46%; }
+.st-input { font: inherit; font-size: 14px; color: var(--fg); background: rgba(var(--fg-rgb), .05); border: 1px solid rgba(var(--fg-rgb), .14); border-radius: 10px; padding: 8px 12px; flex: 1; min-width: 0; width: 100%; box-sizing: border-box; resize: vertical; }
+.st-small { margin: 0; font-size: 12px; color: var(--soft); }
+.st-hint { all: unset; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 6px 0 0 14px; padding: 8px 12px; border-radius: 10px; background: rgba(var(--fg-rgb), .04); font-size: 13px; line-height: 1.4; color: var(--soft); transition: background 160ms ease; }
+.st-hint:hover { background: rgba(var(--fg-rgb), .08); color: var(--fg); }
+.st-hint:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.st-hint small { grid-column: 1 / -1; font-size: 11px; letter-spacing: .02em; }
+.st-hint em { font-style: normal; color: var(--fg); align-self: end; }
+
+/* Before and after tailoring, on the Jobs list's own scale. */
+.match-change { font-variant-numeric: tabular-nums; }
+.match-change .was { color: var(--soft); text-decoration: line-through; text-decoration-color: rgba(var(--fg-rgb), .3); }
+.match-change b { font-weight: 600; }
+.match-change .dim { color: var(--soft); }

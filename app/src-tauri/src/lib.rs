@@ -1,6 +1,7 @@
 use serde::Deserialize;
 mod recovery;
 mod studio;
+mod workday;
 use serde_json::Value as JsonValue;
 use sqlx::{Column, Row, TypeInfo, ValueRef};
 use std::process::Command;
@@ -667,10 +668,12 @@ pub fn run() {
             recovery::clear_recovery_copies,
             recovery::backup_before_migration,
             studio::studio_engine_status,
+            studio::studio_fetch_page,
+            workday::workday_request,
             studio::studio_ask,
             studio::studio_stop,
             studio::studio_font,
-            studio::studio_save_pdf
+            studio::studio_save_file
         ])
         .on_window_event(|window, event| {
             if let WindowEvent::CloseRequested { api, .. } = event {

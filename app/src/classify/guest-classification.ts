@@ -6,8 +6,12 @@ import { classifyTerm } from './term-classifier';
 import { isTauri } from '@/lib/platform';
 import { createUIYield, yieldToUser } from '@/lib/background';
 export async function recomputeGuestCategories(db: Database): Promise<number> {
+  // "Not this version" spelled as below and above, so idx_postings_classification_version
+  // answers it without reading the table (the same rows as != for every stored value).
   const pending = await db.query<{ id: string }>(
-    'SELECT id FROM postings_cache WHERE classification_version IS NULL OR classification_version != ?', [CLASSIFICATION_VERSION]);
+    `SELECT id FROM postings_cache
+     WHERE classification_version IS NULL OR classification_version < ? OR classification_version > ?`,
+    [CLASSIFICATION_VERSION, CLASSIFICATION_VERSION]);
   let statements: Parameters<Database['batch']>[0] = [];
   let changed = 0;
   const checkpoint = createUIYield(true);

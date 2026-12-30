@@ -12,6 +12,17 @@ export function tailorable(db: Database): Promise<TailorJob[]> {
     WHERE a.status = 'saved' AND p.closed_at IS NULL ORDER BY a.updated_at DESC, p.id`);
 }
 
+/** How far each application is, for the ones in the tracker. */
+export async function stagesOf(db: Database, ids: readonly string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  // The desktop database takes at most 256 values a query.
+  for (let i = 0; i < ids.length; i += 200) {
+    const some = ids.slice(i, i + 200);
+    for (const r of await db.query<{ id: string; status: string }>(`SELECT posting_id AS id, status FROM applications WHERE status NOT IN ('new', 'skipped', 'saved') AND posting_id IN (${some.map(() => '?').join(',')})`, [...some])) out.set(r.id, r.status);
+  }
+  return out;
+}
+
 export async function studioJob(db: Database, id: string): Promise<StudioJob | null> {
   const row = await db.queryOne<TailorJob & { url: string; closed_at: string | null; description: string | null }>(`SELECT p.id, ${FIELD('company')} AS company, ${FIELD('title')} AS title, ${FIELD('url')} AS url, p.closed_at, p.description FROM postings_cache p WHERE p.id = ?`, [id]);
   if (!row) return null;

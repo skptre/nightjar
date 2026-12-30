@@ -23,7 +23,7 @@ const COLUMNS = {
   studio_files: 'id file_id part data',
   studio_resumes: 'id file_name file_id setup created_at updated_at',
   studio_facts: 'id about topic question answer stance created_at',
-  studio_versions: 'id resume_id posting_id label edits file_id created_at updated_at',
+  studio_versions: 'id resume_id posting_id label edits file_id created_at updated_at letter parts',
 } as const;
 type Table = keyof typeof COLUMNS;
 type Row = Record<string, string | number | null>;
@@ -117,6 +117,7 @@ export function parseWorkspaceBackup(text: string): WorkspaceBackup {
   b.tables.posting_changes ??= [];
   b.tables.prep_notes ??= [];
   for (const table of ['studio_files', 'studio_resumes', 'studio_facts', 'studio_versions']) b.tables[table] ??= [];
+  if (Array.isArray(b.tables.studio_versions)) for (const row of b.tables.studio_versions) if (record(row)) { row.letter ??= null; row.parts ??= null; }
   if (Object.keys(b.tables).length !== tables.length) invalid();
   let total = 0;
   let repaired = 0;
@@ -146,10 +147,10 @@ export function parseWorkspaceBackup(text: string): WorkspaceBackup {
       if (table === 'recalibration_suggestion_actions' && (!['applied','dismissed'].includes(String(row.status)) || typeof row.acted_at !== 'string')) invalid();
       if (table === 'companies_meta' && typeof row.name !== 'string') invalid();
       if (table.startsWith('studio_')) {
-        if (columns.some(c => c !== 'file_id' && row[c] === null) || (table !== 'studio_versions' && row.file_id === null)) invalid();
+        if (columns.some(c => c !== 'file_id' && c !== 'letter' && c !== 'parts' && row[c] === null) || (table !== 'studio_versions' && row.file_id === null)) invalid();
         if (table === 'studio_facts' && !['have', 'not', 'skip'].includes(String(row.stance))) invalid();
         if (table === 'studio_resumes' && !record(JSON.parse(String(row.setup)))) invalid();
-        if (table === 'studio_versions' && !Array.isArray(JSON.parse(String(row.edits)))) invalid();
+        if (table === 'studio_versions' && (!Array.isArray(JSON.parse(String(row.edits))) || (row.letter !== null && !record(JSON.parse(String(row.letter)))) || (row.parts !== null && !Array.isArray(JSON.parse(String(row.parts)))))) invalid();
       }
     }
   }

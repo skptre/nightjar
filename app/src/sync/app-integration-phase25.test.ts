@@ -146,14 +146,11 @@ describe('DescriptionFetcher — Workday', () => {
   it('fetches workday description and strips HTML', async () => {
     vi.stubGlobal('fetch', vi.fn((url: string) => {
       if (url.includes('wday/cxs/nvidia')) {
-        return Promise.resolve({
-          ok: true,
-          json: () => Promise.resolve({
-            jobDescription: '<p>Join our <b>GPU</b> team as an intern.</p>',
-          }),
-        });
+        return Promise.resolve(Response.json({
+          jobDescription: '<p>Join our <b>GPU</b> team as an intern.</p>',
+        }));
       }
-      return Promise.resolve({ ok: false });
+      return Promise.resolve(new Response(null, { status: 404 }));
     }));
 
     const fetcher = new DescriptionFetcher();
@@ -395,10 +392,7 @@ describe('prefetchDescriptions — new sources', () => {
     });
 
     vi.stubGlobal('fetch', vi.fn(() =>
-      Promise.resolve({
-        ok: true,
-        json: () => Promise.resolve({ jobDescription: '<p>Intel internship</p>' }),
-      }),
+      Promise.resolve(Response.json({ jobDescription: '<p>Intel internship</p>' })),
     ));
 
     const results = await prefetchDescriptions(db, 50);

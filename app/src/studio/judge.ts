@@ -12,6 +12,38 @@ const set = (s: string): Set<string> => new Set(s.trim().split(/\s+/));
 /** Verbs that say what someone made, found or changed. */
 export const STRONG = set(`accelerated achieved adapted administered advised aligned analyzed animated applied arranged assembled assessed audited authored automated balanced benchmarked bred budgeted built calculated calibrated captured cataloged characterized charted classified cleaned closed coached coded collected compared compiled composed computed conducted configured constructed converted coordinated corrected created cultured cut debugged decreased defined delivered deployed derived designed detected determined developed devised diagnosed directed discovered documented doubled drafted drew drove edited eliminated engineered established estimated evaluated examined executed expanded extracted fabricated facilitated filed filmed fitted fixed forecast forecasted formulated founded generated graded grew guided hosted identified illustrated implemented improved increased indexed initiated inspected installed instructed instrumented integrated interviewed introduced invented investigated isolated launched led lowered machined maintained managed manufactured mapped marketed measured mentored merged migrated milled minimized modeled modelled moderated modified monitored negotiated operated optimized ordered organized overhauled parsed performed piloted placed planned ported predicted prepared presented printed prioritized processed produced profiled programmed proposed prototyped proved proved published purchased quantified raised ranked rebuilt reconciled recorded recovered recruited redesigned reduced refactored refined remodeled removed repaired replaced replicated reported researched resolved restored restructured reverse-engineered reviewed revised rewrote routed ran saved scaled scheduled scraped screened scripted secured selected served set shipped shortened simplified simulated sketched sold soldered solved sorted sourced sped spoke standardized started streamlined studied summarized supervised surveyed switched synthesized tailored taught tested tracked trained transcribed transformed translated triaged tripled troubleshot tuned tutored tweaked typed uncovered updated upgraded validated verified visited visualized volunteered welded wired won wrote co-authored co-founded co-led co-organized co-designed co-developed cofounded coauthored`);
 const PRESENT = new Set([...STRONG].flatMap((v) => (v.endsWith('ied') ? [`${v.slice(0, -3)}y`] : v.endsWith('ed') ? [v.slice(0, -1), v.slice(0, -2), v.replace(/(.)\1ed$/, '$1')] : [])).concat([...set('build write lead run teach draw drive make sell speak win grow cut set rewrite rebuild find')]));
+const PAST: Record<string, string> = { build: 'built', write: 'wrote', lead: 'led', run: 'ran', teach: 'taught', draw: 'drew', drive: 'drove', make: 'made', sell: 'sold', speak: 'spoke', win: 'won', grow: 'grew', rewrite: 'rewrote', rebuild: 'rebuilt', find: 'found' };
+for (const v of STRONG) if (v.endsWith('ied')) PAST[`${v.slice(0, -3)}y`] ??= v; else if (v.endsWith('ed')) for (const p of [v.slice(0, -1), v.slice(0, -2), v.replace(/(.)\1ed$/, '$1')]) PAST[p] ??= v;
+/** "Lead 5 members and designed …" on a job that ended: one verb slipped. Only when the rest is already in the past. */
+export function fixTense(text: string, current: boolean): string | null {
+  const first = opener(text), past = PAST[first];
+  if (current || !past || STRONG.has(first)) return null;
+  // "Prototype motor drive for an e-bike" names a thing. As a verb it would take "a", "the", a number or a plural.
+  if (/^(prototype|design|test|research|project|report|model|study|review|plan|survey|program|record|process|control|display|sample|support|work|repair|audit|sketch|draft|launch)$/.test(first) && !/^\s+(an?|the|my|our|its|their|his|her|\d|two|three|four|five|six|all|each|every|new|\p{Ll}+s\b)/u.test(text.slice(text.toLowerCase().indexOf(first) + first.length))) return null;
+  const at = text.toLowerCase().indexOf(first), rest = text.slice(at + first.length);
+  // Another verb still in the present means the whole line needs a person's eye.
+  if (!/^\s/.test(rest) || [...rest.matchAll(/\b(?:and|then|,)\s+(\p{Ll}+)/gu)].some((m) => PAST[m[1]!] && !STRONG.has(m[1]!))) return null;
+  const word = text[at] === text[at]!.toUpperCase() ? past[0]!.toUpperCase() + past.slice(1) : past;
+  return text.slice(0, at) + word + rest;
+}
+const PASTS = new Set(Object.values(PAST));
+/** "Built" that came back as "Build" or "Builds" is put right. Nothing means it can't be done safely, so the old line should stay. */
+export function keepPast(now: string, old: string): string | null {
+  const first = opener(now), was = opener(old);
+  // "Assisted" that came back as "Assist": the old word is put back, whatever the verb.
+  if (/ed$/.test(was) && !PASTS.has(first) && !STRONG.has(first) && first.length > 2 && [`${first}ed`, `${first}d`, `${first.replace(/y$/, '')}ied`, `${first}${first.slice(-1)}ed`].includes(was)) {
+    const at = now.toLowerCase().indexOf(first);
+    return now.slice(0, at) + (now[at] === now[at]!.toUpperCase() ? was[0]!.toUpperCase() + was.slice(1) : was) + now.slice(at + first.length);
+  }
+  return keptPast(now, first, was);
+}
+function keptPast(now: string, first: string, was: string): string | null {
+  const base = PAST[first] ? first : [first.replace(/s$/, ''), first.replace(/es$/, ''), first.replace(/ies$/, 'y')].find((v) => v !== first && (PAST[v] || STRONG.has(v)));
+  if (!(STRONG.has(was) || PASTS.has(was)) || !base || STRONG.has(first) || PASTS.has(first)) return now;
+  const at = now.toLowerCase().indexOf(first), plain = now.slice(0, at) + (now[at] === now[at]!.toUpperCase() ? base[0]!.toUpperCase() + base.slice(1) : base) + now.slice(at + first.length);
+  // "Cuts" is "Cut" either way.
+  return STRONG.has(base) || PASTS.has(base) ? plain : fixTense(plain, false);
+}
 /** Openers that hide what the person did. */
 const WEAK_OPENER = /^(helped|help|assisted|assist|aided|supported|support|worked|work|participated|participate|involved|contributed|contribute|responsible|duties|tasked|in charge|handled|handle|did|made|used|utilized|got|gained|learned|learnt|explored|looked|was|were|been|being|had|took part|exposed|exposure|attended|shadowed|observed|collaborated|collaborate|partnered|cooperated|dealt|tried|selected for)\b/i;
 const SUPPORTING = /^(helped|help|assisted|assist|aided|supported|support|contributed|contribute|participated|participate|collaborated|collaborate|involved|took part|worked (with|on|alongside)|work (with|on))\b/i;
@@ -40,6 +72,17 @@ export function body(text: string): string {
 
 export function opener(text: string): string { return (/^[\p{L}-]+/u.exec(body(text).trim())?.[0] ?? '').toLowerCase(); }
 
+/** What a text shows besides the task: what came of it, how much, and how. */
+export function shows(text: string): { result: boolean; size: boolean; how: boolean } {
+  return { result: RESULT.test(text), size: NUMBER.test(text), how: findSkills(text).length > 0 || HOW.test(text) };
+}
+
+/** "Worked on SAP" is something done. "Automated Greenhouse" is the name of a project. */
+export function isDeed(text: string): boolean {
+  const words = body(text).trim().split(/\s+/);
+  return words.length > 1 && (WEAK_OPENER.test(text) || (STRONG.has(opener(text)) && words.slice(1).some((w) => /^\p{Ll}{2,}/u.test(w) && !/^(of|and|the|for|in)$/.test(w))));
+}
+
 /** Scores one line from 0 to 100 and says what holds it back. */
 export function judge(text: string, others: readonly string[] = [], current = false): Verdict {
   const line = body(text).trim(), words = line.split(/\s+/).filter(Boolean), first = opener(text);
@@ -57,7 +100,7 @@ export function judge(text: string, others: readonly string[] = [], current = fa
   if (others.filter((o) => o !== text && opener(o) === first).length > 1) flaws.push('repeat');
 
   const tools = findSkills(line).length;
-  const size = NUMBER.test(line), result = RESULT.test(line), how = tools > 0 || HOW.test(line);
+  const { size, result, how } = shows(line);
   // Names of things count as being specific too: "for the FSAE brake pedal box".
   const named = words.slice(1).filter((w) => /^\p{Lu}|\d/u.test(w)).length;
   const specific = words.filter((w) => w.length > 3 && !FILLER.test(w)).length;

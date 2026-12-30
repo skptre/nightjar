@@ -14,8 +14,8 @@ describe('TauriDatabase batching', () => {
     vi.clearAllMocks();
     mocks.invoke
       .mockResolvedValueOnce([{ name: 'schema_version' }])
-      .mockResolvedValueOnce([{ version: 11 }])
-      .mockResolvedValueOnce([{ version: 11 }])
+      .mockResolvedValueOnce([{ version: 15 }])
+      .mockResolvedValueOnce([{ version: 15 }])
       .mockResolvedValue(undefined);
   });
 
@@ -100,7 +100,7 @@ it('repairs partial migrations through the native batch interface without erasin
   const backing = await NightjarDB.createInMemory();
   try {
     await backing.run('UPDATE schema_version SET version = 6');
-    await backing.exec('ALTER TABLE postings_cache DROP COLUMN classification_version');
+    await backing.exec('DROP INDEX idx_postings_classification_version; ALTER TABLE postings_cache DROP COLUMN classification_version');
     await backing.run("INSERT INTO postings_cache(id,data,synced_at,role_classification) VALUES ('saved','{}','today','keep')");
     mocks.invoke.mockReset().mockImplementation(async (command: string, args: {
       query?: string; values?: (string | number | null)[];
@@ -121,7 +121,7 @@ it('repairs partial migrations through the native batch interface without erasin
     });
     await TauriDatabase.create();
     expect(mocks.invoke).toHaveBeenCalledWith('backup_before_migration', expect.objectContaining({version:6}));
-    expect(await backing.queryOne('SELECT version FROM schema_version')).toEqual({ version: 11 });
+    expect(await backing.queryOne('SELECT version FROM schema_version')).toEqual({ version: 15 });
     expect(await backing.queryOne('SELECT role_classification,classification_version FROM postings_cache'))
       .toEqual({ role_classification: 'keep', classification_version: null });
   } finally { await backing.close(); }

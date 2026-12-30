@@ -24,6 +24,20 @@ export default defineConfig({
       },
     },
     {
+      // The job-match model's runtime, served from its package while developing. A real build
+      // bundles its own copy, so the app carries it once.
+      name: 'serve-ort-dev',
+      configureServer(server) {
+        const files: Record<string, string> = { 'ort-wasm-simd-threaded.jsep.wasm': 'application/wasm', 'ort-wasm-simd-threaded.jsep.mjs': 'text/javascript' };
+        server.middlewares.use((req, res, next) => {
+          const name = req.url?.startsWith('/ort/') ? req.url.slice(5).split('?')[0]! : '';
+          if (!files[name]) { next(); return; }
+          res.setHeader('Content-Type', files[name]!);
+          fs.createReadStream(path.resolve(appDirectory, 'node_modules/onnxruntime-web/dist', name)).pipe(res);
+        });
+      },
+    },
+    {
       // Offline development: publish locally (uv run python -m poller.publish ... --out _site)
       // and run with VITE_FEED_URL=/data to sync from that site instead of GitHub Pages.
       name: 'serve-data',

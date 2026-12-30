@@ -4,6 +4,8 @@ import { isTauri } from '@/lib/platform';
 import { withWorkspacePaused } from '@/lib/maintenance';
 
 const TABLES_IN_DELETE_ORDER = [
+  'match_vectors',
+  'match_asks',
   'studio_versions',
   'studio_facts',
   'studio_resumes',

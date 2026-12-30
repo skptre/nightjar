@@ -23,7 +23,7 @@ describe('NightjarDB', () => {
 
     it('sets initial schema version to 8', async () => {
       const version = await getSchemaVersion(db);
-      expect(version).toBe(11);
+      expect(version).toBe(15);
     });
 
     it('stores multi-label category tags', async () => {
@@ -201,7 +201,7 @@ describe('NightjarDB', () => {
       const exported = db.export();
       const db2 = await NightjarDB.createFromBytes(exported);
 
-      expect(await getSchemaVersion(db2)).toBe(11);
+      expect(await getSchemaVersion(db2)).toBe(15);
       await db2.close();
     });
   });
@@ -244,7 +244,7 @@ describe('NightjarDB', () => {
       const migrated = await NightjarDB.createFromBytes(new Uint8Array(legacy.export()));
       legacy.close();
 
-      expect(await getSchemaVersion(migrated)).toBe(11);
+      expect(await getSchemaVersion(migrated)).toBe(15);
       const columns = await migrated.query<{ name: string }>('PRAGMA table_info(postings_cache)');
       expect(columns.map((column) => column.name)).toContain('category_tags');
       const row = await migrated.queryOne<{ category: string; category_tags: string | null }>(
@@ -264,6 +264,14 @@ describe('NightjarDB', () => {
         CREATE TABLE postings_cache (
           id TEXT PRIMARY KEY,
           data TEXT NOT NULL,
+          description TEXT,
+          first_seen_at TEXT,
+          closed_at TEXT,
+          category TEXT,
+          term TEXT,
+          eligibility TEXT,
+          score REAL,
+          score_breakdown TEXT,
           synced_at TEXT NOT NULL,
           category_tags TEXT
         );
@@ -283,7 +291,7 @@ describe('NightjarDB', () => {
       const migrated = await NightjarDB.createFromBytes(new Uint8Array(legacy.export()));
       legacy.close();
 
-      expect(await getSchemaVersion(migrated)).toBe(11);
+      expect(await getSchemaVersion(migrated)).toBe(15);
       const columns = await migrated.query<{ name: string }>('PRAGMA table_info(applications)');
       expect(columns.map((column) => column.name)).toEqual(expect.arrayContaining([
         'outcome', 'outcome_at', 'interview_rounds', 'outcome_notes',
@@ -298,18 +306,18 @@ describe('NightjarDB', () => {
     it('applies pending migrations in order', async () => {
       const testMigrations: Migration[] = [
         {
-          version: 12,
+          version: 16,
           sql: 'ALTER TABLE postings_cache ADD COLUMN test_col TEXT;',
         },
         {
-          version: 13,
+          version: 17,
           sql: 'ALTER TABLE postings_cache ADD COLUMN test_col2 INTEGER;',
         },
       ];
 
       await runMigrations(db, testMigrations);
 
-      expect(await getSchemaVersion(db)).toBe(13);
+      expect(await getSchemaVersion(db)).toBe(17);
 
       await db.run(
         `INSERT INTO postings_cache (id, data, synced_at, test_col, test_col2)
@@ -334,25 +342,25 @@ describe('NightjarDB', () => {
       ];
 
       await runMigrations(db, testMigrations);
-      expect(await getSchemaVersion(db)).toBe(11);
+      expect(await getSchemaVersion(db)).toBe(15);
 
       await runMigrations(db, testMigrations);
-      expect(await getSchemaVersion(db)).toBe(11);
+      expect(await getSchemaVersion(db)).toBe(15);
     });
 
     it('applies only migrations newer than current version', async () => {
       const batch1: Migration[] = [
-        { version: 12, sql: 'ALTER TABLE postings_cache ADD COLUMN v7_col TEXT;' },
+        { version: 16, sql: 'ALTER TABLE postings_cache ADD COLUMN v7_col TEXT;' },
       ];
       await runMigrations(db, batch1);
-      expect(await getSchemaVersion(db)).toBe(12);
+      expect(await getSchemaVersion(db)).toBe(16);
 
       const batch2: Migration[] = [
-        { version: 12, sql: 'ALTER TABLE postings_cache ADD COLUMN v7_col TEXT;' },
-        { version: 13, sql: 'ALTER TABLE postings_cache ADD COLUMN v8_col TEXT;' },
+        { version: 16, sql: 'ALTER TABLE postings_cache ADD COLUMN v7_col TEXT;' },
+        { version: 17, sql: 'ALTER TABLE postings_cache ADD COLUMN v8_col TEXT;' },
       ];
       await runMigrations(db, batch2);
-      expect(await getSchemaVersion(db)).toBe(13);
+      expect(await getSchemaVersion(db)).toBe(17);
 
       await db.run(
         `INSERT INTO postings_cache (id, data, synced_at, v7_col, v8_col)
@@ -369,7 +377,7 @@ describe('NightjarDB', () => {
 
     it('rolls back a migration and its version when any statement fails', async () => {
       const brokenMigration: Migration[] = [{
-        version: 12,
+        version: 16,
         sql: `
           ALTER TABLE postings_cache ADD COLUMN rollback_probe TEXT;
           INSERT INTO table_that_does_not_exist (value) VALUES ('fail');
@@ -377,7 +385,7 @@ describe('NightjarDB', () => {
       }];
 
       await expect(runMigrations(db, brokenMigration)).rejects.toThrow();
-      expect(await getSchemaVersion(db)).toBe(11);
+      expect(await getSchemaVersion(db)).toBe(15);
       const columns = await db.query<{ name: string }>('PRAGMA table_info(postings_cache)');
       expect(columns.map((column) => column.name)).not.toContain('rollback_probe');
     });

@@ -437,6 +437,51 @@
     font-size: 13px; font-variant-numeric: tabular-nums; animation: chipOn 160ms var(--out); }
   .cols { display: grid; gap: 20px; align-items: center; }
   .jobs-cols { grid-template-columns: minmax(0, 3.8fr) minmax(0, 1.25fr) 132px 84px; }
+  /* The resume match: one number between the role and the place, quiet unless it's strong. */
+  .jobs-cols.with-match { grid-template-columns: minmax(0, 3.8fr) 52px minmax(0, 1.25fr) 132px 84px; }
+  .c-match { text-align: center; font-variant-numeric: tabular-nums; font-size: 14px; }
+  .jrow-cell.c-match { position: relative; color: var(--soft); }
+  .jrow-cell.c-match { display: flex; align-items: center; justify-content: center; }
+  .c-match.none { opacity: .45; }
+  .c-match.wait i { display: inline-block; width: 16px; height: 6px; border-radius: 3px; background: rgba(var(--fg-rgb), .1); animation: skPulse 1.4s ease-in-out infinite; }
+  .colhead .c-match button { justify-content: center; }
+  .match-progress { margin-left: 12px; opacity: .8; }
+  .setup-from { margin: 6px 0 0; font-size: 13px; color: var(--soft); }
+  .match-add { color: var(--soft); text-decoration: underline; text-decoration-color: rgba(var(--fg-rgb), .25); text-underline-offset: 3px; }
+  .match-add:hover { color: var(--fg); }
+  .match-box { margin: 22px 0 4px; padding: 18px 20px; border-radius: 16px; background: rgba(var(--fg-rgb), .04); }
+  .match-none { margin: 18px 0 0; font-size: 14px; color: var(--soft); } .match-none a { color: var(--fg); }
+  .match-head { display: flex; align-items: center; gap: 14px; }
+  
+  /* The score ring: fills to the score. Green only for strong, amber for good and some, red for weak. */
+  .score-ring { --c: var(--st-offer); position: relative; display: inline-grid; place-items: center; flex: none; }
+  .score-ring.m-good, .score-ring.m-fair { --c: var(--st-assess); } .score-ring.m-low { --c: var(--danger); }
+  .score-ring.muted { --c: rgba(var(--fg-rgb), .42); }
+  .score-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); overflow: visible; }
+  .score-ring circle { fill: none; }
+  .sr-track { stroke: rgba(var(--fg-rgb), .1); }
+  .sr-fill { stroke: var(--c); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: var(--off); }
+  .score-ring.draw-in .sr-fill { animation: srIn 900ms var(--out) both; }
+  @keyframes srIn { from { stroke-dashoffset: 100; } }
+  .sr-n { position: relative; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: var(--fg); }
+  .score-ring.m-low .sr-n, .score-ring.muted .sr-n { color: var(--soft); }
+  .match-head .sr-n { font-size: 19px; }
+  @media (prefers-reduced-motion: reduce) { .score-ring.draw-in .sr-fill { animation: none; } }
+  .match-what { display: flex; flex-direction: column; gap: 2px; font-size: 14px; } .match-what > span { color: var(--soft); }
+  .match-asks { list-style: none; margin: 14px 0 6px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .match-asks li { display: flex; gap: 12px; font-size: 14px; line-height: 1.4; }
+  .match-mark { width: 16px; flex: none; text-align: center; color: var(--soft); }
+  .match-asks .lv-shown .match-mark, .match-asks .lv-listed .match-mark { color: var(--fg); }
+  .match-ask { display: flex; flex-direction: column; min-width: 0; }
+  .match-proof { color: var(--soft); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .match-pref { color: var(--soft); }
+  .match-proof.file { white-space: normal; color: var(--fg); opacity: .8; }
+  .match-note { margin: 8px 0 0; font-size: 13px; color: var(--soft); }
+  .match-how { margin-top: 10px; font-size: 13px; color: var(--soft); }
+  .match-how summary { cursor: pointer; width: fit-content; }
+  .match-how summary:hover { color: var(--fg); }
+  .match-how p { margin: 8px 0 0; line-height: 1.5; max-width: 60ch; }
+  .match-group .mg-k { font-weight: 500; color: var(--soft); margin-right: 8px; }
   .colhead-wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 84px; padding: 0 24px; z-index: 1; }
   .colhead { padding: 0 14px; border-bottom: 1px solid rgba(var(--fg-rgb), .08); height: 40px; font-size: 13px; color: var(--soft); }
   .colhead button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: color 160ms ease; }
@@ -795,6 +840,7 @@
   }
   @media (max-width: 1100px) {
     .jobs-cols { grid-template-columns: minmax(0, 2.7fr) minmax(0, 1.1fr) 126px 80px; gap: 14px; }
+    .jobs-cols.with-match { grid-template-columns: minmax(0, 2.7fr) 46px minmax(0, 1.1fr) 126px 80px; }
     .tracker-cols { grid-template-columns: minmax(0, 2.4fr) 190px 130px; }
     .tracker-cols > .c-next { display: none; }
     .rail { width: 210px; }
@@ -802,6 +848,7 @@
   }
   @media (max-width: 900px) {
     .jobs-cols { grid-template-columns: minmax(0, 1fr) 126px 80px; }
+    .jobs-cols.with-match { grid-template-columns: minmax(0, 1fr) 46px 126px 80px; }
     .jobs-cols > .c-loc { display: none; }
     .nj-brand span { display: none; }
     .srch { width: 96px; } .srch:focus { width: 150px; }
@@ -848,6 +895,7 @@
     .jrow-title { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
     [data-density="compact"] .jrow-co { max-width: 100%; font-size: 13px; }
     .jobs-cols > .c-pay { display: none; }
+    .jobs-cols > .c-match { display: none; }
     .jobs-cols > .c-loc { display: block; padding-left: 48px; }
     .jrow-main > .c-loc, .jrow-main > .age { font-size: 13px; color: var(--soft); }
     .jrow-body { padding-left: 14px; padding-right: 14px; }

@@ -2,12 +2,14 @@ import { CompanyMark } from '@/components/CompanyMark';
 import { AS_TYPED } from '@/lib/input';
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { findResume, matchAll, useMatch } from '@/match/match-store';
 import { useDatabase } from '@/providers/DatabaseProvider';
 import { useToast } from '@/components/Toast';
 import { Glyph } from '@/components/Icon';
 import { DateField, NotesField, TextField } from '@/components/SavedFields';
 import { DescriptionBlocks } from '@/components/JobDetail';
 import { ImportSheet } from '@/import/ImportSheet';
+import { onTrackerFile, takeTrackerFile } from '@/lib/file-drop';
 import { OutcomeDialog } from '@/outcomes/OutcomeDialog';
 import {
   annotateLatestOutcome, removeApplication, restoreApplicationStatus, restoreRemovedApplication, snapshotApplicationStatus,
@@ -59,9 +61,13 @@ interface Row {
 
 export function PipelineView(): React.ReactNode {
   const { db } = useDatabase();
+  const match = useMatch();
   const { toast } = useToast();
   const query = useTrackerQuery();
   const [rows, setRows] = useState<Row[]>([]);
+  // Score the jobs in the tracker against the resume, so the next one to apply to stands out.
+  useEffect(() => { if (match.resume === undefined) void findResume(db); }, [db, match.resume]);
+  useEffect(() => { if (match.resume && rows.length) void matchAll(db, rows.filter((r) => !r.closed_at).map((r) => ({ id: r.id, title: r.title }))); }, [db, match.resume, rows]);
   const [loading, setLoading] = useState(true);
   const [revision, setRevision] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -75,6 +81,13 @@ export function PipelineView(): React.ReactNode {
   const [bump, setBump] = useState<{ id: string; n: number } | null>(null);
   const [adding, setAdding] = useState(false);
   const [importing, setImporting] = useState(() => new URLSearchParams(window.location.search).has('import'));
+  // A tracker file dropped on the window opens the import with it.
+  const [dropped, setDropped] = useState<File | null>(null);
+  useEffect(() => {
+    const take = (): void => { const file = takeTrackerFile(); if (file) { setDropped(file); setImporting(true); } };
+    take();
+    return onTrackerFile(take);
+  }, []);
   const [editing, setEditing] = useState<Row | null>(null);
   const [limit, setLimit] = useState(PAGE);
   const [outcome, setOutcome] = useState<{ row: Row; status: PipelineStatus } | null>(null);
@@ -383,7 +396,7 @@ export function PipelineView(): React.ReactNode {
                 if (!entrance.prev) { if (i < 9) anim = `rowIn 200ms var(--out) ${String(i * 16)}ms backwards`; }
                 else if (!entrance.prev.has(row.id)) anim = `${entrance.name} 220ms var(--out) ${String(Math.min(fresh++, 8) * 20)}ms backwards`;
               }
-              return <TrackerRow key={row.id} row={row} open={expanded === row.id} anim={anim} menuOpen={menu?.id === row.id}
+              return <TrackerRow key={row.id} fit={match.resume ? match.fits.get(row.id)?.score ?? null : undefined} row={row} open={expanded === row.id} anim={anim} menuOpen={menu?.id === row.id}
                 pop={bump?.id === row.id ? bump.n : 0} onToggle={toggle} onMenu={toggleMenu} onUpdate={update} onRemove={remove} onEdit={setEditing} onCompare={comparable.length > 1 ? openCompare : undefined} />;
             })}
           </div>
@@ -402,7 +415,7 @@ export function PipelineView(): React.ReactNode {
 
     {layerOpen && <button type="button" className="scrim" aria-label="Close" tabIndex={-1} onClick={() => { if (!busy) { setAdding(false); setEditing(null); setOutcome(null); setImporting(false); setComparing(null); } }} />}
     <CompareSheet open={comparing !== null} first={comparing?.first ?? null} jobs={comparable} onClose={closeCompare} />
-    <ImportSheet open={importing} onClose={closeImport} onChanged={() => refresh()} />
+    <ImportSheet open={importing} dropped={dropped} onClose={closeImport} onChanged={() => refresh()} />
     <ApplicationSheet open={formOpen} onImport={() => { setAdding(false); setImporting(true); }} editing={editing} onClose={closeForm} onEdited={company => { closeForm(); refresh(); toast(`${company} updated`); }} onAdded={(company, status) => {
       setAdding(false);
       setEntrance(e => ({ prev: new Set(filtered.map(r => r.id)), name: e?.name === 'rowIn' ? 'rowIn2' : 'rowIn' }));
@@ -421,9 +434,11 @@ interface TrackerRowProps {
   onRemove: (row: Row) => Promise<void>; onEdit: (row: Row) => void;
   /** Set when there is something to compare with. */
   onCompare: ((id: string) => void) | undefined;
+  /** How well the resume fits it, when worked out. */
+  fit?: number | null | undefined;
 }
 
-const TrackerRow = memo(function TrackerRow({ row, open, anim, menuOpen, pop, onToggle, onMenu, onUpdate, onRemove, onEdit, onCompare }: TrackerRowProps): React.ReactNode {
+const TrackerRow = memo(function TrackerRow({ row, open, anim, menuOpen, pop, onToggle, onMenu, onUpdate, onRemove, onEdit, onCompare, fit }: TrackerRowProps): React.ReactNode {
   const stage = stageOf(row.status);
   const d = dueOf(row);
   const rel = d ? relativeDue(d) : null;
@@ -431,7 +446,7 @@ const TrackerRow = memo(function TrackerRow({ row, open, anim, menuOpen, pop, on
     <div className="trow-line cols tracker-cols" onClick={() => onToggle(row.id)}>
       <button type="button" className="trow-title" aria-expanded={open} onClick={e => { e.stopPropagation(); onToggle(row.id); }}>
         <CompanyMark name={row.company} />
-        <span><span className="jrow-title">{row.title}</span><span className="sr-only"> at </span><span className="jrow-co">{row.company}</span>{row.closed_at && <span className="closed-tag">Closed</span>}</span>
+        <span><span className="jrow-title">{row.title}</span><span className="sr-only"> at </span><span className="jrow-co">{row.company}{fit != null && <span title="How well your resume fits it">{` · ${String(fit)} match`}</span>}</span>{row.closed_at && <span className="closed-tag">Closed</span>}</span>
       </button>
       <div>
         <button type="button" className={`pill st-${stage.tone}`} aria-haspopup="menu" aria-expanded={menuOpen}
@@ -483,7 +498,7 @@ function RowDetails({ row, onUpdate, onRemove, onEdit, onCompare }: { row: Row }
     {reading && <SavedDescription row={row} />}
     <div className="trow-meta full">
       <span className="trow-links">
-        {!closed && <Link className="link" to={`/studio?job=${encodeURIComponent(row.id)}`}><span className="u">{row.status === 'saved' ? 'Tailor resume' : 'Resume'}</span></Link>}
+        {!closed && <Link className="link" to={`/studio?job=${encodeURIComponent(row.id)}`} state={{ from: '/applications' }}><span className="u">{row.status === 'saved' ? 'Tailor resume' : 'Resume'}</span></Link>}
         {interviewing && <button type="button" className="link" aria-expanded={preparing} onClick={() => setPreparing(!preparing)}><span className="u">{preparing ? 'Hide interview notes' : 'Prepare for the interview'}</span></button>}
         {onCompare && row.status === 'saved' && !row.closed_at && !manual && <button type="button" className="link" onClick={() => onCompare(row.id)}><span className="u">Compare</span></button>}
         {!manual && <button type="button" className="link" aria-expanded={reading} onClick={() => setReading(!reading)}><span className="u">{reading ? 'Hide description' : 'Read description'}</span></button>}

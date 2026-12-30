@@ -47,7 +47,26 @@ const domainRules: ReadonlyArray<{ value: DomainValue; pattern: RegExp }> = [
 ];
 
 const SUBJECTS = new Set(['ai', 'ai intern', 'ai internship', 'agentic', 'agentic ai', 'robotics', 'environmental', 'structural', 'manufacturing',
-  'wireless', 'spacecraft', 'satellite', 'satellites', 'ground systems', 'cpu', 'gpu', 'financial', 'quantitative', 'brand', 'cyber', 'gis']);
+  'wireless', 'spacecraft', 'satellite', 'satellites', 'ground systems', 'cpu', 'gpu', 'financial', 'quantitative', 'brand', 'cyber', 'gis',
+  'construction', 'bim']);
+
+// Words that look like civil engineering but name something else: civil liberties and
+// civil rights are law, network traffic engineering is networking, structural IO is
+// economics, an ESG or sustainability role is not environmental engineering.
+const CIVIL_NOT_ENGINEERING = /^ (?:liberties|liberty|rights|right|litigation|law|lawsuits?|society|service|services|servant|affairs|aviation|air|space|procedure|justice|courts?|division|war|unrest|discourse|engagement|dialogue|disobedience|union|claims|trial|penalt\w*)\b/;
+const NETWORK_TRAFFIC = /\b(?:network|networking|internet|sdn|bandwidth|cdn|packet|routing|mpls|bgp|data center|ip|edge)\b/;
+const NOT_STRUCTURAL_ENGINEERING = /\bstructural (?:io|industrial organization|econom\w*|estimation|biolog\w*|bioinformatics|chemistry|genomic\w*|variants?|equations?|causal|break)\b|\beconom\w*\b/;
+const NOT_ENVIRONMENTAL_ENGINEERING = /\benvironmental (?:and )?social\b|\besg\b|\bsustainability\b/;
+
+function notCivil(match: Match, normalized: string): boolean {
+  if (match.category !== 'civil') return false;
+  if (match.rule === 'civil') return CIVIL_NOT_ENGINEERING.test(normalized.slice(match.end));
+  if (/^traffic engineer/.test(match.rule)) return NETWORK_TRAFFIC.test(normalized);
+  if (match.rule === 'structural') return NOT_STRUCTURAL_ENGINEERING.test(normalized);
+  if (match.rule === 'environmental') return NOT_ENVIRONMENTAL_ENGINEERING.test(normalized);
+  if (/^transportation intern/.test(match.rule)) return /\bclean transportation\b/.test(normalized);
+  return false;
+}
 
 function findRoles(text: string, source: EvidenceSource): Match[] {
   const normalized = normalize(text);
@@ -61,7 +80,7 @@ function findRoles(text: string, source: EvidenceSource): Match[] {
   }
   // A phrase owns its span: 'product design' isn't product management; 'equity
   // research' isn't a generic research role. Separate nonoverlapping roles survive.
-  const specific = matches.filter(match => !matches.some(other =>
+  const specific = matches.filter(match => !notCivil(match, normalized)).filter((match, _, kept) => !kept.some(other =>
     other !== match && other.start <= match.start && other.end >= match.end
     && other.end - other.start > match.end - match.start));
   // Research titles must retain their specialization even when a generic phrase
@@ -75,7 +94,7 @@ function findRoles(text: string, source: EvidenceSource): Match[] {
     if (/\b(?:talent (?:program|pipeline|community)|(?:university|campus|student science|early career) recruiting|quantum computing)\b/.test(normalized)) {
       resolved = resolved.filter(match => !['talent', 'recruiting', 'computing'].includes(match.rule));
     }
-    if (/\bsafety\b/.test(normalized)) resolved = resolved.filter(match => match.rule !== 'environmental');
+    if (/\bsafety\b/.test(normalized)) resolved = resolved.filter(match => !['environmental', 'construction'].includes(match.rule));
     // A subject says what the job is about, not what the job is: "Software Engineer,
     // Robotics" is a software job. It only counts when nothing says more.
     if (resolved.some(match => !SUBJECTS.has(match.rule) && match.category !== 'research')) {
@@ -157,10 +176,15 @@ const EVERYDAY = new Set(['hardware', 'software', 'computing', 'compliance', 'fi
   'project management', 'project manager', 'program management', 'program manager', 'product management', 'product manager', 'business development',
   'social media', 'human resources', 'recruiting', 'recruitment', 'user experience', 'user interface', 'information technology', 'information systems',
   'salesforce', 'sap', 'public policy', 'software engineer', 'data scientist', 'risk management', 'customer support', 'publicity', 'designer',
-  'manufacturing', 'materials science', 'tooling', 'wireless', 'transportation', 'traffic', 'highway', 'environmental', 'structural', 'quantitative', 'brand', 'partnerships']);
+  'manufacturing', 'materials science', 'tooling', 'wireless', 'transportation', 'traffic', 'highway', 'environmental', 'structural', 'quantitative', 'brand', 'partnerships',
+  'gis', 'bim', 'roadway']);
 // Making the thing is the job; using it isn't.
 const MAKES_IT = /\b(?:develop|build|design|implement|writ|creat|program|cod)(?:e|es|ing|s)?\b(?: [a-z0-9+#]+){0,4} (?:software|hardware|firmware|mechanical|electrical)\b/;
-const NEVER_FROM_DUTIES = new Set(['ai', 'spacecraft', 'satellite', 'satellites', 'ground systems', 'agentic', 'research', 'robotics', 'cyber', 'cpu', 'gpu', 'bridge', 'soc', 'analog']);
+// Adjectives as often as professions: "structural and thermal analyses" and
+// "environmental test fixtures" are mechanical work, "construction" is anything built,
+// and making maps "using GIS" is a tool, not the job.
+const NEVER_FROM_DUTIES = new Set(['ai', 'spacecraft', 'satellite', 'satellites', 'ground systems', 'agentic', 'research', 'robotics', 'cyber', 'cpu', 'gpu', 'bridge', 'soc', 'analog',
+  'structural', 'environmental', 'construction', 'surveyor', 'gis']);
 
 /** Roles the duties really describe: at most the two best supported, and nothing for a stray word. */
 function rolesFromDuties(duties: string[]): Match[] {
@@ -186,6 +210,23 @@ function rolesFromDuties(duties: string[]): Match[] {
 
 function roleEvidence(match: Match): RoleEvidence {
   return { axis: 'role', value: match.category, source: match.source, text: match.text, rule: match.rule };
+}
+
+// "Intern Engineer" at a design firm names no discipline; the degree it asks for does.
+// Only when civil (or one of its branches) is the sole engineering field the posting
+// mentions: a list of majors or an electrical/mechanical mention leaves it unresolved.
+const CIVIL_DISCIPLINE = /\b(?:civil (?:engineering|engineer|3d|and environmental)|geotechnical|structural engineering|transportation engineering|environmental engineering|water resources|construction management|surveying)\b/;
+const OTHER_DISCIPLINE = /\b(?:(?:mechanical|electrical|chemical|computer|industrial|aerospace|software|biomedical|systems|manufacturing|materials|nuclear|petroleum|mining|electronics?|process|fire protection) engineering|computer science|mechanical|electrical)\b/;
+function civilByDiscipline(title: string, description: string | null): Match | null {
+  if (!description) return null;
+  const normalizedTitle = normalize(title);
+  if (!/\bengineer(?:ing|s)?\b/.test(normalizedTitle) || OTHER_OCCUPATION.test(normalizedTitle)) return null;
+  const plain = description.replace(/<[^>]*>/g, '\n');
+  const text = normalize(plain);
+  const hit = CIVIL_DISCIPLINE.exec(text);
+  if (!hit || OTHER_DISCIPLINE.test(text)) return null;
+  const sentence = plain.split(/(?<=[.!?])\s+|\n+/).find(part => CIVIL_DISCIPLINE.test(normalize(part))) ?? hit[0];
+  return { category: 'civil', rule: hit[0], priority: 0, source: 'description', text: sentence.trim(), start: 0, end: 0 };
 }
 
 const NOT_FROM_LIST = /\b(?:safety intern|teaching|teacher|tutor|hospitality)\b/;
@@ -219,6 +260,10 @@ export function classifyCategory(
   if (titleMatches.length && titleMatches.every(match => match.category === 'research')) {
     const specialized = dutyMatches.filter(match => !['research', 'other'].includes(match.category));
     if (specialized.length) matches = specialized;
+  }
+  if (!matches.length) {
+    const civil = civilByDiscipline(title, description);
+    if (civil) matches = [civil];
   }
   const categoryMap: Record<string, string> = rules.simplify_category_map;
   const sourceKey = Object.keys(categoryMap).find(key => normalize(key) === normalize(simplifyCategory ?? ''));

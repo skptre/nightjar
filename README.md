@@ -46,6 +46,7 @@ keeps your applications on your machine.
         <li>Full role descriptions inside the app, with a direct link to the original application</li>
         <li>Role and field filters across SWE, hardware, MechE, ECE, aerospace, quant, finance and more</li>
         <li>Original requirements and relevant authorization passages, with incomplete descriptions clearly marked</li>
+        <li>A match score for every job against your resume, worked out on your computer, with each requirement and the line of your resume that shows it (<a href="docs/job-matching.md">how it works</a>)</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -157,14 +158,21 @@ Use Settings to refresh jobs or check for a new version.
 
 ## Your data
 
-**Your profile, saved jobs, notes and preferences stay on your device.**
+**Your profile, saved jobs, notes, resume and files stay on your device.**
 
 - No Nightjar account and no cloud sync of your workspace.
+- Matching your resume to jobs runs on your computer, with a small text model that
+  ships with the app. Nothing about you is sent for it.
+- Apply Studio uses Claude Code, signed in with your own Claude account. When it
+  rewrites or tailors your resume, the resume's text, the job description and the
+  answers you give are sent to Claude. Files you add about your work are not: only a
+  sentence you choose to use from one goes along with your answer.
 - Backups and diagnostics are exported as local files.
 - Cached jobs stay available offline. You need a connection to load new listings.
 - Nightjar does not encrypt local data or exported backups.
 
-The app contacts listing sources and GitHub only to download job data and releases.
+The app contacts listing sources and GitHub only to download job data and releases,
+and GitHub's public API when you add a GitHub link in Studio.
 When you open an application link, you go to the employer's own site.
 
 ## Run it locally

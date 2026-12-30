@@ -50,6 +50,7 @@ def compute_diff(
     *,
     complete_sources: set[str] | None = None,
     observed_ids: set[str] | None = None,
+    confirmed_gone: set[str] | None = None,
 ) -> tuple[dict[str, Posting], RunState, DiffResult]:
     # Canonical source preference may change; users' saved posting IDs must not.
     historical: dict[str, str] = {}
@@ -123,6 +124,8 @@ def compute_diff(
 
     def may_close(pid: str) -> bool:
         posting = previous_feed.get(pid)
+        if confirmed_gone and pid in confirmed_gone:
+            return True  # its own job page said it is gone this run
         return complete_sources is None or (
             posting is not None and _source_key(posting) in complete_sources
         )

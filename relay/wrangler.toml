@@ -1,0 +1,6 @@
+name = "nightjar-workday-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+# The poll reaches it at https://nightjar-workday-relay.<your-subdomain>.workers.dev.
+# Without the key (RELAY_KEY secret) it refuses everything.
+workers_dev = true

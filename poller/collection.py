@@ -145,6 +145,10 @@ class Collection:
     # the outcome of each try, for hosts the merge step's address is refused by.
     descriptions: dict[str, dict[str, Any]] = field(default_factory=dict)
     description_attempts: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # Open feed jobs whose own job page said, this run, that they are gone (a 404, or
+    # no longer posted), on boards that couldn't be read whole. They may go missing
+    # like jobs on a complete board, and still close only after two runs.
+    gone: list[str] = field(default_factory=list)
 
     @classmethod
     def combine(cls, parts: Iterable[Collection]) -> Collection:
@@ -161,6 +165,8 @@ class Collection:
             combined.deferred.extend(part.deferred)
             combined.descriptions.update(part.descriptions)
             combined.description_attempts.update(part.description_attempts)
+            combined.gone.extend(pid for pid in part.gone if pid not in combined.gone)
+        combined.results = _one_per_workday_board(combined.results)
         keys = [r.key for r in combined.results]
         if len(keys) != len(set(keys)):
             raise ValueError("a source was collected by more than one collector")
@@ -187,6 +193,7 @@ class Collection:
             "deferred": self.deferred,
             "descriptions": self.descriptions,
             "description_attempts": self.description_attempts,
+            "gone": self.gone,
         }
 
     @classmethod
@@ -213,6 +220,7 @@ class Collection:
             deferred=list(data.get("deferred", [])),
             descriptions=dict(data.get("descriptions", {})),
             description_attempts=dict(data.get("description_attempts", {})),
+            gone=[str(pid) for pid in data.get("gone", [])],
         )
 
     def save(self, path: Path) -> None:
@@ -222,3 +230,20 @@ class Collection:
     @classmethod
     def load(cls, path: Path) -> Collection:
         return cls.from_dict(json.loads(path.read_text(encoding="utf-8")))
+
+
+def _one_per_workday_board(results: list[SourceResult]) -> list[SourceResult]:
+    """Workday can arrive twice: from the hourly run (through the relay) and from the Mac
+    collector that backs it up. Keep one result per board: a healthy one, else the first."""
+    kept: dict[str, int] = {}
+    out: list[SourceResult] = []
+    for result in results:
+        if not result.key.startswith("workday:") or result.key not in kept:
+            kept.setdefault(result.key, len(out))
+            out.append(result)
+            continue
+        at = kept[result.key]
+        held = out[at]
+        if not (held.health and held.health.healthy) and result.health and result.health.healthy:
+            out[at] = result
+    return out

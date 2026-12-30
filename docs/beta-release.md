@@ -60,17 +60,30 @@ Use a test account or computer, never your own data.
 
 ## Workday collector
 
-Workday shows GitHub's servers a bot check on most boards, so those listings are collected
-from a Mac on a home connection and merged by the next hourly run.
+Workday shows GitHub's servers a bot check on most boards. Three things cover it, and none
+needs a Mac to be on:
+
+1. **The relay** (`relay/README.md`, five minutes to set up): the hourly run reads Workday
+   through a free Cloudflare Worker. About 60% of boards answer it on any one run, and which
+   ones changes from hour to hour, so most boards are read several times a day. Until the
+   relay is set up, Workday stays paused in the hourly run, as before.
+2. **The app itself**: hot watch reads a watched company's Workday board from the user's own
+   computer, once an hour; and twice a day each app reads a few of the boards the hourly run
+   hasn't read in a day (the ones that always refuse it, like Boeing or GE Aerospace), picked
+   at random so many computers share them.
+3. **The Mac collector**, now optional: it reads only the boards the hourly run hasn't read in
+   three hours, so with the relay working it takes minutes, not 50.
+
+Every board is read by internship search rather than page by page, and a job no search finds
+is looked up on its own before it can close, so a search can never close an open job.
 
 ```bash
 mac-collector/install.sh
 ```
 
 It runs at 9:25, 13:25, 17:25 and 21:25, or on waking if the Mac was asleep, from its own
-copy of `main`. A full run takes about 50 minutes, and the Mac stays awake for it. A board that
-suddenly lists far fewer roles needs three runs in a row before its missing jobs close. If the Mac is off, Workday jobs stay as they were and everything else keeps
-updating. To stop it and delete its files:
+copy of `main`. A board that suddenly lists far fewer roles needs three runs in a row before
+its missing jobs close. To stop it and delete its files:
 
 ```bash
 mac-collector/install.sh --remove

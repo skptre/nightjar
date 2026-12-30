@@ -10,6 +10,24 @@ import pytest
 from poller.http import USER_AGENT, RateLimitedClient
 from poller.models import Company, Posting, SourceConfig, SourceHealth
 
+
+@pytest.fixture(autouse=True)
+def _workday_reads_whole_boards(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Most tests replay whole-board listings; search mode has its own tests
+    (test_workday_search.py), which turn it back on."""
+    monkeypatch.setenv("NIGHTJAR_WORKDAY_FULL", "1")
+
+
+@pytest.fixture(autouse=True)
+def _no_workday_job_checks(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The Workday collector's one-by-one job checks go to the network; tests that want
+    them (test_workday_checks.py) call them with their own client."""
+
+    async def none(*_args: object, **_kwargs: object) -> list[str]:
+        return []
+
+    monkeypatch.setattr("poller.main.gone_jobs", none)
+
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 
 

@@ -17,6 +17,14 @@ class SourceParseError(Exception):
         super().__init__(f"[{source}:{company_slug}] parse failed: {self.message}")
 
 
+class HttpStatusError(SourceFetchError):
+    """The site answered with an error status that retrying won't change (a 4xx)."""
+
+    def __init__(self, source: str, company_slug: str, status: int, message: str) -> None:
+        self.status = status
+        super().__init__(source, company_slug, message)
+
+
 class RateLimitedError(SourceFetchError):
     """A host kept answering 429, so this run stops asking it.
 

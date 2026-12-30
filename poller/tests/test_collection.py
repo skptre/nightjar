@@ -419,7 +419,7 @@ def test_paused_families_are_read_from_the_environment(monkeypatch: pytest.Monke
     assert paused_families() == {"workday", "other"}
 
 
-def test_poll_workflow_pauses_workday_and_drops_its_collector() -> None:
+def test_poll_workflow_reads_workday_only_through_the_relay() -> None:
     from pathlib import Path
 
     import yaml
@@ -427,8 +427,57 @@ def test_poll_workflow_pauses_workday_and_drops_its_collector() -> None:
     workflow = yaml.safe_load(
         (Path(__file__).resolve().parents[2] / ".github/workflows/poll.yml").read_text()
     )
-    matrix = workflow["jobs"]["collect"]["strategy"]["matrix"]["include"]
-    families = {row["family"] for row in matrix}
-    paused = set(workflow["env"]["NIGHTJAR_PAUSED_FAMILIES"].split(","))
-    assert "workday" in paused
-    assert not families & paused
+    env = workflow["env"]
+    # Without the relay Workday stays paused and slow; with it, neither.
+    assert env["NIGHTJAR_PAUSED_FAMILIES"] == (
+        "${{ vars.NIGHTJAR_WORKDAY_RELAY == '' && 'workday' || '' }}"
+    )
+    assert env["NIGHTJAR_WORKDAY_SLOW"] == (
+        "${{ vars.NIGHTJAR_WORKDAY_RELAY == '' && '1' || '0' }}"
+    )
+    collect = workflow["jobs"]["collect"]
+    assert "workday" in {row["family"] for row in collect["strategy"]["matrix"]["include"]}
+    steps = {step.get("name"): step for step in collect["steps"]}
+    gate = "matrix.family != 'workday' || vars.NIGHTJAR_WORKDAY_RELAY != ''"
+    names = (
+        "Restore collector store",
+        "Collect ${{ matrix.family }}",
+        "Hand results to the merge job",
+    )
+    for name in names:
+        assert steps[name]["if"] == gate
+    merge = {step.get("name"): step for step in workflow["jobs"]["merge"]["steps"]}
+    for step in (steps["Collect ${{ matrix.family }}"], merge["Merge, filter and describe"]):
+        assert step["env"]["NIGHTJAR_WORKDAY_RELAY"] == "${{ vars.NIGHTJAR_WORKDAY_RELAY }}"
+        key = step["env"]["NIGHTJAR_WORKDAY_RELAY_KEY"]
+        assert key == "${{ secrets.NIGHTJAR_WORKDAY_RELAY_KEY }}"
+
+
+def test_a_workday_board_collected_twice_keeps_the_healthy_copy() -> None:
+    def part(healthy: bool, slug: str = "w") -> Collection:
+        health = SourceHealth(healthy=healthy)
+        return Collection(results=[SourceResult(f"workday:{slug}", [], health, 0.0)])
+
+    hourly_refused, mac = part(False), part(True)
+    combined = Collection.combine([hourly_refused, mac])
+    assert [r.health.healthy for r in combined.results if r.health] == [True]
+    combined = Collection.combine([part(True), part(False)])
+    assert [r.health.healthy for r in combined.results if r.health] == [True]
+    assert len(Collection.combine([part(True), part(True, "x")]).results) == 2
+
+
+def test_the_mac_collector_backs_up_only_what_the_hourly_run_missed() -> None:
+    from poller.main import _needs_backup
+
+    now = datetime(2026, 12, 29, 12, 0, tzinfo=UTC)
+    def read(hours_ago: int, **kw: Any) -> SourceHealth:
+        polled = (now - timedelta(hours=hours_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return SourceHealth(last_polled_at=polled, **kw)
+
+    assert _needs_backup(None, now, 180)
+    assert _needs_backup(SourceHealth(), now, 180)
+    assert not _needs_backup(read(1, healthy=True), now, 180)
+    assert _needs_backup(read(4, healthy=True), now, 180)
+    refused = "[workday:w] fetch failed: HTTP 429: the site answered with a bot check"
+    assert _needs_backup(read(1, healthy=False, error=refused), now, 180)
+    assert not _needs_backup(read(1, healthy=False, error="HTTP 500"), now, 180)

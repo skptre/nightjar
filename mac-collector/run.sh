@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Collect Workday listings from this Mac and hand them to the next hourly run.
+# Back up the hourly run's Workday collection from this Mac.
 #
-# Workday shows GitHub's addresses a bot check on nearly every board, so the
-# hourly run leaves Workday out (NIGHTJAR_PAUSED_FAMILIES in poll.yml). This
-# fetches the same public listings from a home connection and uploads them as one
-# file; the next hourly run merges it once and deletes it. If this Mac is off,
-# nothing breaks: Workday jobs stay as they were until the next collection.
+# The hourly run reads Workday through the relay (relay/), but some boards show
+# Cloudflare's network a bot check too, and without the relay it can't read
+# Workday at all. This reads, from a home connection, only the boards the hourly
+# run hasn't read in 3 hours or that refused it, and uploads them as one file;
+# the next hourly run merges it once and deletes it. If this Mac is off, nothing
+# breaks: those boards' jobs stay as they were until someone reads them.
 #
 # A board that shows this Mac a bot check is left alone for the run.
 set -euo pipefail
@@ -39,15 +40,20 @@ uv sync --frozen --no-dev --quiet
 bash .github/scripts/collector-store.sh restore
 rm -f "collections/workday.json" "collections/$ASSET"
 uv run --frozen --no-dev python -m poller --collect workday --force --describe \
-  --collection-out collections/workday.json
+  --only-stale 180 --collection-out collections/workday.json
 
-healthy=$(uv run --frozen --no-dev python - <<'PY'
+read -r boards healthy < <(uv run --frozen --no-dev python - <<'PY'
 from pathlib import Path
 from poller.collection import Collection
 c = Collection.load(Path("collections/workday.json"))
-print(sum(bool(r.health and r.health.healthy) for r in c.results))
+print(len(c.results), sum(bool(r.health and r.health.healthy) for r in c.results))
 PY
 )
+if [ "$boards" -eq 0 ]; then
+  say "the hourly run has read every board lately, nothing to back up"
+  date +%s > .store/last-upload
+  exit 0
+fi
 if [ "$healthy" -eq 0 ]; then
   say "no board answered, nothing uploaded"
   exit 0

@@ -58,6 +58,11 @@ jobs:
       - name: Build the frontend
         working-directory: app
         run: npm run build
+      # Without it the app still runs, but job matching falls back to shared words.
+      - name: Check the job-match model is in the build
+        working-directory: app
+        shell: bash
+        run: test -s dist/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx && ls dist/assets/ort-wasm-simd-threaded.jsep-*.wasm
       - name: Native tests
         working-directory: app/src-tauri
         run: cargo test --locked

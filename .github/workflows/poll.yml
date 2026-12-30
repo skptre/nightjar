@@ -27,14 +27,14 @@ permissions:
 env:
   STORE_TAG: collector-state
   STORE_ASSET: nightjar.db.gz
-  # Workday throttles GitHub's shared addresses hard: queue its requests at a
-  # steady pace, one board at a time (poller/http.py, slow mode).
-  NIGHTJAR_WORKDAY_SLOW: "1"
-  # Paused collectors: their jobs stay in the feed unchanged and the health
-  # check leaves them out. Workday shows GitHub's addresses a Cloudflare bot
-  # check on almost every board (Dec 17), so it is collected on a home
-  # connection instead (mac-collector/) and picked up by the merge job.
-  NIGHTJAR_PAUSED_FAMILIES: workday
+  # Workday shows GitHub's addresses a Cloudflare bot check on almost every
+  # board (Dec 17). With the relay set up (relay/README.md: the
+  # NIGHTJAR_WORKDAY_RELAY variable and NIGHTJAR_WORKDAY_RELAY_KEY secret), the
+  # workday collector reads it through Cloudflare's network instead, at the
+  # normal pace. Without it, Workday stays paused: its jobs stay in the feed
+  # unchanged, the health check leaves it out, and mac-collector/ fills in.
+  NIGHTJAR_WORKDAY_SLOW: ${{ vars.NIGHTJAR_WORKDAY_RELAY == '' && '1' || '0' }}
+  NIGHTJAR_PAUSED_FAMILIES: ${{ vars.NIGHTJAR_WORKDAY_RELAY == '' && 'workday' || '' }}
 
 jobs:
   collect:
@@ -50,7 +50,8 @@ jobs:
           - { family: ashby, timeout: 25 }
           - { family: other, timeout: 20 }
           - { family: simplify, timeout: 12 }
-          # workday comes from mac-collector/: see NIGHTJAR_PAUSED_FAMILIES above.
+          # Only runs with the relay set up: see NIGHTJAR_PAUSED_FAMILIES above.
+          - { family: workday, timeout: 30 }
     steps:
       - uses: actions/checkout@v7
 
@@ -65,12 +66,16 @@ jobs:
         run: uv sync
 
       - name: Restore collector store
+        if: matrix.family != 'workday' || vars.NIGHTJAR_WORKDAY_RELAY != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/collector-store.sh restore
 
       - name: Collect ${{ matrix.family }}
+        if: matrix.family != 'workday' || vars.NIGHTJAR_WORKDAY_RELAY != ''
         env:
+          NIGHTJAR_WORKDAY_RELAY: ${{ vars.NIGHTJAR_WORKDAY_RELAY }}
+          NIGHTJAR_WORKDAY_RELAY_KEY: ${{ secrets.NIGHTJAR_WORKDAY_RELAY_KEY }}
           USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY || secrets.USAJOBS_KEY }}
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
           APPROVE_DROP: ${{ inputs.approve_drop }}
@@ -82,6 +87,7 @@ jobs:
           uv run python -m poller "${args[@]}"
 
       - name: Hand results to the merge job
+        if: matrix.family != 'workday' || vars.NIGHTJAR_WORKDAY_RELAY != ''
         uses: actions/upload-artifact@v7
         with:
           name: collection-${{ matrix.family }}
@@ -144,6 +150,9 @@ jobs:
         id: poller
         continue-on-error: true
         env:
+          # Workday job descriptions go through the relay too, when it is set up.
+          NIGHTJAR_WORKDAY_RELAY: ${{ vars.NIGHTJAR_WORKDAY_RELAY }}
+          NIGHTJAR_WORKDAY_RELAY_KEY: ${{ secrets.NIGHTJAR_WORKDAY_RELAY_KEY }}
           APPROVE_DROP: ${{ inputs.approve_drop }}
         shell: bash
         run: |

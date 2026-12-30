@@ -58,6 +58,7 @@ from poller.store import (
     save_meta,
     save_state,
 )
+from poller.workday_checks import WORKDAY_CHECKS_PER_RUN, gone_jobs, to_check
 
 logger = logging.getLogger(__name__)
 
@@ -286,11 +287,14 @@ async def _poll_source(
     prev_health: SourceHealth,
     approve_drop: bool = False,
     location_cache: dict[str, dict[str, Any]] | None = None,
+    known_open: dict[str, dict[str, str]] | None = None,
 ) -> tuple[str, list[Posting], SourceHealth, float]:
     key = f"{source.type}:{company.slug}"
     adapter = get_adapter(source.type)
     if location_cache is not None and isinstance(adapter, WorkdayAdapter):
         adapter.known_locations = location_cache.get(key, {})
+    if known_open is not None and isinstance(adapter, WorkdayAdapter):
+        adapter.known_open = known_open.get(key, {})
     started = time.monotonic()
 
     try:
@@ -311,10 +315,14 @@ async def _poll_source(
             )
 
         truncated = getattr(adapter, "potentially_truncated", False)
+        # A board read by search reports how many jobs it lists in all, so the drop
+        # check keeps comparing like with like.
+        listed = getattr(adapter, "listed_count", None)
+        count = listed if isinstance(listed, int) else len(raw_postings)
         warning = None
         if not approve_drop:
             warning, prev_health = _review_drop(
-                prev_health, prev_health.last_complete_count, len(raw_postings), now_str
+                prev_health, prev_health.last_complete_count, count, now_str
             )
 
         health = replace(
@@ -326,7 +334,7 @@ async def _poll_source(
             error=warning
             or ("Incomplete listing response; closures blocked" if truncated else None),
             last_complete_count=(
-                prev_health.last_complete_count if truncated or warning else len(raw_postings)
+                prev_health.last_complete_count if truncated or warning else count
             ),
             last_change_at=prev_health.last_change_at,
             change_frequency=prev_health.change_frequency,
@@ -362,6 +370,16 @@ async def _poll_source(
         return key, [], health, duration
 
 
+def _open_workday_jobs(data_dir: Path) -> dict[str, dict[str, str]]:
+    """The feed's open Workday jobs by board key, source_job_id -> URL, for search mode."""
+    out: dict[str, dict[str, str]] = {}
+    for posting in load_feed(data_dir / "feed.json").values():
+        if posting.source == "workday" and posting.closed_at is None and posting.url:
+            board = out.setdefault(f"workday:{posting.company_slug}", {})
+            board[posting.source_job_id] = posting.url
+    return out
+
+
 async def collect(
     companies: list[Any],
     state: Any,
@@ -379,6 +397,7 @@ async def collect(
     collection = Collection(families=sorted(families) if families else [])
     collection.attempted = [f"{source.type}:{company.slug}" for company, source in tasks]
     location_cache = dict(state.workday_locations)
+    known_open = _open_workday_jobs(data_dir) if any(s.type == "workday" for _, s in tasks) else {}
     # Stalest first: if time runs out, it is never the same boards that miss out.
     tasks = sorted(
         tasks,
@@ -414,6 +433,7 @@ async def collect(
                         state.sources.get(key, SourceHealth()),
                         **({"approve_drop": True} if key in approved else {}),
                         location_cache=location_cache,
+                        known_open=known_open,
                     )
 
                 try:
@@ -725,13 +745,20 @@ async def run_pipeline(
             if f"{source.type}:{company.slug}" in complete_keys:
                 complete_keys.update(source.replaces)
 
+    # Jobs whose own page said they are gone may go missing even on a board that
+    # couldn't be read whole; they still close only after a second run says so.
+    confirmed_gone = set(collection.gone)
     for posting in previous_feed.values():
         key = (
             "simplify:__meta__"
             if posting.source == "simplify"
             else f"{posting.source}:{posting.company_slug}"
         )
-        if key not in complete_keys and posting.closed_at is None:
+        if (
+            key not in complete_keys
+            and posting.closed_at is None
+            and posting.id not in confirmed_gone
+        ):
             current_postings.append(posting)
 
     current_postings, described_ids = apply_descriptions(
@@ -779,6 +806,7 @@ async def run_pipeline(
         now_str,
         complete_sources=complete_keys,
         observed_ids=observed_ids,
+        confirmed_gone=confirmed_gone,
     )
 
     logger.info(
@@ -903,6 +931,20 @@ async def run_pipeline(
     )
 
 
+def _needs_backup(health: SourceHealth | None, now: datetime, minutes: int) -> bool:
+    """A board another collector hasn't read lately, or that refused it with a bot check.
+
+    The Mac collector backs up the hourly run (which reads Workday through the relay):
+    it reads only what the hourly run couldn't, so the two never deliver one board twice.
+    """
+    if health is None or not health.last_polled_at:
+        return True
+    if not health.healthy and "bot check" in (health.error or ""):
+        return True
+    polled = datetime.fromisoformat(health.last_polled_at.replace("Z", "+00:00"))
+    return (now - polled).total_seconds() > minutes * 60
+
+
 async def run_collector(
     family: str,
     out_path: Path,
@@ -913,6 +955,7 @@ async def run_collector(
     force_poll: bool = False,
     skip_registry_candidates: bool = False,
     describe: bool = False,
+    only_stale_minutes: int | None = None,
     now: datetime | None = None,
 ) -> Collection:
     """Collect one ATS family and write its results for the merge step. Changes no data."""
@@ -931,16 +974,25 @@ async def run_collector(
         families={family},
         active_keys=active_board_keys(resolved_data / "feed.json", run_now),
     )
+    due = selection.due
+    if only_stale_minutes is not None:
+        due = [
+            (company, source)
+            for company, source in due
+            if _needs_backup(
+                state.sources.get(f"{source.type}:{company.slug}"), run_now, only_stale_minutes
+            )
+        ]
     logger.info(
         "collector %s: %d sources due, %d deferred",
         family,
-        len(selection.due),
+        len(due),
         len(selection.deferred),
     )
     collection = await collect(
         companies,
         state,
-        selection.due,
+        due,
         now_str,
         approved=approved_drop_keys or set(),
         include_simplify=family == "simplify",
@@ -958,6 +1010,17 @@ async def run_collector(
                 client,
                 now_str,
             )
+    if family == "workday":
+        # Boards not read whole this run: check some of their open jobs one by one.
+        read_whole = {
+            r.key
+            for r in collection.results
+            if r.health and r.health.healthy and not r.health.potentially_truncated
+        }
+        feed = load_feed(resolved_data / "feed.json")
+        jobs = to_check(feed, read_whole, set(state.absent_ids), WORKDAY_CHECKS_PER_RUN)
+        async with RateLimitedClient() as client:
+            collection.gone = await gone_jobs(client, jobs)
     collection.save(out_path)
     logger.info("collector %s: %d results written to %s", family, len(collection.results), out_path)
     return collection
@@ -995,6 +1058,12 @@ def main() -> None:
         help="With --collect workday: fetch job descriptions too, not only listings",
     )
     parser.add_argument(
+        "--only-stale",
+        type=int,
+        metavar="MINUTES",
+        help="With --collect: only boards not read within MINUTES, or that answered a bot check",
+    )
+    parser.add_argument(
         "--collections",
         type=Path,
         nargs="+",
@@ -1023,6 +1092,7 @@ def main() -> None:
                 force_poll=args.force,
                 skip_registry_candidates=args.skip_registry_candidates,
                 describe=args.describe,
+                only_stale_minutes=args.only_stale,
             )
         )
         return

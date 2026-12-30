@@ -3,10 +3,11 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 import re
 from typing import TYPE_CHECKING, Any
 
-from poller.exceptions import RateLimitedError, SourceFetchError, SourceParseError
+from poller.exceptions import HttpStatusError, RateLimitedError, SourceFetchError, SourceParseError
 from poller.filter import is_explicitly_non_us, is_student_role, is_us_location
 from poller.models import Company, Posting, RawPosting, SourceConfig, compute_posting_id
 from poller.normalize import clean_title, normalize_location, normalize_locations
@@ -27,6 +28,33 @@ WORKDAY_MAX_UNUSABLE = 3
 WORKDAY_RESULT_CAP = 2000
 # A facet must list at least this share of a capped search to split it.
 WORKDAY_MIN_FACET_COVERAGE = 0.9
+
+# Search mode: read only what an internship search finds, not every job on the
+# board. A board this small or smaller is read whole: a few pages cost no more.
+# Any job the feed has open on the board that no search found is looked up on its
+# own before it may close, so a search that misses a job never closes it.
+WORKDAY_FULL_ENV = "NIGHTJAR_WORKDAY_FULL"
+WORKDAY_SEARCH_TERMS: tuple[str, ...] = (
+    "intern",
+    "internship",
+    "student",
+    "summer",
+    "coop",
+    "trainee",
+    "apprentice",
+)
+WORKDAY_SEARCH_MIN_TOTAL = 100
+# Workday ranks a search by relevance, titles first: after this many pages in a row
+# without one internship title, the rest of a loose word's matches ("intern" also
+# matches "international") are other jobs, and the word is done.
+WORKDAY_SEARCH_QUIET_PAGES = 2
+# More open jobs missing than this at once (or a fifth of the board's open jobs, when
+# that is more) is not normal churn: read the board whole.
+WORKDAY_MAX_LOOKUPS = 40
+
+
+class _SearchTooBroadError(Exception):
+    """Internships ran to the end of what Workday will list for a word: read the board whole."""
 
 _BOARD_TOKEN_RE = re.compile(
     r"^(?P<host>(?P<tenant>[^.]+)\.wd\d+\.myworkdayjobs\.com)/(?P<site>.+)$"
@@ -95,8 +123,14 @@ class WorkdayAdapter(SourceAdapter):
     # for jobs still listed, so the cache never outgrows the board.
     known_locations: dict[str, Any] = {}  # read-only default; set per instance
 
+    # Open jobs the feed has on this board, by source_job_id -> public URL. Set by the
+    # caller; search mode looks up any of these no search found before they may close.
+    known_open: dict[str, str] = {}  # read-only default; set per instance
+
     def __init__(self) -> None:
         self._unusable: set[str] = set()
+        # How many jobs the board lists in all: the drop check compares this from run to run.
+        self.listed_count: int | None = None
 
     async def fetch(
         self,
@@ -110,8 +144,16 @@ class WorkdayAdapter(SourceAdapter):
         self.resolved_locations: dict[str, Any] = {}
         self._discovered: dict[str, RawPosting] = {}
         self._unusable = set()
+        self.listed_count = None
         try:
-            rows = await self._fetch_partition(client, company, host, site, api_url, {})
+            searched = None
+            if os.environ.get(WORKDAY_FULL_ENV, "") in ("", "0"):
+                searched = await self._search(client, company, host, tenant, site, api_url)
+            rows = (
+                searched
+                if searched is not None
+                else await self._fetch_partition(client, company, host, site, api_url, {})
+            )
         except RateLimitedError:
             raise  # the whole board waits for the next run
         except (SourceFetchError, SourceParseError):
@@ -207,18 +249,21 @@ class WorkdayAdapter(SourceAdapter):
         site: str,
         api_url: str,
         facets: dict[str, list[str]],
+        search_text: str = "",
     ) -> list[RawPosting]:
 
         all_postings: list[RawPosting] = []
         offset = 0
         guard = PaginationGuard("workday", company.slug, page_size=WORKDAY_PAGE_LIMIT)
+        # Pages in a row without one internship title: search is ranked, so the rest has none.
+        quiet = 0
 
         while True:
             body = {
                 "appliedFacets": facets,
                 "limit": WORKDAY_PAGE_LIMIT,
                 "offset": offset,
-                "searchText": "",
+                "searchText": search_text,
             }
 
             data = await client.post_json(
@@ -249,7 +294,8 @@ class WorkdayAdapter(SourceAdapter):
                     f"expected 'jobPostings' array, got {type(job_postings).__name__}",
                 )
 
-            if offset == 0 and isinstance(total, int) and total >= WORKDAY_RESULT_CAP:
+            capped = isinstance(total, int) and total >= WORKDAY_RESULT_CAP
+            if offset == 0 and not search_text and capped:
                 # Workday caps broad searches at 2,000 and may echo page one for
                 # out-of-range offsets. Split the search instead of losing its tail.
                 return await self._split_capped_search(
@@ -292,6 +338,13 @@ class WorkdayAdapter(SourceAdapter):
                         exc,
                     )
 
+            if search_text:
+                found = any(is_student_role(str(job.get("title", ""))) for job in job_postings)
+                quiet = 0 if found else quiet + 1
+                if quiet >= WORKDAY_SEARCH_QUIET_PAGES:
+                    break
+                if offset + len(job_postings) >= WORKDAY_RESULT_CAP:
+                    raise _SearchTooBroadError(search_text)
             if (
                 page_ids
                 and guard.seen.issuperset(page_ids)
@@ -313,6 +366,159 @@ class WorkdayAdapter(SourceAdapter):
             guard.expected,
         )
         return list({posting.source_job_id: posting for posting in all_postings}.values())
+
+    async def _search(
+        self,
+        client: RateLimitedClient,
+        company: Company,
+        host: str,
+        tenant: str,
+        site: str,
+        api_url: str,
+    ) -> list[RawPosting] | None:
+        """The board's internships by search, or None when it should be read whole."""
+        head = await client.post_json(
+            api_url,
+            json_body={"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""},
+            source="workday",
+            company_slug=company.slug,
+        )
+        total = head.get("total") if isinstance(head, dict) else None
+        if isinstance(total, bool) or not isinstance(total, int) or total < 0:
+            raise SourceParseError("workday", company.slug, "missing or invalid board total")
+        if total <= WORKDAY_SEARCH_MIN_TOTAL:
+            return None
+        # Known now, so a search a bot check cuts short still reports the board's size.
+        self.listed_count = total
+        found: dict[str, RawPosting] = {}
+        try:
+            for term in WORKDAY_SEARCH_TERMS:
+                try:
+                    rows = await self._fetch_partition(
+                        client, company, host, site, api_url, {}, search_text=term
+                    )
+                except _SearchTooBroadError:
+                    # More internships than Workday lists for one search: the feed is
+                    # US-only, so ask again for the United States alone.
+                    us = await self._us_facet(client, company, api_url, term)
+                    if us is None:
+                        raise
+                    rows = await self._fetch_partition(
+                        client, company, host, site, api_url, us, search_text=term
+                    )
+                for raw in rows:
+                    found.setdefault(raw.source_job_id, raw)
+                await asyncio.sleep(WORKDAY_PAGE_DELAY_MIN)
+        except _SearchTooBroadError as broad:
+            logger.info(
+                "[workday:%s] %r matches too much; reading the board whole",
+                company.slug,
+                str(broad),
+            )
+            self._discovered = {}
+            self.listed_count = None
+            return None
+        # Only this board's jobs: a company can have more than one Workday board.
+        mine = re.compile(
+            rf"^https://{re.escape(host)}/(?:[a-z]{{2}}(?:-[A-Z]{{2}})?/)?{re.escape(site)}/job/",
+            re.I,
+        )
+        missing = {
+            jid: url for jid, url in self.known_open.items() if jid not in found and mine.match(url)
+        }
+        if len(missing) > max(WORKDAY_MAX_LOOKUPS, len(self.known_open) // 5):
+            logger.info(
+                "[workday:%s] %d open jobs not found by search; reading the board whole",
+                company.slug,
+                len(missing),
+            )
+            self._discovered = {}
+            self.listed_count = None
+            return None
+        for jid, url in sorted(missing.items()):
+            still = await self._look_up(client, company, host, tenant, site, url)
+            if still is not None:
+                found[jid] = still
+        logger.info(
+            "[workday:%s] %d by search of %d listed, %d looked up",
+            company.slug, len(found), total, len(missing),
+        )
+        return list(found.values())
+
+    async def _us_facet(
+        self, client: RateLimitedClient, company: Company, api_url: str, term: str
+    ) -> dict[str, list[str]] | None:
+        """The search's own country filter set to the United States, if the board has one."""
+        data = await client.post_json(
+            api_url,
+            json_body={"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": term},
+            source="workday",
+            company_slug=company.slug,
+        )
+        pending = list(data.get("facets") or []) if isinstance(data, dict) else []
+        while pending:
+            facet = pending.pop()
+            if not isinstance(facet, dict):
+                continue
+            values = facet.get("values") or []
+            if facet.get("facetParameter") == "locationCountry":
+                for value in values:
+                    name = str(value.get("descriptor", "")) if isinstance(value, dict) else ""
+                    if isinstance(value, dict) and re.fullmatch(
+                        r"united states(?: of america)?|usa|us", name.strip(), re.I
+                    ) and isinstance(value.get("id"), str):
+                        return {"locationCountry": [value["id"]]}
+                return None
+            pending.extend(v for v in values if isinstance(v, dict) and "facetParameter" in v)
+        return None
+
+    async def _look_up(
+        self,
+        client: RateLimitedClient,
+        company: Company,
+        host: str,
+        tenant: str,
+        site: str,
+        url: str,
+    ) -> RawPosting | None:
+        """A job no search found: still posted (its row), gone (None), or unknown (no closing)."""
+        match = re.search(r"(/job/.+)$", url)
+        if not match:
+            self.potentially_truncated = True
+            return None
+        path = match.group(1)
+        try:
+            detail = await client.get_json(
+                f"https://{host}/wday/cxs/{tenant}/{site}{path}",
+                source="workday",
+                company_slug=company.slug,
+            )
+        except RateLimitedError:
+            raise
+        except HttpStatusError as exc:
+            if exc.status in (404, 410):
+                return None  # gone: the feed closes it as usual
+            self.potentially_truncated = True
+            return None
+        except (SourceFetchError, SourceParseError):
+            self.potentially_truncated = True
+            return None
+        info = detail.get("jobPostingInfo") if isinstance(detail, dict) else None
+        if not isinstance(info, dict) or not isinstance(info.get("title"), str):
+            self.potentially_truncated = True
+            return None
+        if info.get("posted") is False:
+            return None
+        job = {
+            "title": info["title"],
+            "externalPath": path,
+            "locationsText": str(info.get("location") or ""),
+            "postedOn": info.get("postedOn"),
+            "bulletFields": [
+                x for x in (info.get("jobReqId"), info.get("timeType")) if isinstance(x, str)
+            ],
+        }
+        return self._parse_job(job, company, host, site)
 
     async def _split_capped_search(
         self,

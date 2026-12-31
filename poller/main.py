@@ -934,8 +934,8 @@ async def run_pipeline(
 def _needs_backup(health: SourceHealth | None, now: datetime, minutes: int) -> bool:
     """A board another collector hasn't read lately, or that refused it with a bot check.
 
-    The Mac collector backs up the hourly run (which reads Workday through the relay):
-    it reads only what the hourly run couldn't, so the two never deliver one board twice.
+    With --only-stale the Mac collector reads only what nothing else read lately, so two
+    collectors never deliver one board twice.
     """
     if health is None or not health.last_polled_at:
         return True

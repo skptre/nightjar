@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# Back up the hourly run's Workday collection from this Mac.
+# Collect Workday from this Mac.
 #
-# The hourly run reads Workday through the relay (relay/), but some boards show
-# Cloudflare's network a bot check too, and without the relay it can't read
-# Workday at all. This reads, from a home connection, only the boards the hourly
-# run hasn't read in 3 hours or that refused it, and uploads them as one file;
+# Workday shows GitHub's addresses a bot check, so the hourly run doesn't read it.
+# This reads, from a home connection, the boards nothing has read in 3 hours or
+# that refused the last read, and uploads them as one file;
 # the next hourly run merges it once and deletes it. If this Mac is off, nothing
 # breaks: those boards' jobs stay as they were until someone reads them.
 #

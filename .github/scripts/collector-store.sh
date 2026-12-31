@@ -17,7 +17,21 @@ case "${1:-}" in
     if gh release view "$STORE_TAG" >/dev/null 2>&1; then
       # The store exists: failing to fetch it must stop the run, never
       # silently start over from stale files.
-      gh release download "$STORE_TAG" --pattern "$STORE_ASSET" --dir .store --clobber
+      # A save replaces the asset (delete, then upload), so for a few seconds it
+      # can be missing while the hourly run and the Mac collector overlap. Wait
+      # and try again; give up only after about 3 minutes.
+      tries="${STORE_TRIES:-7}"
+      for try in $(seq 1 "$tries"); do
+        if gh release download "$STORE_TAG" --pattern "$STORE_ASSET" --dir .store --clobber; then
+          break
+        fi
+        if [ "$try" -eq "$tries" ]; then
+          echo "::error::Could not download $STORE_ASSET from $STORE_TAG after $tries tries." >&2
+          exit 1
+        fi
+        echo "$STORE_ASSET not downloadable yet (try $try of $tries), waiting ${STORE_WAIT:-30}s" >&2
+        sleep "${STORE_WAIT:-30}"
+      done
       gunzip -f ".store/$STORE_ASSET"
       uv run python -m poller.canonical restore --db .store/nightjar.db --data-dir data
     else

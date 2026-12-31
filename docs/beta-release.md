@@ -60,19 +60,15 @@ Use a test account or computer, never your own data.
 
 ## Workday collector
 
-Workday shows GitHub's servers a bot check on most boards. Three things cover it, and none
-needs a Mac to be on:
+Workday shows GitHub's servers a bot check on most boards, so the hourly run doesn't read
+it (a Cloudflare relay was tried in Dec 2026 and got through on only about a quarter). Two
+things cover it:
 
-1. **The relay** (`relay/README.md`, five minutes to set up): the hourly run reads Workday
-   through a free Cloudflare Worker. About 60% of boards answer it on any one run, and which
-   ones changes from hour to hour, so most boards are read several times a day. Until the
-   relay is set up, Workday stays paused in the hourly run, as before.
+1. **The Mac collector**: it reads every board nothing has read in three hours, from a home
+   connection, four times a day, and the next hourly run merges what it uploads.
 2. **The app itself**: hot watch reads a watched company's Workday board from the user's own
-   computer, once an hour; and twice a day each app reads a few of the boards the hourly run
-   hasn't read in a day (the ones that always refuse it, like Boeing or GE Aerospace), picked
-   at random so many computers share them.
-3. **The Mac collector**, now optional: it reads only the boards the hourly run hasn't read in
-   three hours, so with the relay working it takes minutes, not 50.
+   computer, once an hour; and twice a day each app reads a few boards that haven't been read
+   in a day, picked at random so many computers share them.
 
 Every board is read by internship search rather than page by page, and a job no search finds
 is looked up on its own before it can close, so a search can never close an open job.

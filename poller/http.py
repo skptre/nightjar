@@ -45,53 +45,6 @@ WORKDAY_SLOW_PACE = 2.0
 WORKDAY_SLOW_429_WAIT = 20.0
 WORKDAY_BREAKER_STRIKES = 3
 
-# Relay: the hourly run's Workday requests go through a Cloudflare Worker
-# (relay/worker.js), because Workday bot-checks GitHub's addresses on nearly every
-# board. Requests are not disguised: they keep Nightjar's User-Agent, and a board
-# that bot-checks the relay too is left alone like any other.
-WORKDAY_RELAY_ENV = "NIGHTJAR_WORKDAY_RELAY"
-WORKDAY_RELAY_KEY_ENV = "NIGHTJAR_WORKDAY_RELAY_KEY"
-_RELAY_SEND = ("accept", "content-type", "if-none-match", "if-modified-since")
-
-
-class WorkdayRelayTransport(httpx.AsyncBaseTransport):
-    """Sends each Workday request through the relay and returns Workday's answer as is."""
-
-    def __init__(
-        self, relay_url: str, key: str, inner: httpx.AsyncBaseTransport | None = None
-    ) -> None:
-        self._relay = httpx.URL(relay_url)
-        self._key = key
-        self._inner = inner or httpx.AsyncHTTPTransport()
-
-    async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
-        content = await request.aread()
-        headers = [(k, v) for k, v in request.headers.items() if k.lower() in _RELAY_SEND]
-        headers.append(("x-relay-key", self._key))
-        relayed = httpx.Request(
-            request.method,
-            self._relay.copy_merge_params({"u": str(request.url)}),
-            headers=headers,
-            content=content,
-            extensions=request.extensions,
-        )
-        return await self._inner.handle_async_request(relayed)
-
-    async def aclose(self) -> None:
-        await self._inner.aclose()
-
-
-def workday_relay_from_env() -> WorkdayRelayTransport | None:
-    """The relay, when both its address and its key are set."""
-    url = os.environ.get(WORKDAY_RELAY_ENV, "").strip()
-    key = os.environ.get(WORKDAY_RELAY_KEY_ENV, "").strip()
-    if not url or not key:
-        return None
-    # Plain http only to this computer, for trying the relay out with `wrangler dev`.
-    if not url.startswith(("https://", "http://localhost:", "http://127.0.0.1:")):
-        raise ValueError(f"{WORKDAY_RELAY_ENV} must be an https address")
-    return WorkdayRelayTransport(url, key)
-
 NOT_MODIFIED = object()
 
 
@@ -134,7 +87,6 @@ class RateLimitedClient:
         read_timeout: float = DEFAULT_READ_TIMEOUT,
         host_budget: int = DEFAULT_HOST_BUDGET,
         slow_workday: bool | None = None,
-        workday_relay: WorkdayRelayTransport | None = None,
     ) -> None:
         self._client: httpx.AsyncClient | None = None
         self._connect_timeout = connect_timeout
@@ -151,9 +103,6 @@ class RateLimitedClient:
         if slow_workday is None:
             slow_workday = os.environ.get(WORKDAY_SLOW_ENV, "") not in ("", "0")
         self.slow_workday = slow_workday
-        self.workday_relay = (
-            workday_relay if workday_relay is not None else workday_relay_from_env()
-        )
 
     async def _get_client(self) -> httpx.AsyncClient:
         if self._client is None or self._client.is_closed:
@@ -166,11 +115,6 @@ class RateLimitedClient:
                     pool=self._read_timeout,
                 ),
                 follow_redirects=True,
-                mounts=(
-                    {f"all://*{WORKDAY_HOST_SUFFIX}": self.workday_relay}
-                    if self.workday_relay is not None
-                    else None
-                ),
             )
         return self._client
 
@@ -222,11 +166,8 @@ class RateLimitedClient:
             self._rate_limited.add(group)
 
     def _strike_bot_check(self, host: str) -> None:
-        """A bot check rules out its board. From GitHub a run of them means Workday is checking
-        this whole address, so they count toward stopping Workday. Through the relay each is
-        that company's own setting, and the boards that answer still should be read."""
-        if self.workday_relay is not None and host.endswith(WORKDAY_HOST_SUFFIX):
-            return
+        """A bot check rules out its board. A run of them means Workday is checking this whole
+        address, so they count toward stopping Workday."""
         self._strike(host)
 
     def _trip_rate_limit(self, host: str, source: str, company_slug: str) -> RateLimitedError:

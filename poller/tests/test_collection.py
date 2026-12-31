@@ -419,7 +419,7 @@ def test_paused_families_are_read_from_the_environment(monkeypatch: pytest.Monke
     assert paused_families() == {"workday", "other"}
 
 
-def test_poll_workflow_reads_workday_only_through_the_relay() -> None:
+def test_poll_workflow_leaves_workday_to_the_mac_collector() -> None:
     from pathlib import Path
 
     import yaml
@@ -427,30 +427,12 @@ def test_poll_workflow_reads_workday_only_through_the_relay() -> None:
     workflow = yaml.safe_load(
         (Path(__file__).resolve().parents[2] / ".github/workflows/poll.yml").read_text()
     )
-    env = workflow["env"]
-    # Without the relay Workday stays paused and slow; with it, neither.
-    assert env["NIGHTJAR_PAUSED_FAMILIES"] == (
-        "${{ vars.NIGHTJAR_WORKDAY_RELAY == '' && 'workday' || '' }}"
-    )
-    assert env["NIGHTJAR_WORKDAY_SLOW"] == (
-        "${{ vars.NIGHTJAR_WORKDAY_RELAY == '' && '1' || '0' }}"
-    )
+    # GitHub's addresses get Workday's bot check, so the hourly run pauses it.
+    assert workflow["env"]["NIGHTJAR_PAUSED_FAMILIES"] == "workday"
     collect = workflow["jobs"]["collect"]
-    assert "workday" in {row["family"] for row in collect["strategy"]["matrix"]["include"]}
-    steps = {step.get("name"): step for step in collect["steps"]}
-    gate = "matrix.family != 'workday' || vars.NIGHTJAR_WORKDAY_RELAY != ''"
-    names = (
-        "Restore collector store",
-        "Collect ${{ matrix.family }}",
-        "Hand results to the merge job",
-    )
-    for name in names:
-        assert steps[name]["if"] == gate
-    merge = {step.get("name"): step for step in workflow["jobs"]["merge"]["steps"]}
-    for step in (steps["Collect ${{ matrix.family }}"], merge["Merge, filter and describe"]):
-        assert step["env"]["NIGHTJAR_WORKDAY_RELAY"] == "${{ vars.NIGHTJAR_WORKDAY_RELAY }}"
-        key = step["env"]["NIGHTJAR_WORKDAY_RELAY_KEY"]
-        assert key == "${{ secrets.NIGHTJAR_WORKDAY_RELAY_KEY }}"
+    assert "workday" not in {row["family"] for row in collect["strategy"]["matrix"]["include"]}
+    merge = {step.get("name") for step in workflow["jobs"]["merge"]["steps"]}
+    assert "Pick up Workday from the Mac collector" in merge
 
 
 def test_a_workday_board_collected_twice_keeps_the_healthy_copy() -> None:

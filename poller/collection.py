@@ -233,8 +233,8 @@ class Collection:
 
 
 def _one_per_workday_board(results: list[SourceResult]) -> list[SourceResult]:
-    """Workday can arrive twice: from the hourly run (through the relay) and from the Mac
-    collector that backs it up. Keep one result per board: a healthy one, else the first."""
+    """Workday can arrive twice: from a collector run and from the Mac collector.
+    Keep one result per board: a healthy one, else the first."""
     kept: dict[str, int] = {}
     out: list[SourceResult] = []
     for result in results:

@@ -1,7 +1,7 @@
 """Checking open Workday jobs one at a time, for boards a run couldn't read whole.
 
-Through the relay, Cloudflare answers only some of Workday's requests, so a big board
-is rarely read from start to end, and a job only closes after a complete read. Instead
+Workday answers only some requests (a bot check here and there), so a big board is
+not always read from start to end, and a job only closes after a complete read. Instead
 each run looks up some of those boards' open jobs on their own job page: one request
 each, never repeated after a bot check. A job whose page says it is gone (a 404, or no
 longer posted) goes on the collection's ``gone`` list; the merge then lets it go missing,
